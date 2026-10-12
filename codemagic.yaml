@@ -1,0 +1,76 @@
+# Codemagic CI for Voxarc Feed (Capacitor 8, iOS via Swift Package Manager; no CocoaPods)
+workflows:
+  ios-appstore:
+    name: iOS App Store / TestFlight
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    integrations:
+      # Name of the App Store Connect API key added in Codemagic > Team settings > Integrations
+      app_store_connect: Voxarc ASC API Key
+    environment:
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: io.voxarc.feed
+      vars:
+        XCODE_PROJECT: ios/App/App.xcodeproj
+        XCODE_SCHEME: App
+        BUNDLE_ID: io.voxarc.feed
+      node: 22
+      xcode: latest
+    triggering:
+      events: [tag]
+      tag_patterns:
+        - pattern: 'ios-v*'
+    scripts:
+      - name: Install npm dependencies
+        script: npm ci
+      - name: Capacitor sync iOS
+        script: npx cap sync ios
+      - name: Apply code signing profiles
+        script: xcode-project use-profiles
+      - name: Bump build number from TestFlight
+        script: |
+          cd ios/App
+          LATEST=$(app-store-connect get-latest-testflight-build-number "$BUNDLE_ID" 2>/dev/null || echo 0)
+          agvtool new-version -all $((LATEST + 1))
+      - name: Build IPA
+        script: xcode-project build-ipa --project "$XCODE_PROJECT" --scheme "$XCODE_SCHEME"
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true
+        # submit_to_app_store: true   # enable once TestFlight build is verified
+
+  android-release:
+    name: Android AAB (optional)
+    instance_type: linux_x2
+    max_build_duration: 45
+    environment:
+      android_signing:
+        - voxarc_upload   # upload voxarc-upload.jks in Codemagic > Code signing identities with this reference name
+      node: 22
+      java: 21
+    scripts:
+      - name: Install npm dependencies
+        script: npm ci
+      - name: Capacitor sync Android
+        script: npx cap sync android
+      - name: Write keystore.properties
+        script: |
+          cat > android/keystore.properties <<EOF
+          storeFile=$CM_KEYSTORE_PATH
+          storePassword=$CM_KEYSTORE_PASSWORD
+          keyAlias=$CM_KEY_ALIAS
+          keyPassword=$CM_KEY_PASSWORD
+          EOF
+      - name: Build release bundle
+        script: cd android && ./gradlew bundleRelease
+    artifacts:
+      - android/app/build/outputs/**/*.aab
+    # publishing:
+    #   google_play:
+    #     credentials: $GCLOUD_SERVICE_ACCOUNT_CREDENTIALS
+    #     track: internal

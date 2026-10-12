@@ -1,0 +1,7 @@
+{
+  "appId": "io.voxarc.feed",
+  "appName": "Voxarc Feed",
+  "webDir": "www",
+  "server": { "url": "https://voxarc-feed.glide.page", "cleartext": false, "errorPath": "index.html" },
+  "android": { "backgroundColor": "#000000" }
+}
