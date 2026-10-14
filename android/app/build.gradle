@@ -4,7 +4,7 @@ android {
     namespace = "io.voxarc.feed"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "io.voxarc.feed"
+        applicationId "io.voxarc.app"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1

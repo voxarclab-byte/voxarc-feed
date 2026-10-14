@@ -1,5 +1,5 @@
 {
-  "appId": "io.voxarc.feed",
+  "appId": "io.voxarc.app",
   "appName": "Voxarc Feed",
   "webDir": "www",
   "server": { "url": "https://voxarc-feed.glide.page", "cleartext": false, "errorPath": "index.html" },
