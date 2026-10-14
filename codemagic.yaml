@@ -8,9 +8,6 @@ workflows:
       # Name of the App Store Connect API key added in Codemagic > Team settings > Integrations
       app_store_connect: Voxarc ASC API Key
     environment:
-      ios_signing:
-        distribution_type: app_store
-        bundle_identifier: io.voxarc.feed
       vars:
         XCODE_PROJECT: ios/App/App.xcodeproj
         XCODE_SCHEME: App
@@ -26,8 +23,13 @@ workflows:
         script: npm ci
       - name: Capacitor sync iOS
         script: npx cap sync ios
-      - name: Apply code signing profiles
-        script: xcode-project use-profiles
+      - name: Create or fetch signing files
+        script: |
+          keychain initialize
+          ssh-keygen -t rsa -b 2048 -m PEM -f /tmp/cert_key -q -N ""
+          app-store-connect fetch-signing-files "$BUNDLE_ID" --type IOS_APP_STORE --create --certificate-key=@file:/tmp/cert_key
+          keychain add-certificates
+          xcode-project use-profiles
       - name: Bump build number from TestFlight
         script: |
           cd ios/App
