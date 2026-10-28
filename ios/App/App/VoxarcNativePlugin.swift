@@ -1,0 +1,136 @@
+import Foundation
+import UIKit
+import Capacitor
+import CoreSpotlight
+import UniformTypeIdentifiers
+
+/// Holds the screen requested by a home-screen quick action or a Spotlight result
+/// until the web layer takes it. Used on the main thread only.
+final class VoxarcRouter {
+    static let shared = VoxarcRouter()
+    static let didQueueRoute = Notification.Name("VoxarcRouterDidQueueRoute")
+    /// Prefix of the UIApplicationShortcutItemType values in Info.plist.
+    static let shortcutPrefix = "io.voxarc.app.shortcut."
+    private static let shortcutRoutes: Set<String> = ["latest", "brief", "saved", "search"]
+
+    private var pending: [String: String]?
+
+    private init() {}
+
+    func queue(route: String, id: String? = nil) {
+        var request = ["route": route]
+        if let id = id, !id.isEmpty {
+            request["id"] = id
+        }
+        pending = request
+        NotificationCenter.default.post(name: VoxarcRouter.didQueueRoute, object: nil)
+    }
+
+    func take() -> [String: String]? {
+        let request = pending
+        pending = nil
+        return request
+    }
+
+    @discardableResult
+    func handle(shortcutItem: UIApplicationShortcutItem) -> Bool {
+        let type = shortcutItem.type
+        guard type.hasPrefix(VoxarcRouter.shortcutPrefix) else { return false }
+        let route = String(type.dropFirst(VoxarcRouter.shortcutPrefix.count))
+        guard VoxarcRouter.shortcutRoutes.contains(route) else { return false }
+        queue(route: route)
+        return true
+    }
+
+    @discardableResult
+    func handle(userActivity: NSUserActivity) -> Bool {
+        guard userActivity.activityType == CSSearchableItemActionType,
+              let id = userActivity.userInfo?[CSSearchableItemActivityIdentifier] as? String,
+              !id.isEmpty else { return false }
+        queue(route: "open", id: id)
+        return true
+    }
+}
+
+/// Small app-local plugin: indexes briefings in Spotlight and hands quick-action
+/// and Spotlight requests to the web layer.
+@objc(VoxarcNativePlugin)
+public class VoxarcNativePlugin: CAPPlugin, CAPBridgedPlugin {
+    public let identifier = "VoxarcNativePlugin"
+    public let jsName = "VoxarcNative"
+    public let pluginMethods: [CAPPluginMethod] = [
+        CAPPluginMethod(name: "indexBriefings", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "takePendingRoute", returnType: CAPPluginReturnPromise)
+    ]
+
+    private static let spotlightDomain = "io.voxarc.app.briefings"
+    private static let maxItems = 200
+    private var routeObserver: NSObjectProtocol?
+
+    override public func load() {
+        routeObserver = NotificationCenter.default.addObserver(forName: VoxarcRouter.didQueueRoute, object: nil, queue: .main) { [weak self] _ in
+            guard let self = self, let request = VoxarcRouter.shared.take() else { return }
+            // Retained until the web layer adds its listener, so a request is never lost.
+            self.notifyListeners("route", data: request, retainUntilConsumed: true)
+        }
+    }
+
+    deinit {
+        if let observer = routeObserver {
+            NotificationCenter.default.removeObserver(observer)
+        }
+    }
+
+    @objc func takePendingRoute(_ call: CAPPluginCall) {
+        DispatchQueue.main.async {
+            let request: [String: Any] = VoxarcRouter.shared.take() ?? [:]
+            call.resolve(request)
+        }
+    }
+
+    @objc func indexBriefings(_ call: CAPPluginCall) {
+        guard CSSearchableIndex.isIndexingAvailable() else {
+            call.resolve(["indexed": 0])
+            return
+        }
+        let entries = call.getArray("items", JSObject.self) ?? []
+        var built: [CSSearchableItem] = []
+        let expiry = Date().addingTimeInterval(365 * 24 * 60 * 60)
+        for entry in entries.prefix(VoxarcNativePlugin.maxItems) {
+            guard let id = entry["id"] as? String, !id.isEmpty,
+                  let title = entry["title"] as? String, !title.isEmpty else { continue }
+            let attributes = CSSearchableItemAttributeSet(contentType: UTType.text)
+            attributes.title = title
+            if let summary = entry["summary"] as? String, !summary.isEmpty {
+                attributes.contentDescription = String(summary.prefix(300))
+            }
+            var keywords = ["Voxarc", "Voxarc Lab", "briefing"]
+            if let topic = entry["topic"] as? String, !topic.isEmpty {
+                keywords.append(topic)
+            }
+            attributes.keywords = keywords
+            let item = CSSearchableItem(uniqueIdentifier: id, domainIdentifier: VoxarcNativePlugin.spotlightDomain, attributeSet: attributes)
+            item.expirationDate = expiry
+            built.append(item)
+        }
+        let items = built
+        let index = CSSearchableIndex.default()
+        // Replace the previous set so removed briefings disappear from Spotlight.
+        index.deleteSearchableItems(withDomainIdentifiers: [VoxarcNativePlugin.spotlightDomain]) { _ in
+            if items.isEmpty {
+                call.resolve(["indexed": 0])
+                return
+            }
+            index.indexSearchableItems(items) { error in
+                call.resolve(["indexed": error == nil ? items.count : 0])
+            }
+        }
+    }
+}
+
+/// Bridge view controller that registers the app-local plugin (Capacitor 8 custom native code).
+class VoxarcBridgeViewController: CAPBridgeViewController {
+    override func capacitorDidLoad() {
+        bridge?.registerPluginInstance(VoxarcNativePlugin())
+    }
+}

@@ -11,10 +11,19 @@ fails, notes = [], []
 def check(cond, msg):
     (notes if cond else fails).append(('PASS ' if cond else 'FAIL ') + msg)
 
-def serve(route, remote_feed=None, offline=False):
+# Stand-in for the native runtime: the app sees an iOS device with only the VoxarcNative plugin (Spotlight + quick actions).
+FAKE_NATIVE = '''window.Capacitor = { isNativePlatform: function () { return true; }, Plugins: { VoxarcNative: {
+  addListener: function (ev, cb) { (window.__nxListeners = window.__nxListeners || {})[ev] = cb; return Promise.resolve({ remove: function () {} }); },
+  indexBriefings: function (o) { (window.__nxIndexed = window.__nxIndexed || []).push(o); return Promise.resolve({ indexed: o.items.length }); },
+  takePendingRoute: function () { return Promise.resolve(window.__nxPending || {}); }
+} } };'''
+
+def serve(route, remote_feed=None, offline=False, fake_native=False):
     url = route.request.url
     if url.startswith(ORIGIN):
         path = url[len(ORIGIN):].split('?')[0] or 'index.html'
+        if fake_native and path.startswith('js/vendor/'):
+            return route.fulfill(status=200, body=FAKE_NATIVE if path.endswith('capacitor.js') else '', content_type='application/javascript')
         fp = os.path.join(WWW, path)
         if os.path.isfile(fp):
             return route.fulfill(status=200, body=open(fp, 'rb').read(), content_type=mimetypes.guess_type(fp)[0] or 'application/octet-stream')
@@ -23,14 +32,14 @@ def serve(route, remote_feed=None, offline=False):
         return route.fulfill(status=200, body=json.dumps(remote_feed), content_type='text/plain; charset=utf-8', headers={'access-control-allow-origin': '*'})
     return route.abort('internetdisconnected' if offline else 'failed')
 
-def new_page(b, w, h, state=None, remote=None, offline=False):
+def new_page(b, w, h, state=None, remote=None, offline=False, fake_native=False, init=''):
     c = b.new_context(viewport={'width': w, 'height': h}, device_scale_factor=1, is_mobile=w < 900, has_touch=True, storage_state=state)
     errs = []
-    c.route('**/*', lambda r: serve(r, remote, offline))
+    c.route('**/*', lambda r: serve(r, remote, offline, fake_native))
     pg = c.new_page()
     pg.on('pageerror', lambda e: errs.append('pageerror: ' + str(e)))
     pg.on('console', lambda m: m.type == 'error' and 'Failed to load resource' not in m.text and 'ERR_' not in m.text and errs.append('console: ' + m.text))
-    pg.add_init_script("window.__opened=[]; window.open=function(u){window.__opened.push(u);return null}; navigator.share=function(d){window.__shared=d;return Promise.resolve()}")
+    pg.add_init_script("window.__opened=[]; window.open=function(u){window.__opened.push(u);return null}; navigator.share=function(d){window.__shared=d;return Promise.resolve()};" + init)
     pg.goto(ORIGIN + 'index.html'); pg.wait_for_timeout(900)
     return c, pg, errs
 
@@ -122,6 +131,8 @@ with sync_playwright() as p:
         # settings
         pg.click('[data-tab="settings"]'); pg.wait_for_timeout(150)
         st = visible_text(pg); check(not BAD.search(st), f'{label}: settings text clean')
+        check('Voxarc Feed by Voxarc Lab. Analysis summarizes public sources' in st, f'{label}: settings footer reads "Voxarc Lab" and uses US spelling')
+        check(not re.search(r'(?i)\bInc\b|summaris|Voxarc Labs', st), f'{label}: settings has no "Inc.", no "Labs" and no UK "summarises"')
         pg.select_option('#notifTime', '7'); pg.wait_for_timeout(100)
         check('7:00 AM' in pg.inner_text('#toast'), f'{label}: reminder time can be changed')
         pg.click('[data-fs="21"]'); check(pg.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--fs').trim()") == '21px', f'{label}: text size setting')
@@ -166,6 +177,67 @@ with sync_playwright() as p:
         st2 = c.storage_state(); c.close()
         c, pg, errs = new_page(b, w, h, state=st2, offline=True)
         check(pg.locator('[data-open="test-remote-1"]').count() == 1, f'{label} offline: downloaded briefings are cached for offline')
+        c.close()
+        # hardening: hostile values in a remote feed item are neutralized
+        hostile = dict(FEED['items'][0]); hostile.update({'id': 'test-hostile-1', 'published': '2027-01-01T08:00:00Z', 'title': 'Hardening test item', 'titleMarkup': 'Hardening test item',
+            'readMinutes': '7<b>bold</b>', 'primary': 'ai" onmouseover="alert(1)', 'topics': ['zzz', 'arctic'],
+            'sources': [{'publisher': 'Pub A', 'title': 'Script link', 'url': 'javascript:alert(1)'}, {'publisher': 'Pub B', 'title': 'Plain http link', 'url': 'http://example.com/a'},
+                        {'publisher': 'Pub C', 'title': 'Secure link', 'url': 'https://example.com/secure'}]})
+        nomins = dict(hostile); nomins.update({'id': 'test-hostile-2', 'published': '2026-12-31T08:00:00Z', 'title': 'Hardening test item two', 'titleMarkup': 'Hardening test item two', 'readMinutes': 'soon', 'primary': None, 'topics': []})
+        c, pg, errs = new_page(b, w, h, remote={'version': 1, 'items': [hostile, nomins]}); pg.wait_for_timeout(900)
+        card = '#main .card[data-open="test-hostile-1"]'
+        check(pg.locator(card).count() == 1, f'{label}: hostile test item is listed')
+        check('7 min read' in pg.inner_text(card), f'{label}: readMinutes is parsed as a number (7)')
+        check(pg.locator(card + ' .meta b').count() == 0 and '<b>' not in pg.inner_html(card + ' .meta'), f'{label}: readMinutes cannot inject markup')
+        check('1 min read' in pg.inner_text('#main .card[data-open="test-hostile-2"]'), f'{label}: non-numeric readMinutes falls back to 1 min')
+        cls = pg.get_attribute(card + ' .cover', 'class') or ''
+        check(cls == 'cover cover-arctic', f'{label}: unknown primary is not used in a class name (got "{cls}")')
+        check(pg.evaluate("document.querySelectorAll('[onmouseover]').length") == 0, f'{label}: no injected attributes in the feed')
+        pg.click('[data-topic="ai"]'); pg.wait_for_timeout(120); pg.click('[data-topic="all"]'); pg.wait_for_timeout(120)
+        check(pg.get_attribute('#main .card[data-open="test-hostile-2"]', 'class') is not None, f'{label}: item with no topics still renders')
+        pg.evaluate('id => document.querySelector(`[data-open="${id}"]`).click()', 'test-hostile-1'); pg.wait_for_timeout(350)
+        rt = pg.inner_text('#reader')
+        check('7 min read' in rt and pg.locator('#reader .ameta b').count() == 0, f'{label}: reader shows parsed read time')
+        check(pg.locator('#reader .src[data-url]').count() == 1 and pg.get_attribute('#reader .src[data-url]', 'data-url') == 'https://example.com/secure', f'{label}: only https sources are tappable links')
+        check('Script link' in rt and 'Plain http link' in rt, f'{label}: non-https sources are still listed as text')
+        pg.evaluate('window.__opened = []')
+        pg.evaluate('''() => { for (const u of ['javascript:alert(1)', 'http://example.com/x', 'data:text/html,hi', 'file:///etc/passwd', ' https://ok.example.com/y ', 'HTTPS://upper.example.com']) {
+            const e = document.createElement('button'); e.setAttribute('data-url', u); document.body.appendChild(e); e.click(); e.remove(); } }''')
+        opened = pg.evaluate('window.__opened')
+        check(opened == ['https://ok.example.com/y', 'HTTPS://upper.example.com'], f'{label}: openUrl opens only https:// links ({opened})')
+        check(not errs, f'{label}: hardening run has no JS errors ' + ('; '.join(errs[:3])))
+        c.close()
+        # iOS quick actions and Spotlight: the web layer's side of the VoxarcNative contract
+        ids = [i['id'] for i in sorted(FEED['items'], key=lambda i: i['published'], reverse=True)]
+        c, pg, errs = new_page(b, w, h, fake_native=True)
+        idx = pg.evaluate('window.__nxIndexed || []')
+        check(len(idx) == 1 and len(idx[0]['items']) == N, f'{label}: launch indexes all {N} briefings for Spotlight')
+        it0 = idx[0]['items'][0] if idx else {}
+        check(set(it0.keys()) == {'id', 'title', 'summary', 'topic'} and all(isinstance(it0[k], str) and it0[k] for k in it0), f'{label}: Spotlight entries carry id, title, summary and topic')
+        check(pg.evaluate("typeof (window.__nxListeners || {}).route") == 'function', f'{label}: route listener registered with the native layer')
+        route = lambda r: (pg.evaluate('r => window.__nxListeners.route(r)', r), pg.wait_for_timeout(350))
+        route({'route': 'saved'}); check(pg.get_attribute('[data-tab="saved"]', 'class') == 'active' and 'Saved' in pg.inner_text('#main .section-h'), f'{label}: Saved quick action opens Saved')
+        route({'route': 'brief'}); check(pg.get_attribute('[data-tab="brief"]', 'class') == 'active' and pg.locator('#main .tile').count() == 4, f'{label}: Daily Brief quick action opens the brief')
+        route({'route': 'search'}); check(pg.is_visible('#q') and pg.evaluate("document.activeElement && document.activeElement.id") == 'q', f'{label}: Search quick action opens search with the field focused')
+        pg.click('#btnSearch'); pg.wait_for_timeout(150)
+        route({'route': 'latest'}); check(pg.evaluate("document.getElementById('reader').classList.contains('open')") and [i for i in FEED['items'] if i['id'] == ids[0]][0]['title'][:30] in pg.inner_text('#reader'), f'{label}: Latest briefing quick action opens the newest briefing')
+        pg.go_back(); pg.wait_for_timeout(400)
+        target = ids[7]; title = [i for i in FEED['items'] if i['id'] == target][0]['title']
+        route({'route': 'open', 'id': target}); check(title[:30] in pg.inner_text('#reader'), f'{label}: tapping a Spotlight result opens that briefing')
+        pg.go_back(); pg.wait_for_timeout(400)
+        route({'route': 'open', 'id': 'no-such-briefing'}); route({'route': 'evil'}); route(None); route({'route': 'open'})
+        check(not pg.evaluate("document.getElementById('reader').classList.contains('open')") and not errs, f'{label}: unknown routes and ids are ignored safely')
+        c.close()
+        c, pg, errs = new_page(b, w, h, fake_native=True, init="window.__nxPending = {route: 'open', id: '" + ids[3] + "'};")
+        t3 = [i for i in FEED['items'] if i['id'] == ids[3]][0]['title']
+        check(t3[:30] in pg.inner_text('#reader') and not errs, f'{label}: cold launch from Spotlight opens the briefing')
+        c.close()
+        c, pg, errs = new_page(b, w, h, fake_native=True, init="window.__nxPending = {route: 'saved'};")
+        check(pg.get_attribute('[data-tab="saved"]', 'class') == 'active' and not errs, f'{label}: cold launch from a quick action opens that screen')
+        c.close()
+        c, pg, errs = new_page(b, w, h, fake_native=True, remote={'version': 1, 'items': [extra]}); pg.wait_for_timeout(800)
+        idx = pg.evaluate('window.__nxIndexed || []')
+        check(len(idx) == 2 and len(idx[-1]['items']) == N + 1 and any(x['id'] == 'test-remote-1' for x in idx[-1]['items']), f'{label}: feed refresh with new briefings re-indexes Spotlight')
         c.close()
         # bad remote payload is ignored
         c, pg, errs = new_page(b, w, h, remote={'items': [{'nope': 1}]}); pg.wait_for_timeout(800)

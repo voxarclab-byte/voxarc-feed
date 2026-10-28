@@ -41,4 +41,17 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         config.delegateClass = SceneDelegate.self
         return config
     }
+
+    // The app uses a scene, so iOS delivers quick actions and Spotlight taps to SceneDelegate.
+    // These two are kept as a safe fallback and route the same way.
+    func application(_ application: UIApplication, performActionFor shortcutItem: UIApplicationShortcutItem, completionHandler: @escaping (Bool) -> Void) {
+        completionHandler(VoxarcRouter.shared.handle(shortcutItem: shortcutItem))
+    }
+
+    func application(_ application: UIApplication, continue userActivity: NSUserActivity, restorationHandler: @escaping ([UIUserActivityRestoring]?) -> Void) -> Bool {
+        if VoxarcRouter.shared.handle(userActivity: userActivity) {
+            return true
+        }
+        return ApplicationDelegateProxy.shared.application(application, continue: userActivity, restorationHandler: restorationHandler)
+    }
 }

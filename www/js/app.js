@@ -17,6 +17,7 @@
     { id: 'geo', label: 'Geoeconomics' }
   ];
   var TOPIC_LABEL = { arctic: 'Arctic', ai: 'AI policy', minerals: 'Critical minerals', geo: 'Geoeconomics' };
+  var CATEGORIES = ['ai', 'arctic', 'minerals', 'geo']; // the only values allowed in a cover-* class name
   var NOTIF_ID = 1001;
   // On-device reactions only: stored with Preferences/localStorage, never sent anywhere.
   var REACTIONS = [
@@ -67,13 +68,21 @@
   }
   function longDate(dt) { return ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][dt.getDay()] + ', ' + MON[dt.getMonth()] + ' ' + dt.getDate(); }
   function byId(id) { for (var i = 0; i < S.items.length; i++) if (S.items[i].id === id) return S.items[i]; return null; }
+  function readMins(i) { return Math.max(1, parseInt(i.readMinutes, 10) || 1); }
+  function category(i) {
+    if (CATEGORIES.indexOf(i.primary) >= 0) return i.primary;
+    var t = (i.topics || []).filter(function (x) { return CATEGORIES.indexOf(x) >= 0; })[0];
+    return t || 'ai';
+  }
   function isSaved(id) { return S.saved.indexOf(id) >= 0; }
   function reactionOf(id) { var r = S.reactions[id]; return r && r.r ? r.r : null; }
   function wide() { return window.matchMedia('(min-width: 900px)').matches; }
   function haptic() { var h = plugin('Haptics'); if (h) h.impact({ style: 'LIGHT' }).catch(function () {}); }
   var toastT;
   function toast(msg) { var t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(function () { t.classList.remove('show'); }, 2200); }
+  function safeUrl(url) { return typeof url === 'string' && /^https:\/\/[^\s]+$/i.test(url.trim()) ? url.trim() : null; }
   function openUrl(url) {
+    url = safeUrl(url); if (!url) return; // only https:// links are opened; anything else is ignored
     var b = plugin('Browser');
     if (b) return b.open({ url: url, presentationStyle: 'popover', toolbarColor: '#0A0A0A' }).catch(function () {});
     window.open(url, '_blank', 'noopener');
@@ -110,6 +119,7 @@
         var before = S.items.length; S.items = mergeFeeds(S.items, f.items); S.updated = new Date().toISOString();
         store.set('vx.feedCache', { items: S.items, updated: S.updated });
         render(); var n = S.items.length - before;
+        if (n > 0) spotlightIndex();
         if (manual) toast(n > 0 ? n + ' new briefing' + (n > 1 ? 's' : '') : 'You\u2019re up to date');
         return true;
       })
@@ -128,7 +138,7 @@
   }
   function cardHTML(i, hero) {
     var sel = S.current === i.id && wide() ? ' sel' : '';
-    var meta = '<div class="meta">' + (S.read[i.id] ? '' : '<span class="dot" title="Unread"></span>') + '<span>' + esc(fmtDate(i.published)) + ' · ' + i.readMinutes + ' min read</span><span class="sp"></span>' +
+    var meta = '<div class="meta">' + (S.read[i.id] ? '' : '<span class="dot" title="Unread"></span>') + '<span>' + esc(fmtDate(i.published)) + ' · ' + readMins(i) + ' min read</span><span class="sp"></span>' +
       '<span class="acts">' + reactHTML(i.id, false) +
       '<span class="act" data-share="' + esc(i.id) + '" role="button" aria-label="Share briefing">' + ICON.share + '</span>' +
       '<span class="bm' + (isSaved(i.id) ? ' on' : '') + '" data-bm="' + esc(i.id) + '" role="button" aria-label="' + (isSaved(i.id) ? 'Remove from saved' : 'Save') + '">' + ICON.bm + '</span></span></div>';
@@ -147,7 +157,7 @@
     }).join('');
   }
   function coverHTML(i) {
-    var t = i.primary || (i.topics || [])[0] || 'ai';
+    var t = category(i);
     return '<div class="cover cover-' + t + '"><div class="cover-k">' + esc(TOPIC_LABEL[t] || 'Policy signal') + '</div>' +
       (i.stat && i.stat.value ? '<div class="cover-v">' + esc(i.stat.value) + '</div><div class="cover-l">' + esc(i.stat.label) + '</div>' : '<div class="cover-v">' + esc(i.title) + '</div>') + '</div>';
   }
@@ -218,7 +228,7 @@
       '<button class="cell" data-url="' + CFG.contactUrl + '"><div class="l">Contact and Support</div>' + ICON.chev + '</button>' +
       '<button class="cell" data-mail="Voxarc Feed feedback"><div class="l">Send feedback</div><div class="r">' + esc(CFG.feedbackEmail) + '</div></button>' +
       '<div class="cell"><div class="l">Version</div><div class="r" id="appVersion">' + esc(CFG.version) + '</div></div></div>';
-    h += '<div class="foot">Voxarc Feed by Voxarc Lab Inc. Analysis summarises public sources, which are linked in every briefing. Not legal or investment advice.</div></div>';
+    h += '<div class="foot">Voxarc Feed by Voxarc Lab. Analysis summarizes public sources, which are linked in every briefing. Not legal or investment advice.</div></div>';
     return h;
   }
   function render() {
@@ -257,14 +267,15 @@
       '<button class="icon-btn" data-share="' + esc(i.id) + '" aria-label="Share">' + ICON.share + '</button></div><div class="rprog" id="rprog"></div>';
     h += '<div class="rscroll" id="rscroll"><article>' +
       '<div class="kicker">' + esc(i.kicker) + '</div><h1>' + markup(i.titleMarkup || i.title) + '</h1>' +
-      '<div class="ameta"><span>Voxarc Lab</span><span>·</span><span>' + esc(fmtDate(i.published)) + '</span><span>·</span><span>' + i.readMinutes + ' min read</span></div>' +
+      '<div class="ameta"><span>Voxarc Lab</span><span>·</span><span>' + esc(fmtDate(i.published)) + '</span><span>·</span><span>' + readMins(i) + ' min read</span></div>' +
       '<div class="tagrow">' + (i.topics || []).map(function (t) { return '<span class="tag">' + esc(TOPIC_LABEL[t] || t) + '</span>'; }).join('') + '</div>' +
       '<div class="ractions" role="group" aria-label="React or share">' + reactHTML(i.id, true) + '<span class="sp"></span><button class="rx" data-share="' + esc(i.id) + '" aria-label="Share briefing">' + ICON.share + 'Share</button></div>';
     if (i.stat && i.stat.value) h += '<div class="statbox"><b>' + esc(i.stat.value) + '</b><span>' + esc(i.stat.label) + '</span></div>';
     if (i.keyPoints && i.keyPoints.length) h += '<div class="kp"><h5>At a glance</h5><ul>' + i.keyPoints.map(function (k) { return '<li>' + esc(k) + '</li>'; }).join('') + '</ul></div>';
     h += '<div class="body">' + bodyHTML(i.body) + '</div>';
     if (i.sources && i.sources.length) h += '<div class="sources"><h5>Sources</h5>' + i.sources.map(function (s) {
-      return (s.url ? '<button class="src" data-url="' + esc(s.url) + '">' : '<div class="src">') + '<span class="pub">' + esc(s.publisher) + '</span> · ' + esc(s.title) + '<small>' + esc(s.date || '') + '</small>' + (s.url ? '</button>' : '</div>'); }).join('') + '</div>';
+      var u = safeUrl(s.url);
+      return (u ? '<button class="src" data-url="' + esc(u) + '">' : '<div class="src">') + '<span class="pub">' + esc(s.publisher) + '</span> · ' + esc(s.title) + '<small>' + esc(s.date || '') + '</small>' + (u ? '</button>' : '</div>'); }).join('') + '</div>';
     h += '<div class="share-cta"><button class="btn primary" data-share="' + esc(i.id) + '">Share briefing</button><button class="btn ghost" data-bm="' + esc(i.id) + '">' + (isSaved(i.id) ? 'Saved' : 'Save for later') + '</button></div>';
     h += '<p class="disclaimer">Voxarc Lab analysis of public sources. Check the linked originals before acting. Not legal or investment advice.</p></article></div>';
     return h;
@@ -405,6 +416,38 @@
     });
   })();
 
+  /* ---------- iOS extras: Spotlight search and home-screen quick actions ---------- */
+  // VoxarcNative is a small plugin compiled into the iOS app. On the web and Android it is absent and these are no-ops.
+  function spotlightIndex() {
+    var nx = plugin('VoxarcNative'); if (!nx || typeof nx.indexBriefings !== 'function') return;
+    var items = S.items.slice(0, 200).map(function (i) {
+      return { id: String(i.id), title: String(i.title || ''), summary: String(i.summary || ''), topic: TOPIC_LABEL[category(i)] || '' };
+    });
+    try { var pr = nx.indexBriefings({ items: items }); if (pr && pr.catch) pr.catch(function () {}); } catch (e) {}
+  }
+  var ROUTES = { latest: 1, saved: 1, search: 1, brief: 1, open: 1 };
+  function handleRoute(r) {
+    if (!r || typeof r.route !== 'string' || !ROUTES[r.route]) return;
+    if (!$('#sheet').hidden) closeSheet();
+    if (r.route === 'open') {
+      if (!r.id || !byId(String(r.id))) return;
+      if (S.tab === 'settings') { S.tab = 'feed'; render(); }
+      openArticle(String(r.id)); return;
+    }
+    if (S.current && !wide()) closeArticle();
+    if (r.route === 'latest') {
+      S.tab = 'feed'; S.topic = 'all'; S.query = ''; S.searchOpen = false; render(); $('#main').scrollTop = 0;
+      if (S.items[0]) openArticle(S.items[0].id);
+    } else if (r.route === 'saved') {
+      S.tab = 'saved'; S.savedView = 'saved'; render(); $('#main').scrollTop = 0;
+    } else if (r.route === 'brief') {
+      S.tab = 'brief'; render(); $('#main').scrollTop = 0;
+    } else if (r.route === 'search') {
+      S.tab = 'feed'; S.searchOpen = true; render(); $('#main').scrollTop = 0; var q = $('#q'); if (q) q.focus();
+    }
+  }
+  window.addEventListener('voxarc:route', function (e) { handleRoute(e && e.detail); });
+
   /* ---------- boot ---------- */
   function initNative() {
     var sb = plugin('StatusBar'); if (sb) { sb.setStyle({ style: 'DARK' }).catch(function () {}); sb.setBackgroundColor && sb.setBackgroundColor({ color: '#0A0A0A' }).catch(function () {}); }
@@ -419,6 +462,8 @@
     }
     var ln = plugin('LocalNotifications');
     if (ln) ln.addListener('localNotificationActionPerformed', function () { S.tab = 'brief'; if (S.current && !wide()) closeArticle(); render(); });
+    var nx = plugin('VoxarcNative');
+    if (nx && typeof nx.addListener === 'function') { try { nx.addListener('route', handleRoute); } catch (e) {} }
     var app = plugin('App');
     if (app) {
       app.getInfo().then(function (i) { if (i && i.version) { CFG.version = i.version + (i.build ? ' (' + i.build + ')' : ''); var v = $('#appVersion'); if (v) v.textContent = CFG.version; } }).catch(function () {});
@@ -434,6 +479,9 @@
     S.reactions = r[5] && typeof r[5] === 'object' ? r[5] : {};
     applyFs(); initNative(); render();
     var ss = plugin('SplashScreen'); if (ss) setTimeout(function () { ss.hide().catch(function () {}); }, 150);
+    spotlightIndex();
+    var nx = plugin('VoxarcNative'); // a quick action or Spotlight result that launched the app
+    if (nx && typeof nx.takePendingRoute === 'function') { try { nx.takePendingRoute().then(handleRoute).catch(function () {}); } catch (e) {} }
     refreshRemote(false); scheduleNotif();
   });
 })();
