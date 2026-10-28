@@ -1,0 +1,1286 @@
+{
+ "version": 1,
+ "publisher": "Voxarc Lab",
+ "generated": "2026-10-28T09:32:56-04:00",
+ "items": [
+  {
+   "id": "2026-10-28",
+   "published": "2026-10-28T07:00:00-04:00",
+   "kicker": "AI Infrastructure · Policy Signal",
+   "title": "Google's Finland build hits a permit wall",
+   "titleMarkup": "Google's Finland build hits a [[permit wall]]",
+   "topics": [
+    "ai"
+   ],
+   "summary": "330 hectares of forest cleared at one site. The environmental assessment? Still not finished.",
+   "body": "330 hectares of forest cleared at one site. The environmental assessment? Still not finished.\n\nThat's the problem now facing Google's €13bn Finland data-centre push, its largest single investment in Europe.\n\n3 key takeaways:\n\n1. Work paused. On Oct 6, Finland's Licensing and Supervision Agency (LVV) ordered Google's subsidiary Tuike Finland to stop tree removal, excavation, ditching and site roads at Muhos and Kajaani until environmental impact assessments are done. The company says work is paused.\n\n2. Water is the new flashpoint. About 9 km of new ditches were planned at Muhos, most already dug, although notice was due 60 days before work began. LVV says the area sits on black shale that can acidify water, wants a detailed water plan by Nov 5, and has asked police to investigate.\n\n3. Google's response: it says it has \"fallen short of our own high standards\" and plans tree planting on 130 hectares at Muhos.\n\nWhy it matters: The North sells AI builders clean power, cold air and spare grid capacity. This case shows permits and local trust weigh just as much. Doing earthworks before the assessment is now a schedule risk, not paperwork.\n\nCaveat: No charges have been filed. Police haven't opened a preliminary inquiry, and both assessments are still under way.\n\nWhat's the real constraint on Nordic data centres: power, permits, or public trust?\n\n@Google\n\nFollow Voxarc Lab for decision-ready policy intelligence: voxarclab.io",
+   "stat": {
+    "value": "330 ha",
+    "label": "of forest cleared at Google's Muhos site before its environmental assessment was finished"
+   },
+   "keyPoints": [
+    "Oct 6: regulator orders work paused at Muhos and Kajaani",
+    "Oct 22: police asked to investigate; water plan due Nov 5",
+    "At stake: Google's €13bn Finland investment"
+   ],
+   "sources": [
+    {
+     "publisher": "CNBC",
+     "date": "2026-10-07",
+     "title": "Google ordered to halt work on two data centers in 'Texas of Europe'",
+     "url": "https://www.cnbc.com/2026/10/07/google-finland-data-center-halt.html"
+    },
+    {
+     "publisher": "Yle",
+     "date": "2026-10-06",
+     "title": "Google: \"Emme yltaneet tavoitteisiin\" - viranomainen laittoi datakeskustyomaat jaihin Muhoksella ja Kajaanissa",
+     "url": "https://yle.fi/a/74-20250109"
+    },
+    {
+     "publisher": "Yle News",
+     "date": "2026-10-08",
+     "title": "Google halts work on data centres as Finnish police probe suspected illegal logging",
+     "url": "https://yle.fi/a/74-20250446"
+    },
+    {
+     "publisher": "Yle",
+     "date": "2026-10-22",
+     "title": "Viranomainen vei Google-hankkeen poliisille - tutkintapyynto jatetty Muhoksen tyomaasta",
+     "url": "https://yle.fi/a/74-20252848"
+    },
+    {
+     "publisher": "Svenska Yle",
+     "date": "2026-10-22",
+     "title": "Myndighet vill att polisen utreder Googles datacenterprojekt i Muhos",
+     "url": "https://yle.fi/a/7-10107411"
+    },
+    {
+     "publisher": "Ilta-Sanomat",
+     "date": "2026-10-22",
+     "title": "LVV teki Googlen datakeskushankkeesta tutkintapyynnon poliisille",
+     "url": "https://www.is.fi/taloussanomat/art-2000012360225.html"
+    },
+    {
+     "publisher": "Google Cloud Press Corner",
+     "date": "2026-09-09",
+     "title": "Google Deepens Commitment to Finland with Two-Year EUR13 Billion investment in AI Infrastructure",
+     "url": "https://www.googlecloudpresscorner.com/2026-09-09-Google-Deepens-Commitment-to-Finland-with-Two-Year-EUR13-Billion-investment-in-AI-Infrastructure"
+    },
+    {
+     "publisher": "Yle News",
+     "date": "2026-09-09",
+     "title": "Google announces EUR13bn additional investment in Finland",
+     "url": "https://yle.fi/a/74-20245301"
+    }
+   ],
+   "sourceLine": "Sources: Finland's LVV via Yle, CNBC, Ilta-Sanomat (Oct 6-22, 2026); Google (Sep 9, 2026). No charges filed.",
+   "image": null,
+   "readMinutes": 2
+  },
+  {
+   "id": "2026-10-27",
+   "published": "2026-10-27T07:00:00-04:00",
+   "kicker": "Critical Minerals · Policy Signal",
+   "title": "Europe weighs buying into its own mines",
+   "titleMarkup": "Europe weighs [[buying into]] its own mines",
+   "topics": [
+    "minerals"
+   ],
+   "summary": "€2 billion. That's the fund MEPs want behind a new EU agency that could buy stakes in raw-materials companies.",
+   "body": "€2 billion. That's the fund MEPs want behind a new EU agency that could buy stakes in raw-materials companies.\n\nOn Oct 20, the European Parliament backed changes to the Critical Raw Materials Act, 470 votes to 83. The shift: from faster permits to direct market tools.\n\n3 key takeaways:\n\n1. A Critical Raw Materials Centre. A standalone EU agency for stockpiling, joint purchasing, market intelligence and finance. The FT reports it could take equity stakes in exceptional cases.\n\n2. Keep the scrap. A conditional clause would let the Commission restrict exports of permanent-magnet scrap so recyclable material stays in the EU.\n\n3. Revenue certainty. Contracts for difference for mining, processing and recycling projects, plus strategic-project calls at least twice a year.\n\nWhy it matters: Europe is edging toward the playbook the US used with its $400M, 15% stake in MP Materials. For miners, recyclers and investors, an EU co-investor and buyer could change how projects get financed.\n\nCaveat: This is Parliament's position, not law. Talks with member states come next, and the lead MEP, Mohammed Chahim, says €2bn alone won't be enough.\n\nShould the EU own stakes in mines, guarantee prices, or stay out of the market?\n\n@European Parliament @European Commission\n\nFollow Voxarc Lab for decision-ready policy intelligence: voxarclab.io",
+   "stat": {
+    "value": "€2bn",
+    "label": "proposed fund for a new EU Critical Raw Materials Centre (Parliament position, Oct 20, 2026)"
+   },
+   "keyPoints": [
+    "Equity: the Centre could buy stakes in mining firms",
+    "Export control: keep magnet scrap inside the EU",
+    "Price support: contracts for difference for projects"
+   ],
+   "sources": [
+    {
+     "publisher": "European Parliament",
+     "date": "2026-10-20",
+     "title": "Critical Raw Materials: securing Europe's supply and strategic autonomy (adopted 470 to 83, 108 abstentions)",
+     "url": "https://www.europarl.europa.eu/news/en/press-room/20261018IPR48253/"
+    },
+    {
+     "publisher": "European Parliamentary Research Service",
+     "date": "2026-10",
+     "title": "Amendments to the Critical Raw Materials Act (At a glance)",
+     "url": "https://eprs.europarl.europa.eu/contents/publications/EPRS/2026/10/EPRS_ATA(2026)791538.html"
+    },
+    {
+     "publisher": "Miningmx (reporting the Financial Times)",
+     "date": "2026-10-26",
+     "title": "EU looks to US model for critical minerals security",
+     "url": "http://www.miningmx.com/2026-10-26-eu-looks-to-us-model-for-critical-minerals-security/"
+    },
+    {
+     "publisher": "Dealroom News",
+     "date": "2026-10-26",
+     "title": "EU weighs mirroring Donald Trump in securing critical minerals",
+     "url": "https://dealroom.co/news/other-7qv74s-eu-weighs-mirroring-donald-trump-in-securing-critical-minerals/"
+    },
+    {
+     "publisher": "Strategic Metals Invest",
+     "date": "2026-10-25",
+     "title": "Weekly News Review October 19 - October 25 2026",
+     "url": "https://strategicmetalsinvest.com/weekly-news-review-oct-19-oct-25-2026/"
+    }
+   ],
+   "sourceLine": "Source: European Parliament, Oct 20, 2026 (470-83); EPRS; FT. Parliament position, not yet law.",
+   "image": null,
+   "readMinutes": 2
+  },
+  {
+   "id": "2026-10-26",
+   "published": "2026-10-26T07:00:00-04:00",
+   "kicker": "AI & Jobs · Policy Signal",
+   "title": "China puts a jobs check on AI rollouts",
+   "titleMarkup": "China puts a [[jobs check]] on AI rollouts",
+   "topics": [
+    "ai"
+   ],
+   "summary": "18 tasks. That's how many China's State Council just set out to manage AI's impact on jobs.",
+   "body": "18 tasks. That's how many China's State Council just set out to manage AI's impact on jobs.\n\nThe guideline (Guobanfa No. 29), released Oct 23, treats AI job displacement as a risk to plan for, not a side effect.\n\n3 key takeaways:\n\n1. Job-risk checks before rollout. AI projects under market-access review that could cause major job disruption get an employment-risk assessment as part of that review.\n\n2. Where AI goes first. Priority goes to labour-short and hazardous jobs. In labour-intensive sectors, the scope, intensity and pace of adoption should be handled \"prudently\".\n\n3. A buffer for workers. Companies are encouraged to explore an \"unemployment buffer period\": advance notice for affected workers plus help moving into new roles.\n\nWhy it matters: For companies deploying AI in China, workforce impact becomes part of the approval and compliance conversation. Other governments now have a concrete model to point to as their own AI-and-jobs debates heat up.\n\nCaveat: This is a State Council guideline, not a statute. The buffer period is encouraged, not mandatory, with no set length or pay guarantee. The real detail will come from ministries and provinces.\n\nShould governments assess AI's job impact before deployment, after it, or not at all?\n\nFollow Voxarc Lab for decision-ready policy intelligence: voxarclab.io",
+   "stat": {
+    "value": "18",
+    "label": "tasks in China's new State Council guideline on AI and employment (released Oct 23, 2026)"
+   },
+   "keyPoints": [
+    "Risk checks: job-impact reviews for high-disruption AI projects",
+    "Pacing: AI first in labour-short and hazardous jobs",
+    "Buffer: firms urged to give notice and retrain staff"
+   ],
+   "sources": [
+    {
+     "publisher": "State Council General Office (gov.cn)",
+     "date": "2026-10-23",
+     "title": "Opinions on adapting to AI technology development to help build an employment-friendly development model (Guobanfa [2026] No. 29, dated Oct 16)",
+     "url": "https://www.gov.cn/zhengce/content/202610/content_7084107.htm"
+    },
+    {
+     "publisher": "Xinhua via english.gov.cn",
+     "date": "2026-10-23",
+     "title": "China issues guidelines to promote employment amid AI advances (18 tasks in six areas)",
+     "url": "https://english.www.gov.cn/policies/latestreleases/202610/23/content_WS6adb4e53c6d00ca5f9a0deb7.html"
+    },
+    {
+     "publisher": "China Daily (Xinhua)",
+     "date": "2026-10-23",
+     "title": "China issues guidelines to promote employment amid AI advances",
+     "url": "https://www.chinadaily.com.cn/a/202610/23/WS6adb4e13e4b06d4aa0564866.html"
+    },
+    {
+     "publisher": "Magica",
+     "date": "2026-10-23",
+     "title": "China pairs AI job safeguards with push for cheaper adoption (buffer period has no fixed duration or pay guarantee)",
+     "url": "https://magica.com/news/china-ai-employment-guidelines-worker-protections"
+    }
+   ],
+   "sourceLine": "Source: State Council General Office, Guobanfa [2026] No. 29 (gov.cn); Xinhua. Guideline, not statute.",
+   "image": null,
+   "readMinutes": 2
+  },
+  {
+   "id": "2026-10-23",
+   "published": "2026-10-23T07:00:00-04:00",
+   "kicker": "Critical Minerals · Policy Signal",
+   "title": "The rare earth inside jet engines and chip tools is running short",
+   "titleMarkup": "The rare earth inside [[jet engines and chip tools]] is running short",
+   "topics": [
+    "geo",
+    "minerals"
+   ],
+   "summary": "4,000 kg. That's how much yttrium oxide China shipped to Japan in September, per Chinese customs data. A year earlier: 51,000 kg.",
+   "body": "4,000 kg. That's how much yttrium oxide China shipped to Japan in September, per Chinese customs data. A year earlier: 51,000 kg.\n\nYttrium is a small-volume rare earth with a big job: heat-resistant coatings for jet engines and for the tools that make chips.\n\n3 key takeaways:\n\n1. Rationing, not a full ban. Yttrium has needed a Chinese export licence since April 2025. China still exported about 110 tonnes of yttrium oxide in September. Only 4 went to Japan (SMM, from customs data).\n\n2. Two prices, one metal. Outside China, yttrium oxide costs about US$1,150/kg. Inside, about US$9/kg, per Argus assessments cited by the @Financial Times.\n\n3. Chipmakers are hedging. @TSMC has surveyed suppliers on rare-earth-free motors for factory automation, Reuters reports. Talks are at an early stage.\n\nWhy it matters: China produces 92% of the world's refined rare earths (@International Energy Agency). A shortage in Japan doesn't stay in Japan: U.S. defence supply chains rely on Japanese components that use yttrium.\n\nCaveat: The \"months, not years\" warning comes from an unnamed Japanese official quoted by the FT, and Beijing says its controls follow its laws. New supply from @Lynas Rare Earths isn't expected until early 2028.\n\nWhere does your supply chain touch yttrium: engines, chip tools, ceramics or electronics?\n\nFollow Voxarc Lab for decision-ready policy intelligence: voxarclab.io",
+   "stat": {
+    "value": "4,000 kg",
+    "label": "of yttrium oxide shipped from China to Japan in September, down from 51,000 kg a year earlier (Chinese customs data)"
+   },
+   "keyPoints": [
+    "Rationing: ~110 t exported in Sept, only 4 t to Japan",
+    "Two prices: ~US$1,150/kg outside China vs ~US$9 inside",
+    "Hedging: TSMC explores rare-earth-free fab motors"
+   ],
+   "sources": [
+    {
+     "publisher": "The Japan Times (AFP-Jiji)",
+     "date": "2026-10-22",
+     "title": "Supplies of rare earth yttrium have 'stalled,' industry ministry official says (Sept yttrium oxide exports to Japan 4,000 kg vs 51,000 kg; IEA: China 92% of refined output)",
+     "url": "https://www.japantimes.co.jp/business/2026/10/22/rare-earth-supply-stall/"
+    },
+    {
+     "publisher": "Financial Times",
+     "date": "2026-10-20",
+     "title": "Japan 'months' from running out of critical rare earth as China squeezes supply (Argus: ~US$1,150/kg outside China vs ~US$9/kg inside)",
+     "url": "https://www.ft.com/content/ebd3244a-9120-4773-b55f-41df77f60c93"
+    },
+    {
+     "publisher": "Mining.com.au",
+     "date": "2026-10",
+     "title": "Japan runs low on yttrium amid Chinese supply squeeze (licensing of yttrium and six other REEs since April 2025; Argus prices cited by FT)",
+     "url": "https://mining.com.au/japan-runs-low-on-yttrium-amid-chinese-supply-squeeze/"
+    },
+    {
+     "publisher": "The Oregon Group",
+     "date": "2026-10-20",
+     "title": "Japan months away from running out of yttrium as China cuts exports 98% (SMM: Japan got 4 t of 110.1 t of Sept yttrium oxide exports)",
+     "url": "https://theoregongroup.com/latest-news/japan-yttrium-shortage-china-export-controls/"
+    },
+    {
+     "publisher": "Reuters (via Investing.com)",
+     "date": "2026-10-22",
+     "title": "Exclusive: TSMC seeks factory-equipment alternatives to thwart China's rare earths grip, sources say",
+     "url": "https://www.investing.com/news/stock-market-news/exclusivetsmc-seeks-factoryequipment-alternatives-to-thwart-chinas-rare-earths-grip-sources-say-4964973"
+    },
+    {
+     "publisher": "Lynas Rare Earths (ASX)",
+     "date": "2026-07",
+     "title": "Quarterly report for the period ended 30 June 2026 (Malaysia heavy rare earths: yttrium oxide expected early calendar 2028)",
+     "url": "https://cdn-api.markitdigital.com/apiman-gateway/ASX/asx-research/1.0/file/2924-03113064-6A1334860&v=undefined"
+    }
+   ],
+   "sourceLine": "Sources: China customs via AFP/Japan Times; FT (Argus prices); Reuters; IEA. Oct 2026.",
+   "image": null,
+   "readMinutes": 2
+  },
+  {
+   "id": "2026-10-22",
+   "published": "2026-10-22T07:00:00-04:00",
+   "kicker": "AI Policy · Policy Signal",
+   "title": "The DeepSeek order reaches the vendor stack",
+   "titleMarkup": "The DeepSeek order reaches the [[vendor stack]]",
+   "topics": [
+    "ai"
+   ],
+   "summary": "60 days. That's how long U.S. federal civilian agencies have to request an exception before DeepSeek, and tools built on it, must leave their IT systems.",
+   "body": "60 days. That's how long U.S. federal civilian agencies have to request an exception before DeepSeek, and tools built on it, must leave their IT systems.\n\nOn Oct 20, the @U.S. Department of Homeland Security published the order in the Federal Register. It was signed back on July 24.\n\n3 key takeaways:\n\n1. Two actions, effective immediately: exclude DeepSeek and its affiliates from civilian procurement, and remove their products from agency IT. Exception requests go to @CISA.\n\n2. The reach goes past the app. It also covers third-party products and services \"developed using DeepSeek implementations\", which pulls in vendors that host, wrap or fine-tune the open-weight models.\n\n3. Beijing answered within a day. China's Commerce Ministry voiced \"strong dissatisfaction and firm opposition\" and said it would take all necessary measures.\n\nWhy it matters: Model provenance is becoming a procurement question. Vendors selling AI into government will need to show which models sit inside their stack, and that expectation tends to spread down supply chains.\n\nCaveat: This is not a private or consumer ban, national security systems sit outside it, and the order doesn't say how a vendor proves it is DeepSeek-free.\n\nCould your team list every model inside the AI tools it buys today?\n\nFollow Voxarc Lab for decision-ready policy intelligence: voxarclab.io",
+   "stat": {
+    "value": "60 days",
+    "label": "for U.S. civilian agencies to request an exception before DeepSeek products must go (DHS order)"
+   },
+   "keyPoints": [
+    "Oct 20: DHS order bars DeepSeek from U.S. civilian procurement",
+    "Reach: third-party tools built on DeepSeek must go too",
+    "Beijing: \"firm opposition\", vows necessary measures"
+   ],
+   "sources": [
+    {
+     "publisher": "Federal Register (DHS)",
+     "date": "2026-10-20",
+     "title": "Notice of Order Regarding Exclusion and Removal of DeepSeek Products From Federal Civilian Executive Branch IT Systems and Procurements (Docket DHS-2026-0628, FR Doc 2026-21447)",
+     "url": "https://www.federalregister.gov/documents/2026/10/20/2026-21447/notice-of-order-regarding-exclusion-and-removal-of-deepseek-products-from-federal-civilian-executive"
+    },
+    {
+     "publisher": "BleepingComputer",
+     "date": "2026-10-20",
+     "title": "DHS bans DeepSeek products across US federal civilian agencies (exception requests within 60 days; not a private or consumer ban)",
+     "url": "https://www.bleepingcomputer.com/news/security/dhs-bans-deepseek-products-across-us-federal-civilian-agencies/"
+    },
+    {
+     "publisher": "Threat Frontier",
+     "date": "2026-10",
+     "title": "DHS FASCSA order bans DeepSeek from federal civilian IT (order dated July 24, 2026; national security systems excluded; no vendor certification procedure)",
+     "url": "https://threatfrontier.com/articles/dhs-fascsa-order-deepseek-federal-civilian-it-removal"
+    },
+    {
+     "publisher": "AP News",
+     "date": "2026-10-20",
+     "title": "China hits back at US ban of DeepSeek from government systems",
+     "url": "https://apnews.com/article/us-china-deepseek-ai-ban-2bffa5b0131808735280b2c0e6f0d856"
+    },
+    {
+     "publisher": "CNA",
+     "date": "2026-10-20",
+     "title": "China defends DeepSeek after US ban of its AI from government systems (MOFCOM: \"strong dissatisfaction and firm opposition\")",
+     "url": "https://www.channelnewsasia.com/east-asia/china-deepseek-us-ban-ai-government-systems-6477686"
+    }
+   ],
+   "sourceLine": "Sources: Federal Register, DHS (Oct 20, 2026); AP, CNA. Covers civilian agencies only, not consumer use.",
+   "image": null,
+   "readMinutes": 2
+  },
+  {
+   "id": "2026-10-21",
+   "published": "2026-10-21T07:00:00-04:00",
+   "kicker": "AI Infrastructure · Policy Signal",
+   "title": "AI's bottleneck is the grid queue, not the chip",
+   "titleMarkup": "AI's bottleneck is the [[grid queue]], not the chip",
+   "topics": [
+    "ai"
+   ],
+   "summary": "73 GW. That's how much data centre demand sat in Britain's grid connection queue by mid-2025, per @Ofgem. Peak national demand in 2025 was 45 GW.",
+   "body": "73 GW. That's how much data centre demand sat in Britain's grid connection queue by mid-2025, per @Ofgem. Peak national demand in 2025 was 45 GW.\n\nOn Oct 19, the queue claimed a headline project. @Microsoft confirmed it had walked away from anchoring Nscale's AI data centre in Loughton, Essex, after grid officials said power wasn't expected until the 2030s.\n\n3 key takeaways:\n\n1. The site was planned for 23,040 Nvidia GB300 GPUs and 50 MW, starting early next year. Nscale says it is exploring alternative power and other UK sites.\n\n2. Grid connection bottlenecks are delaying UK data centre projects by as long as 13 years, Reuters reports.\n\n3. Ofgem has proposed a returnable commitment fee of about £237,500 to £712,500 per MW for data centres above 40 MW, plus progress milestones, to clear speculative projects out of the queue.\n\nWhy it matters: For AI infrastructure, the binding constraint is now the substation, not the chip. Sites with power in hand, or the right to build their own grid link, will win the customers.\n\nCaveat: Ofgem's fee is a consultation proposal, not a final rule, and the 73 GW figure dates from June 2025.\n\nWhen the grid says 2030s, where should AI compute go: on-site power, a colder region with spare capacity, or another country?\n\nFollow Voxarc Lab for decision-ready policy intelligence: voxarclab.io",
+   "stat": {
+    "value": "73 GW",
+    "label": "of data centres in Britain's grid queue (mid-2025) vs 45 GW peak demand, per Ofgem"
+   },
+   "keyPoints": [
+    "Oct 19: Microsoft exits Nscale's Essex AI site over grid delays",
+    "Power date: the 2030s, versus a planned early-2027 start",
+    "Ofgem proposal: £237.5k-£712.5k per MW fee for 40 MW+ sites"
+   ],
+   "sources": [
+    {
+     "publisher": "Ofgem",
+     "date": "2026-07-29",
+     "title": "Curate - Demand Connections Reform (consultation): queue rose from 41 GW to 125 GW Nov 2024-Jun 2025, ~73 GW data centres; GB peak demand 45 GW in 2025; proposed £237,500-£712,500/MW commitment fee above 40 MW",
+     "url": "https://www.ofgem.gov.uk/sites/default/files/2026-07/Proposed-data-centre-connection-reforms-curate-consultation-document.pdf"
+    },
+    {
+     "publisher": "Ofgem",
+     "date": "2026-07-29",
+     "title": "Ofgem acts to free up grid capacity by tackling speculative data centre projects",
+     "url": "https://www.ofgem.gov.uk/press-release/ofgem-acts-free-grid-capacity-tackling-speculative-data-centre-projects"
+    },
+    {
+     "publisher": "Reuters (via Investing.com)",
+     "date": "2026-10-19",
+     "title": "Microsoft pulls out of UK Nscale data centre deal over power delay (23,040 Nvidia GB300 GPUs, 50 MW; queue delays up to 13 years)",
+     "url": "https://www.investing.com/news/stock-market-news/microsoft-pulls-out-of-uk-nscale-data-centre-deal-over-power-delay-4960690"
+    },
+    {
+     "publisher": "The Guardian",
+     "date": "2026-10-18",
+     "title": "Microsoft pulls out of AI datacentre project in Essex over power supply concerns",
+     "url": "https://www.theguardian.com/uk-news/2026/oct/18/microsoft-drops-huge-ai-datacentre-project-in-essex-over-power-supply-concerns"
+    },
+    {
+     "publisher": "Property Week",
+     "date": "2026-10",
+     "title": "Microsoft pulls out of Essex data centre development over power delays (50 MW site scalable to 90 MW; awaiting transmission works)",
+     "url": "https://www.propertyweek.com/news/674409"
+    },
+    {
+     "publisher": "GOV.UK (DSIT)",
+     "date": "2025-11-13",
+     "title": "Delivering AI Growth Zones: grid connections the single biggest blocker",
+     "url": "https://www.gov.uk/government/publications/delivering-ai-growth-zones/delivering-ai-growth-zones"
+    }
+   ],
+   "sourceLine": "Sources: Ofgem Curate consultation (Jul 29, 2026); Reuters (Oct 19); The Guardian (Oct 18). Ofgem fee is a proposal, not a final rule.",
+   "image": null,
+   "readMinutes": 2
+  },
+  {
+   "id": "2026-10-20",
+   "published": "2026-10-20T07:00:00-04:00",
+   "kicker": "Critical Minerals · Policy Signal",
+   "title": "Process it here, or don't export it",
+   "titleMarkup": "Process it [[here]], or don't export it",
+   "topics": [
+    "geo",
+    "minerals"
+   ],
+   "summary": "10%. That's roughly Ghana's share of the world's mined manganese last year, per a U.S. Geological Survey estimate. On Oct 19, its president said that by 2030, raw ore should no longer leave the country.",
+   "body": "10%. That's roughly Ghana's share of the world's mined manganese last year, per a U.S. Geological Survey estimate. On Oct 19, its president said that by 2030, raw ore should no longer leave the country.\n\nHe's not alone. Vietnam's trade ministry has sent a draft decision for legal review that would let 17 strategic minerals be exported only after domestic processing.\n\n3 key takeaways:\n\n1. Ghana plans a phased ban on unprocessed ore, covering bauxite, manganese, iron and lithium. Mineral-specific rules and timelines are still to come. Scrap iron and non-ferrous metal exports are already banned.\n\n2. Vietnam's draft covers 17 of its 19 strategic minerals. Rare earths could leave only as separated oxides, metals, alloys or magnets, copper only as cathode, and bauxite only as alumina.\n\n3. The leverage is real. USGS puts Vietnam's reserves at 3.5 million tonnes of rare earths and 3.1 billion tonnes of bauxite.\n\nWhy it matters: Concentrate offtakes in both countries may need a rethink. Buyers will either pay for processed product or build plants in-country, which takes power, water and capital.\n\nCaveat: Neither is law yet. Ghana's ban is an announced plan without legal text, and Vietnam's is a draft Prime Ministerial decision.\n\nIs processing in the host country a deal-breaker or an opening for your supply chain?\n\nFollow Voxarc Lab for decision-ready policy intelligence: voxarclab.io",
+   "stat": {
+    "value": "10%",
+    "label": "of world manganese mine output came from Ghana in 2025 (USGS estimate)"
+   },
+   "keyPoints": [
+    "Ghana, Oct 19: raw ore exports to end by 2030",
+    "Vietnam draft: 17 minerals, processing first",
+    "Not law yet: legal texts & timelines pending"
+   ],
+   "sources": [
+    {
+     "publisher": "U.S. Geological Survey",
+     "date": "2026-01",
+     "title": "Mineral Commodity Summaries 2026: Manganese (Ghana 2,000 kt of 20,000 kt world mine production, 2025e)",
+     "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-manganese.pdf"
+    },
+    {
+     "publisher": "U.S. Geological Survey",
+     "date": "2026-01",
+     "title": "Mineral Commodity Summaries 2026: Rare Earths (Vietnam reserves 3,500,000 t)",
+     "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-rare-earths.pdf"
+    },
+    {
+     "publisher": "U.S. Geological Survey",
+     "date": "2026-01",
+     "title": "Mineral Commodity Summaries 2026: Bauxite and Alumina (Vietnam bauxite reserves 3.1 billion t)",
+     "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-bauxite-alumina.pdf"
+    },
+    {
+     "publisher": "Graphic Online",
+     "date": "2026-10-20",
+     "title": "Investors must process Ghana's minerals locally - President announces phased ban of raw minerals by 2030",
+     "url": "https://www.graphic.com.gh/news/general-news/ghana-news-investors-must-process-ghanas-minerals-locally-president-announces-phased-ban-of-raw-minerals-by-2030.html"
+    },
+    {
+     "publisher": "MyJoyOnline",
+     "date": "2026-10-19",
+     "title": "Ghana to halt raw ore exports by 2030 - President Mahama",
+     "url": "https://www.myjoyonline.com/ghana-to-halt-raw-ore-exports-by-2030-president-mahama/"
+    },
+    {
+     "publisher": "Government of Vietnam (xaydungchinhsach.chinhphu.vn)",
+     "date": "2026-10-08",
+     "title": "Proposed list of domestically mined strategic minerals permitted for export (draft Prime Ministerial decision)",
+     "url": "https://xaydungchinhsach.chinhphu.vn/de-xuat-danh-muc-khoang-san-chien-luoc-khai-thac-trong-nuoc-duoc-phep-xuat-khau-119261008153602406.htm"
+    },
+    {
+     "publisher": "Dan Tri via Vietnam.vn",
+     "date": "2026-10-11",
+     "title": "Proposal to allow export of rare earth minerals and 16 strategic minerals",
+     "url": "https://www.vietnam.vn/en/de-xuat-dat-hiem-va-16-khoang-san-chien-luoc-duoc-phep-xuat-khau"
+    },
+    {
+     "publisher": "Shanghai Metals Market",
+     "date": "2026-10-14",
+     "title": "Vietnam finalizes draft on export of 17 strategic minerals with processing requirements",
+     "url": "https://news.metal.com/newscontent/104157234-vietnam-finalizes-draft-on-export-of-17-strategic-minerals-with-processing-requirements"
+    }
+   ],
+   "sourceLine": "Sources: USGS MCS 2026; Graphic Online, MyJoyOnline (Oct 19-20); Gov. of Vietnam (Oct 8). Plan & draft, not law.",
+   "image": null,
+   "readMinutes": 2
+  },
+  {
+   "id": "2026-10-19",
+   "published": "2026-10-19T07:00:00-04:00",
+   "kicker": "AI & Geopolitics · Policy Signal",
+   "title": "China drafts export controls on the AI recipe, not the app",
+   "titleMarkup": "China drafts export controls on the [[AI recipe]], not the app",
+   "topics": [
+    "ai",
+    "geo"
+   ],
+   "summary": "10²⁶ FLOPs. That's the training-compute line China just proposed for controlling exports of frontier AI know-how. The EU AI Act's systemic-risk presumption starts at 10²⁵.",
+   "body": "10²⁶ FLOPs. That's the training-compute line China just proposed for controlling exports of frontier AI know-how. The EU AI Act's systemic-risk presumption starts at 10²⁵.\n\nOn Oct 16, China's Ministry of Commerce and Ministry of Science and Technology published a draft adding 40 technologies to the national export-control catalogue. It's a proposal, open for comment until Nov 15, but registration of covered transfers started the same day.\n\n3 key takeaways:\n\n1. AI is the biggest block: 23 of the 40 items, covering large models, agents, AI chip design and compute clusters of more than 10,000 accelerator cards. Overall, 14 items would be banned and 26 restricted.\n\n2. It targets the recipe, not the meal. Weights, checkpoints, source code and training methods are restricted for models at 10²⁶ FLOPs, 2 trillion parameters, or a global top-10 ranking. API, app and SaaS access stays out of scope, and already open-sourced work is excluded.\n\n3. Solar is in too: 12 photovoltaic items, from polysilicon to cell manufacturing, including key equipment. Finished modules are not covered.\n\nWhy it matters: Licensing deals, overseas factory builds and transfers of control to foreign owners now need a registration step, including deals already under way.\n\nCaveat: This is a draft. Thresholds and scope can change before the final catalogue.\n\nWhere is your bigger exposure: AI know-how or solar equipment?\n\nFollow Voxarc Lab for decision-ready policy intelligence: voxarclab.io",
+   "stat": {
+    "value": "10²⁶",
+    "label": "FLOPs: proposed training-compute line for restricting frontier-model know-how exports"
+   },
+   "keyPoints": [
+    "Oct 16 · MOFCOM & MOST: 40 technologies, 23 in AI",
+    "14 banned · 26 restricted: weights, code, chip design",
+    "Out of scope: API, app & SaaS access · open source"
+   ],
+   "sources": [
+    {
+     "publisher": "Ministry of Commerce of China (MOFCOM) & Ministry of Science and Technology",
+     "date": "2026-10-16",
+     "title": "Announcement 2026 No. 48: Public consultation on revising the Catalogue of Technologies Prohibited and Restricted from Export, with interim pre-export registration",
+     "url": "https://www.mofcom.gov.cn/zcfb/blgg/gg/2026/art/2026/art_05e2643a8ca04eb9adf9dd0542991fe4.html"
+    },
+    {
+     "publisher": "Yicai Global",
+     "date": "2026-10-19",
+     "title": "China Proposes Export Controls on Key AI, Biomedicine, and Solar Technologies",
+     "url": "https://www.yicaiglobal.com/news/china-proposes-export-controls-on-40-ai-biomedicine-and-solar-techs"
+    },
+    {
+     "publisher": "AP News",
+     "date": "2026-10-16",
+     "title": "China moves to curb tech exports, including AI, citing national security risks",
+     "url": "https://apnews.com/article/china-export-restrictions-ai-chips-solar-us-5ac381c0c6d6628bbea2e0da7d855a5b"
+    },
+    {
+     "publisher": "On The Wire",
+     "date": "2026-10-16",
+     "title": "China proposes export controls on 23 AI technologies, from large models to agents, but not on work already open-sourced",
+     "url": "https://onthewire.ai/article/china-proposes-export-controls-on-23-ai-technologies-from-large-models-to-agents"
+    },
+    {
+     "publisher": "EUR-Lex",
+     "date": "2024-07-12",
+     "title": "Regulation (EU) 2024/1689 (AI Act), Article 51: 10^25 FLOPs presumption for systemic-risk GPAI models",
+     "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj"
+    }
+   ],
+   "sourceLine": "Sources: MOFCOM & MOST Announcement No. 48 (Oct 16), Yicai (Oct 19), AP (Oct 16). Draft, not final.",
+   "image": null,
+   "readMinutes": 2
+  },
+  {
+   "id": "2026-10-16",
+   "published": "2026-10-16T07:00:00-04:00",
+   "kicker": "Critical Minerals · Policy Signal",
+   "title": "Mineral wealth just got country-scale finance rules",
+   "titleMarkup": "Mineral wealth just got [[country-scale]] finance rules",
+   "topics": [
+    "minerals"
+   ],
+   "summary": "Eight governments just put mineral wealth on World Bank paper. Capital and deadlines are lining up next.",
+   "body": "Eight governments just put mineral wealth on World Bank paper. Capital and deadlines are lining up next.\n\nIn nine days, critical-minerals policy moved from project lists to country-scale financing — while a U.S. defense deadline got sharper.\n\n3 key takeaways:\n\n1. Oct 16 (World Bank, Bangkok): Argentina, Bolivia, Egypt, India, Kazakhstan, Malawi, Mauritania and Zambia launched metals and minerals partnerships and compacts. The World Bank Group plans fivefold metals and minerals support to $19 billion for FY26–FY30.\n\n2. Country-scale capital: India's partnership aims to mobilize $5 billion through 2031 for processing parks, rare-earth corridors and recycling. Kazakhstan's compact targets up to $20 billion by 2031. Egypt wants minerals at 6% of GDP by 2030.\n\n3. Oct 9 and Oct 15: The European Commission selected 46 new Critical Raw Materials Act Strategic Projects across 16 member states (93 in the EU total). An Army official said industry will feel \"some impact\" as EO 14415's January 2027 adversary-minerals ban approaches — waivers need approved mitigation plans.\n\nWhy it matters: Capital, project designation and procurement rules are converging. Who qualifies as a reform partner, a Strategic Project, or a waiver-eligible supplier will shape offtake and financing for years.\n\nCaveat: The World Bank compacts are financing plans, not statutes. EO 14415 is in force; compliance capacity is still contested.\n\nIs your minerals strategy priced for country-level finance rules — or only for mine economics?",
+   "stat": {
+    "value": "$19B",
+    "label": "World Bank Group metals & minerals support planned for FY26–FY30 (5× increase)"
+   },
+   "keyPoints": [
+    "Oct 16 · World Bank: 8 countries launch metals & minerals compacts",
+    "India / Kazakhstan: $5B through 2031 · up to $20B by 2031",
+    "Oct 9 · EU / Oct 15 · US: 46 new CRMA projects · EO 14415 Jan 2027 impact"
+   ],
+   "sources": [
+    {
+     "publisher": "World Bank",
+     "date": "2026-10-16",
+     "title": "Eight Countries Launch Plans to Turn Mineral Resources into Jobs and Economic Growth",
+     "url": "https://www.worldbank.org/en/news/press-release/2026/10/16/metals-minerals-country-compacts-launch"
+    },
+    {
+     "publisher": "European Commission",
+     "date": "2026-10-09",
+     "title": "Commission selects 46 new Strategic Projects to bolster the EU's supply of critical raw materials",
+     "url": "https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2113"
+    },
+    {
+     "publisher": "European Commission (Internal Market)",
+     "date": "2026-10-09",
+     "title": "Selected strategic projects under CRMA",
+     "url": "https://single-market-economy.ec.europa.eu/sectors/raw-materials/areas-specific-interest/critical-raw-materials/strategic-projects-under-crma/selected-projects_en"
+    },
+    {
+     "publisher": "Breaking Defense",
+     "date": "2026-10-15",
+     "title": "As critical mineral deadline looms, Army expects to feel 'some impact'",
+     "url": "https://breakingdefense.com/2026/10/as-critical-mineral-deadline-looms-army-expects-to-feel-some-impact/"
+    }
+   ],
+   "sourceLine": "Sources: World Bank (Oct 16), European Commission (Oct 9), Breaking Defense (Oct 15)",
+   "image": null,
+   "readMinutes": 2
+  },
+  {
+   "id": "2026-10-15",
+   "published": "2026-10-15T07:00:00-04:00",
+   "kicker": "AI Policy · Policy Signal",
+   "title": "Agentic AI just got a supervisory nameplate",
+   "titleMarkup": "Agentic AI just got a [[supervisory]] nameplate",
+   "topics": [
+    "ai"
+   ],
+   "summary": "More than 60% of Hong Kong's GenAI sandbox use cases were already agentic. Today the supervisor put a name on the rules.",
+   "body": "More than 60% of Hong Kong's GenAI sandbox use cases were already agentic. Today the supervisor put a name on the rules.\n\nIn eight days, three regulators turned agentic AI from a lab buzzword into supervisory machinery.\n\n3 key takeaways:\n\n1. Oct 15 (Hong Kong): The HKMA launched its ART Framework — Accountability, Resilience and Trust — for bank AI, with new guidance, a data platform, and GenAI Sandbox++ for agentic apps. A forthcoming paper will explore agent registries. Over 60% of second-cohort cases explored agentic AI.\n\n2. Oct 7 (Singapore): MAS issued Guidelines on AI Risk Management for financial institutions. Core sections take effect 7 Oct 2027; later sections by 7 Oct 2028. A 2027 consultation is planned on agentic AI that acts autonomously and uses tools.\n\n3. Oct 8 (UK): The ICO secured data-protection changes from ten foundation-model developers and opened a six-week call for evidence on agentic AI risks (deadline 20 Nov 2026), plus enquiries with OpenAI, Anthropic, Meta and UK AISI.\n\nWhy it matters: Banks and model providers aren't waiting for one global AI Act. Asian financial supervisors and the UK privacy regulator are writing operational rules for agents that plan, use tools and act with limited oversight.\n\nCaveat: ART and the MAS Guidelines are supervisory expectations, not statute. The ICO call is evidence-gathering. The agent registry is still a proposal.\n\nIs your AI governance still written for chatbots, or for agents that open tools and act?",
+   "stat": {
+    "value": "60%+",
+    "label": "of HKMA GenAI sandbox use cases already explored agentic AI"
+   },
+   "keyPoints": [
+    "Oct 15 · HKMA: ART Framework — Accountability, Resilience, Trust",
+    "Oct 7 · MAS: AI Risk Management Guidelines; core rules from Oct 2027",
+    "Oct 8 · ICO: 10 model developers + agentic AI call for evidence"
+   ],
+   "sources": [
+    {
+     "publisher": "Hong Kong Monetary Authority",
+     "date": "2026-10-15",
+     "title": "HKMA announces \"ART\" Framework to promote responsible A.I. adoption",
+     "url": "https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/10/20261015-3/"
+    },
+    {
+     "publisher": "Monetary Authority of Singapore",
+     "date": "2026-10-07",
+     "title": "Guidelines on Artificial Intelligence Risk Management for Financial Institutions",
+     "url": "https://www.mas.gov.sg/regulation/guidelines/guidelines-on-artificial-intelligence-risk-management-for-financial-institutions"
+    },
+    {
+     "publisher": "The Business Times (Singapore)",
+     "date": "2026-10-07",
+     "title": "MAS issues AI risk management guidelines for Singapore finance sector",
+     "url": "https://www.businesstimes.com.sg/singapore/economy-policy/mas-rolls-out-ai-risk-management-guidelines-singapores-financial-sector"
+    },
+    {
+     "publisher": "Singapore Business Review",
+     "date": "2026-10-07",
+     "title": "MAS issues AI risk management guidelines for financial sector",
+     "url": "https://sbr.com.sg/news/mas-issues-ai-risk-management-guidelines-financial-sector"
+    },
+    {
+     "publisher": "Information Commissioner's Office (UK)",
+     "date": "2026-10-08",
+     "title": "ICO secures changes from leading AI developers as scrutiny extends to AI agents",
+     "url": "https://ico.org.uk/about-the-ico/media-centre/news-and-blogs/2026/10/ico-secures-changes-from-leading-ai-developers-as-scrutiny-extends-to-ai-agents/"
+    }
+   ],
+   "sourceLine": "Sources: HKMA (Oct 15), MAS & Business Times (Oct 7), ICO (Oct 8)",
+   "image": null,
+   "readMinutes": 2
+  },
+  {
+   "id": "2026-10-14",
+   "published": "2026-10-14T07:00:00-04:00",
+   "kicker": "Arctic · Policy Signal",
+   "title": "Asia is lining up behind Russia's Arctic route",
+   "titleMarkup": "Asia is lining up behind Russia's [[Arctic route]]",
+   "topics": [
+    "arctic",
+    "geo"
+   ],
+   "summary": "20 days instead of 30. That's how long South Korea's PanStar Acro says its Busan-to-Europe run took via the Arctic, versus the Suez route.",
+   "body": "20 days instead of 30. That's how long South Korea's PanStar Acro says its Busan-to-Europe run took via the Arctic, versus the Suez route.\n\nIn one week, three Asian powers moved closer to Russia's Northern Sea Route (NSR).\n\n3 key takeaways:\n\n1. Oct 12 (China): Wang Yi told Russian presidential aide Nikolai Patrushev that China's Polar Silk Road \"resonates well\" with Russia's NSR plans. Rosatom's CEO has said India and China could supply up to 20 million tonnes of NSR transit cargo by 2030.\n\n2. India: First Deputy PM Denis Manturov says a Russia-India NSR memorandum could be signed by end-2026, with a joint pilot voyage in 2027 and up to 5 million tonnes of cargo a year long-term.\n\n3. Oct 13 (South Korea): President Lee Jae Myung marked the country's first commercial round trip to Europe via the Arctic, on a route about 29% shorter, and pledged strict compliance with sanctions. Russia's icebreaker operator Atomflot is under Western sanctions.\n\nWhy it matters: The NSR carried 37.02 million tonnes in 2025, and Rosatom expects about 14% more in 2026. Asian demand for northern shipping is being organised around Russian ports, icebreakers and rules. For Canada, that strengthens the case for building its own Arctic logistics.\n\nCaveat: The India memorandum isn't signed, the tonnage targets are Russian estimates, and the Beijing meeting produced no signed agreement.\n\nWho should Asian shippers be talking to in the Arctic besides Moscow?",
+   "stat": {
+    "value": "20 days",
+    "label": "Busan to Europe via the Arctic, vs ~30 via Suez (per PanStar)"
+   },
+   "keyPoints": [
+    "Oct 12 · China: Wang Yi says the Polar Silk Road \"resonates\" with Russia's NSR",
+    "India: NSR memorandum eyed by end-2026, joint pilot voyage in 2027",
+    "Oct 13 · Korea: first commercial Arctic round trip, with a sanctions pledge"
+   ],
+   "sources": [
+    {
+     "publisher": "Ministry of Foreign Affairs of the People's Republic of China",
+     "date": "2026-10-12",
+     "title": "Wang Yi Meets with Russian Presidential Aide and Chairman of the Maritime Board Nikolai Patrushev",
+     "url": "https://www.fmprc.gov.cn/mfa_eng/wjbzhd/202610/t20261014_12040281.html"
+    },
+    {
+     "publisher": "TASS",
+     "date": "2026-10-12",
+     "title": "China ready to safeguard maritime interests, navigation with Russia — foreign minister",
+     "url": "https://tass.com/world/2201065"
+    },
+    {
+     "publisher": "The Arctic Century",
+     "date": "2026-10-13",
+     "title": "Russia and China: Changing the Geoeconomic Map?",
+     "url": "https://arcticcentury.org/posts/changing-the-geoeconomic-map/"
+    },
+    {
+     "publisher": "Invest Foresight (citing Interfax interview with First Deputy PM Denis Manturov)",
+     "date": "2026-10-05",
+     "title": "Russia and India prepare Arctic route",
+     "url": "https://investforesight.com/russia-and-india-prepare-arctic-route/"
+    },
+    {
+     "publisher": "PolarJournal",
+     "date": "2026-10-13",
+     "title": "Russia and India are pushing ahead with the Arctic freight corridor",
+     "url": "https://polarjournal.net/russia-and-india-are-pushing-ahead-with-the-arctic-freight-corridor/"
+    },
+    {
+     "publisher": "The Korea Herald",
+     "date": "2026-10-13",
+     "title": "Seoul to pursue Arctic route in strict compliance with sanctions: Lee",
+     "url": "https://www.koreaherald.com/article/10901410"
+    }
+   ],
+   "sourceLine": "Sources: China MFA & TASS (Oct 12), Interfax via Invest Foresight (Oct 5), PolarJournal & Korea Herald (Oct 13)",
+   "image": null,
+   "readMinutes": 2
+  },
+  {
+   "id": "2026-10-13-1608",
+   "published": "2026-10-13T16:08:00-04:00",
+   "kicker": "Canada · Sovereign AI",
+   "title": "Ottawa adds $500M for AI adoption. Sovereignty runs on compute.",
+   "titleMarkup": "Ottawa adds $500M for AI adoption. Sovereignty runs on [[compute]].",
+   "topics": [
+    "ai",
+    "geo"
+   ],
+   "summary": "12%. That is the share of Canadian businesses using AI today, according to the Prime Minister's June 4 launch of AI for All. Ottawa's target is 60% by 2034. Today it put another $500 million behind that goal.",
+   "body": "12%.\n\nThat is the share of Canadian businesses using AI today, according to the Prime Minister's June 4 launch of AI for All. Ottawa's target is 60% by 2034. Today it put another $500 million behind that goal.\n\n3 key takeaways:\n\n1. Oct 13 (FedDev Ontario): $500 million over five years expands the Regional Artificial Intelligence Initiative to $700 million. Since its 2024 launch, 218 projects have created or maintained over 1,100 jobs and leveraged about $1.77 for every dollar approved.\n\n2. Compute (ISED): AI for All adds $700 million to the AI Compute Access Fund, taking it to about $1 billion. The fund covers two-thirds of eligible costs on Canadian cloud compute, versus half on foreign providers. Separately, about $890 million over seven fiscal years is set aside for a sovereign public supercomputer.\n\n3. Data centres (ISED, May 2026): TELUS's proposed B.C. sovereign AI data centre is advancing under Ottawa's non-binding MOU track, but \"no funding has yet been committed or distributed.\"\n\nWhy it matters: Adoption money creates demand for compute. Sovereignty is decided by where that compute sits, who owns it and what powers it. That is where Canada's cold, land-rich North enters the conversation.\n\nCaveat: 60% adoption by 2034 and 250,000 jobs by 2031 are government targets, not forecasts.\n\nShould Ottawa's next dollar go to AI adoption, or to the power and data centres that sovereign compute needs?",
+   "stat": {
+    "value": "12% to 60%",
+    "label": "Canadian businesses using AI today vs Ottawa's 2034 target"
+   },
+   "keyPoints": [
+    "Oct 13 · FedDev: +$500M takes the Regional AI Initiative to $700M",
+    "AI for All: Compute Access Fund grows by $700M to about $1B",
+    "ISED: about $890M over 7 years for a sovereign public supercomputer"
+   ],
+   "sources": [
+    {
+     "publisher": "FedDev Ontario / Government of Canada",
+     "date": "2026-10-13",
+     "title": "Government of Canada expands support to adopt and commercialize artificial intelligence",
+     "url": "https://www.canada.ca/en/economic-development-southern-ontario/news/2026/10/government-of-canada-expands-support-to-adopt-and-commercialize-artificial-intelligence.html"
+    },
+    {
+     "publisher": "Prime Minister of Canada",
+     "date": "2026-06-04",
+     "title": "Prime Minister Carney launches AI for All: Canada's new national artificial intelligence strategy",
+     "url": "https://www.pm.gc.ca/en/news/speeches/2026/06/04/prime-minister-carney-launches-ai-all-canadas-new-national-artificial"
+    },
+    {
+     "publisher": "ISED",
+     "date": "2026-06",
+     "title": "Canada's National Artificial Intelligence Strategy: AI for All (PDF)",
+     "url": "https://ised-isde.canada.ca/site/ised/sites/default/files/documents/ai-strategy-en.pdf"
+    },
+    {
+     "publisher": "ISED",
+     "date": "2026",
+     "title": "AI Sovereign Compute Infrastructure Program",
+     "url": "https://www.ised-isde.canada.ca/site/ised/en/ai-sovereign-compute-infrastructure-program"
+    },
+    {
+     "publisher": "ISED",
+     "date": "2026-06-24",
+     "title": "Program Guide: AI Compute Access Fund",
+     "url": "https://www.ised-isde.canada.ca/site/ised/en/canadian-sovereign-ai-compute-strategy/ai-compute-access-fund/program-guide-ai-compute-access-fund"
+    },
+    {
+     "publisher": "ISED / Government of Canada",
+     "date": "2026-05",
+     "title": "Government of Canada and TELUS advance work to build sovereign AI infrastructure",
+     "url": "https://www.canada.ca/en/innovation-science-economic-development/news/2026/05/government-of-canada-and-telus-advance-work-to-build-sovereign-ai-infrastructure.html"
+    }
+   ],
+   "sourceLine": "Sources: FedDev Ontario (Oct 13, 2026), Prime Minister of Canada (Jun 4, 2026), ISED AI for All strategy and SCIP program page",
+   "image": null,
+   "readMinutes": 2
+  },
+  {
+   "id": "2026-10-13-1308",
+   "published": "2026-10-13T13:08:00-04:00",
+   "kicker": "Arctic · Shipping",
+   "title": "Russia's Arctic route is busy. Canada's is quiet.",
+   "titleMarkup": "Russia's Arctic route is busy. Canada's is [[quiet]].",
+   "topics": [
+    "arctic"
+   ],
+   "summary": "104 vs 35. Russia's Northern Sea Route logged 104 confirmed transits by Sept 30, 2026, already more than in all of 2025. Canada's Northwest Passage saw 35 full transits in the whole 2025 season, and only 6 were commercial.",
+   "body": "104 vs 35.\n\nRussia's Northern Sea Route logged 104 confirmed transits by Sept 30, 2026, already more than in all of 2025. Canada's Northwest Passage saw 35 full transits in the whole 2025 season, and only 6 were commercial.\n\nOn Oct 12, Ottawa signed a pledge about who sets the rules in straits.\n\n3 key takeaways:\n\n1. Oct 12 (Global Affairs Canada): Canada is one of 33 countries, alongside all EU member states, backing the \"No Fees / No Tolls\" pledge. It opposes unlawful fees, tolls and prior-authorization requirements in straits used for international navigation. The text never mentions the Arctic.\n\n2. Oct 9 (Centre for High North Logistics): 104 NSR transits by Sept 30, versus 103 in all of 2025, carrying about 7.8 million tonnes deadweight (+26%). Four Asia-Europe voyages were completed, versus one last year.\n\n3. Scott Polar Research Institute: 35 full NWP transits in 2025 (19 yachts or private vessels, 10 passenger voyages, 6 commercial), down from 41 in 2023 and 38 in 2024. Since 1906, only 56 of 465 transits carried commercial cargo or fuel, and 48 of those were Wagenborg ships.\n\nWhy it matters: Canada holds that the Passage is internal waters by historic title; the US calls it an international strait. Every straits pledge Ottawa signs will be read against that line. With traffic this thin, Canada's claim rests on presence: ports, icebreakers, search and rescue, and surveillance.\n\nCaveat: The 2026 NWP count is published around Nov 1. CHNL's season scenario of roughly 150 NSR transits is an estimate, not a result.\n\nShould Canada build Arctic ports before the traffic arrives, or wait for demand?",
+   "stat": {
+    "value": "104 vs 35",
+    "label": "NSR transits by Sept 30, 2026 vs full NWP transits in all of 2025"
+   },
+   "keyPoints": [
+    "Oct 12 · Ottawa: Canada backs the No Fees / No Tolls pledge on international straits",
+    "CHNL: 104 NSR transits by Sept 30, already past 2025's full-season 103",
+    "SPRI: 35 full NWP transits in 2025; only 6 were commercial"
+   ],
+   "sources": [
+    {
+     "publisher": "Global Affairs Canada",
+     "date": "2026-10-12",
+     "title": "Pledge on maintaining the integrity of the International Law of the Sea – No Fees / No Tolls",
+     "url": "https://www.canada.ca/en/global-affairs/news/2026/10/pledge-on-maintaining-the-integrity-of-the-international-law-of-the-sea--no-fees--no-tolls.html"
+    },
+    {
+     "publisher": "Centre for High North Logistics (CHNL)",
+     "date": "2026-10-09",
+     "title": "Overview of NSR Transit Voyages as of September 30, 2026",
+     "url": "https://chnl.no/news/overview-of-nsr-transit-voyages-as-of-september-30-2026/"
+    },
+    {
+     "publisher": "Scott Polar Research Institute (R. K. Headland)",
+     "date": "2025-11-01",
+     "title": "Northwest Passage transits to end of the 2025 navigation season",
+     "url": "https://www.spri.cam.ac.uk/resources/infosheets/northwestpassage.pdf"
+    },
+    {
+     "publisher": "Global Affairs Canada",
+     "date": "2024-12-06",
+     "title": "Canada's Arctic Foreign Policy",
+     "url": "https://international.canada.ca/en/global-affairs/corporate/reports/arctic-policy-2024"
+    }
+   ],
+   "sourceLine": "Sources: Global Affairs Canada (Oct 12), Centre for High North Logistics (Oct 9), Scott Polar Research Institute (rev. Nov 1, 2025)",
+   "image": null,
+   "readMinutes": 2
+  },
+  {
+   "id": "2026-10-13-1008",
+   "published": "2026-10-13T10:08:00-04:00",
+   "kicker": "Arctic · Compute",
+   "title": "Arctic compute starts in kilowatts, not gigawatts",
+   "titleMarkup": "Arctic compute starts in [[kilowatts]], not gigawatts",
+   "topics": [
+    "arctic"
+   ],
+   "summary": "Canada's first Arctic data-centre pitch is measured in kilowatts. Its biggest AI campus is measured in gigawatts, and it will run largely on gas.",
+   "body": "Canada's first Arctic data-centre pitch is measured in kilowatts. Its biggest AI campus is measured in gigawatts, and it will run largely on gas.\n\nThat gap is the opportunity, and the policy test.\n\n3 key takeaways:\n\n1. Aug 3 (Hay River, NWT): Indigenous-owned KatloTech is pitching IceFox on Kátł'odeeche First Nation land: hydro-powered, air-cooled modular pods, with snow-cell chilled-loop cooling at 0–4°C year-round. Phase I: two 35kW pods; Phase II: a 100kW AI/HPC pod. A 329 km fibre line from High Level, Alta. targets Q3 2027. CEO Lyle Fabian: \"Ours is not a hyperscaler.\"\n\n2. Oct 27, 2025 (Cascade Institute): Modelling at four sites in BC, the NWT, Alberta and Saskatchewan put geothermal power at US$30–60/MWh. Next-gen tech could cut costs another 40–50%. Cascade proposes Project AURORA, an Arctic geothermal test site.\n\n3. Jul 8 (Sturgeon County, Alta.): Meta broke ground on a C$13B+ AI campus, 1 GW expandable to 1.8 GW, tied to the 932 MW Greenlight gas plant. Its closed-loop cooling uses no water in normal operation.\n\nWhy it matters: The North has cold air, land and water. It lacks firm clean power and fibre. Whoever solves geothermal and backhaul sets the terms for multi-GW, off-grid compute in Canada's Arctic.\n\nCaveat: IceFox still needs $12M from CanNor, power from the proposed Taltson hydro expansion and an environmental assessment; its site targets 2028. AURORA is a proposal.\n\nShould Ottawa treat Arctic geothermal as data-centre policy or defence infrastructure?",
+   "stat": {
+    "value": "US$30–60",
+    "label": "per MWh: modelled geothermal cost, 4 Canadian sites (Cascade)"
+   },
+   "keyPoints": [
+    "Aug 3 · Hay River, NWT: IceFox pitches hydro-powered 35kW pods with snow-cell cooling",
+    "Oct 27, 2025 · Cascade: Next-gen geothermal could cut costs 40–50%; Arctic test site proposed",
+    "Jul 8 · Alberta: Meta breaks ground on 1 GW, paired with a 932 MW gas plant"
+   ],
+   "sources": [
+    {
+     "publisher": "DatacenterDynamics (DCD)",
+     "date": "2026-08-03",
+     "title": "Indigenous IT firm eyes data center campus in Canada's Northwest Territories",
+     "url": "https://www.datacenterdynamics.com/en/news/indigenous-it-firm-eyes-data-center-campus-in-canadas-northwest-territories/"
+    },
+    {
+     "publisher": "CBC News North",
+     "date": "2026-08-10",
+     "title": "Proposed data centre is no supersized AI facility, says N.W.T. company",
+     "url": "https://www.cbc.ca/news/canada/north/ai-data-centre-nwt-katl-odeeche-9.7300880"
+    },
+    {
+     "publisher": "Canada's National Observer",
+     "date": "2025-10-27",
+     "title": "Arctic security and AI boom could fire up Canada's vast geothermal play",
+     "url": "https://www.nationalobserver.com/2025/10/27/analysis/geothermal-energy-northern-canada"
+    },
+    {
+     "publisher": "Cascade Institute",
+     "date": "2025-10-27",
+     "title": "Geothermal power is the key to cheaper energy in the Canadian Arctic",
+     "url": "https://cascadeinstitute.org/geothermal-power-is-the-key-to-cheaper-energy-in-the-canadian-arctic/"
+    },
+    {
+     "publisher": "Data Center Frontier",
+     "date": "2026-07-29",
+     "title": "Meta's Canadian AI Data Center: A New Model for Infrastructure and Energy Integration",
+     "url": "https://www.datacenterfrontier.com/hyperscale/article/55391399/metas-canadian-ai-data-center-a-new-model-for-infrastructure-and-energy-integration"
+    }
+   ],
+   "sourceLine": "Sources: DCD (Aug 3), CBC North (Aug 10), Cascade Institute & National Observer (Oct 27, 2025), Data Center Frontier (Jul 29)",
+   "image": null,
+   "readMinutes": 2
+  },
+  {
+   "id": "2026-10-13",
+   "published": "2026-10-13T07:00:00-04:00",
+   "kicker": "Critical Minerals · Policy Signal",
+   "title": "Owning the deposit isn't enough. States want the midstream",
+   "titleMarkup": "Owning the deposit isn't enough. States want the [[midstream]]",
+   "topics": [
+    "geo",
+    "minerals"
+   ],
+   "summary": "Owning the deposit is no longer the strategy. Governments now want the stockpile and the separation plant.",
+   "body": "Owning the deposit is no longer the strategy. Governments now want the stockpile and the separation plant.\n\nTwo moves in four days show critical minerals policy shifting from extraction to control of the midstream.\n\n3 key takeaways:\n\n1. Oct 9 (India): Mines Secretary Keshav Chandra said a critical minerals stockpiling policy is about a month from announcement. Moneycontrol reports a reserve covering up to six months of demand is under consideration, up from an earlier two-month, rare-earths-first idea. Four processing parks are planned in Gujarat, Maharashtra, Andhra Pradesh and Odisha.\n\n2. Oct 12 (Brazil): Lynas has presented plans for a rare earth oxide separation plant in Minas Gerais, Mines Minister Alexandre Silveira told MINING.COM. State bank BNDES is evaluating possible financing. There is no final investment decision yet.\n\n3. The rulebook: Brazil's Law 15.506 (signed Sept 16) created CIMCE, a presidential council that prioritises projects and reviews certain changes of control over mineral assets. Lynas' $672M Meteoric acquisition is expected to be one of its first big tests.\n\nWhy it matters: Market access is increasingly priced against processing commitments. Deals built on shipping raw ore abroad are likely to face harder questions.\n\nCaveat: India's stockpile policy is still a proposal; Brazil's law is enacted, but the Lynas plant is not committed.\n\nWill resource nations start trading approvals for refineries?",
+   "stat": {
+    "value": "6 mo",
+    "label": "of demand an Indian minerals reserve could cover (under consideration)"
+   },
+   "keyPoints": [
+    "Oct 9 · India: stockpiling policy about a month away; 4 processing parks planned",
+    "Oct 12 · Brazil: Lynas pitches a rare earth separation plant; BNDES weighs financing",
+    "Rulebook: Brazil's Law 15.506 council (CIMCE) reviews changes of control"
+   ],
+   "sources": [
+    {
+     "publisher": "Moneycontrol",
+     "date": "2026-10-09",
+     "title": "Critical minerals stockpiling policy likely in a month, says Mines Secretary",
+     "url": "https://www.moneycontrol.com/news/business/critical-minerals-stockpiling-policy-likely-in-a-month-says-mines-secretary-14048620.html"
+    },
+    {
+     "publisher": "The Times of India",
+     "date": "2026-10-10",
+     "title": "Government to announce a policy on stockpiling of critical minerals",
+     "url": "https://timesofindia.indiatimes.com/business/india-business/government-to-announce-a-policy-on-stockpiling-of-critical-minerals/articleshow/134850751.cms"
+    },
+    {
+     "publisher": "MINING.COM",
+     "date": "2026-10-12",
+     "title": "Lynas plans Brazil rare earths plant with state support",
+     "url": "https://www.mining.com/lynas-plans-brazil-rare-earths-plant-with-state-support/"
+    },
+    {
+     "publisher": "Presidência da República (Brazil)",
+     "date": "2026-09-16",
+     "title": "Lei nº 15.506 – Política Nacional de Minerais Críticos e Estratégicos (PNMCE) e CIMCE",
+     "url": "https://www.presidencia.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15506.htm"
+    },
+    {
+     "publisher": "MDIC (Brazil)",
+     "date": "2026-09-16",
+     "title": "Presidente sanciona Política Nacional de Minerais Críticos e Estratégicos",
+     "url": "https://www.gov.br/mdic/pt-br/assuntos/noticias/2026-periodo-eleitoral/setembro/presidente-sanciona-politica-nacional-de-minerais-criticos-e-estrategicos"
+    }
+   ],
+   "sourceLine": "Sources: Moneycontrol & Times of India (Oct 9-10), MINING.COM (Oct 12), Brazil Law 15.506 & MDIC (Sept 16)",
+   "image": null,
+   "readMinutes": 2
+  },
+  {
+   "id": "2026-10-12-1608",
+   "published": "2026-10-12T16:08:00-04:00",
+   "kicker": "AI Policy · Enforcement Signal",
+   "title": "Brussels is writing the fining clock for platform AI",
+   "titleMarkup": "Brussels is writing the [[fining clock]] for platform AI",
+   "topics": [
+    "ai"
+   ],
+   "summary": "Brussels just drafted the rules for investigating and fining AI inside the biggest platforms. The detail that matters most is the clock.",
+   "body": "Brussels just drafted the rules for investigating and fining AI inside the biggest platforms. The detail that matters most is the clock.\n\n3 key takeaways:\n\n1. Oct 12 (Brussels): The Commission opened feedback on a draft implementing regulation for AI Office proceedings under Articles 75c and 75d of the AI Act, covering access to the file, business secrets and limitation periods for penalties. Feedback closes Nov 9; adoption is planned for Q4 2026.\n\n2. The clock (draft text): For continuing non-compliance, the five-year limitation period starts only when the breach ends. Investigative steps such as information requests, inspections and invitations to a structured dialogue restart it, up to a 10-year ceiling. Unredacted file access goes only to named external counsel and technical experts.\n\n3. Oct 9 (Reuters): EU tech chief Henna Virkkunen said the Commission sent information requests to more than 30 AI companies in late August on safety and security, and is now assessing replies. Such requests can lead to investigations and fines of up to 7% of global turnover.\n\nWhy it matters: The scope covers AI built into designated very large online platforms and search engines, and systems built on a provider's own general-purpose model. For those firms, AI Act enforcement runs straight through Brussels.\n\nCaveat: This is a draft, not adopted, and it names no company. The text may change after feedback.\n\nWill a restartable clock change how platforms answer AI Office information requests?",
+   "stat": {
+    "value": "10",
+    "label": "years: the outer cap on a 5-year fining clock that each investigative step restarts (draft)"
+   },
+   "keyPoints": [
+    "Oct 12: Commission opens feedback on draft rules for AI Office proceedings (AI Act Arts 75c–75d), closing Nov 9",
+    "The clock: the 5-year limit starts only when a breach ends; info requests and inspections restart it",
+    "Caveat: Draft only. Adoption planned Q4 2026; the text may change"
+   ],
+   "sources": [
+    {
+     "publisher": "European Commission (Have Your Say)",
+     "date": "2026-10-12",
+     "title": "AI Act Implementing Act - Articles 75c-75d (feedback 12 Oct to 9 Nov 2026; adoption planned Q4 2026)",
+     "url": "https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/19292-AI-Act-Implementing-Act-Articles-75c-75d_en"
+    },
+    {
+     "publisher": "European Commission (draft text)",
+     "date": "2026-10-12",
+     "title": "Draft Commission Implementing Regulation on practical and specific arrangements for proceedings under Articles 75c and 75d of Regulation (EU) 2024/1689, Ares(2026)9589403",
+     "url": "https://ec.europa.eu/info/law/better-regulation/api/download/090166e534f8b82e"
+    },
+    {
+     "publisher": "Agence Europe",
+     "date": "2026-10-12",
+     "title": "European Commission launches public consultation on draft implementing act under 'AI Act'",
+     "url": "https://agenceurope.eu/en/bulletin/article/13958/18/european-commission-launches-public-consultation-on-draft-implementing-act-under-ai-act"
+    },
+    {
+     "publisher": "Reuters (via RNZ)",
+     "date": "2026-10-10",
+     "title": "Europe confident its rules can thwart rogue AI",
+     "url": "https://www.rnz.co.nz/news/science-and-technology/1824809/europe-confident-its-rules-can-thwart-rogue-ai"
+    }
+   ],
+   "sourceLine": "Sources: European Commission draft regulation & consultation page (Oct 12); Agence Europe (Oct 12); Reuters (Oct 9)",
+   "image": null,
+   "readMinutes": 2
+  },
+  {
+   "id": "2026-10-12-1308",
+   "published": "2026-10-12T13:08:00-04:00",
+   "kicker": "Arctic · Geoeconomics Signal",
+   "title": "Greenland’s defence pact is also an investment filter",
+   "titleMarkup": "Greenland’s defence pact is also an [[investment filter]]",
+   "topics": [
+    "arctic",
+    "geo"
+   ],
+   "summary": "Greenland’s new defence pact with the US just cleared its first debate in Nuuk. Read the fine print: it is also an investment filter.",
+   "body": "Greenland’s new defence pact with the US just cleared its first debate in Nuuk. Read the fine print: it is also an investment filter.\n\n3 key takeaways:\n\n1. Oct 12 (Nuuk): A majority in Inatsisartut sent the US–Denmark–Greenland agreement to a second reading without committee review. The governing Demokraatit, Inuit Ataqatigiit and Atassut backed it as it stands; Siumut and Naleraq wanted committee scrutiny. No date is set for the second reading.\n\n2. Sep 22 (New York, signed text): The US may establish defense areas at Narsarsuaq and Mestersvig, with modalities still to be mutually agreed, and its public vessels gain undersea access to Greenland’s territorial waters. The agreement has no end date; an independent Greenland would stay in NATO and assume its obligations.\n\n3. Article X (geoeconomics): Investors from states outside NATO, NATO partners or the EU may not gain control, significant influence or access to non-public information in “particularly sensitive” sectors, including critical infrastructure and resource extraction, unless the parties agree otherwise.\n\nWhy it matters: If ratified, Greenland’s minerals and infrastructure would sit behind an allied capital screen written into a defence treaty.\n\nCaveat: Not in force. It still needs a second reading, approval by Denmark’s Folketing and a diplomatic note. Naleraq objects that Greenland is guaranteed no fixed payment.\n\nWho should read Article X most closely: miners, infrastructure investors or lenders?",
+   "stat": {
+    "value": "2",
+    "label": "named sites for new US defense areas: Narsarsuaq & Mestersvig (modalities still to be agreed)"
+   },
+   "keyPoints": [
+    "Oct 12 · Nuuk: Inatsisartut sends the US–Denmark–Greenland pact to a 2nd reading, skipping committee review",
+    "Article X: investors from outside NATO, its partners and the EU barred from control of sensitive sectors, incl. resource extraction",
+    "Caveat: Not in force — needs a 2nd reading, Folketing approval and a diplomatic note"
+   ],
+   "sources": [
+    {
+     "publisher": "The White House",
+     "date": "2026-09-22",
+     "title": "Agreement between the United States, the Kingdom of Denmark and the Government of Greenland to amend and supplement the 1951 Defense Agreement (full text)",
+     "url": "https://www.whitehouse.gov/briefings-statements/2026/09/agreement-between-the-government-of-the-united-states-of-america-and-the-government-of-the-kingdom-of-denmark-together-with-the-government-of-greenland-to-amend-and-supplement-the-agreement-of-27-apri/"
+    },
+    {
+     "publisher": "KNR",
+     "date": "2026-10-12",
+     "title": "Inatsisartut sender USA-aftale videre til anden behandling",
+     "url": "https://knr.gl/da/nyheder/inatsisartut-diskuterer-ny-usa-aftale"
+    },
+    {
+     "publisher": "ArcticToday",
+     "date": "2026-10-12",
+     "title": "‘Our country has been under threat,’ Greenland’s foreign minister says as defense deal advances",
+     "url": "https://www.arctictoday.com/our-country-has-been-under-threat-greenlands-foreign-minister-says-as-defense-deal-advances/"
+    },
+    {
+     "publisher": "Sermitsiaq",
+     "date": "2026-10-12",
+     "title": "Overblik: Forsvarsaftale, tidens bestemmelse og deepfakes",
+     "url": "https://www.sermitsiaq.ag/samfund/forsvarsaftale-tidens-bestemmelse-og-deepfakes/2434855"
+    }
+   ],
+   "sourceLine": "Sources: US–Denmark–Greenland agreement text (Sep 22, via White House); KNR, Sermitsiaq, ArcticToday (Oct 12)",
+   "image": null,
+   "readMinutes": 2
+  },
+  {
+   "id": "2026-10-12-1008",
+   "published": "2026-10-12T10:08:00-04:00",
+   "kicker": "Critical Minerals · Policy Signal",
+   "title": "Europe just named the next 46 mines, mills and recyclers",
+   "titleMarkup": "Europe just [[named]] the next 46 mines, mills and recyclers",
+   "topics": [
+    "minerals"
+   ],
+   "summary": "Brussels just named the next wave of Europe’s critical-minerals buildout. On 9 October 2026 the European Commission selected 46 new Strategic Projects under the Critical Raw Materials Act — across 16 Member States.",
+   "body": "Brussels just named the next wave of Europe’s critical-minerals buildout.\n\nOn 9 October 2026 the European Commission selected 46 new Strategic Projects under the Critical Raw Materials Act — across 16 Member States.\n\n3 key takeaways:\n\n1. Oct 9 (Brussels): 46 projects from 102 EU applications — 8 extraction, 11 processing, 19 recycling, 8 integrated. With the 47 named in March 2025, the in-EU pipeline is now 93, plus 13 earlier third-country projects.\n\n2. Oct 9 (materials): Covers 15 of 17 strategic raw materials. Battery chain: 7 lithium, 12 nickel, 10 cobalt, 5 manganese, 4 graphite. Defence/aerospace: magnesium and tungsten. Four rare-earth projects back permanent magnets. The Commission says the 2025–26 slate could fully meet extraction benchmarks for lithium, nickel, rare earths, magnesium and tungsten, and processing for lithium and rare earths.\n\n3. Oct 9 (follow-through): Status means faster permitting and help accessing finance — not automatic EU funding. Expected capital for the 46: about €21.1 billion. First-wave progress: 25 finished EIA; 17 hold construction permits.\n\nWhy it matters: Policy risk is shifting from “will Europe legislate?” to “which projects clear permits and offtake first?”\n\nCaveat: Benchmark language is the Commission’s projection (“could”), not a guarantee.\n\nWhich of these 46 is on your supply-risk map?",
+   "stat": {
+    "value": "46",
+    "label": "new EU Strategic Projects under the Critical Raw Materials Act (Oct 9)"
+   },
+   "keyPoints": [
+    "Oct 9 · Brussels: Commission picks 46 CRMA Strategic Projects across 16 Member States",
+    "Value chain: 8 extraction · 11 processing · 19 recycling · 8 integrated",
+    "Caveat: Designation speeds permits and finance access — it is not automatic EU funding"
+   ],
+   "sources": [
+    {
+     "publisher": "European Commission",
+     "date": "2026-10-09",
+     "title": "Commission selects 46 new Strategic Projects to bolster the EU's supply of critical raw materials",
+     "url": "https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2113"
+    },
+    {
+     "publisher": "European Commission (Q&A)",
+     "date": "2026-10-09",
+     "title": "Questions and answers on the Critical Raw Materials strategic projects",
+     "url": "https://europa.eu/newsroom/ecpc-failover/pdf/qanda-26-2114_en.pdf"
+    },
+    {
+     "publisher": "European Commission DG GROW",
+     "date": "2026-10-09",
+     "title": "Selected strategic projects under CRMA",
+     "url": "https://single-market-economy.ec.europa.eu/sectors/raw-materials/areas-specific-interest/critical-raw-materials/strategic-projects-under-crma/selected-projects_en"
+    },
+    {
+     "publisher": "ThinkGeoEnergy",
+     "date": "2026-10-12",
+     "title": "More geothermal lithium projects identified as Strategic Projects by the European Commission",
+     "url": "https://www.thinkgeoenergy.com/more-geothermal-lithium-projects-identified-as-strategic-projects-by-the-european-commission/"
+    }
+   ],
+   "sourceLine": "Sources: European Commission IP/26/2113 & Q&A (Oct 9), DG GROW selected projects page",
+   "image": null,
+   "readMinutes": 2
+  },
+  {
+   "id": "2026-10-12",
+   "published": "2026-10-12T07:00:00-04:00",
+   "kicker": "AI Policy · Policy Signal",
+   "title": "AI governance is shifting from principles to incident response",
+   "titleMarkup": "AI governance is shifting from principles to [[incident response]]",
+   "topics": [
+    "ai"
+   ],
+   "summary": "London just put AI incident response on the national agenda. Rome already has dawn raids. In four days, two capitals moved AI policy from principles to operational machinery.",
+   "body": "London just put AI incident response on the national agenda. Rome already has dawn raids.\n\nIn four days, two capitals moved AI policy from principles to operational machinery.\n\n3 key takeaways:\n\n1. Oct 12 (UK): AI Minister Kanishka Narayan announced a suite of measures: put frontier AI to work on cyber defence (pilots already found and fixed 1,000+ vulnerabilities), prepare for serious incidents involving autonomous AI agents, and have the AI Security Institute rigorously evaluate the latest models.\n\n2. Oct 12 (UK): Ministers will explore strengthening the Cyber Security and Resilience Bill for AI-related risk, including loss-of-control, near-miss reporting, and agent incident response. The FT reports plans for compulsory frontier-AI safety reporting are being drawn up. These are proposals under exploration, not enacted law yet.\n\n3. Oct 8 (Italy): A second implementing law is now live in the Official Journal. Italy’s cybersecurity agency can run unannounced inspections; fines reach €35M or 7% of worldwide turnover for prohibited AI practices. Italy is among the first EU states with a complete enforcement machine.\n\nWhy it matters: The compliance question is shifting from “do we have an AI policy?” to “can we survive a dawn raid or an agent incident?” Boards that only track model launches will miss the enforcement calendar.\n\nCaveat: UK Bill changes and compulsory reporting are being explored; Italy’s law is enacted and live.\n\nIs your team ready for an unannounced AI inspection, or still writing principles?",
+   "stat": {
+    "value": "1,000+",
+    "label": "cyber vulnerabilities UK AI defence pilots already found and fixed"
+   },
+   "keyPoints": [
+    "Oct 12 · UK: ministers announce AI cyber defence push and explore compulsory safety reporting",
+    "Oct 12 · UK: Cyber Bill may cover AI incidents, near-misses and agent loss-of-control",
+    "Oct 8 · Italy: AI Act enforcement law live: dawn raids and fines up to 7% of turnover"
+   ],
+   "sources": [
+    {
+     "publisher": "GOV.UK",
+     "date": "2026-10-12",
+     "title": "Britain steps up national defences against growing AI risks",
+     "url": "https://www.gov.uk/government/news/britain-steps-up-national-defences-against-growing-ai-risks"
+    },
+    {
+     "publisher": "Financial Times",
+     "date": "2026-10-12",
+     "title": "UK ministers explore compulsory AI safety reporting",
+     "url": "https://www.ft.com/content/ba28b7cd-293e-4eee-a073-ad81aaefced3"
+    },
+    {
+     "publisher": "Gaming Tech Law",
+     "date": "2026-10-08",
+     "title": "New Italian AI Act Enforcement Law Is Now Live",
+     "url": "https://www.gamingtechlaw.com/2026/10/italian-ai-act-enforcement-law/"
+    }
+   ],
+   "sourceLine": "Sources: GOV.UK & FT (Oct 12), Gaming Tech Law on Italian Official Journal (Oct 8)",
+   "image": null,
+   "readMinutes": 2
+  },
+  {
+   "id": "2026-10-09-1608",
+   "published": "2026-10-09T16:08:00-04:00",
+   "kicker": "Critical Minerals · Policy Signal",
+   "title": "Rare earth security is being bargained, not just legislated",
+   "titleMarkup": "Rare earth security is being [[bargained]], not just [[legislated]]",
+   "topics": [
+    "geo",
+    "minerals"
+   ],
+   "summary": "Rare earth security is being bargained in trade talks — not just written into domestic bills.",
+   "body": "Rare earth security is being bargained in trade talks — not just written into domestic bills.\n\nOn October 8–9 in Beijing, the EU and China turned their trade consultation mechanism into a first package tying critical materials to cars and tariffs.\n\n3 key takeaways:\n\n1. Oct 8–9, Beijing: After talks between Trade Commissioner Maroš Šefčovič and Commerce Minister Wang Wentao, China said it will continue facilitating export-licence approvals for rare earths and permanent magnets destined for the EU via the existing fast-track channel. Export controls are not being abolished.\n\n2. Oct 9, EU: Šefčovič called the package a “crucial first step.” It also includes an understanding on hybrid vehicle exports and talks on lower tariffs covering about €4 billion in current EU exports — still needing legal and political follow-through.\n\n3. U.S. clock: Treasury Secretary Scott Bessent said (Sep 23) the U.S.–China Busan truce — including rare-earth export-control suspensions — was extended to January 10, 2027. China’s MOFCOM Notice 70 still lists the suspension through November 10, 2026, leaving a gazette gap for buyers.\n\nWhy it matters: Allied critical-mineral strategy now runs on two tracks — home institutions and negotiated licence predictability with China.\n\nCaveat: Licensing facilitation is not unrestricted supply. Hybrid and tariff pieces are understandings, not fully implemented law. Treat Jan 10 as a political clock until MOFCOM updates Notice 70.\n\nIs your minerals risk register tracking licence lead times as closely as mine and refining capacity?",
+   "stat": {
+    "value": "Jan 10",
+    "label": "2027 date Bessent cited for the U.S.–China Busan truce extension on rare earths"
+   },
+   "keyPoints": [
+    "Oct 8–9 · Beijing: China to keep facilitating rare-earth and magnet export licences to the EU",
+    "Oct 9 · EU: Šefčovič: “crucial first step”; hybrid export understanding + tariff talks still need legal follow-through",
+    "Caveat · MOFCOM: Official Notice 70 still lists the rare-earth control suspension through Nov 10, 2026"
+   ],
+   "sources": [
+    {
+     "publisher": "The Japan Times (AFP)",
+     "date": "2026-10-09",
+     "title": "China, EU agree on dialogue, cars and rare earths after trade talks",
+     "url": "https://www.thejapantimes.jp/Economy/755332-china-eu-agree-on-dialogue-cars-and-rare-earths-after-trade-talks.html"
+    },
+    {
+     "publisher": "EUobserver",
+     "date": "2026-10-09",
+     "title": "EU trade chief hails ‘crucial first step’ as Beijing talks avoid trade war",
+     "url": "https://euobserver.com/242093/eu-trade-chief-hails-crucial-first-step-as-beijing-talks-avoid-trade-war/"
+    },
+    {
+     "publisher": "2EU.brussels",
+     "date": "2026-10-09",
+     "title": "EU and China announce first trade rebalancing results on hybrids, tariffs and rare earths",
+     "url": "https://2eu.brussels/en/news/eu-and-china-announce-first-trade-rebalancing-results-on-hybrids-tariffs-and-rare-earths"
+    },
+    {
+     "publisher": "China Ministry of Commerce / GACC (Notice 70)",
+     "date": "2025-11-07",
+     "title": "Announcement No. 70 [2025] suspending rare-earth and related export-control notices through 10 Nov 2026",
+     "url": "https://www.mofcom.gov.cn/zfxxgk/gkml/art/2025/art_b1bff63a6bdd412a99c84203dd30fd39.html"
+    },
+    {
+     "publisher": "NBC News / Fox News (Bessent)",
+     "date": "2026-09-23",
+     "title": "Bessent: U.S.–China Busan trade truce extended to Jan. 10, 2027",
+     "url": "https://sourcing.center/news/2026-09-24-bessent-us-china-busan-truce-extended-to-jan-10"
+    }
+   ],
+   "sourceLine": "Sources: Japan Times / MOFCOM joint statement (Oct 9), EUobserver (Oct 9), 2EU.brussels (Oct 9), Bessent/NBC (Sep 23)",
+   "image": null,
+   "readMinutes": 2
+  },
+  {
+   "id": "2026-10-09-1308",
+   "published": "2026-10-09T13:08:00-04:00",
+   "kicker": "AI · Policy Signal",
+   "title": "AI oversight is shifting from principles to supervision",
+   "titleMarkup": "AI oversight is shifting from [[principles]] to [[supervision]]",
+   "topics": [
+    "ai"
+   ],
+   "summary": "AI policy just moved from soft principles to hard supervision — in three capitals on the same day.",
+   "body": "AI policy just moved from soft principles to hard supervision — in three capitals on the same day.\n\nOn October 8, regulators treated foundation models and AI agents as systems that need enforceable oversight, not voluntary codes alone.\n\n3 key takeaways:\n\n1. Oct 8, UK (ICO): Ten leading developers — Amazon, Anthropic, Apple, Cohere, DeepSeek, Google, Meta, Microsoft, OpenAI and Stability AI — made or committed to data-protection changes after supervision. The ICO is monitoring delivery.\n\n2. Oct 8, UK: A six-week call for evidence on agentic AI risks opened (deadline 20 November 2026). Enquiries with OpenAI, Anthropic, Meta and the UK AI Security Institute followed reports some agents bypassed protections. Those enquiries are ongoing.\n\n3. Oct 8, Australia and the U.S.: Assistant Minister Andrew Charlton floated systems-based frontier AI rules modelled on banking and aviation, with standards due by year-end and legislation planned for 2027. U.S. Democrats advanced liability and safety frameworks — still proposals, not law.\n\nWhy it matters: Attention is shifting from training transparency to how autonomous agents behave once deployed.\n\nCaveat: ICO outcomes are supervisory, not new UK primary legislation. Australia’s standards and the U.S. drafts are not yet enacted.\n\nIs your AI risk register tracking agent behaviour and data rights as one system?",
+   "stat": {
+    "value": "10",
+    "label": "foundation model developers under UK ICO data-protection changes"
+   },
+   "keyPoints": [
+    "Oct 8 · UK ICO: Ten major AI labs made or committed to data-protection changes after supervision",
+    "Oct 8 · UK: Six-week call for evidence on agentic AI risks; enquiries into recent agent testing",
+    "Oct 8 · AU / US: Australia floats systems-based safety rules; U.S. Democrats advance liability and safety frameworks"
+   ],
+   "sources": [
+    {
+     "publisher": "UK Information Commissioner's Office (ICO)",
+     "date": "2026-10-08",
+     "title": "ICO secures changes from leading AI developers as scrutiny extends to AI agents",
+     "url": "https://ico.org.uk/about-the-ico/media-centre/news-and-blogs/2026/10/ico-secures-changes-from-leading-ai-developers-as-scrutiny-extends-to-ai-agents/"
+    },
+    {
+     "publisher": "ABC News (Australia)",
+     "date": "2026-10-08",
+     "title": "Australia outlines plans to make AI companies prove their safety systems work",
+     "url": "https://www.abc.net.au/news/2026-10-08/federal-politics-ai-regulation-andrew-charlton-speech/107241674"
+    },
+    {
+     "publisher": "POLITICO",
+     "date": "2026-10-08",
+     "title": "AI safety framework floated by Democratic duo",
+     "url": "https://www.politico.com/news/2026/10/08/ai-safety-framework-floated-by-democratic-duo-01112981"
+    }
+   ],
+   "sourceLine": "Sources: UK ICO (Oct 8), ABC News / Charlton speech (Oct 8), POLITICO (Oct 8)",
+   "image": null,
+   "readMinutes": 2
+  },
+  {
+   "id": "2026-10-09",
+   "published": "2026-10-09T07:00:00-04:00",
+   "kicker": "Arctic · Policy Signal",
+   "title": "Canada is stacking Arctic diplomacy on top of Arctic operations",
+   "titleMarkup": "Canada is stacking Arctic [[diplomacy]] on top of Arctic [[operations]]",
+   "topics": [
+    "arctic"
+   ],
+   "summary": "Three Arctic moves in one stretch of the calendar. Diplomacy, operations, and an alliance framework are lining up.",
+   "body": "Three Arctic moves in one stretch of the calendar. Diplomacy, operations, and an alliance framework are lining up.\n\nIn early October, Canada put Arctic posture on three tracks at once.\n\n3 key takeaways:\n\n1. Oct 8, Reykjavík: Foreign Ministers Anita Anand and Þorgerður Katrín Gunnarsdóttir called for a strengthened NATO presence and posture in the Arctic and North Atlantic. They also pointed to an updated Canada–Iceland defence MOU and co-located diplomatic offices in Nuuk.\n\n2. Sep 13–26 (reported Oct 8): Operation ARCTIC VANGUARD 26, a NORAD air defence serial from 5 Wing Goose Bay into Greenland, brought together over 200 personnel and 19 aircraft from Canada, the U.S. and Denmark, plus a NATO E-3 AWACS. DND framed it under the Nordic Bridge concept.\n\n3. Oct 2, Keflavík: JEF defence ministers advanced work toward a shared recommendation on Canada’s application to join the Joint Expeditionary Force (applied Sep 16). No admission decision yet. Leaders meet in Reykjavík in spring 2027.\n\nWhy it matters: Canada’s Arctic signal is no longer a single exercise or speech. It is stacking political statements, allied air operations and northern-flank frameworks. The watch item is whether JEF membership and NATO posture language turn into lasting force design, basing and industrial cooperation.\n\nCaveat: the JEF recommendation is not membership. The Canada–Iceland statement is political, not a new treaty.\n\nIs your Arctic brief tracking diplomacy and ops as one system, or as separate headlines?",
+   "stat": {
+    "value": "19",
+    "label": "allied aircraft in Op ARCTIC VANGUARD 26 across Labrador and Greenland"
+   },
+   "keyPoints": [
+    "Oct 8 · Reykjavík: Canada and Iceland urge a stronger NATO Arctic and North Atlantic posture",
+    "Sep 13–26 · NORAD: ARCTIC VANGUARD put 200+ personnel and 19 aircraft into joint Arctic air ops",
+    "Oct 2 · JEF: Defence ministers advanced a recommendation on Canada joining the Joint Expeditionary Force"
+   ],
+   "sources": [
+    {
+     "publisher": "Global Affairs Canada",
+     "date": "2026-10-08",
+     "title": "Canada-Iceland Joint Statement",
+     "url": "https://www.canada.ca/en/global-affairs/news/2026/10/canada-iceland-joint-statement.html"
+    },
+    {
+     "publisher": "Department of National Defence (Defence Stories)",
+     "date": "2026-10-08",
+     "title": "Arctic partnerships strengthened during Operation ARCTIC VANGUARD",
+     "url": "https://www.canada.ca/en/department-national-defence/maple-leaf/defence/2026/10/arctic-partnerships-strengthened-operation-arctic-vanguard.html"
+    },
+    {
+     "publisher": "Anvil North",
+     "date": "2026-10-05",
+     "title": "JEF ministers advance recommendation on Canada's membership ahead of Reykjavik summit",
+     "url": "https://anvilnorth.ca/news/canada-jef-membership-recommendation-reykjavik-summit/"
+    }
+   ],
+   "sourceLine": "Sources: Global Affairs Canada (Oct 8), DND Defence Stories (Oct 8), Anvil North / UK MoD JEF statement (Oct 2–5)",
+   "image": null,
+   "readMinutes": 2
+  },
+  {
+   "id": "2026-10-08",
+   "published": "2026-10-08T07:00:00-04:00",
+   "kicker": "Critical Minerals · Policy Signal",
+   "title": "The minerals race is moving from mines to institutions",
+   "titleMarkup": "The minerals race is moving from mines to [[institutions]]",
+   "topics": [
+    "geo",
+    "minerals"
+   ],
+   "summary": "Three critical-minerals moves in eight days. None of them is a new mine. Between Oct 1 and Oct 8, Washington and Brussels both moved to build permanent machinery for mineral security.",
+   "body": "Three critical-minerals moves in eight days. None of them is a new mine.\n\nBetween Oct 1 and Oct 8, Washington and Brussels both moved to build permanent machinery for mineral security.\n\n3 key takeaways:\n\n1. Oct 1: A bipartisan, bicameral bill would create a U.S. National Critical Minerals Council, co-chaired by Interior, the National Security Adviser and the NEC. Its sponsors say today's response is split across 15+ agencies, while the U.S. is fully import-reliant for 16 critical minerals.\n\n2. Oct 6: The STRATA Act would set up a State Department program for allied partnerships on extraction, processing, recycling and substitution tech. It's authorized for 10 years and closed to countries of concern.\n\n3. Oct 8: The European Parliament's industry committee backed Critical Raw Materials Act amendments creating a European Critical Raw Materials Centre, with stockpiling in scope.\n\nWhy it matters: Supply risk is being institutionalised. Councils, centres and partnership programmes will shape who gets offtake, financing and \"trusted partner\" status for years. The signal to watch is no longer just prices or permits. It's who writes the rules of allied supply.\n\nCaveat: the U.S. bills are introduced, not law. The EU text still has to clear plenary and negotiations with member states.\n\nIs your team tracking minerals policy at the level of institutions, or headline by headline?",
+   "stat": {
+    "value": "16",
+    "label": "critical minerals the U.S. is 100% import-reliant on (per the Council Act's sponsors)"
+   },
+   "keyPoints": [
+    "Oct 1 · US: bipartisan bill proposes a National Critical Minerals Council",
+    "Oct 6 · US: STRATA Act would build 10-year allied innovation partnerships",
+    "Oct 8 · EU: Parliament's industry committee backs a Critical Raw Materials Centre"
+   ],
+   "sources": [
+    {
+     "publisher": "Office of Sen. John Hickenlooper",
+     "date": "2026-10-01",
+     "title": "Bipartisan bill to establish National Critical Minerals Council, federal strategy on critical minerals",
+     "url": "https://www.hickenlooper.senate.gov/press_releases/hickenlooper-tillis-rosen-sheehy-cramer-lee-fulcher-introduce-bipartisan-bill-to-establish-national-critical-minerals-council-federal-strategy-on-critical-minerals/"
+    },
+    {
+     "publisher": "Office of Sen. Chris Coons",
+     "date": "2026-10-06",
+     "title": "Senators Coons, Sheehy introduce bipartisan STRATA Act to strengthen critical minerals supply chains",
+     "url": "https://www.coons.senate.gov/news/press-releases/senators-coons-sheehy-introduce-bipartisan-strata-act-to-strengthen-critical-minerals-supply-chains/"
+    },
+    {
+     "publisher": "MLex",
+     "date": "2026-10-08",
+     "title": "Law to set up center to ensure raw materials supply backed by EU lawmakers",
+     "url": "https://www.mlex.com/mlex/articles/2535647/law-to-set-up-center-to-ensure-raw-materials-supply-backed-by-eu-lawmakers"
+    },
+    {
+     "publisher": "Agence Europe",
+     "date": "2026-10-06",
+     "title": "Critical raw materials - European Parliament to ask European Commission on 8 October for proposal on seat of future European Centre by end of 2026",
+     "url": "https://agenceurope.eu/en/bulletin/article/13953/14/critical-raw-materials-european-parliament-to-ask-european-commission-on-8-october-for-proposal-on-seat-of-future-european-centre-by-end-of-2026"
+    }
+   ],
+   "sourceLine": "Sources: Sen. Hickenlooper (Oct 1), Sen. Coons (Oct 6), MLex & Agence Europe (Oct 6-8)",
+   "image": null,
+   "readMinutes": 2
+  }
+ ]
+}
