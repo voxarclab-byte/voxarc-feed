@@ -64,6 +64,44 @@ workflows:
         script: xcode-project use-profiles
       - name: Build IPA
         script: xcode-project build-ipa --project "$XCODE_PROJECT" --scheme "$XCODE_SCHEME"
+      - name: Check the widget is embedded in the IPA
+        script: |
+          # Fails the build (before publishing) if the home-screen widget is not inside the app,
+          # so an IPA without it can never reach TestFlight unnoticed.
+          set -e
+          IPA=$(ls build/ios/ipa/*.ipa | head -n 1)
+          [ -n "$IPA" ] || { echo "No IPA found in build/ios/ipa"; exit 1; }
+          CHECK_DIR=$(mktemp -d)
+          unzip -q "$IPA" -d "$CHECK_DIR"
+          APP="$CHECK_DIR/Payload/App.app"
+          APPEX="$APP/PlugIns/VoxarcFeedWidget.appex"
+          PB=/usr/libexec/PlistBuddy
+          echo "Contents of Payload/App.app/PlugIns:"
+          ls -la "$APP/PlugIns" || true
+          [ -d "$APPEX" ] || { echo "Missing Payload/App.app/PlugIns/VoxarcFeedWidget.appex"; exit 1; }
+          echo "Contents of VoxarcFeedWidget.appex:"
+          ls -la "$APPEX"
+          [ -f "$APPEX/Info.plist" ] || { echo "VoxarcFeedWidget.appex has no Info.plist"; exit 1; }
+          EXE=$("$PB" -c "Print :CFBundleExecutable" "$APPEX/Info.plist")
+          [ -n "$EXE" ] && [ -f "$APPEX/$EXE" ] && [ -x "$APPEX/$EXE" ] || { echo "Widget executable '$EXE' is missing"; exit 1; }
+          expect() {
+            actual=$("$PB" -c "Print :$2" "$1" 2>/dev/null || true)
+            if [ "$actual" != "$3" ]; then
+              echo "$1 $2 is '$actual', expected '$3'"
+              exit 1
+            fi
+            echo "$2 = $actual"
+          }
+          expect "$APPEX/Info.plist" CFBundleIdentifier "$WIDGET_BUNDLE_ID"
+          expect "$APPEX/Info.plist" CFBundlePackageType "XPC!"
+          expect "$APPEX/Info.plist" NSExtension:NSExtensionPointIdentifier "com.apple.widgetkit-extension"
+          # The widget must carry the same version and build number as the app.
+          expect "$APPEX/Info.plist" CFBundleShortVersionString "$("$PB" -c "Print :CFBundleShortVersionString" "$APP/Info.plist")"
+          expect "$APPEX/Info.plist" CFBundleVersion "$("$PB" -c "Print :CFBundleVersion" "$APP/Info.plist")"
+          codesign --verify --strict "$APPEX"
+          codesign --verify --deep --strict "$APP"
+          echo "Widget embedded and signed: Payload/App.app/PlugIns/VoxarcFeedWidget.appex/$EXE"
+          rm -rf "$CHECK_DIR"
     artifacts:
       - build/ios/ipa/*.ipa
       - /tmp/xcodebuild_logs/*.log
