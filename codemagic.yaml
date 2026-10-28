@@ -35,8 +35,11 @@ workflows:
       - name: Bump build number from TestFlight
         script: |
           cd ios/App
-          LATEST=$(app-store-connect get-latest-testflight-build-number "$BUNDLE_ID" 2>/dev/null || echo 0)
-          agvtool new-version -all $((LATEST + 1))
+          # ASC already has build 1 for version 1.0, and the TestFlight lookup can fail silently,
+          # so use a timestamp build number that is always higher than any earlier upload.
+          BUILD_NUM=$(date -u +%Y%m%d%H%M)
+          echo "Using build number $BUILD_NUM"
+          agvtool new-version -all "$BUILD_NUM"
       - name: Build IPA
         script: xcode-project build-ipa --project "$XCODE_PROJECT" --scheme "$XCODE_SCHEME"
     artifacts:
