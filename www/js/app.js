@@ -121,9 +121,11 @@
         render(); var n = S.items.length - before;
         if (n > 0) spotlightIndex();
         if (manual) toast(n > 0 ? n + ' new briefing' + (n > 1 ? 's' : '') : 'You\u2019re up to date');
+        var po = S.pendingOpen; S.pendingOpen = null;
+        if (po && byId(po)) handleRoute({ route: 'open', id: po });
         return true;
       })
-      .catch(function () { clearTimeout(t); if (manual) toast('Showing the latest saved briefings'); return false; });
+      .catch(function () { clearTimeout(t); S.pendingOpen = null; if (manual) toast('Showing the latest saved briefings'); return false; });
   }
 
   /* ---------- rendering ---------- */
@@ -429,8 +431,11 @@
   function handleRoute(r) {
     if (!r || typeof r.route !== 'string' || !ROUTES[r.route]) return;
     if (!$('#sheet').hidden) closeSheet();
+    S.pendingOpen = null;
     if (r.route === 'open') {
-      if (!r.id || !byId(String(r.id))) return;
+      if (!r.id) return;
+      // A home-screen widget can show a briefing this device has not downloaded yet: open it once the refresh brings it in.
+      if (!byId(String(r.id))) { S.pendingOpen = String(r.id); return; }
       if (S.tab === 'settings') { S.tab = 'feed'; render(); }
       openArticle(String(r.id)); return;
     }

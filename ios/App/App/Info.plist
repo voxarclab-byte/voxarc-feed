@@ -99,6 +99,17 @@
 			<string>magnifyingglass</string>
 		</dict>
 	</array>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>io.voxarc.app</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>voxarcfeed</string>
+			</array>
+		</dict>
+	</array>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 	<key>UIViewControllerBasedStatusBarAppearance</key>

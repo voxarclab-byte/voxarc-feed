@@ -18,7 +18,39 @@
 		9582B6832FE993A70072D4E8 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9582B6822FE993A50072D4E8 /* SceneDelegate.swift */; };
 		A1C0F0022F5A100000A1B2C3 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = A1C0F0012F5A100000A1B2C3 /* PrivacyInfo.xcprivacy */; };
 		A1C0F0042F5A100000A1B2C3 /* VoxarcNativePlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1C0F0032F5A100000A1B2C3 /* VoxarcNativePlugin.swift */; };
+		B7D10E0A2F6A200000C4D5E6 /* VoxarcFeedWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7D10E022F6A200000C4D5E6 /* VoxarcFeedWidget.swift */; };
+		B7D10E0B2F6A200000C4D5E6 /* WidgetViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7D10E032F6A200000C4D5E6 /* WidgetViews.swift */; };
+		B7D10E0C2F6A200000C4D5E6 /* WidgetData.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7D10E042F6A200000C4D5E6 /* WidgetData.swift */; };
+		B7D10E0D2F6A200000C4D5E6 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = B7D10E062F6A200000C4D5E6 /* PrivacyInfo.xcprivacy */; };
+		B7D10E0E2F6A200000C4D5E6 /* fallback_feed.json in Resources */ = {isa = PBXBuildFile; fileRef = B7D10E072F6A200000C4D5E6 /* fallback_feed.json */; };
+		B7D10E0F2F6A200000C4D5E6 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B7D10E082F6A200000C4D5E6 /* WidgetKit.framework */; };
+		B7D10E102F6A200000C4D5E6 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B7D10E092F6A200000C4D5E6 /* SwiftUI.framework */; };
+		B7D10E112F6A200000C4D5E6 /* VoxarcFeedWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = B7D10E012F6A200000C4D5E6 /* VoxarcFeedWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		B7D10E192F6A200000C4D5E6 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 504EC2FC1FED79650016851F /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = B7D10E142F6A200000C4D5E6;
+			remoteInfo = VoxarcFeedWidget;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		B7D10E182F6A200000C4D5E6 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				B7D10E112F6A200000C4D5E6 /* VoxarcFeedWidget.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		2FAD9762203C412B000D30F8 /* config.xml */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = config.xml; sourceTree = "<group>"; };
@@ -34,6 +66,15 @@
 		958DCC722DB07C7200EA8C5F /* debug.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; name = debug.xcconfig; path = ../debug.xcconfig; sourceTree = SOURCE_ROOT; };
 		A1C0F0012F5A100000A1B2C3 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		A1C0F0032F5A100000A1B2C3 /* VoxarcNativePlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoxarcNativePlugin.swift; sourceTree = "<group>"; };
+		B7D10E012F6A200000C4D5E6 /* VoxarcFeedWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = VoxarcFeedWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		B7D10E022F6A200000C4D5E6 /* VoxarcFeedWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoxarcFeedWidget.swift; sourceTree = "<group>"; };
+		B7D10E032F6A200000C4D5E6 /* WidgetViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetViews.swift; sourceTree = "<group>"; };
+		B7D10E042F6A200000C4D5E6 /* WidgetData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetData.swift; sourceTree = "<group>"; };
+		B7D10E052F6A200000C4D5E6 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		B7D10E062F6A200000C4D5E6 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		B7D10E072F6A200000C4D5E6 /* fallback_feed.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = fallback_feed.json; sourceTree = "<group>"; };
+		B7D10E082F6A200000C4D5E6 /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
+		B7D10E092F6A200000C4D5E6 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -45,6 +86,15 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		B7D10E162F6A200000C4D5E6 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B7D10E102F6A200000C4D5E6 /* SwiftUI.framework in Frameworks */,
+				B7D10E0F2F6A200000C4D5E6 /* WidgetKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -53,6 +103,8 @@
 			children = (
 				958DCC722DB07C7200EA8C5F /* debug.xcconfig */,
 				504EC3061FED79650016851F /* App */,
+				B7D10E122F6A200000C4D5E6 /* VoxarcFeedWidget */,
+				B7D10E132F6A200000C4D5E6 /* Frameworks */,
 				504EC3051FED79650016851F /* Products */,
 			);
 			sourceTree = "<group>";
@@ -61,6 +113,7 @@
 			isa = PBXGroup;
 			children = (
 				504EC3041FED79650016851F /* App.app */,
+				B7D10E012F6A200000C4D5E6 /* VoxarcFeedWidget.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -83,6 +136,28 @@
 			path = App;
 			sourceTree = "<group>";
 		};
+		B7D10E122F6A200000C4D5E6 /* VoxarcFeedWidget */ = {
+			isa = PBXGroup;
+			children = (
+				B7D10E022F6A200000C4D5E6 /* VoxarcFeedWidget.swift */,
+				B7D10E032F6A200000C4D5E6 /* WidgetViews.swift */,
+				B7D10E042F6A200000C4D5E6 /* WidgetData.swift */,
+				B7D10E072F6A200000C4D5E6 /* fallback_feed.json */,
+				B7D10E062F6A200000C4D5E6 /* PrivacyInfo.xcprivacy */,
+				B7D10E052F6A200000C4D5E6 /* Info.plist */,
+			);
+			path = VoxarcFeedWidget;
+			sourceTree = "<group>";
+		};
+		B7D10E132F6A200000C4D5E6 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				B7D10E082F6A200000C4D5E6 /* WidgetKit.framework */,
+				B7D10E092F6A200000C4D5E6 /* SwiftUI.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -93,10 +168,12 @@
 				504EC3001FED79650016851F /* Sources */,
 				504EC3011FED79650016851F /* Frameworks */,
 				504EC3021FED79650016851F /* Resources */,
+				B7D10E182F6A200000C4D5E6 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				B7D10E1A2F6A200000C4D5E6 /* PBXTargetDependency */,
 			);
 			name = App;
 			packageProductDependencies = (
@@ -105,6 +182,23 @@
 			productName = App;
 			productReference = 504EC3041FED79650016851F /* App.app */;
 			productType = "com.apple.product-type.application";
+		};
+		B7D10E142F6A200000C4D5E6 /* VoxarcFeedWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B7D10E1B2F6A200000C4D5E6 /* Build configuration list for PBXNativeTarget "VoxarcFeedWidget" */;
+			buildPhases = (
+				B7D10E152F6A200000C4D5E6 /* Sources */,
+				B7D10E162F6A200000C4D5E6 /* Frameworks */,
+				B7D10E172F6A200000C4D5E6 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = VoxarcFeedWidget;
+			productName = VoxarcFeedWidget;
+			productReference = B7D10E012F6A200000C4D5E6 /* VoxarcFeedWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
 
@@ -119,6 +213,9 @@
 						CreatedOnToolsVersion = 9.2;
 						LastSwiftMigration = 1100;
 						ProvisioningStyle = Automatic;
+					};
+					B7D10E142F6A200000C4D5E6 = {
+						CreatedOnToolsVersion = 16.0;
 					};
 				};
 			};
@@ -139,6 +236,7 @@
 			projectRoot = "";
 			targets = (
 				504EC3031FED79650016851F /* App */,
+				B7D10E142F6A200000C4D5E6 /* VoxarcFeedWidget */,
 			);
 		};
 /* End PBXProject section */
@@ -158,6 +256,15 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		B7D10E172F6A200000C4D5E6 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B7D10E0E2F6A200000C4D5E6 /* fallback_feed.json in Resources */,
+				B7D10E0D2F6A200000C4D5E6 /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
@@ -171,7 +278,25 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		B7D10E152F6A200000C4D5E6 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B7D10E0A2F6A200000C4D5E6 /* VoxarcFeedWidget.swift in Sources */,
+				B7D10E0B2F6A200000C4D5E6 /* WidgetViews.swift in Sources */,
+				B7D10E0C2F6A200000C4D5E6 /* WidgetData.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		B7D10E1A2F6A200000C4D5E6 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = B7D10E142F6A200000C4D5E6 /* VoxarcFeedWidget */;
+			targetProxy = B7D10E192F6A200000C4D5E6 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin PBXVariantGroup section */
 		504EC30B1FED79650016851F /* Main.storyboard */ = {
@@ -346,6 +471,57 @@
 			};
 			name = Release;
 		};
+		B7D10E1C2F6A200000C4D5E6 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 2;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = VoxarcFeedWidget/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = io.voxarc.app.widget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		B7D10E1D2F6A200000C4D5E6 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 2;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = VoxarcFeedWidget/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = io.voxarc.app.widget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -363,6 +539,15 @@
 			buildConfigurations = (
 				504EC3171FED79650016851F /* Debug */,
 				504EC3181FED79650016851F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B7D10E1B2F6A200000C4D5E6 /* Build configuration list for PBXNativeTarget "VoxarcFeedWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B7D10E1C2F6A200000C4D5E6 /* Debug */,
+				B7D10E1D2F6A200000C4D5E6 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

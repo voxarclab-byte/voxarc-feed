@@ -13,12 +13,15 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
         SceneDelegateProxy.shared.scene(scene, willConnectTo: session, options: connectionOptions)
 
-        // Cold launch from a home-screen quick action or a Spotlight result.
+        // Cold launch from a home-screen quick action, a Spotlight result or the widget.
         if let shortcutItem = connectionOptions.shortcutItem {
             VoxarcRouter.shared.handle(shortcutItem: shortcutItem)
         }
         for userActivity in connectionOptions.userActivities {
             VoxarcRouter.shared.handle(userActivity: userActivity)
+        }
+        for context in connectionOptions.urlContexts {
+            VoxarcRouter.shared.handle(url: context.url)
         }
     }
 
@@ -27,7 +30,14 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     }
 
     func scene(_ scene: UIScene, openURLContexts URLContexts: Set<UIOpenURLContext>) {
-        SceneDelegateProxy.shared.scene(scene, openURLContexts: URLContexts)
+        // Widget taps while running are routed here; any other URL goes to Capacitor as before.
+        var others = Set<UIOpenURLContext>()
+        for context in URLContexts where !VoxarcRouter.shared.handle(url: context.url) {
+            others.insert(context)
+        }
+        if !others.isEmpty {
+            SceneDelegateProxy.shared.scene(scene, openURLContexts: others)
+        }
     }
 
     func scene(_ scene: UIScene, continue userActivity: NSUserActivity) {

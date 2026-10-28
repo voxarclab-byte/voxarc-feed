@@ -6,6 +6,7 @@ WWW = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 
 CHROME = '/workspace/pw/browsers/chromium-1248/chrome-linux64/chrome'
 ORIGIN = 'https://app.local/'
 FEED = json.load(open(os.path.join(WWW, 'data', 'feed.json')))
+WIDGET_FALLBACK = os.path.join(os.path.dirname(WWW), 'ios', 'App', 'VoxarcFeedWidget', 'fallback_feed.json')
 N = len(FEED['items'])
 fails, notes = [], []
 def check(cond, msg):
@@ -234,6 +235,18 @@ with sync_playwright() as p:
         c.close()
         c, pg, errs = new_page(b, w, h, fake_native=True, init="window.__nxPending = {route: 'saved'};")
         check(pg.get_attribute('[data-tab="saved"]', 'class') == 'active' and not errs, f'{label}: cold launch from a quick action opens that screen')
+        c.close()
+        # Home-screen widget: voxarcfeed://open?id=... reaches the web layer as the same 'open' route
+        wfb = json.load(open(WIDGET_FALLBACK))['items']
+        check(len(wfb) >= 3 and all(x['id'] in ids for x in wfb), f'{label}: every widget fallback briefing exists in the bundled feed')
+        c, pg, errs = new_page(b, w, h, fake_native=True, offline=True, init="window.__nxPending = {route: 'open', id: '" + wfb[0]['id'] + "'};")
+        check(wfb[0]['title'][:30] in pg.inner_text('#reader') and not errs, f'{label}: cold launch from the widget opens its briefing offline')
+        c.close()
+        c, pg, errs = new_page(b, w, h, fake_native=True, remote={'version': 1, 'items': [extra]}, init="window.__nxPending = {route: 'open', id: 'test-remote-1'};"); pg.wait_for_timeout(800)
+        check('Remote update test item' in pg.inner_text('#reader') and not errs, f'{label}: widget briefing newer than the bundled feed opens after the refresh')
+        c.close()
+        c, pg, errs = new_page(b, w, h, fake_native=True, remote={'version': 1, 'items': [extra]}, init="window.__nxPending = {route: 'open', id: 'gone-briefing'};"); pg.wait_for_timeout(800)
+        check(not pg.evaluate("document.getElementById('reader').classList.contains('open')") and pg.locator('#main .card').count() == N + 1 and not errs, f'{label}: widget briefing missing from the feed is ignored safely')
         c.close()
         c, pg, errs = new_page(b, w, h, fake_native=True, remote={'version': 1, 'items': [extra]}); pg.wait_for_timeout(800)
         idx = pg.evaluate('window.__nxIndexed || []')

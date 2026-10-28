@@ -4,8 +4,8 @@ import Capacitor
 import CoreSpotlight
 import UniformTypeIdentifiers
 
-/// Holds the screen requested by a home-screen quick action or a Spotlight result
-/// until the web layer takes it. Used on the main thread only.
+/// Holds the screen requested by a home-screen quick action, a Spotlight result or the
+/// home-screen widget until the web layer takes it. Used on the main thread only.
 final class VoxarcRouter {
     static let shared = VoxarcRouter()
     static let didQueueRoute = Notification.Name("VoxarcRouterDidQueueRoute")
@@ -40,6 +40,38 @@ final class VoxarcRouter {
         guard VoxarcRouter.shortcutRoutes.contains(route) else { return false }
         queue(route: route)
         return true
+    }
+
+    /// URL scheme used by the home-screen widget (CFBundleURLTypes in Info.plist).
+    static let urlScheme = "voxarcfeed"
+    private static let maxIdLength = 128
+
+    /// voxarcfeed://open?id=<briefing id> opens a briefing; voxarcfeed://latest (or brief, saved,
+    /// search) opens that screen. Anything else is left to Capacitor.
+    @discardableResult
+    func handle(url: URL) -> Bool {
+        guard let components = URLComponents(url: url, resolvingAgainstBaseURL: false),
+              components.scheme?.lowercased() == VoxarcRouter.urlScheme,
+              let host = components.host?.lowercased() else { return false }
+        if host == "open" {
+            let id = components.queryItems?.first(where: { $0.name == "id" })?.value ?? ""
+            guard VoxarcRouter.isValidBriefingId(id) else {
+                queue(route: "latest")
+                return true
+            }
+            queue(route: "open", id: id)
+            return true
+        }
+        guard VoxarcRouter.shortcutRoutes.contains(host) else { return false }
+        queue(route: host)
+        return true
+    }
+
+    static func isValidBriefingId(_ id: String) -> Bool {
+        guard !id.isEmpty, id.count <= maxIdLength else { return false }
+        return id.unicodeScalars.allSatisfy { scalar in
+            CharacterSet.alphanumerics.contains(scalar) || scalar == "-" || scalar == "_"
+        }
     }
 
     @discardableResult

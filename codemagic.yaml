@@ -12,6 +12,13 @@ workflows:
         XCODE_PROJECT: ios/App/App.xcodeproj
         XCODE_SCHEME: App
         BUNDLE_ID: io.voxarc.app
+        WIDGET_BUNDLE_ID: io.voxarc.app.widget
+      # Signs the app and its home-screen widget extension. With distribution_type + bundle_identifier,
+      # Codemagic fetches every uploaded App Store profile for io.voxarc.app and io.voxarc.app.* , so both
+      # uploaded profiles are used:
+      #   voxarc_feed_appstore         io.voxarc.app         (Voxarc Feed AppStore CM)
+      #   voxarc_feed_widget_appstore  io.voxarc.app.widget  (Voxarc Feed Widget AppStore CM)
+      # plus the uploaded Apple Distribution certificate. "Check signing" below fails early if one is missing.
       ios_signing:
         distribution_type: app_store
         bundle_identifier: io.voxarc.app
@@ -31,10 +38,28 @@ workflows:
       - name: Set build number
         script: |
           # Runs before signing: agvtool rewrites project.pbxproj and would drop the profiles set by use-profiles.
+          # -all also sets the widget target, so the app and the extension carry the same build number.
           # ASC already has build 1, so use Codemagic's build counter (always above 1 from here on).
           cd ios/App
           echo "Using build number $BUILD_NUMBER"
           agvtool new-version -all "$BUILD_NUMBER"
+      - name: Check signing covers the app and the widget
+        script: |
+          PROFILES="$HOME/Library/MobileDevice/Provisioning Profiles"
+          for id in "$BUNDLE_ID" "$WIDGET_BUNDLE_ID"; do
+            found=no
+            for f in "$PROFILES"/*.mobileprovision; do
+              [ -f "$f" ] || continue
+              if security cms -D -i "$f" 2>/dev/null | grep -A1 "<key>application-identifier</key>" | grep -F -q ".$id</string>"; then
+                found=yes
+              fi
+            done
+            if [ "$found" != yes ]; then
+              echo "No App Store provisioning profile for $id. Upload it in Codemagic > Code signing identities."
+              exit 1
+            fi
+            echo "Provisioning profile found for $id"
+          done
       - name: Use uploaded signing files
         script: xcode-project use-profiles
       - name: Build IPA

@@ -1,0 +1,74 @@
+{
+ "version": 1,
+ "publisher": "Voxarc Lab",
+ "generated": "2026-10-28T13:56:08+00:00",
+ "note": "Bundled widget fallback: the newest briefings from www/data/feed.json (same schema, trimmed).",
+ "items": [
+  {
+   "id": "6ae0c5aae1ae795666cb028a",
+   "published": "2026-10-27T15:39:45.295Z",
+   "kicker": "Critical Minerals · Policy Signal",
+   "title": "Europe weighs buying into its own mines",
+   "primary": "minerals",
+   "topics": [
+    "minerals"
+   ],
+   "stat": {
+    "value": "€2bn",
+    "label": "proposed fund for a new EU Critical Raw Materials Centre (Parliament position, Oct 20, 2026)"
+   }
+  },
+  {
+   "id": "6ae0fb95987facb4c57e55ac",
+   "published": "2026-10-27T14:35:14.078Z",
+   "kicker": "Critical Minerals · Analysis",
+   "title": "Australia rewrites its minerals strategy around refining",
+   "primary": "minerals",
+   "topics": [
+    "minerals",
+    "geo"
+   ],
+   "stat": null
+  },
+  {
+   "id": "6adfaa09c6ab4e86516a9cb5",
+   "published": "2026-10-26T19:28:23.559Z",
+   "kicker": "Critical Minerals · Analysis",
+   "title": "Washington makes helium a critical material",
+   "primary": "minerals",
+   "topics": [
+    "ai",
+    "minerals",
+    "geo"
+   ],
+   "stat": null
+  },
+  {
+   "id": "6adfaa09c6ab4e86516a9cb3",
+   "published": "2026-10-26T14:38:38.906Z",
+   "kicker": "Critical Minerals · Analysis",
+   "title": "The US holds 170+ days of copper. The world holds 48",
+   "primary": "minerals",
+   "topics": [
+    "ai",
+    "minerals",
+    "geo"
+   ],
+   "stat": null
+  },
+  {
+   "id": "6adf4da21af33188f8df116a",
+   "published": "2026-10-26T12:55:20.958Z",
+   "kicker": "AI & Jobs · Policy Signal",
+   "title": "China puts a jobs check on AI rollouts",
+   "primary": "ai",
+   "topics": [
+    "ai"
+   ],
+   "stat": {
+    "value": "18",
+    "label": "tasks in China's new State Council guideline on AI and employment (released Oct 23, 2026)"
+   }
+  }
+ ]
+}
