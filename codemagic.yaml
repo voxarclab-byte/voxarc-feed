@@ -12,6 +12,9 @@ workflows:
         XCODE_PROJECT: ios/App/App.xcodeproj
         XCODE_SCHEME: App
         BUNDLE_ID: io.voxarc.app
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: io.voxarc.app
       node: 22
       xcode: latest
     triggering:
@@ -32,13 +35,8 @@ workflows:
           cd ios/App
           echo "Using build number $BUILD_NUMBER"
           agvtool new-version -all "$BUILD_NUMBER"
-      - name: Create or fetch signing files
-        script: |
-          keychain initialize
-          ssh-keygen -t rsa -b 2048 -m PEM -f /tmp/cert_key -q -N ""
-          app-store-connect fetch-signing-files "$BUNDLE_ID" --type IOS_APP_STORE --create --certificate-key=@file:/tmp/cert_key
-          keychain add-certificates
-          xcode-project use-profiles
+      - name: Use uploaded signing files
+        script: xcode-project use-profiles
       - name: Build IPA
         script: xcode-project build-ipa --project "$XCODE_PROJECT" --scheme "$XCODE_SCHEME"
     artifacts:
