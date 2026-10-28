@@ -57,6 +57,24 @@ with sync_playwright() as p:
         check('No briefings found' in visible_text(pg), f'{label}: empty search shows an empty state')
         pg.click('[data-clear]'); pg.click('#btnSearch'); pg.wait_for_timeout(150)
         check(pg.locator('#main .card').count() == N, f'{label}: clearing search restores the feed')
+        # card action row: on-device reactions and share
+        c0 = FEED['items'][0]['id']
+        rx = lambda r: f'#main .card[data-open="{c0}"] [data-react="{r}"]'
+        reac = lambda: pg.evaluate("JSON.parse(localStorage.getItem('vx.reactions') || '{}')")
+        check(pg.locator('#main .card [data-react]').count() == 3 * N and pg.locator('#main .card [data-share]').count() == N, f'{label}: every card has Like, Dislike, Amused and Share')
+        pg.click(rx('like')); pg.wait_for_timeout(80)
+        check(reac().get(c0, {}).get('r') == 'like' and pg.get_attribute(rx('like'), 'aria-pressed') == 'true' and 'on' in pg.get_attribute(rx('like'), 'class'), f'{label}: Like on a card is stored on the device and shown as active')
+        check(not pg.evaluate("document.getElementById('reader').classList.contains('open')") or wide, f'{label}: tapping a reaction does not open the article')
+        pg.click(rx('dislike')); pg.wait_for_timeout(80)
+        check(reac().get(c0, {}).get('r') == 'dislike' and pg.get_attribute(rx('like'), 'aria-pressed') == 'false', f'{label}: only one reaction at a time')
+        pg.click(rx('amused')); pg.click(rx('amused')); pg.wait_for_timeout(80)
+        check(c0 not in reac(), f'{label}: tapping the same reaction again clears it')
+        check(pg.get_attribute(rx('like'), 'aria-label') == 'Like' and pg.get_attribute(rx('amused'), 'aria-label') == 'Amused', f'{label}: reactions have accessible labels')
+        pg.evaluate('window.__shared = null')
+        pg.click(f'#main .card[data-open="{c0}"] [data-share]'); pg.wait_for_timeout(100)
+        check(pg.evaluate('!!window.__shared && window.__shared.title.length > 0 && window.__shared.url.startsWith("https://")'), f'{label}: Share on a card opens the share sheet with title, text and link')
+        check(not pg.evaluate("document.getElementById('reader').classList.contains('open')") or wide, f'{label}: card Share does not open the article')
+        check(pg.locator('text=/comment/i').count() == 0, f'{label}: no comment button')
         # open every article
         bad_articles = []
         for it in FEED['items']:
@@ -73,6 +91,10 @@ with sync_playwright() as p:
         check(pg.evaluate('!!window.__shared && window.__shared.title.length > 0'), f'{label}: share sends title and text to the share sheet')
         pg.click('#reader .rbar [data-bm]'); pg.wait_for_timeout(100)
         check('Saved for offline reading' in pg.inner_text('#toast'), f'{label}: bookmark from reader')
+        check(pg.locator('#reader .ractions [data-react]').count() == 3 and pg.locator('#reader .ractions [data-share]').count() == 1, f'{label}: reader has the reaction and share row')
+        pg.click('#reader [data-react="like"]'); pg.wait_for_timeout(80)
+        check(pg.get_attribute('#reader [data-react="like"]', 'aria-pressed') == 'true' and reac().get(first, {}).get('r') == 'like', f'{label}: Like from the reader')
+        check(pg.get_attribute(f'#main .card[data-open="{first}"] [data-react="like"]', 'aria-pressed') == 'true', f'{label}: reader reaction is reflected on the feed card')
         fs0 = pg.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--fs')")
         pg.click('#reader [data-textsize]'); fs1 = pg.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--fs')")
         check(fs0 != fs1, f'{label}: text size button changes reader size ({fs0.strip()} -> {fs1.strip()})')
@@ -85,6 +107,9 @@ with sync_playwright() as p:
         # saved tab + persistence
         pg.click('[data-tab="saved"]'); pg.wait_for_timeout(150)
         check(pg.locator('#main .card').count() == 1, f'{label}: Saved tab lists the saved briefing')
+        pg.click('[data-savedview="liked"]'); pg.wait_for_timeout(100)
+        check(pg.locator('#main .card').count() == 1 and 'Liked' in visible_text(pg), f'{label}: Liked filter in Saved lists the liked briefing')
+        pg.click('[data-savedview="saved"]'); pg.wait_for_timeout(100)
         state = c.storage_state()
         # brief tab
         pg.click('[data-tab="brief"]'); pg.wait_for_timeout(150)
@@ -101,17 +126,20 @@ with sync_playwright() as p:
         check('7:00 AM' in pg.inner_text('#toast'), f'{label}: reminder time can be changed')
         pg.click('[data-fs="21"]'); check(pg.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--fs').trim()") == '21px', f'{label}: text size setting')
         pg.click('[data-refresh]'); pg.wait_for_timeout(600); check(len(pg.inner_text('#toast')) > 5, f'{label}: check for new briefings gives feedback ({pg.inner_text("#toast")})')
-        pg.click('[data-clearread]'); pg.wait_for_timeout(100); check('unread' in pg.inner_text('#toast'), f'{label}: mark all unread')
-        pg.click('[data-account="signin"]'); pg.wait_for_timeout(100)
-        check(pg.is_visible('#sheet') and 'optional' not in '' and 'Continue to sign in' in pg.inner_text('#sheet'), f'{label}: optional sign-in sheet opens')
-        pg.click('#sheet [data-go]'); pg.wait_for_timeout(100)
-        check(pg.evaluate("window.__opened.some(u => u.indexOf('voxarc-feed') >= 0)"), f'{label}: sign-in opens the account page in the in-app browser')
-        pg.click('[data-account="delete"]'); pg.wait_for_timeout(100)
-        dt = pg.inner_text('#sheet'); check('Delete your account' in dt and 'Continue to delete account' in dt and 'Request deletion by email' in dt, f'{label}: delete-account sheet with both paths')
+        check(not re.search(r'(?i)account|sign.?in|log.?in|workspace|glide', st), f'{label}: settings has no account or sign-in wording')
+        for want in ['Daily brief', 'Text size', 'Clear saved briefings', 'Clear reading history', 'About Voxarc Lab', 'Privacy Policy', 'Contact and Support', 'Send feedback', 'Version']:
+            check(want.lower() in st.lower(), f'{label}: settings shows "{want}"')
+        pg.click('[data-clearread]'); pg.wait_for_timeout(100); check('unread' in pg.inner_text('#toast'), f'{label}: clear reading history')
+        pg.click('[data-clearsaved]'); pg.wait_for_timeout(100)
+        check(pg.is_visible('#sheet') and 'Clear saved briefings?' in pg.inner_text('#sheet'), f'{label}: clear saved asks for confirmation')
         pg.click('#sheet [data-closesheet]'); check(not pg.is_visible('#sheet'), f'{label}: sheet closes')
-        for u in ['https://voxarclab.io', 'https://voxarclab.io/privacy']:
+        state = c.storage_state()
+        for u in ['https://voxarclab.io', 'https://voxarclab.io/privacy', 'https://voxarclab.io/contact']:
             pg.click(f'[data-url="{u}"]'); pg.wait_for_timeout(50)
-        check(pg.evaluate("window.__opened.includes('https://voxarclab.io/privacy')"), f'{label}: privacy policy link opens')
+        check(pg.evaluate("['https://voxarclab.io', 'https://voxarclab.io/privacy', 'https://voxarclab.io/contact'].every(u => window.__opened.includes(u))"), f'{label}: About, Privacy Policy and Contact links open')
+        pg.evaluate("document.querySelector('[data-mail]').click()"); pg.wait_for_timeout(150)
+        pg.click('[data-clearsaved]'); pg.click('#sheet [data-clearsavedok]'); pg.wait_for_timeout(100)
+        check('cleared' in pg.inner_text('#toast') and pg.evaluate("JSON.parse(localStorage.getItem('vx.saved')).length") == 0, f'{label}: clear saved briefings works')
         check(not errs, f'{label}: no JS errors ' + ('; '.join(errs[:3])))
         c.close()
 
@@ -124,6 +152,7 @@ with sync_playwright() as p:
         check(len(pg.inner_text('#reader')) > 600, f'{label} offline: article readable offline')
         if not wide: pg.click('#reader [data-back]'); pg.wait_for_timeout(330)
         pg.click('[data-tab="saved"]'); check(pg.locator('#main .card').count() == 1, f'{label} offline: saved briefing still there after restart')
+        pg.click('[data-savedview="liked"]'); check(pg.locator('#main .card').count() == 1, f'{label} offline: reactions persist after restart')
         pg.click('[data-tab="settings"]'); pg.click('[data-refresh]'); pg.wait_for_timeout(300)
         check('offline' in pg.inner_text('#toast').lower(), f'{label} offline: refresh explains offline state')
         check(not errs, f'{label} offline: no JS errors ' + ('; '.join(errs[:3])))

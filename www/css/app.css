@@ -64,6 +64,24 @@ svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 .meta .bm{width:32px;height:32px;display:grid;place-items:center;margin:-8px -6px -8px 0;color:var(--dim)}
 .meta .bm svg{width:20px;height:20px}
 .meta .bm.on{color:var(--orange)}.meta .bm.on svg{fill:var(--orange)}
+.meta .acts{display:flex;align-items:center;gap:2px;margin:-8px -6px -8px 0}
+.meta .act,.meta .react{width:32px;height:32px;display:grid;place-items:center;border-radius:16px;color:var(--dim)}
+.meta .act svg{width:19px;height:19px}
+.meta .bm{margin:0}
+.react .em{font-size:16px;line-height:1;filter:grayscale(1);opacity:.55;transition:opacity .15s,filter .15s}
+.react.on{background:rgba(255,107,53,.16);box-shadow:inset 0 0 0 1px var(--orange)}
+.react.on .em{filter:none;opacity:1}
+.ractions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:14px 0 4px}
+.ractions .sp{flex:1}
+.rx{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:17px;border:1px solid var(--line);background:var(--panel);color:var(--gray);font-size:14px;font-weight:500}
+.rx svg{width:17px;height:17px}
+.rx .em{font-size:15px;line-height:1;filter:grayscale(1);opacity:.6}
+.rx.on{border-color:var(--orange);background:rgba(255,107,53,.14);color:var(--orange)}
+.rx.on .em{filter:none;opacity:1}
+.segbar{display:flex;gap:4px;margin:2px 18px 8px;padding:3px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.segbar button{flex:1;height:34px;border-radius:9px;color:var(--gray);font-size:14px;font-weight:500}
+.segbar button.on{background:var(--orange);color:#0A0A0A;font-weight:600}
+.em-big{font-size:40px;margin-bottom:8px}
 .hero{padding:14px 18px 16px}
 .hero img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;display:block;background:var(--panel2);margin-bottom:12px}
 .hero h3{font-size:23px}
@@ -105,7 +123,6 @@ svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 .cell .l{flex:1;min-width:0}
 .cell .l small{display:block;color:var(--dim);font-size:13px;margin-top:2px;line-height:1.35}
 .cell .r{color:var(--dim);font-size:15px}
-.cell.danger{color:#ff5a4f}
 .cell select{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:6px 8px;font:inherit;font-size:15px}
 .chev{color:var(--dim);width:18px;height:18px}
 .switch{width:51px;height:31px;border-radius:16px;background:#3a3a3a;position:relative;flex:none;transition:background .2s}
@@ -114,9 +131,9 @@ svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 .seg{display:flex;background:var(--panel2);border-radius:9px;padding:2px}
 .seg button{padding:5px 12px;border-radius:7px;color:var(--gray);font-size:14px}
 .seg button.on{background:#3a3a3a;color:var(--text)}
-.acct{display:flex;gap:14px;align-items:center;padding:16px}
-.avatar{flex:none;width:48px;height:48px;border-radius:24px;background:#2a1408;display:grid;place-items:center;color:var(--orange)}
-.acct b{font-size:16px}.acct p{margin:3px 0 0;color:var(--gray);font-size:13.5px;line-height:1.4}
+.about{display:flex;gap:14px;align-items:center;padding:16px;border-bottom:1px solid var(--line)}
+.about img{flex:none;width:48px;height:auto}
+.about b{font-family:"Space Grotesk";font-size:17px}.about p{margin:3px 0 0;color:var(--gray);font-size:13.5px;line-height:1.4}
 .btn{display:block;width:100%;height:48px;border-radius:12px;font-weight:600;font-size:16px}
 .btn.primary{background:var(--orange);color:#0A0A0A}
 .btn.ghost{border:1px solid var(--line);color:var(--text)}
@@ -165,7 +182,6 @@ article .body p.n b.num{position:absolute;left:0;top:0;color:var(--orange);font-
 .sheet-card{width:100%;max-width:560px;background:#161616;border:1px solid var(--line);border-radius:20px 20px 0 0;padding:20px 20px calc(var(--sab) + 18px)}
 .sheet-card h3{margin:0 0 8px;font-family:"Space Grotesk";font-size:20px}
 .sheet-card p,.sheet-card li{color:var(--gray);font-size:15px;line-height:1.5}
-.sheet-card ol{padding-left:20px;margin:8px 0 14px}
 .sheet-card .btn{margin-top:10px}
 /* tablet split view */
 @media (min-width:900px){
