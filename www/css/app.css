@@ -46,7 +46,7 @@ svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 .section-h h2{margin:0;font-family:"Space Grotesk";font-size:21px;font-weight:700;letter-spacing:-.2px}
 .section-h span{color:var(--dim);font-size:13px}
 .ptr{height:0;overflow:hidden;display:flex;align-items:center;justify-content:center;color:var(--dim);font-size:13px;transition:height .2s}
-.ptr.show{height:44px}
+.ptr .spin{display:none}.ptr.loading .spin{display:block}.ptr.armed{color:var(--orange)}
 .spin{width:18px;height:18px;border:2px solid var(--line);border-top-color:var(--orange);border-radius:50%;animation:sp .8s linear infinite;margin-right:8px}
 @keyframes sp{to{transform:rotate(360deg)}}
 .card{display:block;width:100%;text-align:left;margin:0;padding:14px 18px;border-bottom:1px solid var(--line);position:relative}

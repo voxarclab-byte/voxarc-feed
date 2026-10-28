@@ -21,6 +21,8 @@ workflows:
     scripts:
       - name: Install npm dependencies
         script: npm ci
+      - name: Vendor Capacitor runtime and plugins
+        script: sh scripts/vendor_capacitor.sh
       - name: Capacitor sync iOS
         script: npx cap sync ios
       - name: Create or fetch signing files

@@ -3,12 +3,31 @@
   "appName": "Voxarc Feed",
   "webDir": "www",
   "backgroundColor": "#0A0A0A",
-  "ios": { "contentInset": "never", "backgroundColor": "#0A0A0A", "scrollEnabled": true },
-  "android": { "backgroundColor": "#0A0A0A" },
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#0A0A0A",
+    "scrollEnabled": true
+  },
+  "android": {
+    "backgroundColor": "#0A0A0A"
+  },
   "plugins": {
-    "CapacitorHttp": { "enabled": true },
-    "SplashScreen": { "launchAutoHide": false, "backgroundColor": "#0A0A0A", "showSpinner": false },
-    "StatusBar": { "style": "DARK", "backgroundColor": "#0A0A0A", "overlaysWebView": true },
-    "LocalNotifications": { "iconColor": "#FF6B35" }
+    "CapacitorHttp": {
+      "enabled": true
+    },
+    "SplashScreen": {
+      "launchAutoHide": true,
+      "launchShowDuration": 700,
+      "backgroundColor": "#0A0A0A",
+      "showSpinner": false
+    },
+    "StatusBar": {
+      "style": "DARK",
+      "backgroundColor": "#0A0A0A",
+      "overlaysWebView": true
+    },
+    "LocalNotifications": {
+      "iconColor": "#FF6B35"
+    }
   }
 }

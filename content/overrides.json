@@ -1,0 +1,121 @@
+{
+ "_note": "Editorial headlines for published posts that have no pipeline spec, and posts left out of the app (teasers for attached decks/reports).",
+ "exclude": [
+  "6ac8edbc6722b5b4db1fbada",
+  "6ac8edbc6722b5b4db1fbae2",
+  "6ac8edbd6722b5b4db1fbb10",
+  "6ac8edbd6722b5b4db1fbb44"
+ ],
+ "titles": {
+  "6ae0fb95987facb4c57e55ac": "Australia rewrites its minerals strategy around [[refining]]",
+  "6adfaa09c6ab4e86516a9cb5": "Washington makes helium a [[critical material]]",
+  "6adfaa09c6ab4e86516a9cb3": "The US holds [[170+ days]] of copper. The world holds 48",
+  "6adbb54da4c20d730fe656d6": "US states pass [[280 AI laws]] while Congress debates",
+  "6adbb54da4c20d730fe656b9": "EU gas storage is [[72% full]] against a 90% target",
+  "6ad7c0a0a69d84a91a2bf0be": "The EU's new Arctic strategy starts with [[one cable]]",
+  "6ad7c0a0a69d84a91a2bf0c2": "The first US offshore [[mineral lease sale]] is set for Nov 19",
+  "6ad66e84a07c63635f9885ed": "China holds [[99%]] of primary gallium. Three clocks are running",
+  "6ad66e84a07c63635f98861a": "Nunavut's cruise boom leaves [[under 2%]] of visitor spending",
+  "6ad66e84a07c63635f9885eb": "US AI investment hits [[$581 billion]], and debt is paying for it",
+  "6ad66e84a07c63635f9885f4": "Arctic mineral corridors need towns. Iqaluit has [[8,612]] people",
+  "6ad66e84a07c63635f9885fc": "Nunavut's [[750-home]] deal bets on factory-built housing",
+  "6ad66e84a07c63635f9885fa": "Nunavut's food insecurity meets data-centre [[waste heat]]",
+  "6ad66e84a07c63635f98860f": "Arctic security becomes an [[infrastructure build]]",
+  "6ace51427d6da06c8ebdbdc9": "What if Arctic farms ran on AI's [[waste heat]]?",
+  "6ac8edbd6722b5b4db1fbaf0": "An Arctic hyperloop [[fails on its own terms]]",
+  "6ac8edbd6722b5b4db1fbb12": "Canada's [[$2 billion]] sovereign AI compute bet",
+  "6ac8edbd6722b5b4db1fbb40": "Arctic data centres and waste-heat farms: [[execution]] decides",
+  "6ac8edbd6722b5b4db1fbb42": "Canada owns the Arctic but [[acts like a tenant]]",
+  "6ac8edbd6722b5b4db1fbb0c": "Cold climates are the new edge for [[data centres]]",
+  "6ac8edbd6722b5b4db1fbb46": "The US strategic pivot runs on [[fiscal arithmetic]]",
+  "6ac8edbd6722b5b4db1fbb00": "US–Canada: public fracture, [[deeper integration]]",
+  "6ac8edbd6722b5b4db1fbb68": "Canada's biggest opportunity is [[in the Arctic]]",
+  "6ac8edbd6722b5b4db1fbb66": "Canada's [[$25B]] sovereign wealth fund: the design matters",
+  "6ac8edbd6722b5b4db1fbb14": "AI's power demand makes the Arctic [[strategic real estate]]",
+  "6ac8edbd6722b5b4db1fbb04": "AI runs on power and water. Few countries [[plan for either]]",
+  "6ac8edbd6722b5b4db1fbb20": "Hormuz: the [[21 miles]] that move the oil market",
+  "6ac8edbd6722b5b4db1fbafe": "The world runs on [[4 chokepoints]], all under pressure",
+  "6ac8edbd6722b5b4db1fbb22": "Semiconductors are a [[geopolitics]] story, not just tech",
+  "6ac8edbc6722b5b4db1fbae6": "Canada's [[$900M+]] bet is sovereignty infrastructure",
+  "6ac8edbd6722b5b4db1fbb1e": "Energy power will be decided by [[bottlenecks]], not resources",
+  "6ac8edbd6722b5b4db1fbb06": "The last commodity war is being [[misframed]]"
+ },
+ "line_edits": [
+  [
+   "^Follow Voxarc Lab for decision-ready policy intelligence.*$",
+   ""
+  ],
+  [
+   "^Drop your thoughts below\\.?$",
+   ""
+  ],
+  [
+   "\\s*Drop your thoughts below\\.?$",
+   ""
+  ],
+  [
+   "^Full report attached\\.?$",
+   ""
+  ],
+  [
+   "^Full intelligence briefing in the comments\\.?$",
+   ""
+  ],
+  [
+   "^Below is the full Voxarc Labs? intelligence brief\\.?$",
+   ""
+  ],
+  [
+   "^The full report is included below\\.?$",
+   ""
+  ],
+  [
+   "^Deck below\\.?$",
+   ""
+  ],
+  [
+   "^Dropping the full deck\\.?$",
+   ""
+  ],
+  [
+   "^Full deck attached\\.?$",
+   ""
+  ],
+  [
+   "^— Voxarc$",
+   ""
+  ],
+  [
+   "^\\*?At Voxarc, we convert structural shifts.*$",
+   ""
+  ],
+  [
+   "^The full deck — The Intelligence Divide — is attached\\..*$",
+   ""
+  ],
+  [
+   "^In this VoxArc report, we break down:$",
+   "Key questions:"
+  ],
+  [
+   "^Inside this deck:$",
+   "Key points:"
+  ],
+  [
+   "^The deck I’m sharing breaks it down:",
+   "What is shaping it: "
+  ],
+  [
+   "^This Voxarc intelligence brief reframes the system entirely:$",
+   "A different frame:"
+  ],
+  [
+   "^New Voxarc Lab Strategic Intelligence Report \\(May 2026\\):$",
+   "Key findings from Voxarc Lab's May 2026 analysis:"
+  ]
+ ],
+ "dead_urls": [
+  "https://www.gov.br/mdic/pt-br/assuntos/noticias/2026-periodo-eleitoral/setembro/presidente-sanciona-politica-nacional-de-minerais-criticos-e-estrategicos",
+  "http://www.miningmx.com/2026-10-26-eu-looks-to-us-model-for-critical-minerals-security/"
+ ]
+}

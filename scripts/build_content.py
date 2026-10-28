@@ -1,78 +1,156 @@
 #!/usr/bin/env python3
-"""Build the bundled Voxarc Lab briefing feed (www/data/feed.json + www/img/*.jpg)
-from the Voxarc Lab daily content pipeline output (daily/<slug>/spec.json + linkedin.txt).
-Usage: python3 scripts/build_content.py /workspace/voxarc/daily [/workspace/voxarc/specs]
+"""Build the Voxarc Feed content file (www/data/feed.json).
+
+Source of truth: Voxarc Lab's own published LinkedIn posts (content/linkedin_posts.json, exported
+from the Voxarc Lab Buffer account, status=sent). Posts that came out of the daily content pipeline
+are enriched with the structured fields of their spec (headline, key figure, key points, sources)
+from /workspace/voxarc/daily/<slug>/spec.json.
+
+Usage: python3 scripts/build_content.py [--posts content/linkedin_posts.json] [--daily /workspace/voxarc/daily] [--out www/data/feed.json]
 """
-import json, os, re, sys, glob, datetime
-from PIL import Image
+import json, os, re, sys, glob, datetime, unicodedata, argparse
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-ARGS = [a for a in sys.argv[1:] if not a.startswith('--')]
-DAILY = ARGS[0] if len(ARGS) > 0 else '/workspace/voxarc/daily'
-SPECS = ARGS[1] if len(ARGS) > 1 else '/workspace/voxarc/specs'
-OUT = os.path.join(ROOT, 'www', 'data', 'feed.json')
-IMG = os.path.join(ROOT, 'www', 'img', 'briefs')
-os.makedirs(os.path.dirname(OUT), exist_ok=True); os.makedirs(IMG, exist_ok=True)
+ap = argparse.ArgumentParser()
+ap.add_argument('--posts', default=os.path.join(ROOT, 'content', 'linkedin_posts.json'))
+ap.add_argument('--daily', default='/workspace/voxarc/daily')
+ap.add_argument('--out', default=os.path.join(ROOT, 'www', 'data', 'feed.json'))
+A = ap.parse_args()
 
-GEO = re.compile(r'tariff|export[- ]control|export licen|export ban|trade (talk|deal|war|consult|mechanism)|investment (filter|screen)|sanction|state[- ]?(owned|equity|stake)|sovereign|geopolit|geoeconom|strategic autonomy|supply chain|offtake|stockpil', re.I)
+# Brand / promotional posts are not briefings.
+EXCLUDE_STARTS = ["We’re drowning in information", "We're drowning in information", "Early Access to Voxarc", "I’ve spent years watching",
+                  "Your morning briefing is 26 hours late", "Policy changes don't wait", "For the last decade, AI has been optimized"]
+MIN_WORDS = 130
 
-def topics(kicker, text):
-    k = kicker.lower(); t = set()
-    if 'arctic' in k or re.search(r'\barctic\b', text[:600], re.I): t.add('arctic')
-    if re.search(r'\bai\b', k): t.add('ai')
-    if 'mineral' in k or 'rare earth' in k or re.search(r'rare earth|critical mineral|lithium|gallium', text[:800], re.I): t.add('minerals')
-    if 'geo' in k or len(GEO.findall(text)) >= 2: t.add('geo')
-    return sorted(t)
+def norm_math(s):  # turn LinkedIn "bold" math letters into plain letters, keep superscripts
+    return ''.join(unicodedata.normalize('NFKC', c) if 0x1D400 <= ord(c) <= 0x1D7FF else c for c in s)
+
+def strip_emoji(s):
+    return re.sub(r'[\U0001F000-\U0001FAFF\u2600-\u27BF\uFE0F\u200b]', '', s)
 
 def clean_body(txt):
-    lines = txt.strip().splitlines()
+    txt = norm_math(txt).replace('\u200b', '')
     out = []
-    for l in lines:
+    for l in txt.splitlines():
         s = l.strip()
-        if re.fullmatch(r'(#\w+\s*)+', s): continue
+        if re.fullmatch(r'(#\S+\s*)+', s): continue
         if s.lower().startswith('decision-ready policy intelligence'): continue
-        out.append(l.rstrip())
+        if re.fullmatch(r'https?://\S+', s): continue
+        l = re.sub(r'\*\*(.+?)\*\*', r'\1', l)
+        l = re.sub(r'(?<![\w@])@(?=[A-Z])', '', l)          # LinkedIn @mentions
+        l = re.sub(r'\s#\w+', '', l) if s.count('#') > 2 else l
+        out.append(strip_emoji(l).rstrip())
     return re.sub(r'\n{3,}', '\n\n', '\n'.join(out)).strip()
 
-items = []
-for d in sorted(glob.glob(os.path.join(DAILY, '*/'))):
-    slug = os.path.basename(d.rstrip('/'))
-    spec_p = os.path.join(d, 'spec.json')
-    if not os.path.exists(spec_p):
-        alt = os.path.join(SPECS, slug + '.json')
-        if not os.path.exists(alt): continue
-        spec_p = alt
-    spec = json.load(open(spec_p))
-    li = os.path.join(d, 'linkedin.txt')
-    body = open(li).read() if os.path.exists(li) else (spec.get('captions', {}) or {}).get('linkedin', '')
-    if not body.strip(): continue
-    body = clean_body(body)
-    m = re.match(r'(\d{4}-\d{2}-\d{2})(?:-(\d{2})(\d{2}))?', slug)
-    date = m.group(1); hh, mm = (m.group(2), m.group(3)) if m.group(2) else ('07', '00')
-    published = f'{date}T{hh}:{mm}:00-04:00'
-    headline_md = spec['headline']
-    title = re.sub(r'\[\[|\]\]', '', headline_md)
-    kicker = spec.get('kicker', 'Policy Signal')
-    img_rel = None
-    for cand in ([] if '--with-images' not in sys.argv else ['post_x_1600x900.png', 'post_square_1080x1080.png']):
-        p = os.path.join(d, cand)
-        if os.path.exists(p):
-            im = Image.open(p).convert('RGB'); im.thumbnail((960, 960))
-            fn = f'{slug}.jpg'; im.save(os.path.join(IMG, fn), quality=78, optimize=True, progressive=True)
-            img_rel = f'img/briefs/{fn}'; break
+def key(t): return re.sub(r'\W+', '', norm_math(t).lower())[:60]
+
+TOPIC_RX = {
+    'arctic': r'\barctic|greenland|nunavut|iqaluit|northern sea route|northwest passage|nuuk|high north|svalbard|inuit',
+    'ai': r'\bai\b|artificial intelligence|data[- ]cent|compute|gpu|semiconductor|chip|quantum|frontier model|llm|agentic',
+    'minerals': r'critical[- ]mineral|rare earth|gallium|copper|lithium|helium|yttrium|nickel|cobalt|graphite|seabed|\bmine[sd]?\b|mining|refin',
+    'geo': r'tariff|export[- ]control|export licen|trade|sanction|chokepoint|strait|sovereign|geopolit|geoeconom|stockpil|offtake|supply chain|oil|\bgas\b|energy|wealth fund|investment|security|defen[cs]e',
+}
+def topics(kicker, text):
+    k = kicker.lower(); t = []
+    if 'arctic' in k: t.append('arctic')
+    if re.search(r'\bai\b', k): t.append('ai')
+    if 'mineral' in k or 'rare earth' in k: t.append('minerals')
+    if 'geo' in k: t.append('geo')
+    scores = {n: len(re.findall(rx, text, re.I)) for n, rx in TOPIC_RX.items()}
+    for n, c in sorted(scores.items(), key=lambda x: -x[1]):
+        need = 3 if n != 'geo' else 4
+        if c >= need and n not in t: t.append(n)
+    if not t: t.append(max(scores, key=scores.get))
+    order = ['arctic', 'ai', 'minerals', 'geo']
+    return sorted(t[:3], key=order.index)
+
+KICK = {'arctic': 'Arctic', 'ai': 'AI Policy', 'minerals': 'Critical Minerals', 'geo': 'Geoeconomics'}
+STAT_RX = re.compile(r'^((?:[A-Z]{0,2}[$€£])?\d[\d.,²⁶]*\s?(?:%|[a-zA-Z]+)?(?:\s(?:billion|million|kg|days|GW|tasks|FLOPs|cable system|instead of \d+|vs \d+|full, against a \d+% target|AI bills))?)\.\s+(.*)$', re.S)
+
+def derive(body):
     paras = [p.strip() for p in body.split('\n\n') if p.strip()]
-    summary = paras[0] if paras else title
-    if len(paras) > 1 and len(summary) < 90: summary = summary + ' ' + paras[1]
+    first = paras[0] if paras else ''
+    stat = None
+    m = STAT_RX.match(first.replace('\n', ' ') + (' ' + paras[1] if len(paras) > 1 and len(first) < 40 else ''))
+    if m and len(m.group(1)) <= 40:
+        rest = m.group(2).strip()
+        lab = re.split(r'(?<=[.!?])\s', rest, maxsplit=1)[0]
+        lab = re.sub(r"^(That's|That is|That’s)\s+", '', lab).rstrip('.')
+        if len(lab) > 150: lab = lab[:147].rsplit(' ', 1)[0] + '…'
+        stat = {'value': m.group(1), 'label': lab[0].upper() + lab[1:] if lab else ''}
+    # title: first sentence of the post (or first line), trimmed
+    line = first.split('\n')[0].strip()
+    sent = re.split(r'(?<=[.!?])\s', line, maxsplit=1)[0].strip()
+    if stat and len(sent) <= 45:  # "104 vs 35." -> use the following sentence as headline
+        nxt = re.split(r'(?<=[.!?])\s', (first + ' ' + (paras[1] if len(paras) > 1 else '')).replace('\n', ' '), maxsplit=2)
+        sent = (nxt[1] if len(nxt) > 1 else sent).strip()
+    title = sent.rstrip('.').strip(' :')
+    if len(title) > 110:
+        cut = title[:108]; cut = cut.rsplit(' ', 1)[0]
+        title = cut.rstrip(',;:—-') + '…'
+    summary = first.replace('\n', ' ')
+    if len(paras) > 1 and len(summary) < 120: summary += ' ' + paras[1].replace('\n', ' ')
+    if len(summary) > 260: summary = summary[:257].rsplit(' ', 1)[0] + '…'
+    srcs = []
+    for l in body.splitlines():
+        mm = re.match(r'^\s*(Sources?|Data)\s*:\s*(.+)$', l)
+        if mm: srcs.append({'publisher': 'Source', 'date': '', 'title': mm.group(2).strip(), 'url': ''})
+    return title, stat, summary, srcs
+
+# daily pipeline specs, keyed by the start of their LinkedIn text
+specs = {}
+for d in glob.glob(os.path.join(A.daily, '*/')):
+    sp, li = os.path.join(d, 'spec.json'), os.path.join(d, 'linkedin.txt')
+    if os.path.exists(sp) and os.path.exists(li):
+        specs[key(open(li).read())] = json.load(open(sp))
+
+posts = json.load(open(A.posts))
+OV = json.load(open(os.path.join(ROOT, 'content', 'overrides.json'))) if os.path.exists(os.path.join(ROOT, 'content', 'overrides.json')) else {'exclude': [], 'titles': {}}
+items, seen = [], set()
+for p in posts:
+    raw = p['text'] or ''
+    if len(raw.split()) < MIN_WORDS or p['id'] in OV.get('exclude', []): continue
+    if any(norm_math(strip_emoji(raw)).strip().startswith(x) for x in EXCLUDE_STARTS): continue
+    k = key(raw)
+    if k in seen: continue
+    seen.add(k)
+    body = clean_body(raw)
+    lines = []
+    for l in body.split('\n'):
+        st = l.strip()
+        for rx, rep in OV.get('line_edits', []):
+            st2 = re.sub(rx, rep, st)
+            if st2 != st: st = st2; l = st2
+        if st == '' and l.strip() != '': continue
+        lines.append(l)
+    body = re.sub(r'\n{3,}', '\n\n', '\n'.join(lines)).strip()
+    body = re.sub(r'(?<!\w)\*([^*\n]+)\*(?!\w)', r'\1', body)
+    title, stat, summary, srcs = derive(body)
+    spec = specs.get(k) or next((v for kk, v in specs.items() if kk[:40] == k[:40]), None)
+    kicker = None; key_points = []; title_md = None; sources = srcs
+    if spec:
+        title_md = spec['headline']; title = re.sub(r'\[\[|\]\]', '', title_md)
+        kicker = spec.get('kicker'); stat = spec.get('stat') or stat
+        key_points = [re.sub(r'\[\[|\]\]', '', x) for x in spec.get('lines', [])]
+        sources = spec.get('sources') or srcs
+    if not spec and p['id'] in OV.get('titles', {}):
+        title_md = OV['titles'][p['id']]; title = re.sub(r'\[\[|\]\]', '', title_md)
+    tps = topics(kicker or '', body)
+    if not kicker:
+        sc = {n: len(re.findall(TOPIC_RX[n], body, re.I)) for n in tps}
+        kicker = KICK[max(tps, key=lambda n: sc[n])] + ' · Analysis'
     words = len(body.split())
     items.append({
-        'id': slug, 'published': published, 'kicker': kicker, 'title': title, 'titleMarkup': headline_md,
-        'topics': topics(kicker, body), 'summary': summary, 'body': body,
-        'stat': spec.get('stat'), 'keyPoints': [re.sub(r'\[\[|\]\]', '', x) for x in spec.get('lines', [])],
-        'sources': spec.get('sources', []), 'sourceLine': spec.get('source_line', ''),
-        'image': img_rel, 'readMinutes': max(1, -(-words // 200)),
+        'id': p['id'], 'published': p['sentAt'], 'kicker': kicker, 'title': title, 'titleMarkup': title_md or title,
+        'topics': tps, 'primary': next((n for n in ['arctic', 'minerals', 'ai', 'geo'] if KICK[n].split()[0].lower() in kicker.lower() and n in tps), tps[0]), 'summary': summary, 'body': body, 'stat': stat, 'keyPoints': key_points,
+        'sources': [dict(s, url='' if s.get('url') in OV.get('dead_urls', []) else s.get('url', '')) for s in sources if s.get('title')], 'image': None, 'readMinutes': max(1, -(-words // 200)),
+        'origin': 'Voxarc Lab on LinkedIn',
     })
 items.sort(key=lambda x: x['published'], reverse=True)
-feed = {'version': 1, 'publisher': 'Voxarc Lab', 'generated': datetime.datetime.now().astimezone().isoformat(timespec='seconds'), 'items': items}
-json.dump(feed, open(OUT, 'w'), ensure_ascii=False, indent=1)
-print(len(items), 'briefings ->', OUT)
-for i in items: print(i['id'], i['topics'], i['title'][:60])
+feed = {'version': 1, 'publisher': 'Voxarc Lab', 'generated': datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds'), 'items': items}
+os.makedirs(os.path.dirname(A.out), exist_ok=True)
+json.dump(feed, open(A.out, 'w'), ensure_ascii=False, indent=1)
+from collections import Counter
+c = Counter(t for i in items for t in i['topics'])
+print(len(items), 'briefings ->', A.out, dict(c), 'with spec:', sum(1 for i in items if i['keyPoints']))
+for i in items: print(i['published'][:10], ','.join(i['topics']).ljust(20), (i['stat'] or {}).get('value', '-').ljust(14), i['title'][:80])
