@@ -331,7 +331,7 @@
     }
     if (!ln) { S.prefs.notif = true; store.set('vx.prefs', S.prefs); render(); toast('Daily brief at ' + fmtTime(S.prefs.hour, S.prefs.minute)); return; }
     ln.requestPermissions().then(function (p) {
-      if (p.display !== 'granted') { toast('Allow notifications in iOS Settings to get the brief'); return; }
+      if (p.display !== 'granted') { toast(Cap && typeof Cap.getPlatform === 'function' && Cap.getPlatform() === 'android' ? 'Allow notifications in Settings to get the brief' : 'Allow notifications in iOS Settings to get the brief'); return; }
       S.prefs.notif = true; store.set('vx.prefs', S.prefs); scheduleNotif().then(function () { toast('Daily brief at ' + fmtTime(S.prefs.hour, S.prefs.minute)); }); render();
     }).catch(function () { toast('Notifications are unavailable'); });
   }
