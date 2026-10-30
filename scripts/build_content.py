@@ -177,7 +177,8 @@ json.dump(report, open(os.path.join(ROOT, 'content', 'quality_report.json'), 'w'
 print('quality gate:', report['checked'], 'checked,', len(report['dropped']), 'dropped,', len(report['duplicates']), 'duplicates,', len(report['withdrawn_unsourced']), 'unsourced back-catalogue items withdrawn,', report['published'], 'published')
 for d in report['dropped']: print('  dropped:', d['id'], d['problems'])
 items.sort(key=lambda x: x['published'], reverse=True)
-feed = {'version': 1, 'publisher': 'Voxarc Lab', 'generated': datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds'), 'items': items}
+feed = {'version': 1, 'publisher': 'Voxarc Lab', 'generated': datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds'), 'items': items,
+        'dataCards': V.desk_cards(cards)}  # Week 4: topic desk heroes (source and as-of date on every card)
 os.makedirs(os.path.dirname(A.out), exist_ok=True)
 json.dump(feed, open(A.out, 'w'), ensure_ascii=False, indent=1)
 from collections import Counter

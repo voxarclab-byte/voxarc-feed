@@ -1,7 +1,7 @@
 {
  "version": 1,
  "publisher": "Voxarc Lab",
- "generated": "2026-10-30T20:10:23+00:00",
+ "generated": "2026-10-30T21:19:05+00:00",
  "items": [
   {
    "id": "fr-2026-22094",
@@ -3222,6 +3222,185 @@
     "who": "European and Asian gas buyers, LNG developers and energy-intensive industry",
     "watch": "Final investment decisions and start-ups in the US and Qatar, and how much is signed under long-term contracts."
    }
+  }
+ ],
+ "dataCards": [
+  {
+   "id": "nsidc-ice",
+   "kind": "level",
+   "title": "Arctic sea-ice extent",
+   "value": "7.74M km²",
+   "unit": "daily extent",
+   "change": "-1.67M km² vs the 1981–2010 average for the date",
+   "series": [
+    5.478,
+    5.65,
+    5.714,
+    5.771,
+    5.8,
+    5.86,
+    5.959,
+    6.007,
+    6.073,
+    6.018,
+    6.076,
+    6.178,
+    6.297,
+    6.33,
+    6.538,
+    6.809,
+    6.731,
+    6.717,
+    6.777,
+    6.792,
+    6.817,
+    6.954,
+    7.178,
+    7.364,
+    7.344,
+    7.438,
+    7.525,
+    7.601,
+    7.673,
+    7.743
+   ],
+   "seriesLabel": "Daily, last 30 days",
+   "asOf": "2026-10-29",
+   "asOfLabel": "Oct 29, 2026",
+   "source": "NSIDC Sea Ice Index, Version 4 (NOAA@NSIDC)",
+   "license": "Free to use with citation",
+   "url": "https://nsidc.org/data/g02135/versions/4",
+   "desks": [
+    "arctic"
+   ]
+  },
+  {
+   "id": "wb-copper",
+   "kind": "price",
+   "title": "Copper price",
+   "value": "$14,474",
+   "unit": "per tonne",
+   "change": "+45% vs a year earlier",
+   "series": [
+    9984.0,
+    10740.0,
+    10812.0,
+    11785.0,
+    13012.0,
+    12951.0,
+    12529.0,
+    12951.0,
+    13543.0,
+    13552.0,
+    13543.0,
+    14326.0,
+    14474.0
+   ],
+   "seriesLabel": "Monthly average, last 13 months",
+   "asOf": "2026-09",
+   "asOfLabel": "Sep 2026",
+   "source": "World Bank Commodity Price Data (Pink Sheet)",
+   "license": "CC BY 4.0",
+   "url": "https://www.worldbank.org/en/research/commodity-markets",
+   "desks": [
+    "minerals"
+   ]
+  },
+  {
+   "id": "wb-nickel",
+   "kind": "price",
+   "title": "Nickel price",
+   "value": "$16,324",
+   "unit": "per tonne",
+   "change": "+8% vs a year earlier",
+   "series": [
+    15106.0,
+    15092.0,
+    14671.0,
+    14884.0,
+    17769.0,
+    17173.0,
+    17076.0,
+    17962.0,
+    18806.0,
+    17588.0,
+    16651.0,
+    16751.0,
+    16324.0
+   ],
+   "seriesLabel": "Monthly average, last 13 months",
+   "asOf": "2026-09",
+   "asOfLabel": "Sep 2026",
+   "source": "World Bank Commodity Price Data (Pink Sheet)",
+   "license": "CC BY 4.0",
+   "url": "https://www.worldbank.org/en/research/commodity-markets",
+   "desks": [
+    "minerals"
+   ]
+  },
+  {
+   "id": "wb-aluminum",
+   "kind": "price",
+   "title": "Aluminum price",
+   "value": "$3,283",
+   "unit": "per tonne",
+   "change": "+24% vs a year earlier",
+   "series": [
+    2653.0,
+    2793.0,
+    2819.0,
+    2876.0,
+    3142.0,
+    3065.0,
+    3373.0,
+    3600.0,
+    3666.0,
+    3439.0,
+    3161.0,
+    3251.0,
+    3283.0
+   ],
+   "seriesLabel": "Monthly average, last 13 months",
+   "asOf": "2026-09",
+   "asOfLabel": "Sep 2026",
+   "source": "World Bank Commodity Price Data (Pink Sheet)",
+   "license": "CC BY 4.0",
+   "url": "https://www.worldbank.org/en/research/commodity-markets",
+   "desks": [
+    "minerals"
+   ]
+  },
+  {
+   "id": "bis-rules",
+   "kind": "count",
+   "title": "US export-control rules (BIS)",
+   "value": "12",
+   "unit": "final rules in 2026 so far",
+   "change": "15 in the last 12 months",
+   "series": [
+    2,
+    1,
+    2,
+    1,
+    0,
+    1,
+    0,
+    0,
+    2,
+    5,
+    1,
+    0
+   ],
+   "seriesLabel": "Final rules per month, last 12 months",
+   "asOf": "2026-10-30",
+   "asOfLabel": "Oct 30, 2026",
+   "source": "Federal Register API, Bureau of Industry and Security",
+   "license": "Public domain (US government work)",
+   "url": "https://www.federalregister.gov/agencies/industry-and-security-bureau",
+   "desks": [
+    "ai",
+    "geo"
+   ]
   }
  ]
 }

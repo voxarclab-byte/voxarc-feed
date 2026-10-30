@@ -32,13 +32,31 @@
     { id: 'investor', label: 'Investor' }, { id: 'energy', label: 'Mining and energy' }, { id: 'gov', label: 'Government' },
     { id: 'indigenous', label: 'Indigenous organization' }, { id: 'analyst', label: 'Consultant or analyst' }, { id: 'research', label: 'Researcher or journalist' }
   ];
+  // Topic chips. 'all' is the For you view: only the topics this device follows (Week 4).
   var TOPICS = [
-    { id: 'all', label: 'All' },
-    { id: 'arctic', label: 'Arctic' },
-    { id: 'ai', label: 'AI policy' },
-    { id: 'minerals', label: 'Critical minerals' },
-    { id: 'geo', label: 'Geoeconomics' }
+    { id: 'all', label: 'For you', ic: 'M12 3.5l2.3 5.2 5.7.5-4.3 3.8 1.3 5.6L12 15.7l-5 2.9 1.3-5.6L4 9.2l5.7-.5z' },
+    { id: 'arctic', label: 'Arctic', ic: OB_TOPICS[0].ic },
+    { id: 'ai', label: 'AI policy', ic: OB_TOPICS[1].ic },
+    { id: 'minerals', label: 'Critical minerals', ic: OB_TOPICS[2].ic },
+    { id: 'geo', label: 'Geoeconomics', ic: OB_TOPICS[3].ic }
   ];
+  // Week 4 topic desks: one factual focus line per desk, shown under its title.
+  var DESK_FOCUS = {
+    arctic: 'Sovereignty, shipping and subsea infrastructure',
+    ai: 'Compute, export controls and AI regulation',
+    minerals: 'Supply, prices, stockpiles and processing',
+    geo: 'Sanctions, trade controls, energy and chokepoints'
+  };
+  // Why each desk's data card is there. Plain context, no figures: every number on a desk card comes from its source.
+  var DESK_NOTE = {
+    arctic: 'Sea-ice cover sets the length of the Arctic shipping season.',
+    ai: 'Final rules from the US Bureau of Industry and Security, which sets chip and AI export controls.',
+    minerals: 'Monthly average prices for three industrial metals used in grids, batteries and vehicles.',
+    geo: 'US export-control rules decide who can buy chips, tools and dual-use goods.'
+  };
+  // Used only when a feed has no top-level dataCards (an older remote feed): the same mapping as scripts/vxcontent.py.
+  var DESK_FALLBACK = { arctic: ['nsidc-ice'], minerals: ['wb-copper', 'wb-nickel', 'wb-aluminum'], ai: ['bis-rules'], geo: ['bis-rules'] };
+  var DESK_TITLE = { minerals: 'Metal prices' };
   var TOPIC_LABEL = { arctic: 'Arctic', ai: 'AI policy', minerals: 'Critical minerals', geo: 'Geoeconomics' };
   var CATEGORIES = ['ai', 'arctic', 'minerals', 'geo']; // the only values allowed in a cover-* class name
   var NOTIF_ID = 1001;
@@ -58,7 +76,8 @@
     items: [], tab: 'feed', topic: 'all', query: '', searchOpen: false,
     saved: [], read: {}, reactions: {}, savedView: 'saved', current: null, online: true,
     prefs: { fs: 17, notif: false, hour: 8, minute: 0 }, feedSource: 'bundled', updated: null,
-    booting: true, loadError: false, onboarded: true, profile: null, ob: null, rendered: false
+    booting: true, loadError: false, onboarded: true, profile: null, ob: null, rendered: false,
+    follow: ['arctic', 'ai', 'minerals', 'geo'], cards: [], setView: null
   };
 
   /* ---------- storage (Preferences on device, localStorage on web) ---------- */
@@ -146,7 +165,8 @@
       .then(function (f) {
         clearTimeout(t); if (!validFeed(f)) throw 0;
         var before = S.items.length; S.items = mergeFeeds(S.items, f.items); S.updated = new Date().toISOString();
-        store.set('vx.feedCache', { items: S.items, updated: S.updated });
+        if (Array.isArray(f.dataCards) && f.dataCards.length) S.cards = f.dataCards;
+        store.set('vx.feedCache', { items: S.items, updated: S.updated, dataCards: S.cards });
         render(); var n = S.items.length - before;
         if (n > 0) spotlightIndex();
         if (manual) toast(n > 0 ? n + ' new briefing' + (n > 1 ? 's' : '') : 'You\u2019re up to date');
@@ -162,7 +182,7 @@
   function quality(i) { return (i.stat && i.stat.value ? 1 : 0) + ((i.sources || []).length ? 1 : 0) + ((i.keyPoints || []).length ? 1 : 0); }
   function matchReasons(i) {
     var p = S.profile || {}, out = [];
-    (p.topics || []).forEach(function (t) { if ((i.topics || []).indexOf(t) >= 0 && TOPIC_LABEL[t]) out.push(TOPIC_LABEL[t]); });
+    (followsAll() ? [] : S.follow).forEach(function (t) { if ((i.topics || []).indexOf(t) >= 0 && TOPIC_LABEL[t]) out.push(TOPIC_LABEL[t]); });
     var h = hay(i);
     (p.regions || []).forEach(function (r) { var R = OB_REGIONS.filter(function (x) { return x.id === r; })[0]; if (R && R.re && R.re.test(h)) out.push(R.label); });
     return out;
@@ -170,7 +190,7 @@
   // Today's signals: ranked by match to the user's choices, briefing quality (stat, sources, key points) and recency.
   function topSignals(n) {
     var now = Date.now();
-    var scored = S.items.map(function (i) {
+    var scored = S.items.filter(inFollow).map(function (i) {
       var age = Math.max(0, (now - d(i.published)) / 86400000);
       var m = matchReasons(i).length;
       return { i: i, s: Math.min(m, 2) * 2.5 + quality(i) * 1.5 + 8 * Math.exp(-age / 7) };
@@ -180,6 +200,65 @@
     pool.sort(function (a, b) { return b.s - a.s; });
     return pool.slice(0, n).map(function (x) { return x.i; });
   }
+
+  /* ---------- Week 4: followed topics, freshness and desk data ---------- */
+  // Followed topics live on this device only (vx.follow). All four are followed until the user changes that.
+  function cleanFollow(a) { var o = []; (Array.isArray(a) ? a : []).forEach(function (t) { if (CATEGORIES.indexOf(t) >= 0 && o.indexOf(t) < 0) o.push(t); }); return DESK_ORDER.filter(function (t) { return o.indexOf(t) >= 0; }); }
+  var DESK_ORDER = ['arctic', 'ai', 'minerals', 'geo'];
+  function followsAll() { return S.follow.length >= CATEGORIES.length; }
+  function isFollowed(t) { return S.follow.indexOf(t) >= 0; }
+  // Following everything shows everything, including briefings without a topic tag.
+  function inFollow(i) { return followsAll() || (i.topics || []).some(function (t) { return isFollowed(t); }); }
+  function setFollow(list) { S.follow = cleanFollow(list); if (!S.follow.length) S.follow = DESK_ORDER.slice(); store.set('vx.follow', { topics: S.follow, t: Date.now(), v: 1 }); }
+  function followLabel() { return followsAll() ? 'All ' + CATEGORIES.length + ' topics' : joinList(S.follow.map(function (t) { return TOPIC_LABEL[t]; })); }
+  function agoText(ms) {
+    var m = Math.floor(ms / 60000);
+    if (m < 1) return 'just now';
+    if (m < 60) return m + 'm ago';
+    var h = Math.floor(m / 60); if (h < 24) return h + 'h ago';
+    var dd = Math.floor(h / 24); if (dd < 7) return dd + 'd ago';
+    return null;
+  }
+  // "3 new this week · updated 2h ago", from the real publication times. Future-dated items are not counted.
+  function freshness(list, now) {
+    now = now || Date.now();
+    var times = list.map(function (i) { return d(i.published).getTime(); }).filter(function (t) { return isFinite(t) && t <= now + 300000; });
+    var wk = times.filter(function (t) { return now - t < 7 * 86400000; }).length;
+    var parts = [wk ? wk + ' new this week' : 'Nothing new this week'];
+    if (times.length) { var last = Math.max.apply(null, times), a = agoText(Math.max(0, now - last)); parts.push('updated ' + (a || fmtDate(new Date(last).toISOString()))); }
+    return { week: wk, text: parts.join(' \u00B7 ') };
+  }
+  function deskItems(t) { return S.items.filter(function (i) { return (i.topics || []).indexOf(t) >= 0; }); }
+  // A desk's data cards: from the feed's dataCards (each lists its desks), else the same cards attached to briefings.
+  function deskCards(t) {
+    var src = S.cards.filter(function (c) { return c && Array.isArray(c.desks) && c.desks.indexOf(t) >= 0; });
+    if (!S.cards.length) {
+      var by = {}; S.items.forEach(function (i) { var c = i.dataCard; if (c && typeof c === 'object' && c.id && !by[c.id]) by[c.id] = c; });
+      src = (DESK_FALLBACK[t] || []).map(function (id) { return by[id]; }).filter(Boolean);
+    }
+    return src.map(function (c) { return cardOf({ dataCard: c }); }).filter(Boolean);
+  }
+  function deskHeroHTML(t) {
+    var cs = deskCards(t); if (!cs.length) return '';
+    var cites = [], links = [];
+    cs.forEach(function (c) { var x = c.source + ' \u00B7 as of ' + c.asOf + (c.license ? ' \u00B7 ' + c.license : ''); if (cites.indexOf(x) < 0) cites.push(x); if (c.url && links.indexOf(c.url) < 0) links.push(c.url); });
+    var cite = cites.map(function (x) { return esc('Source: ' + x); }).join('<br>');
+    var h = '<section class="deskhero' + (S.rendered ? '' : ' in') + '" role="figure" aria-label="' + esc(TOPIC_LABEL[t] + ' data. ' + cs.map(function (c) { return c.title + ': ' + c.value + ' ' + c.unit + (c.change ? ', ' + c.change : ''); }).join('. ') + '. ' + cites.map(function (x) { return 'Source: ' + x; }).join('. ')) + '">';
+    if (cs.length === 1) {
+      var c = cs[0];
+      h += '<div class="dh-k">Desk data \u00B7 ' + esc(c.title) + '</div><div class="dh-main"><div class="dh-v"><b>' + esc(c.value) + '</b><span>' + esc(c.unit) + '</span></div>' +
+        (c.change ? '<div class="dh-c">' + esc(c.change) + '</div>' : '') + '</div>' + chartSVG(c, 300, 64) + (c.seriesLabel ? '<div class="dh-sl">' + esc(c.seriesLabel) + '</div>' : '');
+    } else {
+      h += '<div class="dh-k">Desk data \u00B7 ' + esc(DESK_TITLE[t] || TOPIC_LABEL[t]) + '</div><ul class="dh-rows">' + cs.map(function (c) {
+        return '<li><span class="dh-rt">' + esc(c.title.replace(/\s+price$/i, '')) + '</span><span class="dh-rv"><b>' + esc(c.value) + '</b> ' + esc(c.unit) + '</span>' + chartSVG(c, 90, 26) + (c.change ? '<span class="dh-rc">' + esc(c.change) + '</span>' : '') + '</li>';
+      }).join('') + '</ul>' + (cs[0].seriesLabel ? '<div class="dh-sl">' + esc(cs[0].seriesLabel) + '</div>' : '');
+    }
+    if (DESK_NOTE[t]) h += '<p class="dh-note">' + esc(DESK_NOTE[t]) + '</p>';
+    h += '<div class="dc-src dh-src">' + cite + '</div>';
+    if (links[0]) h += '<button class="dc-link" data-url="' + esc(links[0]) + '">Open the data source' + ICON.ext + '</button>';
+    return h + '</section>';
+  }
+  function topicIcon(ic, cls) { return '<svg class="' + (cls || 'chip-ic') + '" viewBox="0 0 24 24" aria-hidden="true"><path d="' + ic + '"/></svg>'; }
 
   /* ---------- market odds badge (feature flag, OFF by default) ---------- */
   // Data shape: item.market = { source: 'Kalshi'|'Polymarket', url, question, probability (0..1), updated (ISO), sensitive? }.
@@ -250,7 +329,7 @@
   }
   function upcomingDeadlines(n) {
     var out = [];
-    S.items.forEach(function (i) { var x = deadlinesOf(i)[0]; if (x) out.push({ i: i, x: x }); });
+    S.items.forEach(function (i) { var x = deadlinesOf(i)[0]; if (x && inFollow(i)) out.push({ i: i, x: x }); });
     out.sort(function (a, b) { return a.x.date < b.x.date ? -1 : a.x.date > b.x.date ? 1 : 0; });
     return out.slice(0, n);
   }
@@ -271,9 +350,9 @@
     return { title: String(c.title), value: String(c.value), unit: String(c.unit || ''), change: String(c.change || ''), kind: c.kind === 'count' ? 'count' : 'line', series: ser,
       seriesLabel: String(c.seriesLabel || ''), asOf: String(c.asOfLabel), source: String(c.source), license: String(c.license || ''), url: safeUrl(c.url) };
   }
-  function chartSVG(c) {
+  function chartSVG(c, W, H) {
     var s = c.series; if (s.length < 2) return '';
-    var W = 120, H = 34, mn = Math.min.apply(null, s), mx = Math.max.apply(null, s), r = mx - mn || 1;
+    W = W || 120; H = H || 34; var mn = Math.min.apply(null, s), mx = Math.max.apply(null, s), r = mx - mn || 1;
     if (c.kind === 'count') {
       var bw = W / s.length;
       return '<svg class="dc-chart" viewBox="0 0 ' + W + ' ' + H + '" aria-hidden="true" preserveAspectRatio="none">' + s.map(function (v, k) { var h = mx ? Math.max(1.5, v / mx * (H - 2)) : 1.5; return '<rect x="' + (k * bw + 1).toFixed(1) + '" y="' + (H - h).toFixed(1) + '" width="' + (bw - 2).toFixed(1) + '" height="' + h.toFixed(1) + '"' + (k === s.length - 1 ? ' class="last"' : '') + '/>'; }).join('') + '</svg>';
@@ -296,6 +375,7 @@
     var q = S.query.trim().toLowerCase();
     return list.filter(function (i) {
       if (S.topic !== 'all' && (i.topics || []).indexOf(S.topic) < 0) return false;
+      if (S.topic === 'all' && !q && !inFollow(i)) return false;
       if (!q) return true;
       var hay = [i.title, i.kicker, i.summary, i.body, (i.sources || []).map(function (s) { return s.publisher + ' ' + s.title; }).join(' ')].join(' ').toLowerCase();
       return q.split(/\s+/).every(function (w) { return hay.indexOf(w) >= 0; });
@@ -314,7 +394,7 @@
     var head = '<button class="open" data-open="' + esc(i.id) + '"' + (unread ? ' aria-describedby="unread-l"' : '') + '><span class="kicker">' + esc(kickerOf(i)) + '</span><h3>' + esc(i.title) + '</h3></button>';
     var chips = (primaryChipHTML(i) || dlChipHTML(i)) ? '<div class="cchips">' + primaryChipHTML(i) + dlChipHTML(i) + '</div>' : '';
     var extra = soWhatHTML(i, false) + dataCardHTML(i, false);
-    if (hero) return '<div class="card hero' + sel + (S.rendered ? '' : ' in') + '" data-open="' + esc(i.id) + '"' + style + '>' + coverHTML(i) +
+    if (hero) return '<div class="card hero' + sel + (S.rendered ? '' : ' in') + '" data-open="' + esc(i.id) + '"' + style + '>' + coverHTML(i, S.sigIds && S.sigIds.indexOf(i.id) >= 0) +
       head + chips + '<p>' + esc(i.summary) + '</p>' + extra + marketHTML(i, false) + meta + '</div>';
     return '<div class="card' + sel + (S.rendered ? '' : ' in') + '" data-open="' + esc(i.id) + '"' + style + '><div class="row"><div class="txt">' + head + chips + '<p>' + esc(i.summary) + '</p></div>' +
       (i.stat && i.stat.value ? '<div class="thumb stat-thumb" aria-hidden="true"><b>' + esc(i.stat.value) + '</b></div>' : '') + '</div>' + extra + marketHTML(i, false) + meta + '</div>';
@@ -329,10 +409,11 @@
         : '<button class="react' + (on ? ' on' : '') + '"' + a + '><span class="em" aria-hidden="true">' + r.emoji + '</span></button>';
     }).join('');
   }
-  function coverHTML(i) {
+  // noStat: the briefing's number is already on screen in Your 3 signals, so the cover does not repeat it.
+  function coverHTML(i, noStat) {
     var t = category(i);
     return '<div class="cover cover-' + t + '" aria-hidden="true"><div class="cover-k">' + esc(TOPIC_LABEL[t] || 'Policy signal') + '<span>' + esc(fmtDate(i.published)) + '</span></div>' +
-      (i.stat && i.stat.value ? '<div class="cover-v">' + esc(i.stat.value) + '</div><div class="cover-l">' + esc(i.stat.label) + '</div>' : '<div class="cover-art">' + POLAR_SVG(false) + '</div>') + '</div>';
+      (i.stat && i.stat.value && !noStat ? '<div class="cover-v">' + esc(i.stat.value) + '</div><div class="cover-l">' + esc(i.stat.label) + '</div>' : '<div class="cover-art">' + POLAR_SVG(false) + '</div>') + '</div>';
   }
   // North-polar mark: latitude rings, meridians, the Arctic Circle in orange and three pinned places
   // (Greenland, the Northern Sea Route and a Canadian North mine site). Drawn in on first run unless reduced motion is on.
@@ -352,7 +433,8 @@
   function signalsHTML() {
     if (!S.onboarded || S.query || S.topic !== 'all' || S.searchOpen) return '';
     var list = topSignals(3); if (!list.length) return '';
-    var p = S.profile || {}, picked = (p.topics || []).map(function (t) { return TOPIC_LABEL[t]; }).filter(Boolean);
+    S.sigIds = list.map(function (i) { return i.id; });
+    var picked = followsAll() ? [] : S.follow.map(function (t) { return TOPIC_LABEL[t]; });
     var sub = picked.length ? 'Picked for you from ' + joinList(picked) + ', ranked by fit, evidence and recency.' : 'The briefings with the strongest numbers and sources right now.';
     var h = '<section class="signals" aria-labelledby="sig-h"><div class="sig-head"><div class="brief-date">' + esc(longDate(new Date())) + '</div><h2 id="sig-h">Your 3 signals</h2><p>' + esc(sub) + '</p></div><ol class="sig-list">';
     list.forEach(function (i, n) {
@@ -371,14 +453,27 @@
     if (!S.items.length) return h + '<div class="empty err" role="alert">' + ICON.off + '<h3>Could not load briefings</h3><p>Check your connection and try again. Briefings you open are kept on this device for offline reading.</p><button class="btn primary sm" data-retry>' + ICON.retry + 'Retry</button></div>';
     var list = filtered(S.items);
     if (S.searchOpen || S.query) h += '<div class="searchwrap"><label class="search">' + ICON.search + '<input id="q" type="search" placeholder="Search briefings, places, sources" aria-label="Search briefings" value="' + esc(S.query) + '" autocomplete="off" enterkeyhint="search">' + (S.query ? '<button class="clear" data-clear>Clear</button>' : '') + '</label></div>';
-    h += '<div class="chips" role="tablist" aria-label="Topics">' + TOPICS.map(function (t) { var on = S.topic === t.id; return '<button role="tab" aria-selected="' + on + '" class="chip' + (on ? ' active' : '') + '" data-topic="' + t.id + '">' + t.label + '</button>'; }).join('') + '</div>';
-    h += signalsHTML();
-    if (!S.query && S.topic === 'all' && !S.searchOpen) h += deadlinesSectionHTML(4);
-    var title = S.query ? 'Results' : (S.topic === 'all' ? 'Latest signals' : TOPIC_LABEL[S.topic]);
-    h += '<div class="section-h"><h2>' + esc(title) + '</h2><span>' + list.length + ' briefing' + (list.length === 1 ? '' : 's') + '</span></div><span id="unread-l" hidden>Unread</span>';
-    if (!list.length) h += '<div class="empty">' + ICON.search + '<h3>No briefings found</h3><p>' + (S.query ? 'Nothing matches \u201C' + esc(S.query.trim()) + '\u201D. Try a place, a mineral or a policy name.' : 'Try another topic.') + '</p>' +
+    h += '<div class="chips-wrap"><div class="chips" role="tablist" aria-label="Topics">' + TOPICS.map(function (t) { var on = S.topic === t.id; return '<button role="tab" aria-selected="' + on + '" class="chip' + (on ? ' active' : '') + '" data-topic="' + t.id + '">' + topicIcon(t.ic) + '<span>' + esc(t.label) + '</span></button>'; }).join('') + '</div></div>';
+    var desk = !S.query && S.topic !== 'all';
+    if (desk) {
+      // Topic desk: title, focus line, freshness, then the desk's live data card (no hero when the topic has no real data).
+      var fr = freshness(list);
+      h += '<header class="desk-h"><h2>' + esc(TOPIC_LABEL[S.topic]) + '</h2><p class="desk-focus">' + esc(DESK_FOCUS[S.topic] || '') + '</p>' +
+        '<div class="fresh' + (fr.week ? ' live' : '') + '"><span class="fresh-dot" aria-hidden="true"></span>' + esc(fr.text) + '</div></header>';
+      h += deskHeroHTML(S.topic);
+      h += '<div class="section-h"><h2>Briefings</h2><span>' + list.length + ' on this desk</span></div><span id="unread-l" hidden>Unread</span>';
+    } else {
+      S.sigIds = null; h += signalsHTML();
+      if (!S.query && !S.searchOpen) h += deadlinesSectionHTML(4);
+      var title = S.query ? 'Results' : 'Latest signals';
+      var sub = S.query ? list.length + ' briefing' + (list.length === 1 ? '' : 's') : freshness(list).text;
+      h += '<div class="section-h"><h2>' + esc(title) + '</h2><span>' + esc(sub) + '</span></div>';
+      if (!S.query) h += '<div class="following"><span>Following ' + esc(followsAll() ? 'all ' + CATEGORIES.length + ' topics' : followLabel()) + '</span><button class="link-btn" data-managetopics>Edit topics</button></div>';
+      h += '<span id="unread-l" hidden>Unread</span>';
+    }
+    if (!list.length) h += '<div class="empty">' + ICON.search + '<h3>No briefings found</h3><p>' + (S.query ? 'Nothing matches \u201C' + esc(S.query.trim()) + '\u201D. Try a place, a mineral or a policy name.' : 'Try another topic, or follow more topics in Settings.') + '</p>' +
       (S.query ? '<div class="sugg">' + ['Greenland', 'Rare earths', 'Export controls', 'Northern Sea Route'].map(function (w) { return '<button class="chip" data-suggest="' + esc(w) + '">' + esc(w) + '</button>'; }).join('') + '</div>' : '') + '</div>';
-    list.forEach(function (i, n) { h += cardHTML(i, n === 0 && !S.query, n); });
+    list.forEach(function (i, n) { h += cardHTML(i, n === 0 && !S.query && !desk, n); });
     return h;
   }
   function renderSaved() {
@@ -408,7 +503,7 @@
     var h = '<div class="brief-top"><div class="brief-date">' + esc(longDate(now)) + '</div><h2>Your daily brief</h2><p>The latest Voxarc Lab signal in each topic, with the number that matters.</p></div>';
     h += '<div class="stats"><div class="stat"><b>' + week + '</b><span>new this week</span></div><div class="stat"><b>' + unread + '</b><span>unread</span></div><div class="stat"><b>' + S.saved.length + '</b><span>saved</span></div></div>';
     if (!S.prefs.notif) h += '<div class="remind">' + ICON.bell + '<div class="t"><b>Get the brief every morning</b>A local reminder at ' + fmtTime(S.prefs.hour, S.prefs.minute) + ' on this device.</div>' + switchHTML(false, 'Morning reminder') + '</div>';
-    ['ai', 'arctic', 'minerals', 'geo'].forEach(function (t) {
+    ['ai', 'arctic', 'minerals', 'geo'].filter(isFollowed).forEach(function (t) {
       var i = S.items.filter(function (x) { return x.primary === t; })[0] || S.items.filter(function (x) { return (x.topics || []).indexOf(t) >= 0; })[0];
       if (!i) return;
       h += '<button class="tile" data-open="' + esc(i.id) + '"><div class="kicker">' + esc(TOPIC_LABEL[t]) + ' \u00B7 ' + esc(fmtDate(i.published)) + '</div>' +
@@ -421,15 +516,30 @@
   }
   function fmtTime(h, m) { var ap = h >= 12 ? 'PM' : 'AM'; var hh = h % 12 || 12; return hh + ':' + (m < 10 ? '0' : '') + m + ' ' + ap; }
   function profileSummary() {
-    var p = S.profile; if (!p) return 'Not set. Pick topics and regions for your 3 signals';
-    var parts = (p.topics || []).map(function (t) { return TOPIC_LABEL[t]; }).concat((p.regions || []).map(function (r) { var R = OB_REGIONS.filter(function (x) { return x.id === r; })[0]; return R ? R.label : ''; })).filter(Boolean);
-    return parts.length ? parts.join(', ') : 'All topics and regions';
+    var p = S.profile; if (!p || (!(p.regions || []).length && !(p.roles || []).length)) return 'Not set. Regions weight your 3 signals';
+    var parts = (p.regions || []).map(function (r) { var R = OB_REGIONS.filter(function (x) { return x.id === r; })[0]; return R ? R.label : ''; })
+      .concat((p.roles || []).map(function (r) { var R = OB_ROLES.filter(function (x) { return x.id === r; })[0]; return R ? R.label : ''; })).filter(Boolean);
+    return parts.length ? parts.join(', ') : 'All regions';
+  }
+  function renderSettingsTopics() {
+    var h = '<div class="settings-inner"><div class="subbar"><button class="back" data-setback>' + ICON.back + '<span>Settings</span></button></div>' +
+      '<div class="section-h"><h2 id="st-h" tabindex="-1">Topics you follow</h2><span>' + S.follow.length + ' of ' + CATEGORIES.length + '</span></div>' +
+      '<p class="set-sub">For you shows briefings, deadlines and signals from these topics. Every desk stays one tap away in the topic row. Your choices stay on this device.</p><div class="group">';
+    OB_TOPICS.forEach(function (t) {
+      var on = isFollowed(t.id), list = deskItems(t.id), fr = freshness(list);
+      h += '<div class="cell tcell"><span class="t-ic' + (on ? ' on' : '') + '" aria-hidden="true">' + topicIcon(t.ic, 'ti') + '</span><div class="l" id="tl-' + t.id + '">' + esc(t.label) + '<small>' + esc(DESK_FOCUS[t.id]) + '</small><small class="tf">' + list.length + ' briefings \u00B7 ' + esc(fr.week ? fr.week + ' new this week' : 'nothing new this week') + '</small></div>' +
+        '<button class="switch' + (on ? ' on' : '') + '" data-follow="' + t.id + '" role="switch" aria-checked="' + on + '" aria-labelledby="tl-' + t.id + '"></button></div>';
+    });
+    h += '</div>' + (followsAll() ? '' : '<div class="set-actions"><button class="btn ghost sm" data-followall>Follow all topics</button></div>') + '</div>';
+    return h;
   }
   function renderSettings() {
     var times = []; for (var hh = 5; hh <= 21; hh++) times.push(hh);
+    if (S.setView === 'topics') return renderSettingsTopics();
     var h = '<div class="settings-inner"><div class="section-h"><h2>Settings</h2></div>';
-    h += '<div class="group-h">Your signals</div><div class="group">' +
-      '<button class="cell" data-editprofile><div class="l">Interests<small>' + esc(profileSummary()) + '</small></div>' + ICON.chev + '</button></div>';
+    h += '<div class="group-h">Your feed</div><div class="group">' +
+      '<button class="cell" data-settopics><div class="l">Topics you follow<small>' + esc(followLabel()) + '</small></div><div class="r">' + S.follow.length + ' of ' + CATEGORIES.length + '</div>' + ICON.chev + '</button>' +
+      '<button class="cell" data-editprofile><div class="l">Regions and role<small>' + esc(profileSummary()) + '</small></div>' + ICON.chev + '</button></div>';
     h += '<div class="group-h">Reading</div><div class="group">' +
       '<div class="cell"><div class="l" id="fs-l">Text size</div><div class="seg" role="group" aria-labelledby="fs-l">' + [15, 17, 19, 21].map(function (f, n) { return '<button data-fs="' + f + '" aria-pressed="' + (S.prefs.fs === f) + '" aria-label="' + ['Small', 'Medium', 'Large', 'Extra large'][n] + '" class="' + (S.prefs.fs === f ? 'on' : '') + '">' + ['S', 'M', 'L', 'XL'][n] + '</button>'; }).join('') + '</div></div>' +
       '<div class="cell"><div class="l">Offline library<small>' + S.items.length + ' briefings stored on this device' + (S.updated ? ', checked ' + (fmtDate(S.updated) === 'Today' ? 'today' : fmtDate(S.updated) === 'Yesterday' ? 'yesterday' : fmtDate(S.updated)) : '') + '</small></div><div class="r">' + (S.online ? 'Ready' : 'Offline') + '</div></div>' +
@@ -453,8 +563,10 @@
   function render() {
     document.body.classList.toggle('full', S.tab === 'settings');
     var m = $('#main'), y = m.scrollTop;
+    var oc = $('#main .chips'), cx = oc ? oc.scrollLeft : 0;
     m.innerHTML = S.tab === 'feed' ? renderFeed() : S.tab === 'saved' ? renderSaved() : S.tab === 'brief' ? renderBrief() : renderSettings();
     m.scrollTop = y;
+    chipsSync(cx);
     m.setAttribute('aria-busy', S.booting ? 'true' : 'false');
     var tabs = document.querySelectorAll('#tabbar button');
     for (var i = 0; i < tabs.length; i++) { var on = tabs[i].dataset.tab === S.tab; tabs[i].classList.toggle('active', on); if (on) tabs[i].setAttribute('aria-current', 'page'); else tabs[i].removeAttribute('aria-current'); }
@@ -463,6 +575,22 @@
     $('#offlineBar').hidden = S.online;
     if (!S.booting) S.rendered = true;
     if (wide() && S.tab !== 'settings' && !S.current && S.items[0] && !S.booting && (!S.ob)) openArticle(S.items[0].id, true);
+  }
+
+  // The topic row scrolls sideways: keep its position across renders, bring the active chip into view and fade the
+  // edge that has more chips behind it, so it is clear the row scrolls.
+  function chipsSync(x) {
+    var c = $('#main .chips'); if (!c) return;
+    c.scrollLeft = x || 0;
+    var a = $('.chip.active', c);
+    if (a) { var l = a.offsetLeft - c.offsetLeft, r = l + a.offsetWidth; if (l < c.scrollLeft + 8) c.scrollLeft = Math.max(0, l - 20); else if (r > c.scrollLeft + c.clientWidth - 40) c.scrollLeft = r - c.clientWidth + 48; }
+    chipsEdge(c);
+    if (!c.__vx) { c.__vx = 1; c.addEventListener('scroll', function () { chipsEdge(c); }, { passive: true }); }
+  }
+  function chipsEdge(c) {
+    var w = c.parentNode; if (!w) return;
+    var more = c.scrollWidth - c.clientWidth - c.scrollLeft > 2;
+    w.classList.toggle('more-r', more); w.classList.toggle('more-l', c.scrollLeft > 2);
   }
 
   function bodyHTML(text) {
@@ -541,11 +669,13 @@
   }
 
   /* ---------- first-run onboarding ---------- */
-  // Intro, then 3 taps: topics, regions, role. Skip is always visible. Choices are stored on this device only.
-  var OB_STEPS = ['intro', 'topics', 'regions', 'role'];
-  function startOnboarding(step) {
+  // Week 4 first run is light: the intro, then one screen to pick the topics to follow (all four on by default).
+  // Skip is always visible and follows everything. Regions and role are optional and live in Settings.
+  // Every choice is stored on this device only; nothing is sent anywhere and there is no account.
+  var OB_FIRST = ['intro', 'follow'], OB_EDIT = ['regions', 'role'];
+  function startOnboarding(edit) {
     var p = S.profile || {};
-    S.ob = { step: step || 0, topics: (p.topics || []).slice(), regions: (p.regions || []).slice(), roles: (p.roles || []).slice(), edit: !!step };
+    S.ob = { steps: edit ? OB_EDIT : OB_FIRST, step: 0, topics: S.follow.slice(), regions: (p.regions || []).slice(), roles: (p.roles || []).slice(), edit: !!edit };
     renderOnboarding(0);
   }
   function obChoice(kind, o, on, extra) {
@@ -556,9 +686,9 @@
   function countTopic(t) { return S.items.filter(function (i) { return (i.topics || []).indexOf(t) >= 0; }).length; }
   function renderOnboarding(dir) {
     var o = S.ob, el = $('#onboard'); if (!o) { el.hidden = true; el.innerHTML = ''; return; }
-    var step = OB_STEPS[o.step], h = '';
+    var step = o.steps[o.step], h = '';
     var top = '<div class="ob-top">' + (o.step > 0 ? '<button class="ob-back" data-obback aria-label="Back">' + ICON.back + '</button>' : '<span></span>') +
-      (o.step > 0 ? '<div class="ob-prog" aria-label="Step ' + o.step + ' of 3">' + [1, 2, 3].map(function (n) { return '<i class="' + (n <= o.step ? 'on' : '') + '"></i>'; }).join('') + '</div>' : '<span></span>') +
+      (o.edit ? '<div class="ob-prog" aria-label="Step ' + (o.step + 1) + ' of 2">' + [0, 1].map(function (n) { return '<i class="' + (n <= o.step ? 'on' : '') + '"></i>'; }).join('') + '</div>' : '<span></span>') +
       '<button class="ob-skip" data-obskip>' + (o.edit ? 'Cancel' : 'Skip') + '</button></div>';
     if (step === 'intro') {
       h = '<div class="ob-body intro"><div class="ob-hero">' + POLAR_SVG(!reducedMotion()) + '<div class="ob-pinlabels" aria-hidden="true"><span class="l1">Greenland</span><span class="l2">Northern Sea Route</span><span class="l3">Canadian North</span></div></div>' +
@@ -567,19 +697,19 @@
         '<ul class="ob-points"><li>' + ICON.spark + '<span><b>Your 3 signals, every morning</b>Ranked by what you follow, with the number that matters.</span></li>' +
         '<li>' + ICON.check + '<span><b>Sources one tap away</b>Every claim links to the original document.</span></li>' +
         '<li>' + ICON.saved + '<span><b>No sign-up, no tracking</b>Your choices stay on this device.</span></li></ul></div></div>' +
-        '<div class="ob-cta"><button class="btn primary" data-obnext>Personalize my feed</button></div>';
-    } else if (step === 'topics') {
-      h = '<div class="ob-body"><div class="ob-k">Step 1 of 3</div><h1 id="ob-h" tabindex="-1">What do you follow?</h1><p class="ob-sub">Pick any. You can change this later in Settings.</p><div class="ob-list">' +
-        OB_TOPICS.map(function (t) { var n = countTopic(t.id); return obChoice('topics', t, o.topics.indexOf(t.id) >= 0, n + ' briefing' + (n === 1 ? '' : 's')); }).join('') + '</div></div>' +
-        '<div class="ob-cta"><button class="btn primary" data-obnext>' + (o.topics.length ? 'Continue' : 'Continue with all topics') + '</button></div>';
+        '<div class="ob-cta"><button class="btn primary" data-obnext>Choose my topics</button></div>';
+    } else if (step === 'follow') {
+      h = '<div class="ob-body"><div class="ob-k">Your desks</div><h1 id="ob-h" tabindex="-1">Follow your topics</h1><p class="ob-sub">All four are on. Turn off any you do not need. Your For you feed shows only what you follow, and you can change it any time in Settings.</p><div class="ob-list">' +
+        OB_TOPICS.map(function (t) { var fr = freshness(deskItems(t.id)); return obChoice('topics', { id: t.id, label: t.label, ic: t.ic, d: DESK_FOCUS[t.id] }, o.topics.indexOf(t.id) >= 0, countTopic(t.id) + ' briefings \u00B7 ' + (fr.week ? fr.week + ' new this week' : 'nothing new this week')); }).join('') + '</div></div>' +
+        '<div class="ob-cta"><button class="btn primary" data-obdone>' + followCta(o.topics.length) + '</button></div>';
     } else if (step === 'regions') {
-      h = '<div class="ob-body"><div class="ob-k">Step 2 of 3</div><h1 id="ob-h" tabindex="-1">Which regions matter to you?</h1><p class="ob-sub">We weight briefings that name these places.</p><div class="ob-chips">' +
+      h = '<div class="ob-body"><div class="ob-k">Step 1 of 2</div><h1 id="ob-h" tabindex="-1">Which regions matter to you?</h1><p class="ob-sub">We weight your 3 signals toward briefings that name these places.</p><div class="ob-chips">' +
         OB_REGIONS.map(function (r) { return obChoice('regions', r, o.regions.indexOf(r.id) >= 0); }).join('') + '</div></div>' +
         '<div class="ob-cta"><button class="btn primary" data-obnext>' + (o.regions.length ? 'Continue' : 'Continue with all regions') + '</button></div>';
     } else {
-      h = '<div class="ob-body"><div class="ob-k">Step 3 of 3</div><h1 id="ob-h" tabindex="-1">What best describes you?</h1><p class="ob-sub">Optional. It helps us decide what to build next, and never leaves this device.</p><div class="ob-chips">' +
+      h = '<div class="ob-body"><div class="ob-k">Step 2 of 2</div><h1 id="ob-h" tabindex="-1">What best describes you?</h1><p class="ob-sub">Optional. It helps us decide what to build next, and never leaves this device.</p><div class="ob-chips">' +
         OB_ROLES.map(function (r) { return obChoice('roles', r, o.roles.indexOf(r.id) >= 0); }).join('') + '</div></div>' +
-        '<div class="ob-cta"><button class="btn primary" data-obdone>' + (o.edit ? 'Save interests' : 'Show my signals') + '</button></div>';
+        '<div class="ob-cta"><button class="btn primary" data-obdone>Save</button></div>';
     }
     el.innerHTML = '<div class="ob-screen ' + (dir > 0 ? 'fwd' : dir < 0 ? 'rev' : '') + '" data-step="' + step + '">' + top + h + '</div>';
     el.hidden = false; document.body.classList.add('ob-open');
@@ -593,15 +723,23 @@
     // update in place so the screen does not re-animate on every tap
     var opts = document.querySelectorAll('#onboard [data-ob="' + kind + '"]');
     for (var n = 0; n < opts.length; n++) { var on = S.ob[kind].indexOf(opts[n].dataset.v) >= 0; opts[n].classList.toggle('on', on); opts[n].setAttribute('aria-pressed', String(on)); }
-    var cta = $('#onboard [data-obnext]'); var step = OB_STEPS[S.ob.step];
-    if (cta && step !== 'intro') cta.textContent = S.ob[kind].length ? 'Continue' : 'Continue with all ' + (kind === 'topics' ? 'topics' : 'regions');
+    var step = S.ob.steps[S.ob.step];
+    if (step === 'follow') { var fc = $('#onboard [data-obdone]'); if (fc) fc.textContent = followCta(S.ob.topics.length); }
+    var cta = $('#onboard [data-obnext]');
+    if (cta && step === 'regions') cta.textContent = S.ob.regions.length ? 'Continue' : 'Continue with all regions';
     if (btn) { btn.classList.remove('pop'); void btn.offsetWidth; btn.classList.add('pop'); }
   }
+  function followCta(n) { return n && n < CATEGORIES.length ? 'Follow ' + n + ' topic' + (n === 1 ? '' : 's') : 'Follow all topics'; }
   function finishOnboarding(skipped) {
     var o = S.ob, first = !S.onboarded;
-    if (!skipped || !o.edit) {
-      S.profile = skipped && !o.edit ? null : { topics: o.topics, regions: o.regions, roles: o.roles, t: Date.now() };
+    if (!o.edit) setFollow(skipped ? CATEGORIES : o.topics); // skipping, or turning every topic off, follows all four
+    else if (!skipped) {
+      S.profile = { topics: S.follow.slice(), regions: o.regions, roles: o.roles, t: Date.now() };
       store.set('vx.profile', S.profile);
+    }
+    if (o.edit) {
+      S.ob = null; document.body.classList.remove('ob-open'); var ee = $('#onboard'); ee.hidden = true; ee.innerHTML = '';
+      render(); if (!skipped) toast('Regions and role saved'); return;
     }
     S.onboarded = true; store.set('vx.onboarded', { t: Date.now(), v: 1 });
     if (first) {
@@ -612,9 +750,9 @@
     }
     S.ob = null; document.body.classList.remove('ob-open');
     var el = $('#onboard');
-    if (skipped || !S.profile) { el.hidden = true; el.innerHTML = ''; S.tab = 'feed'; S.rendered = false; render(); return; }
+    if (skipped) { el.hidden = true; el.innerHTML = ''; S.tab = 'feed'; S.topic = 'all'; S.rendered = false; render(); return; }
     haptic('MEDIUM');
-    el.innerHTML = '<div class="ob-screen building" role="status"><div class="ob-build">' + POLAR_SVG(!reducedMotion()) + '<h2>Building your feed</h2><p>Ranking ' + S.items.length + ' briefings by ' + esc(joinList((S.profile.topics.length ? S.profile.topics.map(function (t) { return TOPIC_LABEL[t]; }) : ['all topics']))) + '…</p></div>' + skeletonHTML(2) + '</div>';
+    el.innerHTML = '<div class="ob-screen building" role="status"><div class="ob-build">' + POLAR_SVG(!reducedMotion()) + '<h2>Building your feed</h2><p>Ranking ' + S.items.filter(inFollow).length + ' briefings from ' + esc(followsAll() ? 'all four desks' : joinList(S.follow.map(function (t) { return TOPIC_LABEL[t]; }))) + '\u2026</p></div>' + skeletonHTML(2) + '</div>';
     setTimeout(function () {
       el.classList.add('out');
       S.tab = 'feed'; S.topic = 'all'; S.query = ''; S.searchOpen = false; S.rendered = false; render(); $('#main').scrollTop = 0;
@@ -623,6 +761,13 @@
   }
 
   /* ---------- actions ---------- */
+  function toggleFollow(t) {
+    if (CATEGORIES.indexOf(t) < 0) return;
+    if (isFollowed(t) && S.follow.length === 1) { toast('Follow at least one topic'); return; }
+    var on = !isFollowed(t);
+    setFollow(on ? S.follow.concat([t]) : S.follow.filter(function (x) { return x !== t; }));
+    haptic(); render(); toast((on ? 'Following ' : 'Stopped following ') + TOPIC_LABEL[t]);
+  }
   function toggleSave(id) {
     var k = S.saved.indexOf(id);
     if (k >= 0) S.saved.splice(k, 1); else S.saved.push(id);
@@ -683,16 +828,20 @@
     var ob = e.target.closest('[data-ob],[data-obnext],[data-obback],[data-obskip],[data-obdone]');
     if (ob && S.ob) {
       if (ob.dataset.ob) { obToggle(ob.dataset.ob, ob.dataset.v); return; }
-      if (ob.hasAttribute('data-obnext')) { haptic('LIGHT'); S.ob.step = Math.min(OB_STEPS.length - 1, S.ob.step + 1); renderOnboarding(1); return; }
-      if (ob.hasAttribute('data-obback')) { S.ob.step = Math.max(S.ob.edit ? 1 : 0, S.ob.step - 1); renderOnboarding(-1); return; }
+      if (ob.hasAttribute('data-obnext')) { haptic('LIGHT'); S.ob.step = Math.min(S.ob.steps.length - 1, S.ob.step + 1); renderOnboarding(1); return; }
+      if (ob.hasAttribute('data-obback')) { S.ob.step = Math.max(0, S.ob.step - 1); renderOnboarding(-1); return; }
       if (ob.hasAttribute('data-obskip')) { finishOnboarding(true); return; }
       if (ob.hasAttribute('data-obdone')) { finishOnboarding(false); return; }
     }
-    var x = e.target.closest('[data-retry],[data-suggest],[data-editprofile]');
+    var x = e.target.closest('[data-retry],[data-suggest],[data-editprofile],[data-settopics],[data-setback],[data-follow],[data-followall],[data-managetopics]');
     if (x) {
       if (x.hasAttribute('data-retry')) { S.booting = true; render(); loadAll(); return; }
       if (x.dataset.suggest) { S.query = x.dataset.suggest; S.searchOpen = true; render(); return; }
-      if (x.hasAttribute('data-editprofile')) { startOnboarding(1); return; }
+      if (x.hasAttribute('data-editprofile')) { startOnboarding(true); return; }
+      if (x.hasAttribute('data-settopics') || x.hasAttribute('data-managetopics')) { if (!wide() && S.current) closeArticle(); S.tab = 'settings'; S.setView = 'topics'; haptic(); render(); $('#main').scrollTop = 0; var sh = $('#st-h'); if (sh) try { sh.focus({ preventScroll: true }); } catch (er) {} return; }
+      if (x.hasAttribute('data-setback')) { S.setView = null; render(); $('#main').scrollTop = 0; return; }
+      if (x.dataset.follow) { toggleFollow(x.dataset.follow); return; }
+      if (x.hasAttribute('data-followall')) { setFollow(CATEGORIES); haptic(); render(); toast('Following all topics'); return; }
     }
     var t = e.target.closest('[data-react],[data-savedview],[data-bm],[data-open],[data-topic],[data-tab],[data-share],[data-back],[data-url],[data-notif],[data-fs],[data-clearsaved],[data-clearsavedok],[data-closesheet],[data-mail],[data-refresh],[data-clearread],[data-clear],[data-textsize],#btnSearch,#sheet');
     if (!t) return;
@@ -701,8 +850,12 @@
     if (t.dataset.savedview) { S.savedView = t.dataset.savedview; haptic(); render(); $('#main').scrollTop = 0; return; }
     if (t.dataset.bm) { e.stopPropagation(); toggleSave(t.dataset.bm); return; }
     if (t.dataset.open) { openArticle(t.dataset.open); return; }
-    if (t.dataset.topic) { S.topic = t.dataset.topic; haptic(); render(); $('#main').scrollTop = 0; return; }
-    if (t.dataset.tab) { if (S.tab === t.dataset.tab) { $('#main').scrollTop = 0; } S.tab = t.dataset.tab; if (!wide() && S.current) closeArticle(); render(); return; }
+    if (t.dataset.topic) {
+      S.topic = t.dataset.topic; haptic(); render(); $('#main').scrollTop = 0;
+      if (wide()) { var f0 = filtered(S.items)[0]; if (f0) openArticle(f0.id, true); } // the side reader follows the desk on iPad
+      return;
+    }
+    if (t.dataset.tab) { if (S.tab === t.dataset.tab) { $('#main').scrollTop = 0; } S.tab = t.dataset.tab; S.setView = null; if (!wide() && S.current) closeArticle(); render(); return; }
     if (t.dataset.share) { e.stopPropagation(); shareItem(t.dataset.share); return; }
     if (t.hasAttribute('data-back')) { if (history.state && history.state.a) history.back(); else closeArticle(); return; }
     if (t.dataset.url) { openUrl(t.dataset.url); return; }
@@ -813,29 +966,34 @@
     var app = plugin('App');
     if (app) {
       app.getInfo().then(function (i) { if (i && i.version) { CFG.version = i.version + (i.build ? ' (' + i.build + ')' : ''); var v = $('#appVersion'); if (v) v.textContent = CFG.version; } }).catch(function () {});
-      app.addListener('backButton', function () { if (S.ob) { if (S.ob.step > (S.ob.edit ? 1 : 0)) { S.ob.step--; renderOnboarding(-1); } else if (S.ob.edit) finishOnboarding(true); return; } if (!$('#sheet').hidden) closeSheet(); else if (S.current && !wide()) closeArticle(); else if (S.tab !== 'feed') { S.tab = 'feed'; render(); } else app.exitApp(); });
+      app.addListener('backButton', function () { if (S.ob) { if (S.ob.step > 0) { S.ob.step--; renderOnboarding(-1); } else if (S.ob.edit) finishOnboarding(true); return; } if (!$('#sheet').hidden) closeSheet(); else if (S.current && !wide()) closeArticle(); else if (S.setView) { S.setView = null; render(); } else if (S.tab !== 'feed') { S.tab = 'feed'; render(); } else app.exitApp(); });
       app.addListener('resume', function () { refreshRemote(false); scheduleNotif(); });
     }
   }
   var booted = false;
   function loadAll() {
-    return Promise.all([loadBundled(), store.get('vx.feedCache'), store.get('vx.saved'), store.get('vx.read'), store.get('vx.prefs'), store.get('vx.reactions'), store.get('vx.onboarded'), store.get('vx.profile')]).then(function (r) {
+    return Promise.all([loadBundled(), store.get('vx.feedCache'), store.get('vx.saved'), store.get('vx.read'), store.get('vx.prefs'), store.get('vx.reactions'), store.get('vx.onboarded'), store.get('vx.profile'), store.get('vx.follow')]).then(function (r) {
       var bundled = r[0], cache = r[1];
+      var bc = validFeed(bundled) && Array.isArray(bundled.dataCards) ? bundled.dataCards : [], cc = cache && Array.isArray(cache.dataCards) ? cache.dataCards : [];
+      S.cards = cc.length ? cc : bc;
       S.items = mergeFeeds(validFeed(bundled) ? bundled.items : [], cache && Array.isArray(cache.items) ? cache.items : []);
       S.saved = Array.isArray(r[2]) ? r[2] : []; S.read = r[3] || {}; if (cache && cache.updated) S.updated = cache.updated;
       if (r[4]) for (var k in r[4]) S.prefs[k] = r[4][k];
       S.reactions = r[5] && typeof r[5] === 'object' ? r[5] : {};
       S.onboarded = !!r[6];
-      var pf = r[7]; S.profile = pf && typeof pf === 'object' && Array.isArray(pf.topics) ? { topics: pf.topics.filter(function (t) { return TOPIC_LABEL[t]; }), regions: (pf.regions || []).filter(function (x) { return typeof x === 'string'; }), roles: (pf.roles || []).filter(function (x) { return typeof x === 'string'; }) } : null;
+      var pf = r[7], fw = r[8] && typeof r[8] === 'object' ? cleanFollow(r[8].topics) : [];
+      // Followed topics: the saved choice, else the Week 1 interest topics, else all four.
+      S.follow = fw.length ? fw : (pf && Array.isArray(pf.topics) && cleanFollow(pf.topics).length ? cleanFollow(pf.topics) : DESK_ORDER.slice());
+      S.profile = pf && typeof pf === 'object' && Array.isArray(pf.topics) ? { topics: pf.topics.filter(function (t) { return TOPIC_LABEL[t]; }), regions: (pf.regions || []).filter(function (x) { return typeof x === 'string'; }), roles: (pf.roles || []).filter(function (x) { return typeof x === 'string'; }) } : null;
       S.booting = false;
       if (!booted) { booted = true; applyFs(); initNative(); }
-      if (!S.onboarded && S.items.length) startOnboarding(0);
+      if (!S.onboarded && S.items.length) startOnboarding(false);
       render();
       var ss = plugin('SplashScreen'); if (ss) requestAnimationFrame(function () { setTimeout(function () { ss.hide({ fadeOutDuration: 200 }).catch(function () {}); }, 50); });
       spotlightIndex();
       var nx = plugin('VoxarcNative'); // a quick action or Spotlight result that launched the app
       if (nx && typeof nx.takePendingRoute === 'function') { try { nx.takePendingRoute().then(handleRoute).catch(function () {}); } catch (e) {} }
-      if (!S.items.length) { S.booting = true; render(); return refreshRemote(false).then(function () { S.booting = false; if (!S.onboarded && S.items.length) startOnboarding(0); render(); }); }
+      if (!S.items.length) { S.booting = true; render(); return refreshRemote(false).then(function () { S.booting = false; if (!S.onboarded && S.items.length) startOnboarding(false); render(); }); }
       refreshRemote(false); scheduleNotif();
     });
   }

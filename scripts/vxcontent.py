@@ -287,3 +287,28 @@ def attach_card(item, cards, today=None, max_age_days=60):
             if cid in by and (topic is None or topic in (item.get('topics') or [])) and re.search(rx, text, re.I):
                 return by[cid]
     return None
+
+
+# ---------------------------------------------------------------- Week 4: topic desk data cards
+# Each topic desk leads with its live official indicator instead of repeating a briefing's number. Only cards that
+# carry a title, value, source, as-of date and an https link are published; a desk with no card simply has no hero.
+DESK_CARDS = {
+    'arctic': ['nsidc-ice'],                               # NSIDC Sea Ice Index: the ice that sets the shipping season
+    'minerals': ['wb-copper', 'wb-nickel', 'wb-aluminum'],  # World Bank Pink Sheet monthly prices
+    'ai': ['bis-rules'],                                   # BIS export-control final rules, Federal Register API
+    'geo': ['bis-rules'],                                  # export controls are also the core trade-security tool
+}
+DESK_FIELDS = ('id', 'kind', 'title', 'value', 'unit', 'change', 'series', 'seriesLabel', 'asOf', 'asOfLabel', 'source', 'license', 'url')
+
+
+def desk_cards(cards):
+    by = {c.get('id'): c for c in cards or [] if isinstance(c, dict)}
+    out = []
+    for cid in dict.fromkeys(x for ids in DESK_CARDS.values() for x in ids):
+        c = by.get(cid)
+        if not c or not all(str(c.get(k) or '').strip() for k in ('title', 'value', 'source', 'asOfLabel')): continue
+        if not re.match(r'^https://\S+$', str(c.get('url') or '')): continue
+        d = {k: c[k] for k in DESK_FIELDS if k in c}
+        d['desks'] = [t for t, ids in DESK_CARDS.items() if cid in ids]
+        out.append(d)
+    return out

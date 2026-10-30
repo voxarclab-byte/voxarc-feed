@@ -441,5 +441,71 @@ class USGS(unittest.TestCase):
         self.assertEqual(V.attach_card(it, cards, today=datetime.date(2026, 10, 30))['id'], 'usgs-lithium')
 
 
+class TopicDesks(unittest.TestCase):
+    """Week 4: each topic desk leads with real official data, and the redesign adds no colors, network calls or SDKs."""
+    CARDS = json.load(open(os.path.join(ROOT, 'content', 'datacards.json')))['cards']
+    FEED = json.load(open(os.path.join(ROOT, 'www', 'data', 'feed.json')))
+    JS = open(os.path.join(ROOT, 'www', 'js', 'app.js')).read()
+
+    def test_desk_cards_mapping(self):
+        out = {c['id']: c['desks'] for c in V.desk_cards(self.CARDS)}
+        self.assertEqual(out, {'nsidc-ice': ['arctic'], 'wb-copper': ['minerals'], 'wb-nickel': ['minerals'], 'wb-aluminum': ['minerals'], 'bis-rules': ['ai', 'geo']})
+
+    def test_desk_cards_drop_unsourced_and_insecure(self):
+        good = dict(self.CARDS[0])
+        cards = [dict(good, source=''), dict(good, id='wb-copper', asOfLabel=''), dict(good, id='bis-rules', url='http://x.example'), 'junk', None]
+        self.assertEqual(V.desk_cards(cards), [])
+        self.assertEqual(V.desk_cards([]), [])
+
+    def test_published_desk_cards_cite_source_and_date(self):
+        dc = self.FEED['dataCards']
+        for c in dc:
+            for k in ('title', 'value', 'source', 'asOfLabel'): self.assertTrue(str(c.get(k) or '').strip(), (c['id'], k))
+            self.assertRegex(c['url'], r'^https://')
+        for t in ('arctic', 'minerals', 'ai'): self.assertTrue(any(t in c['desks'] for c in dc), t)
+
+    def test_desk_card_values_come_from_the_official_pull(self):
+        by = {c['id']: c for c in self.CARDS}
+        for c in self.FEED['dataCards']:
+            for k in ('value', 'unit', 'change', 'series', 'asOfLabel', 'source', 'license', 'url'): self.assertEqual(c.get(k), by[c['id']].get(k), (c['id'], k))
+
+    def test_app_mapping_matches_pipeline(self):
+        m = re.search(r"var DESK_FALLBACK = (\{.*?\});", self.JS).group(1)
+        app = json.loads(re.sub(r"(\w+):", r'"\1":', m.replace("'", '"')))
+        self.assertEqual(app, V.DESK_CARDS)
+
+    def test_focus_lines_are_short_and_have_no_em_dash(self):
+        m = re.search(r"var DESK_FOCUS = \{(.*?)\};", self.JS, re.S).group(1)
+        lines = dict(re.findall(r"(\w+): '([^']+)'", m))
+        self.assertEqual(set(lines), {'arctic', 'ai', 'minerals', 'geo'})
+        for v in lines.values(): self.assertLessEqual(len(v), 60); self.assertNotIn('\u2014', v)
+        self.assertEqual(lines['arctic'], 'Sovereignty, shipping and subsea infrastructure')
+
+    def test_no_em_dash_in_app_copy(self):
+        for f in ('www/js/app.js', 'www/index.html'):
+            t = open(os.path.join(ROOT, f)).read()
+            self.assertNotIn('\u2014', t, f); self.assertNotIn('\\u2014', t, f)
+
+    def test_for_you_label_replaces_all(self):
+        self.assertIn("{ id: 'all', label: 'For you'", self.JS)
+        self.assertNotIn("label: 'All' }", self.JS)
+
+    def test_week4_css_adds_no_colors(self):
+        css = open(os.path.join(ROOT, 'www', 'css', 'app.css')).read()
+        w4 = css.split('/* Week 4:')[1]
+        self.assertEqual(re.findall(r'#[0-9A-Fa-f]{3,8}\b', w4), [])
+        self.assertEqual(re.findall(r'(?i)\b(rgba?|hsla?)\(', w4), [])
+        self.assertEqual(re.findall(r'(?i):\s*(white|black|red|green|blue|orange|yellow|gray|grey)\b', w4), [])
+        self.assertEqual(sorted(set(re.findall(r'#[0-9A-Fa-f]{3,8}\b', css))), sorted(set(re.findall(r'#[0-9A-Fa-f]{3,8}\b', css.split('/* Week 4:')[0]))))
+
+    def test_no_new_network_calls_permissions_or_sdks(self):
+        self.assertEqual(len(re.findall(r'\bfetch\(', self.JS)), 2)  # the bundled feed and the existing remote feed only
+        self.assertNotRegex(self.JS, r'XMLHttpRequest|sendBeacon|WebSocket|analytics|gtag|firebase|mixpanel|segment\.io')
+        pkg = json.load(open(os.path.join(ROOT, 'package.json')))
+        self.assertEqual(sorted(pkg['dependencies']), ['@capacitor/android', '@capacitor/app', '@capacitor/browser', '@capacitor/core', '@capacitor/haptics', '@capacitor/ios',
+                         '@capacitor/local-notifications', '@capacitor/network', '@capacitor/preferences', '@capacitor/share', '@capacitor/splash-screen', '@capacitor/status-bar'])
+        self.assertIn("store.set('vx.follow'", self.JS)  # followed topics are stored on the device
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=1)
