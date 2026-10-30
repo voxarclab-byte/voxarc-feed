@@ -1,6 +1,6 @@
-"""Unit tests for the Week 2 content pipeline: So what, deadlines, quality gate, primary-source parsing, data cards.
+"""Unit tests for the Week 2 and Week 3 content pipeline: So what, deadlines, quality gate, primary-source parsing, data cards.
 Run: python3 tests/test_content.py   (no network: every source is a fixture)"""
-import datetime, io, json, os, sys, unittest
+import datetime, io, json, os, re, sys, unittest
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'scripts'))
 import vxcontent as V
@@ -124,9 +124,9 @@ class QualityGate(unittest.TestCase):
         ids = [i['id'] for i in feed['items']]
         self.assertEqual(len(ids), len(set(ids)))
         for i in feed['items']:
-            legacy = not i.get('primarySource')
-            self.assertEqual(V.check_item(i, require_link=not legacy), [], i['id'])
-            if i.get('primarySource'): self.assertTrue(V.has_source_link(i), i['id'])
+            # Sprint W3: strict for everything, back catalogue included
+            self.assertEqual(V.check_item(i, require_link=True), [], i['id'])
+            self.assertTrue(V.has_source_link(i), i['id'])
 
 
 FR_DOC = {'title': 'Export Administration Regulations: Additions to the Entity List; Revisions for Advanced Computing Items', 'type': 'Proposed Rule',
@@ -275,6 +275,170 @@ class Feed(unittest.TestCase):
         for f in ('content/primary_items.json', 'content/datacards.json', 'www/data/feed.json'):
             s = open(os.path.join(ROOT, f)).read()
             self.assertIsNone(re.search(r'(?i)api[_-]?key=|BEGIN (?:EC |RSA )?PRIVATE KEY|ghp_[A-Za-z0-9]{20}|sk-[A-Za-z0-9]{20}', s), f)
+
+
+# ---------------------------------------------------------------- Week 3
+EURLEX_XML = """<rss><channel>
+<item><title>CELEX:32026D2372: Council Decision (CFSP) 2026/2372 of 26 October 2026 amending Decision 2010/788/CFSP concerning restrictive measures in view of the situation in the Democratic Republic of the Congo</title>
+<link>https://eur-lex.europa.eu/./legal-content/AUTO/?uri=CELEX:32026D2372</link><pubDate>Tue, 27 Oct 2026 00:00:00 +0100</pubDate></item>
+<item><title>CELEX:32026R2374: Council Regulation (EU) 2026/2374 of 26 October 2026 amending Regulation (EC) No 1183/2005 concerning restrictive measures in view of the situation in the Democratic Republic of the Congo</title>
+<link>x</link><pubDate>Tue, 27 Oct 2026 00:00:00 +0100</pubDate></item>
+<item><title>CELEX:32026R2390: Commission Implementing Regulation (EU) 2026/2390 making imports of acetylsalicylic acid originating in China subject to registration</title><pubDate>Thu, 29 Oct 2026 00:00:00 +0100</pubDate></item>
+<item><title>CELEX:32026R2466: Commission Implementing Regulation (EU) 2026/2466 amending Annexes V and XIV as regards the entries for Canada in the lists of third countries, territories</title><pubDate>Thu, 29 Oct 2026 00:00:00 +0100</pubDate></item>
+<item><title>CELEX:32026R0100: Commission Regulation (EU) 2026/100 of 1 October 2026 on the benchmarks for strategic raw materials</title><pubDate>Fri, 02 Oct 2026 00:00:00 +0100</pubDate></item>
+</channel></rss>"""
+
+NRCAN_XML = """<feed><entry><title>Canada invests to unlock lithium potential in northern Quebec</title><summary type="html">Today, the Honourable Tim Hodgson, Minister of Energy and Natural Resources, announced a federal investment of over $1.2 million through Natural Resources Canada&#8217;s First and Last Mile Fund to improve access to a lithium project.</summary>
+<updated>2026-10-28T13:00:32-04:00</updated><link href="https://www.canada.ca/en/natural-resources-canada/news/2026/10/canada-invests-lithium.html"/></entry>
+<entry><title>Minister Hodgson promotes Canadian energy and mining in London</title><summary>Today the minister visited LME Week.</summary><updated>2026-10-21T10:00:00-04:00</updated><link href="https://www.canada.ca/en/natural-resources-canada/news/2026/10/london.html"/></entry>
+<entry><title>Canada invests in forest sector technology</title><summary>Money for sawmills.</summary><updated>2026-10-14T10:00:00-04:00</updated><link href="https://www.canada.ca/en/natural-resources-canada/news/2026/10/forest.html"/></entry></feed>"""
+
+GG_HITS = [
+    {'id': '1', 'number': 'DE-FOA-1', 'title': 'Critical Minerals and Materials Accelerator:', 'agency': 'DOE', 'openDate': '10/01/2026', 'closeDate': '12/01/2026', 'oppStatus': 'posted'},
+    {'id': '2', 'number': 'NIH-1', 'title': 'Rare Cancers Idea Award', 'agency': 'NIH', 'openDate': '10/01/2026', 'closeDate': '12/01/2026', 'oppStatus': 'posted'},
+    {'id': '3', 'number': 'NSF-1', 'title': 'Arctic Research Opportunities', 'agency': 'NSF', 'openDate': '08/02/2023', 'closeDate': '01/15/2027', 'oppStatus': 'posted'},
+    {'id': '4', 'number': 'NSF-2', 'title': 'AI Datasets', 'agency': 'NSF', 'openDate': '09/01/2026', 'closeDate': '10/01/2026', 'oppStatus': 'posted'},
+    {'id': '5', 'number': 'NSF-3', 'title': 'Arctic Data Hubs', 'agency': 'NSF', 'openDate': '09/01/2026', 'closeDate': '', 'oppStatus': 'posted'},
+]
+GG_OPP = {'synopsis': {'agencyName': 'Golden Field Office', 'synopsisDesc': '<p>This program funds pilot plants that separate critical minerals from mine waste. Contact jane.doe@example.gov or 202-555-0100 for help. Projects must include cost share.</p>',
+                       'estimatedFunding': '45000000', 'estimatedFundingFormatted': '45,000,000', 'awardCeiling': '5000000', 'awardCeilingFormatted': '5,000,000', 'numberOfAwards': '12',
+                       'applicantEligibilityDesc': 'See Section II.A. of the NOFO.', 'agencyContactEmail': 'jane.doe@example.gov', 'agencyContactPhone': '2025550100'},
+          'topAgencyDetails': {'agencyName': 'Department of Energy'}}
+
+
+class SourceBackfill(unittest.TestCase):
+    BF = json.load(open(os.path.join(ROOT, 'content', 'source_backfill.json')))
+    FEED = json.load(open(os.path.join(ROOT, 'www', 'data', 'feed.json')))['items']
+
+    def test_backfilled_links_are_https_and_described(self):
+        self.assertGreaterEqual(len(self.BF['sources']), 20)
+        for k, srcs in self.BF['sources'].items():
+            self.assertTrue(srcs, k)
+            for x in srcs:
+                self.assertTrue(x['url'].startswith('https://'), x['url'])
+                self.assertTrue(x.get('publisher') and x.get('title') and x.get('check'), (k, x))
+
+    def test_dropped_items_are_gone_and_linked_items_use_their_links(self):
+        ids = {i['id']: i for i in self.FEED}
+        for k in self.BF['dropped']: self.assertNotIn(k, ids)
+        for k, srcs in self.BF['sources'].items():
+            self.assertIn(k, ids)
+            urls = [s.get('url') for s in ids[k]['sources']]
+            for x in srcs: self.assertIn(x['url'], urls)
+            self.assertFalse(any('check' in s for s in ids[k]['sources']))
+
+    def test_every_published_item_has_a_secure_link(self):
+        for i in self.FEED:
+            self.assertTrue(any((s.get('url') or '').startswith('https://') for s in i['sources']), i['id'])
+
+    def test_gate_has_no_grandfathering_left(self):
+        src = open(os.path.join(ROOT, 'scripts', 'build_content.py')).read()
+        self.assertIn('legacy_ids = set()', src)
+        bad = item(sources=[{'publisher': 'Source', 'title': 'A report', 'url': ''}])
+        kept, rep = V.quality_gate([bad], grandfathered=set())
+        self.assertEqual(kept, []); self.assertEqual(rep['dropped'][0]['id'], 'x1')
+
+    def test_body_corrections_applied(self):
+        ids = {i['id']: i for i in self.FEED}
+        hz = ids['6ac8edbd6722b5b4db1fbb20']['body']
+        self.assertIn('about 20 million barrels', hz); self.assertNotIn('~21 million', hz); self.assertNotIn('Iraq routes 98%', hz)
+        self.assertIn('$705M', ids['6ac8edbd6722b5b4db1fbb12']['body']); self.assertNotIn('$680M', ids['6ac8edbd6722b5b4db1fbb12']['body'])
+        self.assertIn('$161M', ids['6ac8edbc6722b5b4db1fbae6']['body'])
+
+
+class EditorialSoWhat(unittest.TestCase):
+    OV = json.load(open(os.path.join(ROOT, 'content', 'overrides.json')))
+    FEED = {i['id']: i for i in json.load(open(os.path.join(ROOT, 'www', 'data', 'feed.json')))['items']}
+
+    def test_overrides_are_used_verbatim(self):
+        self.assertGreaterEqual(len(self.OV['so_what']), 15)
+        for k, sw in self.OV['so_what'].items():
+            if k in self.FEED: self.assertEqual(self.FEED[k]['soWhat'], sw, k)
+
+    def test_no_generic_fallbacks_left_in_back_catalogue(self):
+        for i in self.FEED.values():
+            if i.get('primarySource'): continue
+            self.assertNotIn('No dated next step yet', i['soWhat']['watch'], i['id'])
+            self.assertNotIn(i['soWhat']['who'], ('Canada', 'Children', 'Continuing non-compliance', 'AI infrastructure'), i['id'])
+            self.assertFalse(re.search(r'(?i)^(imagine|everyone|the \\$2 billion bet|the global energy debate)', i['soWhat']['changed']), i['id'])
+
+    def test_override_numbers_appear_in_body_or_sources(self):
+        # Every figure in a hand-written line must come from the briefing text or its source titles (no invented facts).
+        for k, sw in self.OV['so_what'].items():
+            if k not in self.FEED: continue
+            it = self.FEED[k]
+            hay = re.sub(r'[,\\s]', '', it['body'] + ' '.join(s.get('title', '') for s in it['sources']) + it['title'] + (it.get('summary') or ''))
+            for n in re.findall(r'\\d[\\d,.]*', ' '.join(sw.values())):
+                n = n.rstrip('.,').replace(',', '')
+                if len(n) < 2 or n in ('2024', '2025', '2026', '2027', '2028', '2030', '2031'): continue
+                self.assertIn(n, hay, (k, n))
+
+
+class EurLex(unittest.TestCase):
+    def test_filters_and_dedupes(self):
+        out = I.parse_eurlex(EURLEX_XML, limit=5)
+        ids = [x['id'] for x in out]
+        self.assertEqual(ids, ['eu-32026d2372', 'eu-32026r0100'])  # twin DRC regulation, registration and animal-health acts skipped
+        a = out[0]
+        self.assertEqual(a['sources'][0]['url'], 'https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026D2372')
+        self.assertEqual(a['published'][:10], '2026-10-27')
+        self.assertIn('European Union', a['primarySource']['terms'])
+        self.assertEqual(V.check_item(a, require_link=True), [])
+        self.assertIn('minerals', out[1]['topics'])
+
+
+class NRCan(unittest.TestCase):
+    def test_parse(self):
+        out = I.parse_nrcan(NRCAN_XML, limit=5)
+        self.assertEqual(len(out), 1)  # visit skipped, off-topic forestry skipped
+        n = out[0]
+        self.assertTrue(n['body'].startswith('On Oct 28, 2026, the Honourable'))
+        self.assertEqual(n['stat']['value'], '$1.2 million')
+        self.assertEqual(n['sources'][0]['publisher'], 'Natural Resources Canada')
+        self.assertIn('minerals', n['topics'])
+        self.assertEqual(V.check_item(n, require_link=True), [])
+
+
+class GrantsGov(unittest.TestCase):
+    def test_candidates(self):
+        c = I.grants_candidates(GG_HITS, today=datetime.date(2026, 10, 30))
+        self.assertEqual([h['id'] for h in c], ['1'])  # off-topic, too old, closed and undated calls skipped
+
+    def test_normalize_feeds_deadlines_without_contact_details(self):
+        h = I.grants_candidates(GG_HITS, today=datetime.date(2026, 10, 30))[0]
+        g = I.normalize_grant(h, GG_OPP)
+        self.assertEqual(g['deadlines'], [{'type': 'funding', 'label': 'Applications due', 'date': '2026-12-01', 'url': 'https://www.grants.gov/search-results-detail/1'}])
+        self.assertEqual(g['title'], 'Funding call: Critical Minerals and Materials Accelerator')
+        self.assertEqual(g['stat']['value'], '$45,000,000')
+        blob = json.dumps(g)
+        self.assertNotIn('jane.doe', blob); self.assertNotIn('555', blob)
+        self.assertEqual(g['soWhat']['watch'], 'Applications due Dec 1, 2026 on Grants.gov')
+        self.assertEqual(V.check_item(g, require_link=True), [])
+
+    def test_funding_deadline_shows_in_upcoming(self):
+        js = open(os.path.join(ROOT, 'www', 'js', 'app.js')).read()
+        self.assertRegex(js, r"DL_TYPES\s*=\s*\{[^}]*funding")
+
+
+class USGS(unittest.TestCase):
+    def test_rare_earths(self):
+        p = I.parse_mcs(open(os.path.join(ROOT, 'tests', 'fixtures', 'mcs2026-rare-earths.txt')).read(), 'Rare earths', I.USGS_MINERALS[2][3])
+        self.assertEqual((p['world2024'], p['world2025']), (380000, 390000))
+        self.assertEqual(p['top'], ('China', 270000))
+        self.assertEqual(p['price'], [92, 124, 75, 55, 69])
+        c = I.usgs_card('rare-earths', 'usgs-ree', 'Rare earths', p, I.USGS_MINERALS[2][4])
+        self.assertEqual(c['value'], '390,000 t'); self.assertIn('China 69%', c['change'])
+        self.assertEqual(c['license'], 'Public domain (US government work)')
+
+    def test_lithium(self):
+        p = I.parse_mcs(open(os.path.join(ROOT, 'tests', 'fixtures', 'mcs2026-lithium.txt')).read(), 'Lithium', I.USGS_MINERALS[0][3])
+        self.assertEqual(p['world2025'], 290000); self.assertEqual(p['top'], ('Australia', 92000))
+        self.assertEqual(p['price'], [11700, 63700, 39000, 11800, 9000])
+
+    def test_card_rules_prefer_headline(self):
+        cards = [{'id': 'usgs-ree'}, {'id': 'wb-nickel'}, {'id': 'usgs-lithium'}]
+        it = item(title='Canada backs a lithium mine road', summary='Lithium access road funding' + 'x' * 60, body='Nickel and rare earth deposits nearby. ' + BODY)
+        self.assertEqual(V.attach_card(it, cards, today=datetime.date(2026, 10, 30))['id'], 'usgs-lithium')
 
 
 if __name__ == '__main__':

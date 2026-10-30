@@ -1,8 +1,11 @@
 {
- "fetched": "2026-10-30T18:55:05+00:00",
+ "fetched": "2026-10-30T20:02:16+00:00",
  "sources": {
   "federal_register": 5,
-  "canada_gazette": 1
+  "canada_gazette": 1,
+  "eur_lex": 2,
+  "nrcan": 2,
+  "grants_gov": 3
  },
  "items": [
   {
@@ -283,6 +286,324 @@
     "changed": "Department of Finance proposed the Non-Financial Activities (Banks and Bank Holding Companies) Regulations",
     "who": "Each proposed set of regulations would create conditions on the implementation of the NFA Amendments for collectively over 400 FRFIs who operate under their…",
     "watch": "Comments close Nov 16, 2026 (30 days after publication)"
+   }
+  },
+  {
+   "id": "eu-32026d2457",
+   "published": "2026-10-29T09:00:00Z",
+   "kicker": "Geoeconomics · EU Official Journal",
+   "title": "Council Decision (EU) 2026/2457: On the signing of the Agreement in the form of an Exchange of Letters…",
+   "topics": [
+    "geo"
+   ],
+   "primary": "geo",
+   "summary": "Council Decision (EU) 2026/2457 of 26 October 2026 on the signing of the Agreement in the form of an Exchange of Letters between the European Union and Canada pursuant to Article XXVIII of the General Agreement on Tariffs and Trade 1994…",
+   "body": "Council Decision (EU) 2026/2457 of 26 October 2026 on the signing of the Agreement in the form of an Exchange of Letters between the European Union and Canada pursuant to Article XXVIII of the General Agreement on Tariffs and Trade 1994 (‘GATT 1994’) relating to the modification of concessions on all the tariff-rate quotas included in the EU Schedule CLXXV as a consequence of the United Kingdom’s withdrawal from the European Union.\n\nPublished in the Official Journal of the European Union, L series, on Oct 29, 2026. CELEX number 32026D2457. Act type: Council Decision.\n\nWhy it matters: Publication in the Official Journal is what makes an EU act law. Read the act on EUR-Lex for its scope, the annexes it changes and the date it applies from.",
+   "stat": null,
+   "keyPoints": [
+    "Council Decision (EU) 2026/2457",
+    "Published Oct 29, 2026"
+   ],
+   "sources": [
+    {
+     "publisher": "EUR-Lex (Official Journal of the EU)",
+     "date": "2026-10-29",
+     "title": "Council Decision (EU) 2026/2457 of 26 October 2026 on the signing of the Agreement in the form of an Exchange of Letters between the European Union and Canada pursuant to Article XXVIII of the General Agreement on Tariffs and Trade 1994 (‘GATT 1994’) relating to the modification of concessions on all the tariff-rate quotas included in the EU Schedule CLXXV as a consequence of the United Kingdom’s withdrawal from the European Union",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026D2457"
+    }
+   ],
+   "image": null,
+   "readMinutes": 1,
+   "origin": "EUR-Lex",
+   "primarySource": {
+    "name": "EUR-Lex",
+    "kind": "Official Journal of the European Union",
+    "terms": "© European Union, https://eur-lex.europa.eu (reuse under Decision 2011/833/EU)"
+   },
+   "deadlines": [],
+   "titleMarkup": "Council Decision (EU) 2026/2457: On the signing of the Agreement in the form of an Exchange of Letters…",
+   "soWhat": {
+    "changed": "The EU published Council Decision (EU) 2026/2457 in the Official Journal on Oct 29, 2026, on the signing of the Agreement in the form of an Exchange of Letters…",
+    "who": "Exporters, importers and investors exposed to trade and security policy",
+    "watch": "The date it applies from, set in the act's final article on EUR-Lex"
+   }
+  },
+  {
+   "id": "eu-32026r2374",
+   "published": "2026-10-27T09:00:00Z",
+   "kicker": "Geoeconomics · EU Official Journal",
+   "title": "Council Regulation (EU) 2026/2374: Amending Regulation (EC) No 1183/2005 concerning restrictive measures in…",
+   "topics": [
+    "geo"
+   ],
+   "primary": "geo",
+   "summary": "Council Regulation (EU) 2026/2374 of 26 October 2026 amending Regulation (EC) No 1183/2005 concerning restrictive measures in view of the situation in the Democratic Republic of the Congo",
+   "body": "Council Regulation (EU) 2026/2374 of 26 October 2026 amending Regulation (EC) No 1183/2005 concerning restrictive measures in view of the situation in the Democratic Republic of the Congo.\n\nPublished in the Official Journal of the European Union, L series, on Oct 27, 2026. CELEX number 32026R2374. Act type: Council Regulation.\n\nWhy it matters: Publication in the Official Journal is what makes an EU act law. Read the act on EUR-Lex for its scope, the annexes it changes and the date it applies from.",
+   "stat": null,
+   "keyPoints": [
+    "Council Regulation (EU) 2026/2374",
+    "Published Oct 27, 2026"
+   ],
+   "sources": [
+    {
+     "publisher": "EUR-Lex (Official Journal of the EU)",
+     "date": "2026-10-27",
+     "title": "Council Regulation (EU) 2026/2374 of 26 October 2026 amending Regulation (EC) No 1183/2005 concerning restrictive measures in view of the situation in the Democratic Republic of the Congo",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026R2374"
+    }
+   ],
+   "image": null,
+   "readMinutes": 1,
+   "origin": "EUR-Lex",
+   "primarySource": {
+    "name": "EUR-Lex",
+    "kind": "Official Journal of the European Union",
+    "terms": "© European Union, https://eur-lex.europa.eu (reuse under Decision 2011/833/EU)"
+   },
+   "deadlines": [],
+   "titleMarkup": "Council Regulation (EU) 2026/2374: Amending Regulation (EC) No 1183/2005 concerning restrictive measures in…",
+   "soWhat": {
+    "changed": "The EU published Council Regulation (EU) 2026/2374 in the Official Journal on Oct 27, 2026…",
+    "who": "Exporters, importers and investors exposed to trade and security policy",
+    "watch": "The date it applies from, set in the act's final article on EUR-Lex"
+   }
+  },
+  {
+   "id": "nrcan-canada-invests-to-unlock-lithium-potential-and-improve-conne",
+   "published": "2026-10-28T15:00:00Z",
+   "kicker": "Critical Minerals · NRCan",
+   "title": "Canada invests to unlock lithium potential and improve connectivity and industry in northern Quebec",
+   "topics": [
+    "minerals",
+    "geo"
+   ],
+   "primary": "minerals",
+   "summary": "On Oct 28, 2026, the Honourable Tim Hodgson, Minister of Energy and Natural Resources, announced a federal investment of over $1.2 million through Natural Resources Canada’s First and Last Mile Fund…",
+   "body": "On Oct 28, 2026, the Honourable Tim Hodgson, Minister of Energy and Natural Resources, announced a federal investment of over $1.2 million through Natural Resources Canada’s First and Last Mile Fund (FLMF) to improve access to the Shaakichiuwaanaan mining project — one of the largest lithium resources in the world — in the Eeyou Istchee Baie-James region of northern Quebec.\n\nNatural Resources Canada published this news release on Oct 28, 2026. The text above is the release's lead paragraph; the full release is on canada.ca.\n\nWhy it matters: This is the federal department responsible for mining, energy and the critical minerals strategy. Read the release for the project, the program and the conditions attached to the money.",
+   "stat": {
+    "value": "$1.2 million",
+    "label": "federal investment announced by Natural Resources Canada (Oct 28, 2026)"
+   },
+   "keyPoints": [
+    "News release from Natural Resources Canada",
+    "over $1.2 million announced"
+   ],
+   "sources": [
+    {
+     "publisher": "Natural Resources Canada",
+     "date": "2026-10-28",
+     "title": "Canada invests to unlock lithium potential and improve connectivity and industry in northern Quebec",
+     "url": "https://www.canada.ca/en/natural-resources-canada/news/2026/10/canada-invests-to-unlock-lithium-potential-and-improve-connectivity-and-industry-in-northern-quebec.html"
+    }
+   ],
+   "image": null,
+   "readMinutes": 1,
+   "origin": "Natural Resources Canada",
+   "primarySource": {
+    "name": "NRCan",
+    "kind": "Government of Canada news release",
+    "terms": "Lead paragraph with attribution and link (canada.ca terms)"
+   },
+   "deadlines": [],
+   "titleMarkup": "Canada invests to unlock lithium potential and improve connectivity and industry in northern Quebec",
+   "soWhat": {
+    "changed": "On Oct 28, 2026, the Honourable Tim Hodgson, Minister of Energy and Natural Resources, announced a federal investment of over $1.2 million through Natural…",
+    "who": "Miners, processors, offtakers and investors in critical-mineral supply chains",
+    "watch": "Project milestones and any follow-on funding announced by NRCan"
+   }
+  },
+  {
+   "id": "nrcan-thompson-mine-complex-transaction-closes-helping-secure-a-st",
+   "published": "2026-10-16T15:00:00Z",
+   "kicker": "Critical Minerals · NRCan",
+   "title": "Thompson Mine Complex transaction closes, helping secure a stronger future for Canadian nickel",
+   "topics": [
+    "arctic",
+    "minerals"
+   ],
+   "primary": "minerals",
+   "summary": "On Oct 16, 2026, the Honourable Wab Kinew, Premier of Manitoba; the Honourable Rebecca Chartrand, Canada’s Minister of Northern and Arctic Affairs and Minister responsible for the Canadian Northern Economic Development Agency…",
+   "body": "On Oct 16, 2026, the Honourable Wab Kinew, Premier of Manitoba; the Honourable Rebecca Chartrand, Canada’s Minister of Northern and Arctic Affairs and Minister responsible for the Canadian Northern Economic Development Agency; and representatives from Exiro Minerals Corp., Orion Resource Partners and Vale Base Metals (VBM) marked the completion of Exiro Nickel’s acquisition of the Thompson Mine Complex in Manitoba, ushering in a new chapter for one of Canada’s most significant nickel mining operations.\n\nNatural Resources Canada published this news release on Oct 16, 2026. The text above is the release's lead paragraph; the full release is on canada.ca.\n\nWhy it matters: This is the federal department responsible for mining, energy and the critical minerals strategy. Read the release for the project, the program and the conditions attached to the money.",
+   "stat": null,
+   "keyPoints": [
+    "News release from Natural Resources Canada"
+   ],
+   "sources": [
+    {
+     "publisher": "Natural Resources Canada",
+     "date": "2026-10-16",
+     "title": "Thompson Mine Complex transaction closes, helping secure a stronger future for Canadian nickel",
+     "url": "https://www.canada.ca/en/natural-resources-canada/news/2026/10/thompson-mine-complex-transaction-closes-helping-secure-a-stronger-future-for-canadian-nickel.html"
+    }
+   ],
+   "image": null,
+   "readMinutes": 1,
+   "origin": "Natural Resources Canada",
+   "primarySource": {
+    "name": "NRCan",
+    "kind": "Government of Canada news release",
+    "terms": "Lead paragraph with attribution and link (canada.ca terms)"
+   },
+   "deadlines": [],
+   "titleMarkup": "Thompson Mine Complex transaction closes, helping secure a stronger future for Canadian nickel",
+   "soWhat": {
+    "changed": "On Oct 16, 2026, the Honourable Wab Kinew, Premier of Manitoba; the Honourable Rebecca Chartrand…",
+    "who": "Miners, processors, offtakers and investors in critical-mineral supply chains",
+    "watch": "Project milestones and any follow-on funding announced by NRCan"
+   }
+  },
+  {
+   "id": "gg-363268",
+   "published": "2026-07-21T12:00:00Z",
+   "kicker": "AI Policy · Grants.gov",
+   "title": "Funding call: Unlocking Dataset Value for AI-Enabled Scientific Discovery (AI Datasets)",
+   "topics": [
+    "ai",
+    "geo"
+   ],
+   "primary": "ai",
+   "summary": "U.S. National Science Foundation is taking applications until Nov 4, 2026 for Unlocking Dataset Value for AI-Enabled Scientific Discovery (AI Datasets).",
+   "body": "U.S. National Science Foundation posted funding opportunity 26-512, \"Unlocking Dataset Value for AI-Enabled Scientific Discovery (AI Datasets)\", on Grants.gov on Jul 21, 2026. Applications close Nov 4, 2026.\n\nThis program will advance scientific community datasets to enable scientific discovery and innovation using artificial intelligence (AI) and other methods. Its goal is to increase the value that can be derived from existing scientific datasets by leveraging novel methods and artificial intelligence (AI). This will unlock new AI-driven insights.\n\nEstimated total funding: $100,000,000. Expected awards: 50.\n\nWhy it matters: Federal funding calls show where Washington is paying for research and capacity. Check the full notice of funding opportunity for eligibility, cost-share rules and how to apply.",
+   "stat": {
+    "value": "$100,000,000",
+    "label": "estimated total funding, applications due Nov 4, 2026"
+   },
+   "keyPoints": [
+    "Funding call 26-512 from U.S. National Science Foundation",
+    "Applications due Nov 4, 2026",
+    "Estimated total funding: $100,000,000"
+   ],
+   "sources": [
+    {
+     "publisher": "Grants.gov",
+     "date": "2026-07-21",
+     "title": "Unlocking Dataset Value for AI-Enabled Scientific Discovery (AI Datasets)",
+     "url": "https://www.grants.gov/search-results-detail/363268"
+    }
+   ],
+   "image": null,
+   "readMinutes": 1,
+   "origin": "Grants.gov",
+   "primarySource": {
+    "name": "Grants.gov",
+    "kind": "US federal funding opportunity",
+    "terms": "Public US government data (no key)"
+   },
+   "deadlines": [
+    {
+     "type": "funding",
+     "label": "Applications due",
+     "date": "2026-11-04",
+     "url": "https://www.grants.gov/search-results-detail/363268"
+    }
+   ],
+   "titleMarkup": "Funding call: Unlocking Dataset Value for AI-Enabled Scientific Discovery (AI Datasets)",
+   "soWhat": {
+    "changed": "U.S. National Science Foundation opened funding call 26-512, Unlocking Dataset Value for AI-Enabled Scientific Discovery (AI Datasets)",
+    "who": "Researchers, companies and institutions eligible for US federal awards",
+    "watch": "Applications due Nov 4, 2026 on Grants.gov"
+   }
+  },
+  {
+   "id": "gg-363481",
+   "published": "2026-08-06T12:00:00Z",
+   "kicker": "AI Policy · Grants.gov",
+   "title": "Funding call: U.S. National Science Foundation State and Regional Artificial Intelligence Infrastructure Hubs",
+   "topics": [
+    "ai"
+   ],
+   "primary": "ai",
+   "summary": "U.S. National Science Foundation is taking applications until Nov 4, 2026 for U.S. National Science Foundation State and Regional Artificial Intelligence Infrastructure Hubs.",
+   "body": "U.S. National Science Foundation posted funding opportunity 26-513, \"U.S. National Science Foundation State and Regional Artificial Intelligence Infrastructure Hubs\", on Grants.gov on Aug 6, 2026. Applications close Nov 4, 2026.\n\nThe NSF State and Regional AI Infrastructure Hubs program aims to expand access to the compute required for AI-enabled scientific discovery and to transform the research, education, and training opportunities offered by institutions of higher education. AI Infrastructure Hubs will connect researchers to new compute infrastructure that leverages contributions from state governments, research institutions, industry, and philanthropy, accelerating AI-enabled discovery across science and engineering and developing a skilled technical workforce for AI use in the scientific enterprise. The program responds to a core tenet of Science: A New Golden Age to renew America’s research and development (R&D) for changes in today’s scientific enterprise, including the role of AI in laying the foundation for a new era of scientific discovery and the growing role of industry and philanthropy in funding R&D.\n\nEstimated total funding: $100,000,000.\n\nWhy it matters: Federal funding calls show where Washington is paying for research and capacity. Check the full notice of funding opportunity for eligibility, cost-share rules and how to apply.",
+   "stat": {
+    "value": "$100,000,000",
+    "label": "estimated total funding, applications due Nov 4, 2026"
+   },
+   "keyPoints": [
+    "Funding call 26-513 from U.S. National Science Foundation",
+    "Applications due Nov 4, 2026",
+    "Estimated total funding: $100,000,000"
+   ],
+   "sources": [
+    {
+     "publisher": "Grants.gov",
+     "date": "2026-08-06",
+     "title": "U.S. National Science Foundation State and Regional Artificial Intelligence Infrastructure Hubs",
+     "url": "https://www.grants.gov/search-results-detail/363481"
+    }
+   ],
+   "image": null,
+   "readMinutes": 1,
+   "origin": "Grants.gov",
+   "primarySource": {
+    "name": "Grants.gov",
+    "kind": "US federal funding opportunity",
+    "terms": "Public US government data (no key)"
+   },
+   "deadlines": [
+    {
+     "type": "funding",
+     "label": "Applications due",
+     "date": "2026-11-04",
+     "url": "https://www.grants.gov/search-results-detail/363481"
+    }
+   ],
+   "titleMarkup": "Funding call: U.S. National Science Foundation State and Regional Artificial Intelligence Infrastructure Hubs",
+   "soWhat": {
+    "changed": "U.S. National Science Foundation opened funding call 26-513, U.S. National Science Foundation State and Regional Artificial Intelligence Infrastructure Hubs",
+    "who": "Researchers, companies and institutions eligible for US federal awards",
+    "watch": "Applications due Nov 4, 2026 on Grants.gov"
+   }
+  },
+  {
+   "id": "gg-361896",
+   "published": "2026-04-14T12:00:00Z",
+   "kicker": "Arctic · Grants.gov",
+   "title": "Funding call: Arctic Doctoral Dissertation Research Improvement Grants (Arctic DDRIG) Arctic Social Sciences…",
+   "topics": [
+    "arctic"
+   ],
+   "primary": "arctic",
+   "summary": "U.S. National Science Foundation is taking applications until Dec 15, 2026 for Arctic Doctoral Dissertation Research Improvement Grants (Arctic DDRIG) Arctic Social Sciences, Arctic System Sciences, and Arctic Observing Network (DDRIG).",
+   "body": "U.S. National Science Foundation posted funding opportunity 20-597, \"Arctic Doctoral Dissertation Research Improvement Grants (Arctic DDRIG) Arctic Social Sciences, Arctic System Sciences, and Arctic Observing Network (DDRIG)\", on Grants.gov on Apr 14, 2026. Applications close Dec 15, 2026.\n\nThe National Science Foundation (NSF) invites investigators at U.S. organizations to submit proposals for Doctoral Dissertation Research Improvement Grants (DDRIGs) to the Arctic Sciences Section, Office of Polar Programs (OPP) to conduct dissertation-level research about and related to the Arctic region. The Programs that are currently accepting DDRIG proposals are the Arctic Social Sciences (ASSP), Arctic System Science (ARCSS), and Arctic Observing Network (AON) Programs. The goal of this solicitation is to attract research proposals that advance a fundamental, process, and systems-level understanding of the Arctic's rapidly changing natural environment and social and cultural systems, and, where appropriate, to improve our capacity to project future change.\n\nEstimated total funding: $1,250,000.\n\nWhy it matters: Federal funding calls show where Washington is paying for research and capacity. Check the full notice of funding opportunity for eligibility, cost-share rules and how to apply.",
+   "stat": {
+    "value": "$1,250,000",
+    "label": "estimated total funding, applications due Dec 15, 2026"
+   },
+   "keyPoints": [
+    "Funding call 20-597 from U.S. National Science Foundation",
+    "Applications due Dec 15, 2026",
+    "Estimated total funding: $1,250,000"
+   ],
+   "sources": [
+    {
+     "publisher": "Grants.gov",
+     "date": "2026-04-14",
+     "title": "Arctic Doctoral Dissertation Research Improvement Grants (Arctic DDRIG) Arctic Social Sciences, Arctic System Sciences, and Arctic Observing Network (DDRIG)",
+     "url": "https://www.grants.gov/search-results-detail/361896"
+    }
+   ],
+   "image": null,
+   "readMinutes": 1,
+   "origin": "Grants.gov",
+   "primarySource": {
+    "name": "Grants.gov",
+    "kind": "US federal funding opportunity",
+    "terms": "Public US government data (no key)"
+   },
+   "deadlines": [
+    {
+     "type": "funding",
+     "label": "Applications due",
+     "date": "2026-12-15",
+     "url": "https://www.grants.gov/search-results-detail/361896"
+    }
+   ],
+   "titleMarkup": "Funding call: Arctic Doctoral Dissertation Research Improvement Grants (Arctic DDRIG) Arctic Social Sciences…",
+   "soWhat": {
+    "changed": "U.S. National Science Foundation opened funding call 20-597, Arctic Doctoral Dissertation Research Improvement Grants (Arctic DDRIG) Arctic Social Sciences…",
+    "who": "Researchers, companies and institutions eligible for US federal awards",
+    "watch": "Applications due Dec 15, 2026 on Grants.gov"
    }
   }
  ]

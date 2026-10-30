@@ -531,9 +531,13 @@
     var r = $('#reader'); r.classList.remove('open'); r.setAttribute('aria-hidden', 'true'); S.current = null;
     $('#main').removeAttribute('aria-hidden'); $('#tabbar').removeAttribute('aria-hidden');
     if (!wide()) setTimeout(function () { if (!S.current) r.innerHTML = ''; }, 300);
-    var back = S.returnFocus && S.returnFocus.dataset ? S.returnFocus.dataset.open : null; S.returnFocus = null;
+    var back = S.returnFocus && S.returnFocus.dataset ? S.returnFocus.dataset.open : null;
+    var fromSig = !!(S.returnFocus && S.returnFocus.classList && S.returnFocus.classList.contains('sig-btn')); S.returnFocus = null;
     render();
-    if (back) { var e = document.querySelector('#main .open[data-open="' + back.replace(/"/g, '') + '"], #main .sig-btn[data-open="' + back.replace(/"/g, '') + '"]'); if (e) try { e.focus({ preventScroll: true }); } catch (x) {} }
+    if (back) {  // return focus to the control that opened the briefing (a briefing can be both a signal and a card)
+      var q = back.replace(/"/g, ''), card = '#main .open[data-open="' + q + '"]', sig = '#main .sig-btn[data-open="' + q + '"]';
+      var e = document.querySelector(fromSig ? sig : card) || document.querySelector(fromSig ? card : sig); if (e) try { e.focus({ preventScroll: true }); } catch (x) {}
+    }
   }
 
   /* ---------- first-run onboarding ---------- */

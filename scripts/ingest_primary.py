@@ -10,6 +10,14 @@ Sources (all free, no key, used within their published terms):
   - Canada Gazette, Part I (Government of Canada): weekly RSS of issues, then the "Proposed Regulations" pages of
     recent issues. Short excerpts with a link back, as the Reproduction of Federal Law Order allows (not presented as
     an official version).
+  - EUR-Lex, Official Journal of the EU (L series) RSS: reuse allowed for commercial or non-commercial purposes with
+    the source acknowledged (Commission Decision 2011/833/EU, EUR-Lex legal notice). Titles only, linked to the act.
+  - Natural Resources Canada news releases via the Government of Canada news API (api.io.canada.ca): title, the
+    one-paragraph lead and a link back, attributed (canada.ca terms: non-commercial reproduction with attribution).
+  - Grants.gov search2 / fetchOpportunity API (no key; US government data): open funding calls and their close dates,
+    which feed "Upcoming deadlines". Agency contact names, e-mails and phones are never copied.
+  - USGS Mineral Commodity Summaries 2026 (public domain, US government work): lithium, cobalt and rare earths.
+  - Not used: Arctic Council documents (terms for reuse are not clearly stated), Regulations.gov (needs an API key).
   - World Bank Commodity Price Data ("Pink Sheet"), CC BY 4.0: nickel, copper and aluminum monthly prices.
   - NSIDC Sea Ice Index v4 (NOAA@NSIDC): daily Arctic sea-ice extent, free with citation.
 Polite use: one request at a time, >= 1 s apart, a descriptive User-Agent, short timeouts, nothing retried in a loop.
@@ -28,6 +36,18 @@ WB_XLSX = 'https://thedocs.worldbank.org/en/doc/18675f1d1639c7a34d463f59263ba0a2
 WB_PAGE = 'https://www.worldbank.org/en/research/commodity-markets'
 NSIDC_CSV = 'https://noaadata.apps.nsidc.org/NOAA/G02135/north/daily/data/N_seaice_extent_daily_v4.0.csv'
 NSIDC_PAGE = 'https://nsidc.org/data/g02135/versions/4'
+EURLEX_RSS = 'https://eur-lex.europa.eu/EN/display-feed.rss?rssId=222'
+NRCAN_API = 'https://api.io.canada.ca/io-server/gc/news/en/v2?dept=naturalresourcescanada&type=newsreleases&sort=publishedDate&orderBy=desc&pick=15&format=atom'
+GRANTS_SEARCH = 'https://api.grants.gov/v1/api/search2'
+GRANTS_FETCH = 'https://api.grants.gov/v1/api/fetchOpportunity'
+GRANTS_QUERIES = ['critical minerals', 'rare earth', 'Arctic', 'artificial intelligence']
+USGS_MCS = 'https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-%s.pdf'
+USGS_PAGE = 'https://pubs.usgs.gov/publication/mcs2026'
+USGS_MINERALS = [  # (file slug, card id, name, price row label, price unit)
+    ('lithium', 'usgs-lithium', 'Lithium', r'battery-grade lithium carbonate', '$/t, battery-grade lithium carbonate'),
+    ('cobalt', 'usgs-cobalt', 'Cobalt', r'U\.S\. spot, cathode', '$/lb, US spot cathode'),
+    ('rare-earths', 'usgs-ree', 'Rare earths', r'Neodymium-praseodymium \(NdPr\) oxide', '$/kg, NdPr oxide'),
+]
 _last = [0.0]
 # A primary-source document must name one of these to enter the feed (topic words like "security" or "energy" alone
 # pull in food-stamp and payments rules).
@@ -37,10 +57,12 @@ RELEVANT = re.compile(r'(?i)critical[- ]mineral|critical material|rare earth|lit
                       r'countries of concern|sanction|tariff|section 232|supply chain')
 
 
-def get(url, binary=False, timeout=25):
+def get(url, binary=False, timeout=25, body=None):
     wait = 1.0 - (time.time() - _last[0])
     if wait > 0: time.sleep(wait)
-    req = urllib.request.Request(url, headers={'User-Agent': UA, 'Accept-Encoding': 'identity'})
+    hd = {'User-Agent': UA, 'Accept-Encoding': 'identity'}
+    if body is not None: hd['Content-Type'] = 'application/json'
+    req = urllib.request.Request(url, headers=hd, data=json.dumps(body).encode() if body is not None else None)
     with urllib.request.urlopen(req, timeout=timeout) as r:
         data = r.read()
     _last[0] = time.time()
@@ -234,6 +256,255 @@ def fetch_gazette(issues_n, limit):
     return out
 
 
+# ---------------------------------------------------------------- EUR-Lex (Official Journal, L series)
+EU_EXTRA = re.compile(r'(?i)raw material|restrictive measures|dual-use|\bArctic\b|artificial intelligence|semiconductor|\bchips?\b')
+EU_SKIP = re.compile(r'(?i)corrigendum|nomenclature|fishery|anti-dumping|countervailing|subject to registration|animal|veterinary|third countries, territories|plant protection|maximum residue|wine|spirit drink')
+MONTHS = {m: i + 1 for i, m in enumerate(['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'])}
+
+
+def rss_date(s):
+    m = re.search(r'(\d{1,2}) (\w{3}) (\d{4})', s or '')
+    return '%s-%02d-%02d' % (m.group(3), MONTHS[m.group(2)], int(m.group(1))) if m and m.group(2) in MONTHS else None
+
+
+def parse_eurlex(rss_xml, limit=2):
+    """Official Journal L-series RSS -> briefings for acts on minerals, sanctions, dual-use, AI or Canada."""
+    out, seen = [], set()
+    for it in re.findall(r'<item>(.*?)</item>', rss_xml, re.S):
+        tm = re.search(r'<title>(.*?)</title>', it, re.S)
+        if not tm: continue
+        full = html.unescape(re.sub(r'\s+', ' ', tm.group(1))).strip()
+        cm = re.match(r'CELEX:([0-9A-Z()]+):\s*(.+)$', full)
+        if not cm: continue
+        celex, title = cm.group(1), cm.group(2)
+        if EU_SKIP.search(title) or not (RELEVANT.search(title) or EU_EXTRA.search(title)): continue
+        pub = rss_date((re.search(r'<pubDate>(.*?)</pubDate>', it) or [None, ''])[1])
+        if not pub: continue
+        key = title[-80:]  # a CFSP Decision and its twin Regulation share the same subject ending: keep one
+        if key in seen: continue
+        seen.add(key)
+        url = 'https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:' + celex
+        act = re.match(r'^((?:Council|Commission|European Parliament)[^0-9]*?(?:Decision|Regulation|Directive)(?: \((?:EU|CFSP|Euratom)\))?(?: No)? \d{4}/\d+)', title)
+        act = act.group(1) if act else 'An EU act'
+        subject = re.sub(r'^.*? of \d{1,2} \w+ \d{4} ', '', title)
+        tps = V.topics('', title, need={'arctic': 1, 'ai': 1, 'minerals': 1, 'geo': 1})
+        prim = next((t for t in ['minerals', 'arctic', 'ai', 'geo'] if t in tps), tps[0])
+        body = '\n\n'.join([
+            title + '.',
+            'Published in the Official Journal of the European Union, L series, on %s. CELEX number %s. Act type: %s.' % (V.fmt_day(pub), celex, act.split(' (')[0].split(' 20')[0]),
+            'Why it matters: Publication in the Official Journal is what makes an EU act law. Read the act on EUR-Lex for its scope, the annexes it changes and the date it applies from.'])
+        item = {
+            'id': 'eu-' + celex.lower().replace('(', '').replace(')', ''), 'published': pub + 'T09:00:00Z', 'kicker': V.KICK[prim] + ' \u00B7 EU Official Journal',
+            'title': V.clip(act + ': ' + subject[0].upper() + subject[1:] if subject else title, 110), 'topics': tps, 'primary': prim,
+            'summary': V.clip(title, 260), 'body': body, 'stat': None, 'keyPoints': [act, 'Published ' + V.fmt_day(pub)],
+            'sources': [{'publisher': 'EUR-Lex (Official Journal of the EU)', 'date': pub, 'title': title, 'url': url}],
+            'image': None, 'readMinutes': 1, 'origin': 'EUR-Lex',
+            'primarySource': {'name': 'EUR-Lex', 'kind': 'Official Journal of the European Union', 'terms': '\u00A9 European Union, https://eur-lex.europa.eu (reuse under Decision 2011/833/EU)'},
+            'deadlines': [],
+        }
+        item['titleMarkup'] = item['title']
+        item['soWhat'] = {'changed': 'The EU published %s in the Official Journal on %s, %s' % (act, V.fmt_day(pub), V.clip(subject, 160)),
+                          'who': V.TOPIC_AUDIENCE[prim], 'watch': 'The date it applies from, set in the act\'s final article on EUR-Lex'}
+        item['soWhat'] = V.so_what(item)
+        out.append(item)
+        if len(out) >= limit: break
+    return out
+
+
+# ---------------------------------------------------------------- Natural Resources Canada news
+def parse_nrcan(atom_xml, limit=2):
+    out = []
+    for e in re.findall(r'<entry>(.*?)</entry>', atom_xml, re.S):
+        g = lambda tag: html.unescape(re.sub(r'\s+', ' ', (re.search(r'<%s[^>]*>(.*?)</%s>' % (tag, tag), e, re.S) or [None, ''])[1])).strip()
+        title, summ = strip_tags(g('title')), strip_tags(g('summary'))
+        url = (re.search(r'<link href="(https://www\.canada\.ca/[^"]+)"', e) or [None, ''])[1]
+        pub = g('updated')[:10]
+        if not (title and url and re.match(r'\d{4}-\d{2}-\d{2}$', pub)): continue
+        if not RELEVANT.search(title + ' ' + summ): continue
+        if re.match(r'(?i)minister \w+ (?:promotes|tours|highlights|celebrates|meets)', title): continue  # visits, not decisions
+        summ = re.sub(r'^Today, ', 'On %s, ' % V.fmt_day(pub), summ)
+        tps = V.topics('', title + ' ' + summ, need={'arctic': 1, 'ai': 1, 'minerals': 1, 'geo': 1})
+        prim = next((t for t in ['minerals', 'arctic', 'ai', 'geo'] if t in tps), tps[0])
+        money = re.search(r'(?:over |more than |up to )?\$[\d.,]+ (?:million|billion)', summ)
+        body = '\n\n'.join([summ,
+            'Natural Resources Canada published this news release on %s. The text above is the release\'s lead paragraph; the full release is on canada.ca.' % V.fmt_day(pub),
+            'Why it matters: This is the federal department responsible for mining, energy and the critical minerals strategy. Read the release for the project, the program and the conditions attached to the money.'])
+        item = {
+            'id': 'nrcan-' + re.sub(r'[^a-z0-9]+', '-', url.rsplit('/', 1)[-1].replace('.html', ''))[:60], 'published': pub + 'T15:00:00Z',
+            'kicker': V.KICK[prim] + ' \u00B7 NRCan', 'title': V.clip(title, 110), 'topics': tps, 'primary': prim,
+            'summary': V.clip(summ, 260), 'body': body, 'stat': {'value': re.sub(r'^(?:over|more than|up to) ', '', money.group(0)), 'label': 'federal investment announced by Natural Resources Canada (%s)' % V.fmt_day(pub)} if money else None,
+            'keyPoints': [x for x in ['News release from Natural Resources Canada', (money.group(0) + ' announced') if money else None] if x],
+            'sources': [{'publisher': 'Natural Resources Canada', 'date': pub, 'title': title, 'url': url}],
+            'image': None, 'readMinutes': 1, 'origin': 'Natural Resources Canada',
+            'primarySource': {'name': 'NRCan', 'kind': 'Government of Canada news release', 'terms': 'Lead paragraph with attribution and link (canada.ca terms)'},
+            'deadlines': V.text_deadlines(summ, pub, url),
+        }
+        item['titleMarkup'] = item['title']
+        item['soWhat'] = {'changed': V.clip(V.sentences(summ)[0] if V.sentences(summ) else title, 220), 'who': V.TOPIC_AUDIENCE[prim],
+                          'watch': 'Project milestones and any follow-on funding announced by NRCan'}
+        item['soWhat'] = V.so_what(item)
+        out.append(item)
+        if len(out) >= limit: break
+    return out
+
+
+# ---------------------------------------------------------------- Grants.gov funding calls
+def gg_date(s):
+    m = re.match(r'(\d{2})/(\d{2})/(\d{4})$', s or '')
+    return '%s-%s-%s' % (m.group(3), m.group(1), m.group(2)) if m else None
+
+
+def grants_candidates(hits, today=None, max_open_days=200):
+    """search2 hits -> open calls on our topics that close in the future and opened recently."""
+    today = today or datetime.date.today()
+    out = []
+    for h in hits:
+        close, opened = gg_date(h.get('closeDate')), gg_date(h.get('openDate'))
+        if not close or not opened or close <= today.isoformat() or close > (today + datetime.timedelta(days=400)).isoformat(): continue
+        if (today - datetime.date.fromisoformat(opened)).days > max_open_days: continue
+        if not (RELEVANT.search(h.get('title') or '')): continue
+        if (h.get('oppStatus') or 'posted') != 'posted': continue
+        out.append(dict(h, _close=close, _open=opened))
+    return out
+
+
+def normalize_grant(h, opp):
+    syn = (opp or {}).get('synopsis') or {}
+    title = re.sub(r'\s+', ' ', h.get('title') or opp.get('opportunityTitle') or '').strip().rstrip(':;,. ')
+    agency = (syn.get('agencyName') or h.get('agency') or 'A US federal agency').strip()
+    top = ((opp or {}).get('topAgencyDetails') or {}).get('agencyName') or ''
+    desc = strip_tags(syn.get('synopsisDesc') or '')
+    desc = re.sub(r'(?i)\S+@\S+|\(?\d{3}\)?[ .-]?\d{3}[ .-]\d{4}', '', desc)  # never copy contact details
+    sents = [x for x in V.sentences(desc) if not re.search(r'(?i)to obtain a copy|click|contact|e-?mail|phone', x)][:3]
+    num, close, opened = h.get('number') or '', h['_close'], h['_open']
+    url = 'https://www.grants.gov/search-results-detail/%s' % h['id']
+    money = [x for x in [('Estimated total funding: $' + syn['estimatedFundingFormatted']) if syn.get('estimatedFundingFormatted') and syn.get('estimatedFunding') not in ('0', '') else None,
+                         ('Award ceiling: $' + syn['awardCeilingFormatted']) if syn.get('awardCeilingFormatted') and syn.get('awardCeiling') not in ('0', '') else None,
+                         ('Expected awards: ' + syn['numberOfAwards']) if syn.get('numberOfAwards') not in (None, '', '0') else None] if x]
+    tps = V.topics('', title + ' ' + desc, need={'arctic': 1, 'ai': 1, 'minerals': 1, 'geo': 1})
+    prim = next((t for t in ['minerals', 'arctic', 'ai', 'geo'] if t in tps), tps[0])
+    body = '\n\n'.join([x for x in [
+        '%s%s posted funding opportunity %s, "%s", on Grants.gov on %s. Applications close %s.' % (agency, (' (' + top + ')') if top and top not in agency else '', num, title, V.fmt_day(opened), V.fmt_day(close)),
+        ' '.join(sents),
+        ('. '.join(money) + '.') if money else '',
+        'Why it matters: Federal funding calls show where Washington is paying for research and capacity. Check the full notice of funding opportunity for eligibility, cost-share rules and how to apply.'] if x])
+    dl = [{'type': 'funding', 'label': V.DEADLINE_LABEL['funding'], 'date': close, 'url': url}]
+    item = {
+        'id': 'gg-' + str(h['id']), 'published': opened + 'T12:00:00Z', 'kicker': V.KICK[prim] + ' \u00B7 Grants.gov', 'title': V.clip('Funding call: ' + title, 110),
+        'topics': tps, 'primary': prim, 'summary': V.clip('%s is taking applications until %s for %s.' % (agency, V.fmt_day(close), title), 260), 'body': body,
+        'stat': {'value': '$' + syn['estimatedFundingFormatted'], 'label': 'estimated total funding, applications due %s' % V.fmt_day(close)} if syn.get('estimatedFundingFormatted') and syn.get('estimatedFunding') not in ('0', '') else None,
+        'keyPoints': [x for x in ['Funding call ' + num + ' from ' + agency, 'Applications due ' + V.fmt_day(close)] + money[:1] if x],
+        'sources': [{'publisher': 'Grants.gov', 'date': opened, 'title': title, 'url': url}],
+        'image': None, 'readMinutes': 1, 'origin': 'Grants.gov',
+        'primarySource': {'name': 'Grants.gov', 'kind': 'US federal funding opportunity', 'terms': 'Public US government data (no key)'},
+        'deadlines': dl,
+    }
+    item['titleMarkup'] = item['title']
+    elig = re.sub(r'\s+', ' ', syn.get('applicantEligibilityDesc') or '').strip()
+    item['soWhat'] = {'changed': '%s opened funding call %s, %s' % (agency, num, title),
+                      'who': V.clip(elig, 160) if 20 < len(elig) < 300 and not re.search(r'(?i)see section', elig) else 'Researchers, companies and institutions eligible for US federal awards',
+                      'watch': 'Applications due %s on Grants.gov' % V.fmt_day(close)}
+    item['soWhat'] = V.so_what(item)
+    return item
+
+
+def fetch_grants(limit=3):
+    cands, seen = [], set()
+    for q in GRANTS_QUERIES:
+        try: hits = json.loads(get(GRANTS_SEARCH, body={'keyword': q, 'oppStatuses': 'posted', 'rows': 25})).get('data', {}).get('oppHits') or []
+        except Exception as e: print('Grants.gov search failed:', q, type(e).__name__, file=sys.stderr); continue
+        for h in grants_candidates(hits):
+            if h['id'] not in seen: seen.add(h['id']); cands.append(h)
+    cands.sort(key=lambda h: h['_close'])
+    out = []
+    for h in cands[:limit]:
+        try: opp = json.loads(get(GRANTS_FETCH, body={'opportunityId': int(h['id'])})).get('data') or {}
+        except Exception as e: print('Grants.gov fetch failed:', h['id'], type(e).__name__, file=sys.stderr); opp = {}
+        out.append(normalize_grant(h, opp))
+    return out
+
+
+# ---------------------------------------------------------------- USGS Mineral Commodity Summaries
+NUM = r'(?:[\d,]+(?:\.\d+)?|W|NA|\u2014|--)'
+
+
+def _nums(tokens):
+    vals = []
+    for t in tokens:
+        if re.fullmatch(r'\d{1,2}', t): continue  # footnote markers
+        if re.fullmatch(r'[\d,]+(?:\.\d+)?', t): vals.append(float(t.replace(',', '')))
+        elif t in ('W', 'NA', '\u2014', '--', '>'): vals.append(None)
+    return vals
+
+
+def parse_mcs(text, name, price_rx):
+    """pdftotext -layout output of one MCS chapter -> production table and price series."""
+    lines = text.split('\n')
+    start = next((k for k, l in enumerate(lines) if 'Mine production' in l), None)
+    end = next((k for k, l in enumerate(lines) if start is not None and k > start and l.strip().startswith('World Resources')), None)
+    if start is None or end is None: return None
+    rows, cur = [], None
+    for l in lines[start + 2:end]:
+        m = re.match(r'^\s*([A-Z][A-Za-z .,()\u2019\'-]+?)(?:\s{2,}|\s*$)(.*)$', l)
+        if m and re.search(r'[a-z]', m.group(1)):
+            cur = [m.group(1).strip(), []]; rows.append(cur); rest = m.group(2)
+        else: rest = l
+        if cur is not None: cur[1] += re.findall(r'>?[\d,]+(?:\.\d+)?|\bW\b|\bNA\b|\u2014', rest)
+    table = {}
+    for nm, toks in rows:
+        v = _nums([t.lstrip('>') for t in toks])
+        if len(v) >= 2: table[re.sub(r'\s*\d+$', '', nm)] = v[:3]
+    world = next((v for k, v in table.items() if k.lower().startswith('world total')), None)
+    if not world or not world[1]: return None
+    countries = {k: v for k, v in table.items() if not re.match(r'(?i)world|other|united states$', k) and v[1]}
+    if 'United States' in table and table['United States'][1]: countries['United States'] = table['United States']
+    top = max(countries.items(), key=lambda kv: kv[1][1]) if countries else None
+    price = None
+    for k, l in enumerate(lines):
+        if re.search(price_rx, l):
+            vals = re.findall(r'(?<![\w.,])\d[\d,]*(?:\.\d+)?(?![\w.%])', l.split(re.search(price_rx, l).group(0))[-1])
+            vals = [float(x.replace(',', '')) for x in vals if not re.fullmatch(r'\d', x)][-5:]
+            if len(vals) == 5: price = vals
+            break
+    return {'world2024': world[0], 'world2025': world[1], 'top': (top[0], top[1][1]) if top else None, 'price': price}
+
+
+def usgs_card(slug, cid, name, parsed, price_unit):
+    if not parsed: return None
+    w = parsed['world2025']; top = parsed['top']
+    share = ('%s %d%%' % (top[0], round(100 * top[1] / w))) if top else ''
+    ch = '%+.0f%% vs 2024' % ((w / parsed['world2024'] - 1) * 100) if parsed['world2024'] else ''
+    return {'id': cid, 'kind': 'level', 'title': name + ': world mine production', 'value': '{:,.0f} t'.format(w), 'unit': {'usgs-lithium': 'lithium content', 'usgs-cobalt': 'cobalt content', 'usgs-ree': 'rare-earth oxide'}.get(cid, '') + ', 2025 estimate' + (' (excludes US)' if cid == 'usgs-lithium' else ''),
+            'change': '; '.join(x for x in [ch, ('Top producer: ' + share) if share else ''] if x),
+            'series': parsed['price'] or [], 'seriesLabel': ('Price, ' + price_unit + ', 2021\u20132025') if parsed['price'] else '',
+            'asOf': '2026-01-30', 'asOfLabel': 'USGS MCS 2026 (Jan 2026)', 'source': 'USGS Mineral Commodity Summaries 2026',
+            'license': 'Public domain (US government work)', 'url': USGS_MCS % slug}
+
+
+def fetch_usgs():
+    import subprocess, tempfile
+    cards = []
+    for slug, cid, name, rx, unit in USGS_MINERALS:
+        try:
+            with tempfile.NamedTemporaryFile(suffix='.pdf') as f:
+                f.write(get(USGS_MCS % slug, binary=True, timeout=40)); f.flush()
+                txt = subprocess.run(['pdftotext', '-layout', f.name, '-'], capture_output=True, text=True, timeout=60).stdout
+            c = usgs_card(slug, cid, name, parse_mcs(txt, name, rx), unit)
+            if c: cards.append(c)
+        except Exception as e: print('USGS failed:', slug, type(e).__name__, file=sys.stderr)
+    return cards
+
+
+def fetch_eurlex(limit):
+    try: return parse_eurlex(get(EURLEX_RSS), limit)
+    except Exception as e: print('EUR-Lex failed:', type(e).__name__, file=sys.stderr); return []
+
+
+def fetch_nrcan(limit):
+    try: return parse_nrcan(get(NRCAN_API), limit)
+    except Exception as e: print('NRCan failed:', type(e).__name__, file=sys.stderr); return []
+
+
 # ---------------------------------------------------------------- data cards
 def wb_cards(xlsx_bytes, metals=(('Nickel', 'wb-nickel'), ('Copper', 'wb-copper'), ('Aluminum', 'wb-aluminum'))):
     import openpyxl
@@ -312,6 +583,7 @@ def fetch_cards():
         if c: cards.append(c)
         status['nsidc'] = 'ok' if c else 'no data'
     except Exception as e: status['nsidc'] = 'failed: ' + type(e).__name__
+    u = fetch_usgs(); cards += u; status['usgs'] = 'ok (%d)' % len(u) if u else 'failed'
     return cards, status
 
 
@@ -321,13 +593,19 @@ if __name__ == '__main__':
     ap.add_argument('--fr-limit', type=int, default=5)
     ap.add_argument('--gazette-issues', type=int, default=4)
     ap.add_argument('--gazette-limit', type=int, default=2)
+    ap.add_argument('--eurlex-limit', type=int, default=2)
+    ap.add_argument('--nrcan-limit', type=int, default=2)
+    ap.add_argument('--grants-limit', type=int, default=3)
     a = ap.parse_args()
     fr = fetch_fr(a.days, a.fr_limit)
     cg = fetch_gazette(a.gazette_issues, a.gazette_limit)
+    eu = fetch_eurlex(a.eurlex_limit)
+    nr = fetch_nrcan(a.nrcan_limit)
+    gg = fetch_grants(a.grants_limit)
     cards, st = fetch_cards()
     now = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds')
-    json.dump({'fetched': now, 'sources': {'federal_register': len(fr), 'canada_gazette': len(cg)}, 'items': fr + cg},
+    json.dump({'fetched': now, 'sources': {'federal_register': len(fr), 'canada_gazette': len(cg), 'eur_lex': len(eu), 'nrcan': len(nr), 'grants_gov': len(gg)}, 'items': fr + cg + eu + nr + gg},
               open(os.path.join(ROOT, 'content', 'primary_items.json'), 'w'), ensure_ascii=False, indent=1)
     json.dump({'fetched': now, 'status': st, 'cards': cards}, open(os.path.join(ROOT, 'content', 'datacards.json'), 'w'), ensure_ascii=False, indent=1)
-    print('Federal Register:', len(fr), '| Canada Gazette:', len(cg), '| data cards:', [c['id'] for c in cards], st)
-    for i in fr + cg: print(' ', i['published'][:10], i['id'], i['title'][:70], [d['label'] + ' ' + d['date'] for d in i['deadlines']])
+    print('Federal Register:', len(fr), '| Canada Gazette:', len(cg), '| EUR-Lex:', len(eu), '| NRCan:', len(nr), '| Grants.gov:', len(gg), '| data cards:', [c['id'] for c in cards], st)
+    for i in fr + cg + eu + nr + gg: print(' ', i['published'][:10], i['id'], i['title'][:70], [d['label'] + ' ' + d['date'] for d in i['deadlines']])

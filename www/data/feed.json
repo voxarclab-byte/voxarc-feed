@@ -1,7 +1,7 @@
 {
  "version": 1,
  "publisher": "Voxarc Lab",
- "generated": "2026-10-30T18:55:05+00:00",
+ "generated": "2026-10-30T20:10:23+00:00",
  "items": [
   {
    "id": "fr-2026-22094",
@@ -40,6 +40,111 @@
     "changed": "Homeland Security published a notice: Notice Regarding the Uyghur Forced Labor Prevention Act Entity List",
     "who": "This update adds three new entities to the UFLPA Entity List, two of which appear on two separate sub-lists.",
     "watch": "Watch for the final rule or implementing guidance from Homeland Security"
+   }
+  },
+  {
+   "id": "eu-32026d2457",
+   "published": "2026-10-29T09:00:00Z",
+   "kicker": "Geoeconomics · EU Official Journal",
+   "title": "Council Decision (EU) 2026/2457: On the signing of the Agreement in the form of an Exchange of Letters…",
+   "topics": [
+    "geo"
+   ],
+   "primary": "geo",
+   "summary": "Council Decision (EU) 2026/2457 of 26 October 2026 on the signing of the Agreement in the form of an Exchange of Letters between the European Union and Canada pursuant to Article XXVIII of the General Agreement on Tariffs and Trade 1994…",
+   "body": "Council Decision (EU) 2026/2457 of 26 October 2026 on the signing of the Agreement in the form of an Exchange of Letters between the European Union and Canada pursuant to Article XXVIII of the General Agreement on Tariffs and Trade 1994 (‘GATT 1994’) relating to the modification of concessions on all the tariff-rate quotas included in the EU Schedule CLXXV as a consequence of the United Kingdom’s withdrawal from the European Union.\n\nPublished in the Official Journal of the European Union, L series, on Oct 29, 2026. CELEX number 32026D2457. Act type: Council Decision.\n\nWhy it matters: Publication in the Official Journal is what makes an EU act law. Read the act on EUR-Lex for its scope, the annexes it changes and the date it applies from.",
+   "stat": null,
+   "keyPoints": [
+    "Council Decision (EU) 2026/2457",
+    "Published Oct 29, 2026"
+   ],
+   "sources": [
+    {
+     "publisher": "EUR-Lex (Official Journal of the EU)",
+     "date": "2026-10-29",
+     "title": "Council Decision (EU) 2026/2457 of 26 October 2026 on the signing of the Agreement in the form of an Exchange of Letters between the European Union and Canada pursuant to Article XXVIII of the General Agreement on Tariffs and Trade 1994 (‘GATT 1994’) relating to the modification of concessions on all the tariff-rate quotas included in the EU Schedule CLXXV as a consequence of the United Kingdom’s withdrawal from the European Union",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026D2457"
+    }
+   ],
+   "image": null,
+   "readMinutes": 1,
+   "origin": "EUR-Lex",
+   "primarySource": {
+    "name": "EUR-Lex",
+    "kind": "Official Journal of the European Union",
+    "terms": "© European Union, https://eur-lex.europa.eu (reuse under Decision 2011/833/EU)"
+   },
+   "deadlines": [],
+   "titleMarkup": "Council Decision (EU) 2026/2457: On the signing of the Agreement in the form of an Exchange of Letters…",
+   "soWhat": {
+    "changed": "The EU published Council Decision (EU) 2026/2457 in the Official Journal on Oct 29, 2026, on the signing of the Agreement in the form of an Exchange of Letters…",
+    "who": "Exporters, importers and investors exposed to trade and security policy",
+    "watch": "The date it applies from, set in the act's final article on EUR-Lex"
+   }
+  },
+  {
+   "id": "nrcan-canada-invests-to-unlock-lithium-potential-and-improve-conne",
+   "published": "2026-10-28T15:00:00Z",
+   "kicker": "Critical Minerals · NRCan",
+   "title": "Canada invests to unlock lithium potential and improve connectivity and industry in northern Quebec",
+   "topics": [
+    "minerals",
+    "geo"
+   ],
+   "primary": "minerals",
+   "summary": "On Oct 28, 2026, the Honourable Tim Hodgson, Minister of Energy and Natural Resources, announced a federal investment of over $1.2 million through Natural Resources Canada’s First and Last Mile Fund…",
+   "body": "On Oct 28, 2026, the Honourable Tim Hodgson, Minister of Energy and Natural Resources, announced a federal investment of over $1.2 million through Natural Resources Canada’s First and Last Mile Fund (FLMF) to improve access to the Shaakichiuwaanaan mining project — one of the largest lithium resources in the world — in the Eeyou Istchee Baie-James region of northern Quebec.\n\nNatural Resources Canada published this news release on Oct 28, 2026. The text above is the release's lead paragraph; the full release is on canada.ca.\n\nWhy it matters: This is the federal department responsible for mining, energy and the critical minerals strategy. Read the release for the project, the program and the conditions attached to the money.",
+   "stat": {
+    "value": "$1.2 million",
+    "label": "federal investment announced by Natural Resources Canada (Oct 28, 2026)"
+   },
+   "keyPoints": [
+    "News release from Natural Resources Canada",
+    "over $1.2 million announced"
+   ],
+   "sources": [
+    {
+     "publisher": "Natural Resources Canada",
+     "date": "2026-10-28",
+     "title": "Canada invests to unlock lithium potential and improve connectivity and industry in northern Quebec",
+     "url": "https://www.canada.ca/en/natural-resources-canada/news/2026/10/canada-invests-to-unlock-lithium-potential-and-improve-connectivity-and-industry-in-northern-quebec.html"
+    }
+   ],
+   "image": null,
+   "readMinutes": 1,
+   "origin": "Natural Resources Canada",
+   "primarySource": {
+    "name": "NRCan",
+    "kind": "Government of Canada news release",
+    "terms": "Lead paragraph with attribution and link (canada.ca terms)"
+   },
+   "deadlines": [],
+   "titleMarkup": "Canada invests to unlock lithium potential and improve connectivity and industry in northern Quebec",
+   "soWhat": {
+    "changed": "On Oct 28, 2026, the Honourable Tim Hodgson, Minister of Energy and Natural Resources, announced a federal investment of over $1.2 million through Natural…",
+    "who": "Miners, processors, offtakers and investors in critical-mineral supply chains",
+    "watch": "Project milestones and any follow-on funding announced by NRCan"
+   },
+   "dataCard": {
+    "id": "usgs-lithium",
+    "kind": "level",
+    "title": "Lithium: world mine production",
+    "value": "290,000 t",
+    "unit": "lithium content, 2025 estimate (excludes US)",
+    "change": "+31% vs 2024; Top producer: Australia 32%",
+    "series": [
+     11700.0,
+     63700.0,
+     39000.0,
+     11800.0,
+     9000.0
+    ],
+    "seriesLabel": "Price, $/t, battery-grade lithium carbonate, 2021–2025",
+    "asOf": "2026-01-30",
+    "asOfLabel": "USGS MCS 2026 (Jan 2026)",
+    "source": "USGS Mineral Commodity Summaries 2026",
+    "license": "Public domain (US government work)",
+    "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-lithium.pdf"
    }
   },
   {
@@ -120,15 +225,49 @@
    "body": "Australia built a A$1.2 billion critical minerals reserve. Today it rewrote its strategy around refining, not just mining.\n\nOn 27 Oct, Resources Minister Madeleine King launched the 2026 update of Australia's Critical Minerals Strategy 2023–2030, with \"greater emphasis on processing and refining\" where the country has, or can build, an edge. (Department of Industry, Science and Resources)\n\n3 key takeaways:\n\n1. The money is already committed. The A$1.2 billion Critical Minerals Strategic Reserve draws A$1 billion for transactions from the expanded A$5 billion Critical Minerals Facility, plus A$150 million for selective stockpiling. First focus: antimony, gallium and rare earths.\n\n2. Refining gets a tax lever. From 1 July 2027, the legislated Critical Minerals Production Tax Incentive gives a refundable 10% offset on eligible processing and refining costs, for up to 10 years per activity. Mining itself does not qualify.\n\n3. A tighter list of priorities. The update sets 6 focus areas: fast-tracking strategic projects, investment and partnerships, First Nations benefit sharing, high-standard production, infrastructure and regulation, and workforce.\n\nWhy it matters: The US, the EU and now Australia are all moving from open markets to state-backed reserves, stakes and offtake deals. Canberra is pitching Australia to partners in the US, Japan, Korea, Europe, Canada and the UK as a trusted refiner, not just a quarry.\n\nCaveat: The minister's release names no new funding. The strategy sets direction, and the department is still taking feedback.\n\nWhat will decide whether Australia's refining push works: energy costs, offtake deals with allies, or permitting speed?",
    "stat": null,
    "keyPoints": [],
-   "sources": [],
+   "sources": [
+    {
+     "publisher": "Minister for Resources (Australia)",
+     "date": "2026-10-27",
+     "title": "Critical Minerals Strategy update to build resilience and security",
+     "url": "https://www.minister.industry.gov.au/king/media/critical-minerals-strategy-update-build-resilience-and-security"
+    },
+    {
+     "publisher": "Department of Industry, Science and Resources",
+     "date": "2026-10-27",
+     "title": "Critical Minerals Strategy 2023–2030 (2026 update)",
+     "url": "https://www.industry.gov.au/publications/critical-minerals-strategy-2023-2030"
+    }
+   ],
    "image": null,
    "readMinutes": 2,
    "origin": "Voxarc Lab on LinkedIn",
    "deadlines": [],
    "soWhat": {
-    "changed": "On 27 Oct, Resources Minister Madeleine King launched the 2026 update of Australia's Critical Minerals Strategy 2023–2030…",
-    "who": "Indigenous communities and processors",
-    "watch": "From 1 July 2027, the legislated Critical Minerals Production Tax Incentive gives a refundable 10% offset on eligible processing and…"
+    "changed": "On 27 Oct Australia rewrote its Critical Minerals Strategy around refining, with a refundable 10% processing tax offset from 1 July 2027.",
+    "who": "Refiners and processors, and partners in the US, Japan, Korea, Europe, Canada and the UK looking for allied supply",
+    "watch": "First stockpile purchases (antimony, gallium, rare earths) and the department's feedback on the update."
+   },
+   "dataCard": {
+    "id": "usgs-ree",
+    "kind": "level",
+    "title": "Rare earths: world mine production",
+    "value": "390,000 t",
+    "unit": "rare-earth oxide, 2025 estimate",
+    "change": "+3% vs 2024; Top producer: China 69%",
+    "series": [
+     92.0,
+     124.0,
+     75.0,
+     55.0,
+     69.0
+    ],
+    "seriesLabel": "Price, $/kg, NdPr oxide, 2021–2025",
+    "asOf": "2026-01-30",
+    "asOfLabel": "USGS MCS 2026 (Jan 2026)",
+    "source": "USGS Mineral Commodity Summaries 2026",
+    "license": "Public domain (US government work)",
+    "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-rare-earths.pdf"
    }
   },
   {
@@ -180,6 +319,46 @@
    }
   },
   {
+   "id": "eu-32026r2374",
+   "published": "2026-10-27T09:00:00Z",
+   "kicker": "Geoeconomics · EU Official Journal",
+   "title": "Council Regulation (EU) 2026/2374: Amending Regulation (EC) No 1183/2005 concerning restrictive measures in…",
+   "topics": [
+    "geo"
+   ],
+   "primary": "geo",
+   "summary": "Council Regulation (EU) 2026/2374 of 26 October 2026 amending Regulation (EC) No 1183/2005 concerning restrictive measures in view of the situation in the Democratic Republic of the Congo",
+   "body": "Council Regulation (EU) 2026/2374 of 26 October 2026 amending Regulation (EC) No 1183/2005 concerning restrictive measures in view of the situation in the Democratic Republic of the Congo.\n\nPublished in the Official Journal of the European Union, L series, on Oct 27, 2026. CELEX number 32026R2374. Act type: Council Regulation.\n\nWhy it matters: Publication in the Official Journal is what makes an EU act law. Read the act on EUR-Lex for its scope, the annexes it changes and the date it applies from.",
+   "stat": null,
+   "keyPoints": [
+    "Council Regulation (EU) 2026/2374",
+    "Published Oct 27, 2026"
+   ],
+   "sources": [
+    {
+     "publisher": "EUR-Lex (Official Journal of the EU)",
+     "date": "2026-10-27",
+     "title": "Council Regulation (EU) 2026/2374 of 26 October 2026 amending Regulation (EC) No 1183/2005 concerning restrictive measures in view of the situation in the Democratic Republic of the Congo",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026R2374"
+    }
+   ],
+   "image": null,
+   "readMinutes": 1,
+   "origin": "EUR-Lex",
+   "primarySource": {
+    "name": "EUR-Lex",
+    "kind": "Official Journal of the European Union",
+    "terms": "© European Union, https://eur-lex.europa.eu (reuse under Decision 2011/833/EU)"
+   },
+   "deadlines": [],
+   "titleMarkup": "Council Regulation (EU) 2026/2374: Amending Regulation (EC) No 1183/2005 concerning restrictive measures in…",
+   "soWhat": {
+    "changed": "The EU published Council Regulation (EU) 2026/2374 in the Official Journal on Oct 27, 2026…",
+    "who": "Exporters, importers and investors exposed to trade and security policy",
+    "watch": "The date it applies from, set in the act's final article on EUR-Lex"
+   }
+  },
+  {
    "id": "6adfaa09c6ab4e86516a9cb5",
    "published": "2026-10-26T19:28:23.559Z",
    "kicker": "Critical Minerals · Analysis",
@@ -195,15 +374,34 @@
    "body": "3 countries produce 85% of the world's helium. Washington just made it a critical material.\n\nOn 23 Oct, the U.S. Department of Energy (DOE) added helium to its Critical Material List, citing its role in making the chips behind AI and data centres. The notice is due in the Federal Register on 27 Oct.\n\n3 key takeaways:\n\n1. Helium is now an AI input. DOE says there is no viable substitute in many semiconductor manufacturing steps, and it also flags quantum computing and leak testing for gas pipelines.\n\n2. Supply is highly concentrated. Per U.S. Geological Survey (USGS) estimates, the world produced 190 million cubic metres in 2025: the US 81, Qatar 63 and Russia 18. That is about 85% from three countries.\n\n3. The bottleneck is processing, not geology. DOE points to limited refining capacity and long permitting timelines. Helium is a byproduct of natural gas, so new supply depends on gas plants that can capture it.\n\nWhy it matters: The designation makes more federal financing available to helium producers and puts the market under closer government watch. For chipmakers in Canada, Japan, Korea and Taiwan, helium joins the growing list of inputs where policy, not just price, decides access. Canada already supplied 47% of US helium imports in 2021–24.\n\nCaveat: This is not a current US shortage. The US exported an estimated 38 million cubic metres in 2025 and imported 8. The move is about future chip demand and refining capacity.\n\nWhere should helium security start: new processing plants, recycling inside fabs, or allied stockpiles?",
    "stat": null,
    "keyPoints": [],
-   "sources": [],
+   "sources": [
+    {
+     "publisher": "US Department of Energy",
+     "date": "2026-10-23",
+     "title": "Energy Department designates helium a critical material",
+     "url": "https://www.energy.gov/articles/energy-department-designates-helium-critical-material-strengthen-american-manufacturing"
+    },
+    {
+     "publisher": "Federal Register",
+     "date": "2026-10-27",
+     "title": "Critical Material List; Addition of Helium",
+     "url": "https://www.federalregister.gov/public-inspection/2026-21884/critical-material-list-addition-of-helium"
+    },
+    {
+     "publisher": "USGS",
+     "date": "2026-01",
+     "title": "Mineral Commodity Summaries 2026: Helium",
+     "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-helium.pdf"
+    }
+   ],
    "image": null,
    "readMinutes": 2,
    "origin": "Voxarc Lab on LinkedIn",
    "deadlines": [],
    "soWhat": {
-    "changed": "On 23 Oct, the U.S. Department of Energy (DOE) added helium to its Critical Material List…",
-    "who": "Chipmakers in Canada, Japan, Korea and Taiwan",
-    "watch": "The notice is due in the Federal Register on 27 Oct."
+    "changed": "DOE added helium to its Critical Material List on Oct 23; the notice ran in the Federal Register on Oct 27.",
+    "who": "Chipmakers in Canada, Japan, Korea and Taiwan, and helium producers seeking federal financing",
+    "watch": "Whether new processing capacity gets funded: DOE names refining and permitting, not geology, as the bottleneck."
    }
   },
   {
@@ -222,15 +420,28 @@
    "body": "The US has 170+ days of copper on hand. The rest of the world has 48.\n\nThat's the split in refined copper inventory cover, per Wood Mackenzie's latest base metals outlook (22 Oct). Copper has hit a record $14,759 a tonne, and much of that is about where the metal sits, not just how much exists.\n\n3 key takeaways:\n\n1. The shortage is regional and policy-made. Metal has flowed into US warehouses since Washington opened its copper import investigation in February 2025. COMEX now holds roughly 70% of exchange-visible stocks, while markets outside the US face a refined deficit of about 450,000 tonnes.\n\n2. AI is adding a new layer of demand. Wood Mackenzie tracks more than 250 GW of data centre projects worldwide, over three times the pipeline a year ago. The grids, substations and power plants behind them can need three to four times more metal than the data centres themselves.\n\n3. Supply isn't keeping up. Chile's mine output is forecast to fall 5.2% this year, and the industry needs about 850,000 tonnes of new greenfield supply every year for a decade. In Europe, CODELCO – Corporación Nacional del Cobre de Chile is reportedly offering a record $350 a tonne premium over LME for 2027 deliveries.\n\nWhy it matters: Copper security is no longer only about mines. Stockpiles and trade policy now decide who gets metal and at what price. For grid and data centre builders in Europe, Asia and Canada, that means higher costs and longer lead times.\n\nCaveat: Analysts disagree on the global balance. Macquarie expects global surpluses in the coming years, and if the US stockpile flows back out, prices outside the US could ease quickly.\n\nWhat should allied governments prioritise first: shared stockpiles, faster permits, or recycling?",
    "stat": null,
    "keyPoints": [],
-   "sources": [],
+   "sources": [
+    {
+     "publisher": "Wood Mackenzie",
+     "date": "2026-10-22",
+     "title": "Geopolitical supply shocks and AI power crunch collide across global base metals",
+     "url": "https://www.woodmac.com/press-releases/wood-mackenzie-geopolitical-supply-shocks-and-ai-power-crunch-collide-across-global-base-metals/"
+    },
+    {
+     "publisher": "MINING.COM",
+     "date": "2026-10",
+     "title": "AI boom could overwhelm metals supply: WoodMac",
+     "url": "https://www.mining.com/ai-boom-could-overwhelm-metals-supply-woodmac/"
+    }
+   ],
    "image": null,
    "readMinutes": 2,
    "origin": "Voxarc Lab on LinkedIn",
    "deadlines": [],
    "soWhat": {
-    "changed": "Metal has flowed into US warehouses since Washington opened its copper import investigation in February 2025.",
-    "who": "Grid and data centre builders in Europe, Asia and Canada",
-    "watch": "Analysts disagree on the global balance."
+    "changed": "Copper has flowed into US warehouses since the import investigation opened: the US holds 170+ days of use, the world about 48.",
+    "who": "Grid and data centre builders in Europe, Asia and Canada facing higher premiums and longer lead times",
+    "watch": "Codelco's 2027 European premium ($350/t over LME) and whether the US stockpile flows back out."
    },
    "dataCard": {
     "id": "wb-copper",
@@ -412,15 +623,28 @@
     "label": "280 became law"
    },
    "keyPoints": [],
-   "sources": [],
+   "sources": [
+    {
+     "publisher": "National Conference of State Legislatures",
+     "date": "2026-10",
+     "title": "As Congress deliberates, states lead the way on AI regulation",
+     "url": "https://www.ncsl.org/state-legislatures-news/details/as-congress-deliberates-states-lead-the-way-on-ai-regulation"
+    },
+    {
+     "publisher": "OpenAI",
+     "date": "2026-10-20",
+     "title": "Letter to Governor Newsom on SB 53",
+     "url": "https://cdn.openai.com/pdf/openai-letter-to-governor-newsom-20261020.pdf"
+    }
+   ],
    "image": null,
    "readMinutes": 2,
    "origin": "Voxarc Lab on LinkedIn",
    "deadlines": [],
    "soWhat": {
-    "changed": "In 2025 it was 1,262 introduced and 227 enacted.",
-    "who": "Any company deploying AI across the US",
-    "watch": "NCSL's \"enacted\" count covers bills enacted and resolutions adopted, so not every item is a binding statute."
+    "changed": "NCSL counts about 280 state AI laws enacted in 2026, while Congress has yet to pass a federal framework.",
+    "who": "Any company deploying AI across several US states, especially frontier model developers",
+    "watch": "Governor Newsom's response to OpenAI's Oct 20 request to strengthen California's SB 53."
    }
   },
   {
@@ -440,7 +664,26 @@
     "label": "Where EU gas storage stood on 1 October, per the Winter Supply Outlook from ENTSOG"
    },
    "keyPoints": [],
-   "sources": [],
+   "sources": [
+    {
+     "publisher": "ENTSOG",
+     "date": "2026-10",
+     "title": "Winter Supply Outlook 2026/27",
+     "url": "https://www.entsog.eu/sites/default/files/2026-10/SO0072-26_Winter%20Supply%20Outlook%202026-27.pdf"
+    },
+    {
+     "publisher": "Gas Infrastructure Europe",
+     "date": "2026-10",
+     "title": "Europe enters winter with historically low storage levels",
+     "url": "https://www.gie.eu/press/europe-enters-winter-with-historically-low-storage-levels-reinforcing-the-need-for-lng-imports-and-storage-flexibility/"
+    },
+    {
+     "publisher": "European Parliament",
+     "date": "2026-10-22",
+     "title": "Methane rules: Parliament backs longer delay for energy importers and producers",
+     "url": "https://www.europarl.europa.eu/news/en/press-room/20261021IPR48321/methane-rules-parliament-backs-longer-delay-for-energy-importers-and-producers"
+    }
+   ],
    "image": null,
    "readMinutes": 2,
    "origin": "Voxarc Lab on LinkedIn",
@@ -522,32 +765,25 @@
     "watch": "New supply from Lynas Rare Earths Ltd isn't expected until early 2028."
    },
    "dataCard": {
-    "id": "bis-rules",
-    "kind": "count",
-    "title": "US export-control rules (BIS)",
-    "value": "12",
-    "unit": "final rules in 2026 so far",
-    "change": "15 in the last 12 months",
+    "id": "usgs-ree",
+    "kind": "level",
+    "title": "Rare earths: world mine production",
+    "value": "390,000 t",
+    "unit": "rare-earth oxide, 2025 estimate",
+    "change": "+3% vs 2024; Top producer: China 69%",
     "series": [
-     2,
-     1,
-     2,
-     1,
-     0,
-     1,
-     0,
-     0,
-     2,
-     5,
-     1,
-     0
+     92.0,
+     124.0,
+     75.0,
+     55.0,
+     69.0
     ],
-    "seriesLabel": "Final rules per month, last 12 months",
-    "asOf": "2026-10-30",
-    "asOfLabel": "Oct 30, 2026",
-    "source": "Federal Register API, Bureau of Industry and Security",
+    "seriesLabel": "Price, $/kg, NdPr oxide, 2021–2025",
+    "asOf": "2026-01-30",
+    "asOfLabel": "USGS MCS 2026 (Jan 2026)",
+    "source": "USGS Mineral Commodity Summaries 2026",
     "license": "Public domain (US government work)",
-    "url": "https://www.federalregister.gov/agencies/industry-and-security-bureau"
+    "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-rare-earths.pdf"
    }
   },
   {
@@ -614,9 +850,9 @@
    "origin": "Voxarc Lab on LinkedIn",
    "deadlines": [],
    "soWhat": {
-    "changed": "73 GW: of data centres in Britain's grid queue (mid-2025) vs 45 GW peak demand, per Ofgem",
-    "who": "AI infrastructure",
-    "watch": "Ofgem's fee is a consultation proposal, not a final rule, and the 73 GW figure dates from June 2025."
+    "changed": "On Oct 19, Microsoft walked away from anchoring Nscale's 50 MW Essex AI data centre after grid officials said power would not come until the 2030s.",
+    "who": "AI data-centre developers and the cloud customers waiting on UK grid connections",
+    "watch": "Ofgem's final decision on its proposed £237,500–£712,500 per MW commitment fee for data centres above 40 MW."
    }
   },
   {
@@ -637,15 +873,34 @@
     "label": "All that connects Greenland to Europe today"
    },
    "keyPoints": [],
-   "sources": [],
+   "sources": [
+    {
+     "publisher": "European Commission",
+     "date": "2026-10-20",
+     "title": "EU sets out new strategy for the Arctic",
+     "url": "https://digital-strategy.ec.europa.eu/en/news/eu-sets-out-new-strategy-arctic"
+    },
+    {
+     "publisher": "European Commission (International Partnerships)",
+     "date": "2026-10",
+     "title": "The EU's Arctic strategy",
+     "url": "https://international-partnerships.ec.europa.eu/policies/eus-arctic-strategy_en"
+    },
+    {
+     "publisher": "Euronews",
+     "date": "2026-10-19",
+     "title": "EU eyes Arctic cable linking Greenland to Europe",
+     "url": "https://www.euronews.com/2026/10/19/eu-eyes-arctic-cable-linking-greenland-to-europe-amid-growing-security-threats"
+    }
+   ],
    "image": null,
    "readMinutes": 2,
    "origin": "Voxarc Lab on LinkedIn",
    "deadlines": [],
    "soWhat": {
-    "changed": "1 subsea cable system: All that connects Greenland to Europe today",
-    "who": "Anyone building in the North",
-    "watch": "The EU will map industrial capacity and look at joint procurement, pooling and sharing of icebreakers…"
+    "changed": "The EU's new Arctic strategy backs a Greenland subsea cable and shared icebreakers, and drops its 2021 call for a ban on new Arctic oil and gas.",
+    "who": "Northern infrastructure builders, shipbuilders and Canadian partners on the proposed Asia cable route",
+    "watch": "A final route, budget and timeline for the Greenland cable; none is set yet."
    },
    "dataCard": {
     "id": "nsidc-ice",
@@ -756,44 +1011,55 @@
    "body": "31.5 million acres of seabed go to auction on Nov 19.\n\nIt's the first-ever US offshore mineral lease sale: two areas off American Samoa that together are almost the size of England.\n\nFour days earlier, Greenland's parliament voted unanimously to draft a ban on deep-sea mining through 2029.\n\nSame week. Same question. Opposite answers.\n\n3 key takeaways:\n\n1. The terms are now public. The minimum bid is $3 million per area and the primary term is 20 years. Production royalties start at 2% for five years, then rise to 5%. The targets are polymetallic nodules and ferromanganese crusts, which can hold nickel, cobalt, copper and manganese.\n\n2. A lease is not a mining permit. Winners can only map and survey at first. Testing and commercial extraction need separate plans, approvals and environmental review. In formal comments, American Samoa's governor said the territory does not support commercial extraction at this time.\n\n3. The global rulebook is still missing. The International Seabed Authority has not finished its mining code for the international seabed, and talks resume in March 2027. Greenland's ban also needs a bill, expected in spring 2027, before it takes effect.\n\nWhy it matters: Supply-security pressure is pushing governments to decide alone before shared rules exist. For investors and offtakers, regulatory and social-licence risk now sits next to ore grade in the business case.\n\nMine the seabed now, or wait for the science and a global code? Where do you stand?",
    "stat": null,
    "keyPoints": [],
-   "sources": [],
+   "sources": [
+    {
+     "publisher": "BOEM",
+     "date": "2026-10",
+     "title": "MMA announces Final Leasing Notice for first-ever offshore mineral lease sale",
+     "url": "https://www.boem.gov/newsroom/press-releases/mma-announces-final-leasing-notice-first-ever-offshore-mineral-lease-sale"
+    },
+    {
+     "publisher": "Federal Register",
+     "date": "2026-10-20",
+     "title": "American Samoa OCS Pacific Mineral Lease Sale 1",
+     "url": "https://public-inspection.federalregister.gov/2026-21462.pdf"
+    },
+    {
+     "publisher": "MINING.COM",
+     "date": "2026-10",
+     "title": "Greenland to introduce ban on seabed mining",
+     "url": "https://www.mining.com/greenland-to-introduce-ban-on-seabed-mining/"
+    }
+   ],
    "image": null,
    "readMinutes": 2,
    "origin": "Voxarc Lab on LinkedIn",
    "deadlines": [],
    "soWhat": {
-    "changed": "The minimum bid is $3 million per area and the primary term is 20 years.",
-    "who": "Investors and offtakers",
-    "watch": "The targets are polymetallic nodules and ferromanganese crusts, which can hold nickel, cobalt, copper and manganese."
+    "changed": "BOEM's first offshore mineral lease sale, off American Samoa, is set for Nov 19, with a $3 million minimum bid per area.",
+    "who": "Seabed-mining investors and offtakers for nickel, cobalt, copper and manganese",
+    "watch": "Bids on Nov 19, then the ISA mining-code talks in March 2027 and Greenland's ban bill in spring 2027."
    },
    "dataCard": {
-    "id": "wb-nickel",
-    "kind": "price",
-    "title": "Nickel price",
-    "value": "$16,324",
-    "unit": "per tonne",
-    "change": "+8% vs a year earlier",
+    "id": "usgs-cobalt",
+    "kind": "level",
+    "title": "Cobalt: world mine production",
+    "value": "310,000 t",
+    "unit": "cobalt content, 2025 estimate",
+    "change": "+3% vs 2024; Top producer: Congo (Kinshasa) 74%",
     "series": [
-     15106.0,
-     15092.0,
-     14671.0,
-     14884.0,
-     17769.0,
-     17173.0,
-     17076.0,
-     17962.0,
-     18806.0,
-     17588.0,
-     16651.0,
-     16751.0,
-     16324.0
+     24.21,
+     30.78,
+     17.2,
+     16.77,
+     21.0
     ],
-    "seriesLabel": "Monthly average, last 13 months",
-    "asOf": "2026-09",
-    "asOfLabel": "Sep 2026",
-    "source": "World Bank Commodity Price Data (Pink Sheet)",
-    "license": "CC BY 4.0",
-    "url": "https://www.worldbank.org/en/research/commodity-markets"
+    "seriesLabel": "Price, $/lb, US spot cathode, 2021–2025",
+    "asOf": "2026-01-30",
+    "asOfLabel": "USGS MCS 2026 (Jan 2026)",
+    "source": "USGS Mineral Commodity Summaries 2026",
+    "license": "Public domain (US government work)",
+    "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-cobalt.pdf"
    }
   },
   {
@@ -814,7 +1080,26 @@
     "label": "China's share of the world's primary gallium, the metal inside the GaN and GaAs chips used in defence, telecom and high-performance computing…"
    },
    "keyPoints": [],
-   "sources": [],
+   "sources": [
+    {
+     "publisher": "USGS",
+     "date": "2026-01",
+     "title": "Mineral Commodity Summaries 2026: Gallium",
+     "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-gallium.pdf"
+    },
+    {
+     "publisher": "Xinhua",
+     "date": "2025-11-09",
+     "title": "China suspends export ban on gallium, germanium and antimony to the US",
+     "url": "https://english.news.cn/20251109/5edd761a05be48a0b369f12cdea0e78c/c.html"
+    },
+    {
+     "publisher": "US Department of Energy",
+     "date": "2026",
+     "title": "Office of Critical Minerals and Energy Innovation selects five organizations (TRACE-Ga)",
+     "url": "https://www.energy.gov/cmei/articles/does-office-critical-minerals-and-energy-innovation-selects-five-organizations"
+    }
+   ],
    "image": null,
    "readMinutes": 2,
    "origin": "Voxarc Lab on LinkedIn",
@@ -1112,15 +1397,28 @@
     "label": "How many cruise-ship trips non-residents made to Nunavut in July–September 2025, up 25% year over year (Statistics Canada, released July 2026)"
    },
    "keyPoints": [],
-   "sources": [],
+   "sources": [
+    {
+     "publisher": "Statistics Canada",
+     "date": "2026-07-08",
+     "title": "Nunavut Air Exit Survey and Nunavut Cruise Exit Survey, third quarter 2025",
+     "url": "https://www150.statcan.gc.ca/n1/daily-quotidien/260708/dq260708d-eng.htm"
+    },
+    {
+     "publisher": "AECO",
+     "date": "2026",
+     "title": "Community dialogue shapes expedition cruise tourism in Pond Inlet",
+     "url": "https://aeco.no/community-dialogue-shapes-expedition-cruise-tourism-in-pond-inlet/"
+    }
+   ],
    "image": null,
    "readMinutes": 2,
    "origin": "Voxarc Lab on LinkedIn",
    "deadlines": [],
    "soWhat": {
-    "changed": "7,000: How many cruise-ship trips non-residents made to Nunavut in July–September 2025, up 25% year over year (Statistics Canada, released July 2026)",
-    "who": "Arctic governments, Indigenous communities, shipping and defence planners",
-    "watch": "Demand is reaching small ports: AECO expected about 20 expedition-cruise calls at Pond Inlet in the 2026 season."
+    "changed": "Statistics Canada counts about 7,000 cruise trips to Nunavut in July–September 2025, but cruise passengers left under 2% of visitor spending.",
+    "who": "Nunavut communities, tour operators and planners deciding where to put rooms, runways and guides",
+    "watch": "AECO's Pond Inlet season results and how the NWT's Tourism 2030 strategy funds workforce and infrastructure."
    },
    "dataCard": {
     "id": "nsidc-ice",
@@ -1186,15 +1484,97 @@
     "label": "Goldman Sachs Research's estimate of U.S"
    },
    "keyPoints": [],
-   "sources": [],
+   "sources": [
+    {
+     "publisher": "Goldman Sachs Research",
+     "date": "2026",
+     "title": "Global AI investment is forecast to exceed $1 trillion in 2026",
+     "url": "https://www.goldmansachs.com/insights/articles/global-investment-is-forecast-to-exceed-1-trillion-in-2026"
+    },
+    {
+     "publisher": "J.P. Morgan",
+     "date": "2026",
+     "title": "Financing AI infrastructure and data centers",
+     "url": "https://www.jpmorgan.com/insights/banking/capital-markets/financing-ai-infrastructure-data-centers"
+    }
+   ],
    "image": null,
    "readMinutes": 2,
    "origin": "Voxarc Lab on LinkedIn",
    "deadlines": [],
    "soWhat": {
-    "changed": "The debt binge: Alphabet, Amazon, Meta and Oracle issued about $194 billion of bonds through July 7…",
-    "who": "Canada",
-    "watch": "The GDP impulse: Goldman projects U.S. AI capex rising from 1.8% of GDP in 2026 to 2.5% in 2027 and 2.8% in 2028…"
+    "changed": "Goldman Sachs estimates US AI investment at $581 billion in 2026, about 1.8% of GDP, increasingly paid for with hyperscaler bonds.",
+    "who": "Credit investors, utilities and Canadian sites offering firm power and cool climates",
+    "watch": "Hyperscaler bond issuance against Goldman's ~$250 billion forecast for 2026."
+   }
+  },
+  {
+   "id": "nrcan-thompson-mine-complex-transaction-closes-helping-secure-a-st",
+   "published": "2026-10-16T15:00:00Z",
+   "kicker": "Critical Minerals · NRCan",
+   "title": "Thompson Mine Complex transaction closes, helping secure a stronger future for Canadian nickel",
+   "topics": [
+    "arctic",
+    "minerals"
+   ],
+   "primary": "minerals",
+   "summary": "On Oct 16, 2026, the Honourable Wab Kinew, Premier of Manitoba; the Honourable Rebecca Chartrand, Canada’s Minister of Northern and Arctic Affairs and Minister responsible for the Canadian Northern Economic Development Agency…",
+   "body": "On Oct 16, 2026, the Honourable Wab Kinew, Premier of Manitoba; the Honourable Rebecca Chartrand, Canada’s Minister of Northern and Arctic Affairs and Minister responsible for the Canadian Northern Economic Development Agency; and representatives from Exiro Minerals Corp., Orion Resource Partners and Vale Base Metals (VBM) marked the completion of Exiro Nickel’s acquisition of the Thompson Mine Complex in Manitoba, ushering in a new chapter for one of Canada’s most significant nickel mining operations.\n\nNatural Resources Canada published this news release on Oct 16, 2026. The text above is the release's lead paragraph; the full release is on canada.ca.\n\nWhy it matters: This is the federal department responsible for mining, energy and the critical minerals strategy. Read the release for the project, the program and the conditions attached to the money.",
+   "stat": null,
+   "keyPoints": [
+    "News release from Natural Resources Canada"
+   ],
+   "sources": [
+    {
+     "publisher": "Natural Resources Canada",
+     "date": "2026-10-16",
+     "title": "Thompson Mine Complex transaction closes, helping secure a stronger future for Canadian nickel",
+     "url": "https://www.canada.ca/en/natural-resources-canada/news/2026/10/thompson-mine-complex-transaction-closes-helping-secure-a-stronger-future-for-canadian-nickel.html"
+    }
+   ],
+   "image": null,
+   "readMinutes": 1,
+   "origin": "Natural Resources Canada",
+   "primarySource": {
+    "name": "NRCan",
+    "kind": "Government of Canada news release",
+    "terms": "Lead paragraph with attribution and link (canada.ca terms)"
+   },
+   "deadlines": [],
+   "titleMarkup": "Thompson Mine Complex transaction closes, helping secure a stronger future for Canadian nickel",
+   "soWhat": {
+    "changed": "On Oct 16, 2026, the Honourable Wab Kinew, Premier of Manitoba; the Honourable Rebecca Chartrand…",
+    "who": "Miners, processors, offtakers and investors in critical-mineral supply chains",
+    "watch": "Project milestones and any follow-on funding announced by NRCan"
+   },
+   "dataCard": {
+    "id": "wb-nickel",
+    "kind": "price",
+    "title": "Nickel price",
+    "value": "$16,324",
+    "unit": "per tonne",
+    "change": "+8% vs a year earlier",
+    "series": [
+     15106.0,
+     15092.0,
+     14671.0,
+     14884.0,
+     17769.0,
+     17173.0,
+     17076.0,
+     17962.0,
+     18806.0,
+     17588.0,
+     16651.0,
+     16751.0,
+     16324.0
+    ],
+    "seriesLabel": "Monthly average, last 13 months",
+    "asOf": "2026-09",
+    "asOfLabel": "Sep 2026",
+    "source": "World Bank Commodity Price Data (Pink Sheet)",
+    "license": "CC BY 4.0",
+    "url": "https://www.worldbank.org/en/research/commodity-markets"
    }
   },
   {
@@ -1215,15 +1595,34 @@
     "label": "Iqaluit — Nunavut's largest community as of July 1, 2025"
    },
    "keyPoints": [],
-   "sources": [],
+   "sources": [
+    {
+     "publisher": "Natural Resources Canada",
+     "date": "2026-05",
+     "title": "Canada invests in Arctic infrastructure to bring critical minerals to market",
+     "url": "https://www.canada.ca/en/natural-resources-canada/news/2026/05/canada-invests-in-arctic-infrastructure-to-bring-critical-minerals-to-market-and-strengthen-northern-communities.html"
+    },
+    {
+     "publisher": "Major Projects Office",
+     "date": "2026",
+     "title": "Grays Bay Road and Port",
+     "url": "https://www.canada.ca/en/privy-council/major-projects-office/projects/national/grays-bay.html"
+    },
+    {
+     "publisher": "Major Projects Office",
+     "date": "2026",
+     "title": "Arctic Economic and Security Corridor",
+     "url": "https://www.canada.ca/en/privy-council/major-projects-office/projects/national/aesc.html"
+    }
+   ],
    "image": null,
    "readMinutes": 2,
    "origin": "Voxarc Lab on LinkedIn",
    "deadlines": [],
    "soWhat": {
-    "changed": "The corridor: A proposed ~400 km Arctic Economic and Security Corridor through the Slave Geological Province would meet a ~230 km Grays Bay…",
-    "who": "Arctic governments, Indigenous communities, shipping and defence planners",
-    "watch": "In May 2026 Ottawa put real money behind the roads that unlock those deposits."
+    "changed": "NRCan approved up to $50 million for Grays Bay Road and Port planning on May 20, 2026, but no Nunavut town has the 10–15k people a corridor implies.",
+    "who": "Nunavut and Kitikmeot communities, mining companies and federal corridor planners",
+    "watch": "Grays Bay preconstruction milestones and progress on Nunavut 3000's 3,000-home target for 2030."
    },
    "dataCard": {
     "id": "wb-copper",
@@ -1272,15 +1671,34 @@
     "label": "How many public, affordable and supportive homes Ottawa, the Government of Nunavut and Nunavut Tunngavik Incorporated agreed in January to deliver…"
    },
    "keyPoints": [],
-   "sources": [],
+   "sources": [
+    {
+     "publisher": "Housing, Infrastructure and Communities Canada",
+     "date": "2026-01",
+     "title": "Delivering on more homes for Nunavut",
+     "url": "https://www.canada.ca/en/housing-infrastructure-communities/news/2026/01/delivering-on-more-homes-for-nunavut.html"
+    },
+    {
+     "publisher": "CMHC",
+     "date": "2026",
+     "title": "Modular housing factory increases supply for Canada's North",
+     "url": "https://www.cmhc-schl.gc.ca/observer/stories/119-modular-housing-factory-increases-supply-for-canadas-north"
+    },
+    {
+     "publisher": "KNOM",
+     "date": "2025-09-02",
+     "title": "Nome's first 3D-printed house underway",
+     "url": "https://knom.org/2025/09/02/nomes-first-3d-printed-house-underway/"
+    }
+   ],
    "image": null,
    "readMinutes": 2,
    "origin": "Voxarc Lab on LinkedIn",
    "deadlines": [],
    "soWhat": {
-    "changed": "750: How many public, affordable and supportive homes Ottawa, the Government of Nunavut and Nunavut Tunngavik Incorporated agreed in January to…",
-    "who": "Arctic governments, Indigenous communities, shipping and defence planners",
-    "watch": "Nunavut's own target is 3,000 new homes by 2030."
+    "changed": "Ottawa, Nunavut and partners agreed 750 public, affordable and supportive homes, with a target that 30% be factory-built.",
+    "who": "Northern housing builders, modular factories and Nunavut communities with Canada's highest core housing need (33%)",
+    "watch": "Delivery against Nunavut's own target of 3,000 new homes by 2030."
    }
   },
   {
@@ -1301,15 +1719,34 @@
     "label": "The share of people in Nunavut living in a food-insecure household in 2025, the highest in Canada, according to Statistics Canada data"
    },
    "keyPoints": [],
-   "sources": [],
+   "sources": [
+    {
+     "publisher": "PROOF (University of Toronto)",
+     "date": "2026-04-29",
+     "title": "New data on household food insecurity in 2025",
+     "url": "https://proof.utoronto.ca/2026/new-data-on-household-food-insecurity-in-2025/"
+    },
+    {
+     "publisher": "DCD",
+     "date": "2026",
+     "title": "Canaan pilot uses waste heat from bitcoin mining to grow tomatoes",
+     "url": "https://www.datacenterdynamics.com/en/news/canaan-pilot-uses-waste-heat-from-bitcoin-mining-to-grow-tomatoes/"
+    },
+    {
+     "publisher": "Nunatsiaq News",
+     "date": "2026",
+     "title": "Inside Gjoa Haven's greenhouse",
+     "url": "https://nunatsiaq.com/stories/article/fresh-mint-strawberries-and-spicy-peppers-inside-gjoa-havens-greenhouse/"
+    }
+   ],
    "image": null,
    "readMinutes": 2,
    "origin": "Voxarc Lab on LinkedIn",
    "deadlines": [],
    "soWhat": {
-    "changed": "56.4%: The share of people in Nunavut living in a food-insecure household in 2025, the highest in Canada, according to Statistics Canada data",
-    "who": "Children",
-    "watch": "Canaan estimates about 90% of the servers' electricity will be recaptured as heat."
+    "changed": "56.4% of people in Nunavut lived in a food-insecure household in 2025, the highest rate in Canada (67.6% of children).",
+    "who": "Northern communities, greenhouse operators and data-centre developers weighing heat reuse",
+    "watch": "Results from the 3 MW Canaan–Bitforest tomato greenhouse pilot in Manitoba."
    },
    "dataCard": {
     "id": "nsidc-ice",
@@ -1376,15 +1813,34 @@
     "label": "The initial contract Ottawa signed with Telesat in August to deliver secure military satellite links across the Arctic, north of the 65th parallel"
    },
    "keyPoints": [],
-   "sources": [],
+   "sources": [
+    {
+     "publisher": "Telesat",
+     "date": "2026-08",
+     "title": "Telesat secures $2.3 billion Arctic military satcom contract",
+     "url": "https://www.telesat.com/press/press-releases/telesat-secures-2-3-billion-arctic-military-satcom-contract-expanding-telesat-lightspeed-network-and-capacity-by-44/"
+    },
+    {
+     "publisher": "Defence Investment Agency",
+     "date": "2026-08",
+     "title": "Government of Canada awards a military communications contract",
+     "url": "https://www.canada.ca/en/defence-investment-agency/news/2026/08/the-government-of-canada-awards-a-military-communications-contract-to-support-arctic-sovereignty-and-national-security0.html"
+    },
+    {
+     "publisher": "Prime Minister of Canada",
+     "date": "2026-03-12",
+     "title": "Plan to defend, build and transform Canada's North and Arctic",
+     "url": "https://www.pm.gc.ca/en/news/news-releases/2026/03/12/prime-minister-carney-announces-ambitious-new-plan-defend-build-and"
+    }
+   ],
    "image": null,
    "readMinutes": 1,
    "origin": "Voxarc Lab on LinkedIn",
    "deadlines": [],
    "soWhat": {
-    "changed": "C$2.3 billion: The initial contract Ottawa signed with Telesat in August to deliver secure military satellite links across the Arctic…",
-    "who": "Exporters, importers and investors exposed to trade and security policy",
-    "watch": "Space: The Enhanced Satellite Communications Project – Polar adds 69 satellites to Telesat Lightspeed…"
+    "changed": "Ottawa signed a C$2.3 billion contract with Telesat in August for secure military satellite links north of the 65th parallel.",
+    "who": "Northern communities and builders supplying power, broadband, housing and logistics to defence sites",
+    "watch": "Service start for the Enhanced Satellite Communications Project – Polar, expected in 2028."
    }
   },
   {
@@ -1521,9 +1977,9 @@
    "origin": "Voxarc Lab on LinkedIn",
    "deadlines": [],
    "soWhat": {
-    "changed": "India: First Deputy PM Denis Manturov says a Russia-India NSR memorandum could be signed by end-2026…",
-    "who": "Canada",
-    "watch": "The India memorandum isn't signed, the tonnage targets are Russian estimates, and the Beijing meeting produced no signed agreement."
+    "changed": "In one week in October, China, India and South Korea each moved closer to Russia's Northern Sea Route.",
+    "who": "Asian shippers, sanctions-compliance teams, and Canadian Arctic logistics planners",
+    "watch": "Whether the Russia–India NSR memorandum is signed by end-2026, as Russia's First Deputy PM says it could be."
    },
    "dataCard": {
     "id": "nsidc-ice",
@@ -1761,15 +2217,22 @@
    "body": "What if the Arctic's next farms ran on AI's waste heat?\n\nA 3 GW hyperscaler campus throws off heat on the scale of a city. In the Canadian North, that heat could grow food that is now flown or shipped in.\n\n3 takeaways:\n1) The heat is usable. Liquid-cooled chips return water at about 45-60°C, warm enough for greenhouse pipe heating. Meta's Odense site already sends 165,000 MWh a year to Danish district heating.\n2) The scale is huge. Illustrative estimate: capture half of a 3 GW campus's heat and you get ~13 TWh a year, enough for roughly 650-1,300 ha of Arctic greenhouses. Today's flagship, Inuvik's community greenhouse, is 1,486 m².\n3) The market gap is real. A Nunavut food basket cost $197.95 vs $132.44 in Ottawa (March 2025), +49%, even after Nutrition North spent $154M on its retail subsidy in 2024-25.\n\nWhy it matters: Arctic compute could double as food infrastructure. But only if heat, power, housing and greenhouses are sited together from day one, local produce counts under Nutrition North, and northern and Indigenous communities co-own the result.\n\nShould northern data-centre approvals require a heat-reuse plan?",
    "stat": null,
    "keyPoints": [],
-   "sources": [],
+   "sources": [
+    {
+     "publisher": "Meta",
+     "date": "2025-02",
+     "title": "Meta's Odense Data Center (165,000 MWh of surplus heat a year)",
+     "url": "https://datacenters.atmeta.com/wp-content/uploads/2025/02/Metas-Odense-Data-Center.pdf"
+    }
+   ],
    "image": null,
    "readMinutes": 1,
    "origin": "Voxarc Lab on LinkedIn",
    "deadlines": [],
    "soWhat": {
-    "changed": "A 3 GW hyperscaler campus throws off heat on the scale of a city.",
-    "who": "Cloud providers and Indigenous communities",
-    "watch": "No dated next step yet. Watch for formal follow-up from the governments named here"
+    "changed": "Meta's Odense data centre already sends 165,000 MWh of surplus heat a year to Danish district heating; northern Canada has no comparable scheme.",
+    "who": "Northern data-centre developers, greenhouse operators and Nutrition North planners",
+    "watch": "Whether northern data-centre approvals start asking for a heat-reuse plan."
    }
   },
   {
@@ -1831,9 +2294,9 @@
    "origin": "Voxarc Lab on LinkedIn",
    "deadlines": [],
    "soWhat": {
-    "changed": "Next-gen tech could cut costs another 40–50%.",
-    "who": "Cloud providers and Indigenous communities",
-    "watch": "IceFox still needs $12M from CanNor, power from the proposed Taltson hydro expansion and an environmental assessment; its site targets 2028."
+    "changed": "KatloTech's IceFox proposal at Hay River starts with two 35 kW pods, while Meta's Alberta campus is 1 GW and runs on a gas plant.",
+    "who": "Indigenous-owned developers, geothermal firms and fibre builders in the NWT",
+    "watch": "IceFox's $12M CanNor ask and the 329 km fibre line targeted for Q3 2027."
    }
   },
   {
@@ -1898,6 +2361,27 @@
     "changed": "6 mo: of demand an Indian minerals reserve could cover (under consideration)",
     "who": "Processors and lenders",
     "watch": "India's stockpile policy is still a proposal; Brazil's law is enacted, but the Lynas plant is not committed."
+   },
+   "dataCard": {
+    "id": "usgs-ree",
+    "kind": "level",
+    "title": "Rare earths: world mine production",
+    "value": "390,000 t",
+    "unit": "rare-earth oxide, 2025 estimate",
+    "change": "+3% vs 2024; Top producer: China 69%",
+    "series": [
+     92.0,
+     124.0,
+     75.0,
+     55.0,
+     69.0
+    ],
+    "seriesLabel": "Price, $/kg, NdPr oxide, 2021–2025",
+    "asOf": "2026-01-30",
+    "asOfLabel": "USGS MCS 2026 (Jan 2026)",
+    "source": "USGS Mineral Commodity Summaries 2026",
+    "license": "Public domain (US government work)",
+    "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-rare-earths.pdf"
    }
   },
   {
@@ -1959,9 +2443,9 @@
     }
    ],
    "soWhat": {
-    "changed": "Oct 12 (Brussels): The Commission opened feedback on a draft implementing regulation for AI Office proceedings under Articles 75c and 75d of the AI…",
-    "who": "Continuing non-compliance",
-    "watch": "Consultation closes Nov 9, 2026"
+    "changed": "The Commission's draft rules for AI Office proceedings restart the five-year penalty clock with each investigative step, up to a 10-year ceiling.",
+    "who": "AI providers inside very large online platforms and search engines, and their counsel",
+    "watch": "Feedback closed Nov 9; adoption is planned for Q4 2026."
    }
   },
   {
@@ -2017,9 +2501,9 @@
    "origin": "Voxarc Lab on LinkedIn",
    "deadlines": [],
    "soWhat": {
-    "changed": "Greenland’s new defence pact with the US just cleared its first debate in Nuuk.",
-    "who": "Investors, miners, Indigenous communities and lenders",
-    "watch": "Not in force."
+    "changed": "Greenland's parliament sent the US–Denmark–Greenland defence agreement to a second reading; Article X screens non-allied investors out of sensitive sectors.",
+    "who": "Investors from outside NATO and the EU eyeing Greenland mining and infrastructure",
+    "watch": "The second reading in Inatsisartut (no date set) and approval in Denmark."
    }
   },
   {
@@ -2074,38 +2558,30 @@
    "origin": "Voxarc Lab on LinkedIn",
    "deadlines": [],
    "soWhat": {
-    "changed": "Brussels just named the next wave of Europe’s critical-minerals buildout.",
-    "who": "Miners, processors, offtakers and investors in critical-mineral supply chains",
-    "watch": "On 9 October 2026 the European Commission selected 46 new Strategic Projects under the Critical Raw Materials Act — across 16 Member States."
+    "changed": "On 9 Oct the Commission named 46 new Strategic Projects across 16 Member States, bringing the in-EU pipeline to 93.",
+    "who": "Miners, processors and recyclers seeking faster EU permits and finance for about €21.1 billion of projects",
+    "watch": "Permits and offtake deals: of the first wave, only 17 hold construction permits."
    },
    "dataCard": {
-    "id": "wb-nickel",
-    "kind": "price",
-    "title": "Nickel price",
-    "value": "$16,324",
-    "unit": "per tonne",
-    "change": "+8% vs a year earlier",
+    "id": "usgs-ree",
+    "kind": "level",
+    "title": "Rare earths: world mine production",
+    "value": "390,000 t",
+    "unit": "rare-earth oxide, 2025 estimate",
+    "change": "+3% vs 2024; Top producer: China 69%",
     "series": [
-     15106.0,
-     15092.0,
-     14671.0,
-     14884.0,
-     17769.0,
-     17173.0,
-     17076.0,
-     17962.0,
-     18806.0,
-     17588.0,
-     16651.0,
-     16751.0,
-     16324.0
+     92.0,
+     124.0,
+     75.0,
+     55.0,
+     69.0
     ],
-    "seriesLabel": "Monthly average, last 13 months",
-    "asOf": "2026-09",
-    "asOfLabel": "Sep 2026",
-    "source": "World Bank Commodity Price Data (Pink Sheet)",
-    "license": "CC BY 4.0",
-    "url": "https://www.worldbank.org/en/research/commodity-markets"
+    "seriesLabel": "Price, $/kg, NdPr oxide, 2021–2025",
+    "asOf": "2026-01-30",
+    "asOfLabel": "USGS MCS 2026 (Jan 2026)",
+    "source": "USGS Mineral Commodity Summaries 2026",
+    "license": "Public domain (US government work)",
+    "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-rare-earths.pdf"
    }
   },
   {
@@ -2172,32 +2648,25 @@
     "watch": "Treat Jan 10 as a political clock until MOFCOM updates Notice 70."
    },
    "dataCard": {
-    "id": "bis-rules",
-    "kind": "count",
-    "title": "US export-control rules (BIS)",
-    "value": "12",
-    "unit": "final rules in 2026 so far",
-    "change": "15 in the last 12 months",
+    "id": "usgs-ree",
+    "kind": "level",
+    "title": "Rare earths: world mine production",
+    "value": "390,000 t",
+    "unit": "rare-earth oxide, 2025 estimate",
+    "change": "+3% vs 2024; Top producer: China 69%",
     "series": [
-     2,
-     1,
-     2,
-     1,
-     0,
-     1,
-     0,
-     0,
-     2,
-     5,
-     1,
-     0
+     92.0,
+     124.0,
+     75.0,
+     55.0,
+     69.0
     ],
-    "seriesLabel": "Final rules per month, last 12 months",
-    "asOf": "2026-10-30",
-    "asOfLabel": "Oct 30, 2026",
-    "source": "Federal Register API, Bureau of Industry and Security",
+    "seriesLabel": "Price, $/kg, NdPr oxide, 2021–2025",
+    "asOf": "2026-01-30",
+    "asOfLabel": "USGS MCS 2026 (Jan 2026)",
+    "source": "USGS Mineral Commodity Summaries 2026",
     "license": "Public domain (US government work)",
-    "url": "https://www.federalregister.gov/agencies/industry-and-security-bureau"
+    "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-rare-earths.pdf"
    }
   },
   {
@@ -2310,6 +2779,109 @@
    }
   },
   {
+   "id": "gg-363481",
+   "published": "2026-08-06T12:00:00Z",
+   "kicker": "AI Policy · Grants.gov",
+   "title": "Funding call: U.S. National Science Foundation State and Regional Artificial Intelligence Infrastructure Hubs",
+   "topics": [
+    "ai"
+   ],
+   "primary": "ai",
+   "summary": "U.S. National Science Foundation is taking applications until Nov 4, 2026 for U.S. National Science Foundation State and Regional Artificial Intelligence Infrastructure Hubs.",
+   "body": "U.S. National Science Foundation posted funding opportunity 26-513, \"U.S. National Science Foundation State and Regional Artificial Intelligence Infrastructure Hubs\", on Grants.gov on Aug 6, 2026. Applications close Nov 4, 2026.\n\nThe NSF State and Regional AI Infrastructure Hubs program aims to expand access to the compute required for AI-enabled scientific discovery and to transform the research, education, and training opportunities offered by institutions of higher education. AI Infrastructure Hubs will connect researchers to new compute infrastructure that leverages contributions from state governments, research institutions, industry, and philanthropy, accelerating AI-enabled discovery across science and engineering and developing a skilled technical workforce for AI use in the scientific enterprise. The program responds to a core tenet of Science: A New Golden Age to renew America’s research and development (R&D) for changes in today’s scientific enterprise, including the role of AI in laying the foundation for a new era of scientific discovery and the growing role of industry and philanthropy in funding R&D.\n\nEstimated total funding: $100,000,000.\n\nWhy it matters: Federal funding calls show where Washington is paying for research and capacity. Check the full notice of funding opportunity for eligibility, cost-share rules and how to apply.",
+   "stat": {
+    "value": "$100,000,000",
+    "label": "estimated total funding, applications due Nov 4, 2026"
+   },
+   "keyPoints": [
+    "Funding call 26-513 from U.S. National Science Foundation",
+    "Applications due Nov 4, 2026",
+    "Estimated total funding: $100,000,000"
+   ],
+   "sources": [
+    {
+     "publisher": "Grants.gov",
+     "date": "2026-08-06",
+     "title": "U.S. National Science Foundation State and Regional Artificial Intelligence Infrastructure Hubs",
+     "url": "https://www.grants.gov/search-results-detail/363481"
+    }
+   ],
+   "image": null,
+   "readMinutes": 1,
+   "origin": "Grants.gov",
+   "primarySource": {
+    "name": "Grants.gov",
+    "kind": "US federal funding opportunity",
+    "terms": "Public US government data (no key)"
+   },
+   "deadlines": [
+    {
+     "type": "funding",
+     "label": "Applications due",
+     "date": "2026-11-04",
+     "url": "https://www.grants.gov/search-results-detail/363481"
+    }
+   ],
+   "titleMarkup": "Funding call: U.S. National Science Foundation State and Regional Artificial Intelligence Infrastructure Hubs",
+   "soWhat": {
+    "changed": "U.S. National Science Foundation opened funding call 26-513, U.S. National Science Foundation State and Regional Artificial Intelligence Infrastructure Hubs",
+    "who": "Researchers, companies and institutions eligible for US federal awards",
+    "watch": "Applications due Nov 4, 2026 on Grants.gov"
+   }
+  },
+  {
+   "id": "gg-363268",
+   "published": "2026-07-21T12:00:00Z",
+   "kicker": "AI Policy · Grants.gov",
+   "title": "Funding call: Unlocking Dataset Value for AI-Enabled Scientific Discovery (AI Datasets)",
+   "topics": [
+    "ai",
+    "geo"
+   ],
+   "primary": "ai",
+   "summary": "U.S. National Science Foundation is taking applications until Nov 4, 2026 for Unlocking Dataset Value for AI-Enabled Scientific Discovery (AI Datasets).",
+   "body": "U.S. National Science Foundation posted funding opportunity 26-512, \"Unlocking Dataset Value for AI-Enabled Scientific Discovery (AI Datasets)\", on Grants.gov on Jul 21, 2026. Applications close Nov 4, 2026.\n\nThis program will advance scientific community datasets to enable scientific discovery and innovation using artificial intelligence (AI) and other methods. Its goal is to increase the value that can be derived from existing scientific datasets by leveraging novel methods and artificial intelligence (AI). This will unlock new AI-driven insights.\n\nEstimated total funding: $100,000,000. Expected awards: 50.\n\nWhy it matters: Federal funding calls show where Washington is paying for research and capacity. Check the full notice of funding opportunity for eligibility, cost-share rules and how to apply.",
+   "stat": {
+    "value": "$100,000,000",
+    "label": "estimated total funding, applications due Nov 4, 2026"
+   },
+   "keyPoints": [
+    "Funding call 26-512 from U.S. National Science Foundation",
+    "Applications due Nov 4, 2026",
+    "Estimated total funding: $100,000,000"
+   ],
+   "sources": [
+    {
+     "publisher": "Grants.gov",
+     "date": "2026-07-21",
+     "title": "Unlocking Dataset Value for AI-Enabled Scientific Discovery (AI Datasets)",
+     "url": "https://www.grants.gov/search-results-detail/363268"
+    }
+   ],
+   "image": null,
+   "readMinutes": 1,
+   "origin": "Grants.gov",
+   "primarySource": {
+    "name": "Grants.gov",
+    "kind": "US federal funding opportunity",
+    "terms": "Public US government data (no key)"
+   },
+   "deadlines": [
+    {
+     "type": "funding",
+     "label": "Applications due",
+     "date": "2026-11-04",
+     "url": "https://www.grants.gov/search-results-detail/363268"
+    }
+   ],
+   "titleMarkup": "Funding call: Unlocking Dataset Value for AI-Enabled Scientific Discovery (AI Datasets)",
+   "soWhat": {
+    "changed": "U.S. National Science Foundation opened funding call 26-512, Unlocking Dataset Value for AI-Enabled Scientific Discovery (AI Datasets)",
+    "who": "Researchers, companies and institutions eligible for US federal awards",
+    "watch": "Applications due Nov 4, 2026 on Grants.gov"
+   }
+  },
+  {
    "id": "6ac8edbd6722b5b4db1fbaf0",
    "published": "2026-06-19T14:47:56.951Z",
    "kicker": "Arctic · Analysis",
@@ -2323,15 +2895,22 @@
    "body": "Everyone wants to talk about a hyperloop to the Arctic.\n\nHere is the uncomfortable read: it is a great headline attached to a project that fails on its own terms.\n\nNo commercial hyperloop runs anywhere on Earth.\n\nThe one Canadian line, Calgary to Edmonton, is still unfunded and unpermitted on flat, easy, populated ground.\n\nNow picture extending a sealed vacuum tube another 1,700 km across permafrost that already buckles the Hudson Bay Railway most seasons, and forced trains to crawl at 20 km/h.\n\nThe economics are worse than the engineering. There is no passenger base in the North, and the cargo that actually matters (zinc, copper, potash, grain) is heavy bulk, the single worst fit for a light pod.\n\nMeanwhile, the benefits everyone really wants (Arctic sovereignty, critical-mineral egress, trade routes that bypass the US) are already being funded. Ottawa's $40B+ Arctic plan is buying all-season roads, upgraded rail, deepwater ports at Grays Bay and Churchill, and dual-use airstrips. Proven tech, real timeline.\n\nThe lesson is not \"no fast infrastructure.\" It is this: do not let an exciting technology displace a working plan.\n\nThe strategic North deserves serious infrastructure, and it is getting it. Roads, rail, ports, and ships. Not a vacuum tube to a town of a few hundred.\n\nLet hyperloop earn a southern route first, before anyone points it north.",
    "stat": null,
    "keyPoints": [],
-   "sources": [],
+   "sources": [
+    {
+     "publisher": "Prime Minister of Canada",
+     "date": "2026-03-12",
+     "title": "Over $40 billion plan to defend, build and transform Canada's North and Arctic (Grays Bay Road and Port)",
+     "url": "https://www.pm.gc.ca/en/news/news-releases/2026/03/12/prime-minister-carney-announces-ambitious-new-plan-defend-build-and"
+    }
+   ],
    "image": null,
    "readMinutes": 2,
    "origin": "Voxarc Lab on LinkedIn",
    "deadlines": [],
    "soWhat": {
-    "changed": "Everyone wants to talk about a hyperloop to the Arctic.",
-    "who": "Arctic governments, Indigenous communities, shipping and defence planners",
-    "watch": "No dated next step yet. Watch for formal follow-up from the governments named here"
+    "changed": "Ottawa's March 2026 plan puts over $40 billion into Arctic roads, rail, ports and airstrips, including the Grays Bay Road and Port; no hyperloop is in it.",
+    "who": "Northern infrastructure planners, mining companies and investors pitched on hyperloop concepts",
+    "watch": "Grays Bay Road and Port milestones under the federal Arctic plan."
    }
   },
   {
@@ -2346,68 +2925,31 @@
    ],
    "primary": "ai",
    "summary": "The $2 Billion Bet That Could Change Canada’s AI Destiny Imagine this:",
-   "body": "The $2 Billion Bet That Could Change Canada’s AI Destiny\n\nImagine this:\n\nIt’s 2026. The world is desperate for GPU power. U.S. hyperscalers dominate.\n\nCanada quietly drops a $2 billion Sovereign AI Compute Strategy — a serious national play for compute independence.\n\nHere’s the breakdown:\n\n• $680M → SCIP Infrastructure: Large-scale public supercomputers\n• $700M → AI Compute Challenge: Attracting private co-investment\n• $300M → Compute Access Fund: Opening high-performance compute to more sectors\nPowered by Canada’s clean energy advantage for sovereign, low-latency data centers.\n\nThe hidden investor edge: An 18–24 month regulatory vacuum. No heavy AI law yet — creating rare speed and an underpriced governance opportunity for those who move first.\n\nThe risk? Talent keeps draining south for bigger checks. This bet is Canada’s shot at reversing it.\n\n2026–2028 is the window.\n\nWill Canada build a true sovereign AI backbone — or keep exporting its best talent and ideas?\nInfrastructure investors, data center builders, AI operators, and corporate VCs: this is one of the most interesting asymmetric plays in North America right now.\n\nI’m watching closely.\n\nWhat’s your take — is Canada finally playing to win?",
+   "body": "The $2 Billion Bet That Could Change Canada’s AI Destiny\n\nImagine this:\n\nIt’s 2026. The world is desperate for GPU power. U.S. hyperscalers dominate.\n\nCanada quietly drops a $2 billion Sovereign AI Compute Strategy — a serious national play for compute independence.\n\nHere’s the breakdown:\n\n• Up to $1B → Public supercomputing, including $705M for the AI Sovereign Compute Infrastructure Program (SCIP)\n• $700M → AI Compute Challenge: Attracting private co-investment\n• $300M → Compute Access Fund: Opening high-performance compute to more sectors\nPowered by Canada’s clean energy advantage for sovereign, low-latency data centers.\n\nThe hidden investor edge: An 18–24 month regulatory vacuum. No heavy AI law yet — creating rare speed and an underpriced governance opportunity for those who move first.\n\nThe risk? Talent keeps draining south for bigger checks. This bet is Canada’s shot at reversing it.\n\n2026–2028 is the window.\n\nWill Canada build a true sovereign AI backbone — or keep exporting its best talent and ideas?\nInfrastructure investors, data center builders, AI operators, and corporate VCs: this is one of the most interesting asymmetric plays in North America right now.\n\nI’m watching closely.\n\nWhat’s your take — is Canada finally playing to win?",
    "stat": null,
    "keyPoints": [],
-   "sources": [],
-   "image": null,
-   "readMinutes": 1,
-   "origin": "Voxarc Lab on LinkedIn",
-   "deadlines": [],
-   "soWhat": {
-    "changed": "The $2 Billion Bet That Could Change Canada’s AI Destiny",
-    "who": "Investors, cloud providers and regulators",
-    "watch": "No dated next step yet. Watch for formal follow-up from the governments named here"
-   }
-  },
-  {
-   "id": "6ac8edbd6722b5b4db1fbb40",
-   "published": "2026-05-19T04:34:47.813Z",
-   "kicker": "Arctic · Analysis",
-   "title": "Arctic data centres and waste-heat farms: execution decides",
-   "titleMarkup": "Arctic data centres and waste-heat farms: [[execution]] decides",
-   "topics": [
-    "arctic"
+   "sources": [
+    {
+     "publisher": "Innovation, Science and Economic Development Canada",
+     "date": "2024-12",
+     "title": "Canadian Sovereign AI Compute Strategy",
+     "url": "https://www.ised-isde.canada.ca/site/ised/en/canadian-sovereign-ai-compute-strategy"
+    },
+    {
+     "publisher": "Government of Canada",
+     "date": "2025-03",
+     "title": "Government of Canada introduces AI Compute Access Fund",
+     "url": "https://www.canada.ca/en/innovation-science-economic-development/news/2025/03/government-of-canada-introduces-ai-compute-access-fund-to-support-canadian-innovators.html"
+    }
    ],
-   "primary": "arctic",
-   "summary": "Arctic Data Centers + Waste Heat Agriculture: The Integrated Thesis is Real — But Execution is Everything. Key findings from Voxarc Lab's May 2026 analysis:",
-   "body": "Arctic Data Centers + Waste Heat Agriculture: The Integrated Thesis is Real — But Execution is Everything.\n\nKey findings from Voxarc Lab's May 2026 analysis:\n\n- Arctic free-cooling can deliver PUE 1.10 vs global average 1.54\n- Cheap hydro + 40-70°C waste heat creates natural synergy with greenhouses and RAS aquaculture\n- Yet real institutional capital is still flowing to Nordic proxies, not Greenland or Arctic Canada\n\nThe opportunity is structurally compelling. The risks — power transmission, Indigenous consent, sovereignty uncertainty, and seasonal load mismatch — are equally real.\n\nThis report cuts through the hype with clear benchmarks, risk matrix, and pragmatic recommendations for sovereign wealth funds, infrastructure investors, and policymakers.\n\nWhat’s your view — is the Arctic compute + agro play investable in 2026-28, or still 5-10 years away?",
-   "stat": null,
-   "keyPoints": [],
-   "sources": [],
    "image": null,
    "readMinutes": 1,
    "origin": "Voxarc Lab on LinkedIn",
    "deadlines": [],
    "soWhat": {
-    "changed": "Arctic Data Centers + Waste Heat Agriculture: The Integrated Thesis is Real — But Execution is Everything.",
-    "who": "Investors and Indigenous communities",
-    "watch": "No dated next step yet. Watch for formal follow-up from the governments named here"
-   }
-  },
-  {
-   "id": "6ac8edbd6722b5b4db1fbb42",
-   "published": "2026-05-17T19:11:05.900Z",
-   "kicker": "Arctic · Analysis",
-   "title": "Canada owns the Arctic but acts like a tenant",
-   "titleMarkup": "Canada owns the Arctic but [[acts like a tenant]]",
-   "topics": [
-    "arctic"
-   ],
-   "primary": "arctic",
-   "summary": "Canada owns the Arctic. Yet we act like a tenant. We export 96% of our oil and critical minerals through a single trade corridor.",
-   "body": "Canada owns the Arctic. Yet we act like a tenant.\n\nWe export 96% of our oil and critical minerals through a single trade corridor.\n\nOne route. One price. Zero leverage.\n\nMeanwhile, Russia is rapidly building Arctic ports. China declares itself a \"near-Arctic state.\" And $670 billion in Canadian resource projects remain stranded.\n\nEnough.\n\nSo we built the blueprint.\n\nThe Arctic Corridor Initiative:\n→ Hyperloop from Edmonton to the Northwest Passage in 90 minutes\n→ 9 deep-water Arctic ports activated\n→ $160B to $220B in new annual export revenue by 2050\n→ Full payback in under 30 years\n\nDiversified routes. Sovereign pricing power. Direct access to global markets.\n\nThe window is open. It will not stay open forever.\n\nIs Canada ready to act like it owns the Arctic?",
-   "stat": null,
-   "keyPoints": [],
-   "sources": [],
-   "image": null,
-   "readMinutes": 1,
-   "origin": "Voxarc Lab on LinkedIn",
-   "deadlines": [],
-   "soWhat": {
-    "changed": "We export 96% of our oil and critical minerals through a single trade corridor.",
-    "who": "Arctic governments, Indigenous communities, shipping and defence planners",
-    "watch": "No dated next step yet. Watch for formal follow-up from the governments named here"
+    "changed": "Canada's $2 billion AI compute strategy (Budget 2024) funds data centres ($700M), public supercomputing (up to $1B) and compute access ($300M).",
+    "who": "Canadian AI firms, data-centre builders and SMEs needing affordable compute",
+    "watch": "Which projects win AI Compute Challenge funding and the SCIP supercomputer award."
    }
   },
   {
@@ -2424,92 +2966,28 @@
    "body": "Texas runs hot. Virginia's grid is buckling.\n\nNorthern Virginia had a 2024 voltage event that simultaneously knocked 60 data centers offline.\nMeanwhile, Montreal is cooling server farms with outside air at 8.29¢/kWh.\n\nThe thermal arbitrage is real, and Canada is the trade. Beyond cooling economics: Canada holds 34 critical minerals, Athabasca uranium grades that dwarf global peers, and an AI-driven rare earth processing facility that cut labor by 92.5% while eliminating Chinese equipment dependency entirely.\n\nAdd Ontario's Bill 5 (50% faster permitting) and a $10B Indigenous equity program that converts social risk into project stability, and you have a jurisdiction engineered for the $7 trillion data center build-out.\n\nThis isn't a resource story. It's a sovereignty story.\n\nThe global AI race is as much a race for energy and minerals as it is for algorithms.",
    "stat": null,
    "keyPoints": [],
-   "sources": [],
+   "sources": [
+    {
+     "publisher": "NERC",
+     "date": "2025",
+     "title": "Incident Review: Considering Simultaneous Voltage-Sensitive Load Reductions (about 60 data centers, 1,500 MW)",
+     "url": "https://www.nerc.com/globalassets/our-work/reports/event-reports/incident_review_large_load_loss.pdf"
+    },
+    {
+     "publisher": "DCD",
+     "date": "2025",
+     "title": "Virginia narrowly avoided power cuts when 60 data centers dropped off the grid at once",
+     "url": "https://www.datacenterdynamics.com/en/news/virginia-narrowly-avoided-power-cuts-when-60-data-centers-dropped-off-the-grid-at-once/"
+    }
+   ],
    "image": null,
    "readMinutes": 1,
    "origin": "Voxarc Lab on LinkedIn",
    "deadlines": [],
    "soWhat": {
-    "changed": "Beyond cooling economics: Canada holds 34 critical minerals, Athabasca uranium grades that dwarf global peers…",
-    "who": "AI developers, compute and cloud providers, and the firms that deploy their models",
-    "watch": "No dated next step yet. Watch for formal follow-up from the governments named here"
-   }
-  },
-  {
-   "id": "6ac8edbd6722b5b4db1fbb46",
-   "published": "2026-05-07T17:39:08.870Z",
-   "kicker": "Arctic · Analysis",
-   "title": "The US strategic pivot runs on fiscal arithmetic",
-   "titleMarkup": "The US strategic pivot runs on [[fiscal arithmetic]]",
-   "topics": [
-    "arctic",
-    "geo"
-   ],
-   "primary": "arctic",
-   "summary": "The United States is executing the most consequential strategic pivot since the Truman Doctrine. Without a doctrine. Under fiscal duress that forecloses every alternative.",
-   "body": "The United States is executing the most consequential strategic pivot since the Truman Doctrine.\n\nWithout a doctrine. Under fiscal duress that forecloses every alternative.\n\nHere is the arithmetic nobody is saying out loud:\n\n→ $39 trillion in debt. 100.2% of GDP. First time since 1946.\n\n→ $10.6 trillion — what Year 1 of a Taiwan conflict costs. On that balance sheet.\n\n→ 100% — US dependence on China for 15 critical minerals the defense-industrial base cannot function without.\n\n→ 20% of global seaborne oil — blocked through the Strait of Hormuz since February 28.\n\nThe US has one rational grand strategy:\n\nConsolidate the hemisphere it can control without military expenditure. Let the rest find its own equilibrium.\n\nThat is the Donroe Doctrine.\n\nThe Northwest Passage is the prize. NATO is the cost being evaluated — not abandoned.\n\nWhat none of this looks like from the outside is strategy.\n\nWhat it reads as from the inside is geometric logic.\n\nThe USMCA deal will happen — 60–65% probability, Q4 2026, on the 2019 Section 232 template.\n\nThe deeper game — Arctic chokepoints, Greenland encirclement geometry, Northwest Passage control — is being decided not at the negotiating table but in EXIM financing decisions and Pituffik expansion plans that appear in no headline.\n\nThe visible hand is the trade war.\n\nThe invisible one is the Arctic endgame.",
-   "stat": null,
-   "keyPoints": [],
-   "sources": [],
-   "image": null,
-   "readMinutes": 2,
-   "origin": "Voxarc Lab on LinkedIn",
-   "deadlines": [],
-   "soWhat": {
-    "changed": "The United States is executing the most consequential strategic pivot since the Truman Doctrine.",
-    "who": "Arctic governments, Indigenous communities, shipping and defence planners",
-    "watch": "No dated next step yet. Watch for formal follow-up from the governments named here"
-   }
-  },
-  {
-   "id": "6ac8edbd6722b5b4db1fbb00",
-   "published": "2026-05-03T19:59:21.254Z",
-   "kicker": "Geoeconomics · Analysis",
-   "title": "US–Canada: public fracture, deeper integration",
-   "titleMarkup": "US–Canada: public fracture, [[deeper integration]]",
-   "topics": [
-    "geo"
-   ],
-   "primary": "geo",
-   "summary": "The United States and Canada are experiencing a public fracture in their relationship. Beneath that surface, the two nations are integrating more rapidly than at any point since the inception of NAFTA. Both of these statements are simultaneously true. This…",
-   "body": "The United States and Canada are experiencing a public fracture in their relationship.\n\nBeneath that surface, the two nations are integrating more rapidly than at any point since the inception of NAFTA. Both of these statements are simultaneously true. This paradox represents the most significant geopolitical reality in North American markets today.\n\nWhile headlines focus on the rhetoric of the fifty first state, the Pentagon is quietly routing Defense Production Act funds into Canadian mineral facilities. At the same time, the EXIM Bank is providing twenty two year financing terms for Canadian rare earth projects.\n\nThe tariff war exists at the press release layer, while the mineral corridor exists at the engineering layer. It is time to go long on the engineering layer.\n\nFive specific numbers provide the necessary context for this shift. Canada provides sixty percent of all United States gross crude imports. Between eighty five and ninety percent of the potash that fertilizes American farmland comes from Saskatchewan.\n\nCanada currently holds twenty one of the fifty minerals deemed critical by the USGS. In March 2026, the Brent WTI spread peaked at twenty five dollars, which is the largest quarterly dislocation since 1988. Finally, the United States Strategic Petroleum Reserve has fallen to its lowest level since 1984.\n\nFortress North America is not merely a scenario for future planning. It is a reality that is being built right now. This is happening despite both governments rather than because of them.\n\nWe are interested in your thoughts on the Alberta wildcard. We genuinely welcome any pushback on this perspective.",
-   "stat": null,
-   "keyPoints": [],
-   "sources": [],
-   "image": null,
-   "readMinutes": 2,
-   "origin": "Voxarc Lab on LinkedIn",
-   "deadlines": [],
-   "soWhat": {
-    "changed": "The United States and Canada are experiencing a public fracture in their relationship.",
-    "who": "Exporters, importers and investors exposed to trade and security policy",
-    "watch": "No dated next step yet. Watch for formal follow-up from the governments named here"
-   }
-  },
-  {
-   "id": "6ac8edbd6722b5b4db1fbb68",
-   "published": "2026-04-28T14:32:57.935Z",
-   "kicker": "Geoeconomics · Analysis",
-   "title": "Canada's biggest opportunity is in the Arctic",
-   "titleMarkup": "Canada's biggest opportunity is [[in the Arctic]]",
-   "topics": [
-    "arctic",
-    "geo"
-   ],
-   "primary": "geo",
-   "summary": "Canada's biggest opportunity isn't in Toronto or Vancouver. It's in the Arctic.",
-   "body": "Canada's biggest opportunity isn't in Toronto or Vancouver.\n\nIt's in the Arctic.\n\nAnd we've been treating it like a frozen afterthought.\n\nThat's about to look like one of the most expensive strategic mistakes of our generation.\nThe Arctic is opening — not metaphorically, but physically.\n\nShipping lanes that were theoretical a decade ago are seeing real vessel traffic. Mineral deposits across Nunavut and the Northwest Territories that once sat unreachable are now within the horizon of viable extraction.\n\nNordic-style data centres leveraging natural free cooling are no longer a concept — they're an emerging infrastructure category. Fiber routes that would create the shortest digital pathways between Asia and Europe run straight through Canadian sovereign territory.\n\nThis isn't climate change as a headline.\n\nThis is climate change as a capital event. A sovereignty event. A once-in-a-generation reshaping of who controls the routes, the resources, and the digital arteries of the 21st century economy.\n\nThe competition already understands this.\nRussia has been methodically scaling Arctic infrastructure and military presence for over a decade. China has formally positioned itself as a \"near-Arctic state\" — a designation with no geographic basis, but significant strategic intent. Both are operating with long time horizons and state-level coordination.\n\nCanada, by contrast, has historically treated the North as a cost centre — something to manage, not develop.\n\nThat is beginning to change. Multi-billion dollar NORAD modernisation commitments. Arctic airfields and forward support hubs. Dual-use ports and road corridors. A defence posture finally moving toward credibility.\n\nBut investment alone doesn't establish sovereignty.\n\nPresence does.\n\nSustained population. Responsible industry. Infrastructure that signals permanence, not expedience.\n\nThe Arctic is Canada's most under leveraged strategic asset — and the window to lead its development responsibly is not indefinitely open.\n\nOver the next decade, what gets built in the North will shape future trade corridors, critical mineral supply chains, data infrastructure advantage, and Canada's long-term security posture in ways that dwarf most of what gets debated in southern policy circles.\nThe question isn't whether the Arctic will develop.\n\nThe question is whether Canada will be the one setting the terms — or inheriting them.\nWe have the sovereign claim.\n\nNow we need the vision, the capital, and the institutional will to match it.\n\nWhat's your read — is Canada moving fast enough, or are we still underestimating what's at stake in the North?",
-   "stat": null,
-   "keyPoints": [],
-   "sources": [],
-   "image": null,
-   "readMinutes": 2,
-   "origin": "Voxarc Lab on LinkedIn",
-   "deadlines": [],
-   "soWhat": {
-    "changed": "Canada's biggest opportunity isn't in Toronto or Vancouver.",
-    "who": "Exporters, importers and investors exposed to trade and security policy",
-    "watch": "No dated next step yet. Watch for formal follow-up from the governments named here"
+    "changed": "NERC reviewed a 2024 Virginia event in which about 60 data centres, about 1,500 MW, dropped off the grid at once.",
+    "who": "Grid operators, data-centre developers and cold-climate jurisdictions competing for load",
+    "watch": "NERC's follow-up guidance on large-load ride-through requirements."
    }
   },
   {
@@ -2527,15 +3005,28 @@
    "body": "Every serious economy has one. Canada is finally building it.\n\nCanada has announced a $25B national sovereign wealth fund — a structural shift in how the country allocates capital.\n\nBut the headline number is the least interesting part.\n\nWhat matters is the design — and how it stacks up globally:\n\nScale:\n\n$25B is meaningful, but modest relative to peers:\n\n• Norway GPFG: ~$1.7T\n• ADIA: ~$850B\n• Temasek: ~$300B\n\nCanada is starting smaller — which makes strategy and discipline non-negotiable.\n\nGovernance model:\n\nStructured as an arm’s-length Crown corporation — aligning with global best practice.\n\nFunds that blur political and investment mandates tend to underperform.\nIndependence isn’t a feature. It’s the foundation.\n\nReturn mandate vs policy mandate:\n\nThe signal: invest alongside private capital, not replace it.\n\nCloser to Temasek than state-directed vehicles.\nIf executed well, this crowds in capital rather than distorting markets.\n\nSector concentration:\n\nEnergy. Critical minerals. Agriculture. Infrastructure.\n\nThese map directly to global supply chain chokepoints and long-duration assets.\nConcentration creates leverage — diversification dilutes it.\n\nDomestic participation (potential differentiator):\nOpening access to Canadians introduces a retail capital layer rarely seen in sovereign funds.\n\nIf structured well, this aligns national savings with national assets — powerful, but execution-heavy.\n\n---\n\nThe real benchmark isn’t size — it’s trajectory.\n\nTemasek started in 1974 with ~S$354M.\nToday: >$300B — built on compounding, governance discipline, and insulation from politics.\n\nCanada has:\n• ~10% of global freshwater\n• ~13% of global oil reserves\n• Significant exposure to nickel, potash, uranium, and rare earth supply chains\n\nThe resources were never the constraint. Capital discipline was.\n\nThis fund is a test of institutional patience.\n\nNot quarterly. Not electoral-cycle driven.\nMeasured in decades.\n\nBecause sovereign wealth funds don’t fail from lack of opportunity.\nThey fail from governance drift.\n\nWatch the board. That’s the signal.",
    "stat": null,
    "keyPoints": [],
-   "sources": [],
+   "sources": [
+    {
+     "publisher": "Prime Minister of Canada",
+     "date": "2026-04-27",
+     "title": "Prime Minister Carney announces the Canada Strong Fund, Canada's first sovereign wealth fund",
+     "url": "https://www.pm.gc.ca/en/news/news-releases/2026/04/27/prime-minister-carney-announces-canada-strong-fund-canadas-first"
+    },
+    {
+     "publisher": "Department of Finance Canada",
+     "date": "2026-04",
+     "title": "Canada Strong Fund",
+     "url": "https://www.canada.ca/en/department-finance/news/2026/04/canada-strong-fund.html"
+    }
+   ],
    "image": null,
    "readMinutes": 2,
    "origin": "Voxarc Lab on LinkedIn",
    "deadlines": [],
    "soWhat": {
-    "changed": "Canada has announced a $25B national sovereign wealth fund — a structural shift in how the country allocates capital.",
-    "who": "Exporters, importers and investors exposed to trade and security policy",
-    "watch": "No dated next step yet. Watch for formal follow-up from the governments named here"
+    "changed": "Ottawa will seed the Canada Strong Fund, a new arm's-length Crown corporation, with $25 billion over three years to invest alongside private capital.",
+    "who": "Infrastructure, energy and mining project sponsors, and Canadians offered a retail product",
+    "watch": "The Transition Office's consultation on the retail product and the fund's first CEO and board."
    }
   },
   {
@@ -2554,40 +3045,73 @@
    "body": "The Arctic is no longer remote.\n\nIt's the most strategically contested real estate on the planet. And almost no one in business is paying attention.\n\nAI doesn't run on code alone. It runs on electricity — and by 2030, data centers will consume more power than Germany's entire national grid. Half of that is AI. The places hosting it today — Virginia, Singapore, Ireland — are running out of grid capacity, water, and clean energy simultaneously.\n\nThe Arctic solves all three.\n\nNorway: 98% renewable grid. Meta's Swedish Lapland facility: PUE of 1.07 vs an industry average of 1.5. That gap, at hyperscale, is worth billions. Microsoft committed $4.3B to Nordic AI infrastructure in 2025 alone.\n\nBut the deeper story is what's underneath the ice.\n\n31 of 34 materials needed to build AI hardware exist in the Arctic. Greenland may hold 42 million metric tons of rare earth oxides — potentially the world's second-largest reserve.\n\nChina controls 60% of global production and in 2025 restricted exports of two elements essential for AI chips.\n\nWashington's response was not academic. It was existential.\n\nUS officials visited Greenland's largest rare earth mine twice in 2024 to personally block a Chinese sale. VP Vance, the NSA, and the Energy Secretary flew to a base 750 miles above the Arctic Circle in -19°C. A Trump-connected firm is pitching a 1.5GW AI data center in a Greenlandic fjord.\n\nCanada isn't passive either. Former PM Trudeau told business leaders privately: \"That may be why they keep talking about absorbing us — they're very aware of our resources.\" PM Carney responded by signing 20+ international mineral deals and telling Washington that access to Canadian minerals is \"not an assured opportunity.\"\n\nThis isn't geopolitical noise. It's infrastructure warfare — conducted through private capital, government financing, and strategic lobbying.\nI've put this together into a full intelligence brief: the technology case, the minerals race, the actors on the ground, and four scenarios for 2035.\n\nOne question before you open it:\n\nYour AI strategy depends on supply chains and energy costs running through this story. Does your board know that?",
    "stat": null,
    "keyPoints": [],
-   "sources": [],
+   "sources": [
+    {
+     "publisher": "International Energy Agency",
+     "date": "2025-04-10",
+     "title": "AI is set to drive surging electricity demand from data centres",
+     "url": "https://www.iea.org/news/ai-is-set-to-drive-surging-electricity-demand-from-data-centres-while-offering-the-potential-to-transform-how-the-energy-sector-works"
+    }
+   ],
    "image": null,
    "readMinutes": 2,
    "origin": "Voxarc Lab on LinkedIn",
    "deadlines": [],
    "soWhat": {
-    "changed": "The places hosting it today — Virginia, Singapore, Ireland — are running out of grid capacity, water, and clean energy simultaneously.",
-    "who": "AI developers, compute and cloud providers, and the firms that deploy their models",
-    "watch": "No dated next step yet. Watch for formal follow-up from the governments named here"
+    "changed": "The IEA expects global data-centre electricity use to roughly double by 2030, with AI the main driver.",
+    "who": "Data-centre developers, utilities and northern jurisdictions with cold climates and clean power",
+    "watch": "Grid connection queues in today's hubs and which Nordic and Canadian sites sign hyperscale deals."
    }
   },
   {
-   "id": "6ac8edbd6722b5b4db1fbb04",
-   "published": "2026-04-23T20:43:10.288Z",
-   "kicker": "AI Policy · Analysis",
-   "title": "AI runs on power and water. Few countries plan for either",
-   "titleMarkup": "AI runs on power and water. Few countries [[plan for either]]",
+   "id": "gg-361896",
+   "published": "2026-04-14T12:00:00Z",
+   "kicker": "Arctic · Grants.gov",
+   "title": "Funding call: Arctic Doctoral Dissertation Research Improvement Grants (Arctic DDRIG) Arctic Social Sciences…",
    "topics": [
-    "ai"
+    "arctic"
    ],
-   "primary": "ai",
-   "summary": "Every AI query consumes electricity. Every data centre consumes water. And yet — almost no country has a plan for either.",
-   "body": "Every AI query consumes electricity. Every data centre consumes water. And yet — almost no country has a plan for either.\n\nWe've been digging into the global map of AI adoption, and the data is striking.\n\nThere's a 163-fold gap between the world's highest AI-adopting nation (Israel at 4.90x its population weight) and the lowest (Tanzania at 0.03x). And the countries racing hardest to lead the AI era are, almost without exception, the least prepared to power it.\n\nSingapore runs 95% of its grid on fossil fuels. Ireland imposed a de facto data centre moratorium because its grid couldn't cope. South Korea wants to be a top-5 AI power by 2027 — with 60% of its electricity still coming from coal and LNG.\n\nThis isn't a technology story. It's an infrastructure and inequality story wearing technology's clothes.\n\nWe've mapped it across three worlds:\n→ The Overheat Nations (index >2x): demand racing ahead of grids\n→ The Leapfrog Opportunity (0.5x–2x): a rare window to build it right\n→ The Left Behind (<0.2x): accumulating disadvantage compounded by climate consequences they didn't cause\n\nThe organisations that plan for AI's physical consequences now will be materially advantaged over those that treat them as operational footnotes.\n\nWhat's your read — is this a crisis forming in slow motion, or will markets self-correct in time?",
-   "stat": null,
-   "keyPoints": [],
-   "sources": [],
+   "primary": "arctic",
+   "summary": "U.S. National Science Foundation is taking applications until Dec 15, 2026 for Arctic Doctoral Dissertation Research Improvement Grants (Arctic DDRIG) Arctic Social Sciences, Arctic System Sciences, and Arctic Observing Network (DDRIG).",
+   "body": "U.S. National Science Foundation posted funding opportunity 20-597, \"Arctic Doctoral Dissertation Research Improvement Grants (Arctic DDRIG) Arctic Social Sciences, Arctic System Sciences, and Arctic Observing Network (DDRIG)\", on Grants.gov on Apr 14, 2026. Applications close Dec 15, 2026.\n\nThe National Science Foundation (NSF) invites investigators at U.S. organizations to submit proposals for Doctoral Dissertation Research Improvement Grants (DDRIGs) to the Arctic Sciences Section, Office of Polar Programs (OPP) to conduct dissertation-level research about and related to the Arctic region. The Programs that are currently accepting DDRIG proposals are the Arctic Social Sciences (ASSP), Arctic System Science (ARCSS), and Arctic Observing Network (AON) Programs. The goal of this solicitation is to attract research proposals that advance a fundamental, process, and systems-level understanding of the Arctic's rapidly changing natural environment and social and cultural systems, and, where appropriate, to improve our capacity to project future change.\n\nEstimated total funding: $1,250,000.\n\nWhy it matters: Federal funding calls show where Washington is paying for research and capacity. Check the full notice of funding opportunity for eligibility, cost-share rules and how to apply.",
+   "stat": {
+    "value": "$1,250,000",
+    "label": "estimated total funding, applications due Dec 15, 2026"
+   },
+   "keyPoints": [
+    "Funding call 20-597 from U.S. National Science Foundation",
+    "Applications due Dec 15, 2026",
+    "Estimated total funding: $1,250,000"
+   ],
+   "sources": [
+    {
+     "publisher": "Grants.gov",
+     "date": "2026-04-14",
+     "title": "Arctic Doctoral Dissertation Research Improvement Grants (Arctic DDRIG) Arctic Social Sciences, Arctic System Sciences, and Arctic Observing Network (DDRIG)",
+     "url": "https://www.grants.gov/search-results-detail/361896"
+    }
+   ],
    "image": null,
-   "readMinutes": 2,
-   "origin": "Voxarc Lab on LinkedIn",
-   "deadlines": [],
+   "readMinutes": 1,
+   "origin": "Grants.gov",
+   "primarySource": {
+    "name": "Grants.gov",
+    "kind": "US federal funding opportunity",
+    "terms": "Public US government data (no key)"
+   },
+   "deadlines": [
+    {
+     "type": "funding",
+     "label": "Applications due",
+     "date": "2026-12-15",
+     "url": "https://www.grants.gov/search-results-detail/361896"
+    }
+   ],
+   "titleMarkup": "Funding call: Arctic Doctoral Dissertation Research Improvement Grants (Arctic DDRIG) Arctic Social Sciences…",
    "soWhat": {
-    "changed": "Ireland imposed a de facto data centre moratorium because its grid couldn't cope.",
-    "who": "AI developers, compute and cloud providers, and the firms that deploy their models",
-    "watch": "South Korea wants to be a top-5 AI power by 2027 — with 60% of its electricity still coming from coal and LNG."
+    "changed": "U.S. National Science Foundation opened funding call 20-597, Arctic Doctoral Dissertation Research Improvement Grants (Arctic DDRIG) Arctic Social Sciences…",
+    "who": "Researchers, companies and institutions eligible for US federal awards",
+    "watch": "Applications due Dec 15, 2026 on Grants.gov"
    }
   },
   {
@@ -2600,71 +3124,32 @@
     "geo"
    ],
    "primary": "geo",
-   "summary": "The Strait of Hormuz is the most consequential 21 miles of water on Earth. Every day, ~21 million barrels of oil flow through it. That's 20% of global consumption. 30% of seaborne oil trade. 25% of global LNG.",
-   "body": "The Strait of Hormuz is the most consequential 21 miles of water on Earth.\n\nEvery day, ~21 million barrels of oil flow through it. That's 20% of global consumption. 30% of seaborne oil trade. 25% of global LNG.\n\nIraq routes 98% of its exports through it. Kuwait, 100%. If that flow stops — even partially — the world feels it within hours.\n\nWe've been building a data-driven intelligence brief on the Hormuz crisis scenario. Not speculation. Quantified disruption modeling, country-level exposure, Iran's tactical toolkit, escalation triggers, and market impact by phase.\n\nOne insight that reframes everything:\n\n Insurance premiums — not missiles — are what actually shut shipping down. War risk coverage can jump 5–10× overnight. Ships stop. No shots fired.\n\nAnother:\n\n A 10% disruption in Hormuz matters more than a 100% closure anywhere else on Earth.",
+   "summary": "The Strait of Hormuz is the most consequential 21 miles of water on Earth. Every day, about 20 million barrels of oil flowed through it in 2024 (EIA). That's about 20% of global consumption, more than a quarter of seaborne oil trade, and about a fifth of…",
+   "body": "The Strait of Hormuz is the most consequential 21 miles of water on Earth.\n\nEvery day, about 20 million barrels of oil flowed through it in 2024 (EIA). That's about 20% of global consumption, more than a quarter of seaborne oil trade, and about a fifth of global LNG trade.\n\n If that flow stops — even partially — the world feels it within hours.\n\nWe've been building a data-driven intelligence brief on the Hormuz crisis scenario. Not speculation. Quantified disruption modeling, country-level exposure, Iran's tactical toolkit, escalation triggers, and market impact by phase.\n\nOne insight that reframes everything:\n\n Insurance premiums — not missiles — are what actually shut shipping down. War risk coverage can jump 5–10× overnight. Ships stop. No shots fired.\n\nAnother:\n\n A 10% disruption in Hormuz matters more than a 100% closure anywhere else on Earth.",
    "stat": null,
    "keyPoints": [],
-   "sources": [],
+   "sources": [
+    {
+     "publisher": "US Energy Information Administration",
+     "date": "2025-06",
+     "title": "Amid regional conflict, the Strait of Hormuz remains critical oil chokepoint",
+     "url": "https://www.eia.gov/todayinEnergy/detail.php?id=65504"
+    },
+    {
+     "publisher": "US Energy Information Administration",
+     "date": "2026-02",
+     "title": "World Oil Transit Chokepoints",
+     "url": "https://www.eia.gov/international/content/analysis/special_topics/World_Oil_Transit_Chokepoints"
+    }
+   ],
    "image": null,
    "readMinutes": 1,
    "origin": "Voxarc Lab on LinkedIn",
    "deadlines": [],
    "soWhat": {
-    "changed": "The Strait of Hormuz is the most consequential 21 miles of water on Earth.",
-    "who": "Exporters, importers and investors exposed to trade and security policy",
-    "watch": "No dated next step yet. Watch for formal follow-up from the governments named here"
-   }
-  },
-  {
-   "id": "6ac8edbd6722b5b4db1fbafe",
-   "published": "2026-03-30T16:13:00.972Z",
-   "kicker": "Geoeconomics · Analysis",
-   "title": "The world runs on 4 chokepoints, all under pressure",
-   "titleMarkup": "The world runs on [[4 chokepoints]], all under pressure",
-   "topics": [
-    "arctic",
-    "geo"
-   ],
-   "primary": "geo",
-   "summary": "The world runs on 4 chokepoints. And right now — all 4 are under pressure.",
-   "body": "The world runs on 4 chokepoints.\n\nAnd right now — all 4 are under pressure.\n\nThe Strait of Hormuz.\nBab el-Mandeb.\nSuez Canal.\nStrait of Malacca.\n\nThese aren’t just shipping lanes.\n\nThey are the arteries of the global economy.\nAnd when even one of them is disrupted…\n\n  Oil gets rerouted\n  LNG prices spike\n  Supply chains stretch by weeks\n  Entire economies feel the shock\n\nNow here’s the part most people are missing:\n\nCanada is quietly becoming one of the most important countries in global trade.\n\nNot because of what it has —\nBut because of where it sits in a fragmented world.\n\n What’s changing right now?\n\nTankers are being rerouted → adding 14–18 days to delivery cycles\nFreight costs are rising → +$2–3 per barrel impact\nAsian economies are actively looking to de-risk from chokepoints\n\nThis isn’t temporary noise.\nThis is a structural shift in how the world sources energy and resources.\n Where Canada fits in\n\nCanada is one of the very few countries that can offer:\n Stable hydrocarbons at scale\n  LNG exports that bypass chokepoints entirely\n  Critical minerals across the full clean energy supply chain\n  A future Arctic corridor (strategic, not hype-driven)\n The opportunity is massive — but time-sensitive:\n\n90%+ of Canada’s oil still goes to the U.S.\n\nLNG capacity is coming online just as Asia seeks diversification\n170+ critical mineral projects are in the pipeline\nArctic infrastructure is still underbuilt — but strategically decisive\n\n The real insight:\nGlobal power is no longer about who owns resources.\nIt’s about who can deliver them without geopolitical friction.\n\n The risk?\nCanada has the advantage.\n But execution speed will determine whether it captures it — or misses it.\n\nKey questions:\nThe 4 chokepoints shaping global trade\nWhy the Middle East disruption is a turning point\nCanada’s structural advantage across oil, LNG, and minerals\nThe Arctic’s real role (beyond the hype)\nA 3-horizon strategy to capture this moment\n\n Bottom line:\nCanada cannot replace global chokepoints.\nBut it can become the default alternative when the world looks for stability.\n\nWould love your thoughts — especially from those in energy, policy, and infrastructure.",
-   "stat": null,
-   "keyPoints": [],
-   "sources": [],
-   "image": null,
-   "readMinutes": 2,
-   "origin": "Voxarc Lab on LinkedIn",
-   "deadlines": [],
-   "soWhat": {
-    "changed": "The world runs on 4 chokepoints, all under pressure",
-    "who": "Exporters, importers and investors exposed to trade and security policy",
-    "watch": "No dated next step yet. Watch for formal follow-up from the governments named here"
-   }
-  },
-  {
-   "id": "6ac8edbd6722b5b4db1fbb22",
-   "published": "2026-03-26T17:11:17.991Z",
-   "kicker": "AI Policy · Analysis",
-   "title": "Semiconductors are a geopolitics story, not just tech",
-   "titleMarkup": "Semiconductors are a [[geopolitics]] story, not just tech",
-   "topics": [
-    "ai",
-    "geo"
-   ],
-   "primary": "ai",
-   "summary": "Most people are still analyzing semiconductors the wrong way. They treat it like a pure technology race: nodes, chips, AI accelerators, and fab tech.That lens is outdated.",
-   "body": "Most people are still analyzing semiconductors the wrong way.\n\nThey treat it like a pure technology race: nodes, chips, AI accelerators, and fab tech.That lens is outdated.\n\nThe real story is far bigger:Semiconductors are no longer just a tech industry.\n\nThey are now a geopolitical, energy, and policy system.Once you see it that way, everything changes.\n\nA conflict in the Middle East doesn’t just spike oil prices. It cascades into:LNG markets\nElectricity costs, Industrial input prices, Fab economics, Capital allocation decisions\n\nAnd ultimately decides:Who can actually afford to build the next generation of chips\nWhere supply chains quietly relocate\nWhich nations gain (or lose) strategic leverage\n\nMeanwhile:The U.S. is pouring billions into reshoring Europe is racing to break dependency, China is all-in on self-sufficiency\nTaiwan remains the world’s most critical choke point\n\nThis isn’t globalization anymore.\nThis is fragmentation by design.So the right question isn’t “Who’s leading in chips?”It’s “Who controls the system that chips depend on?”\n\nWhat is shaping it: Energy shocks, Trade restrictions, Industrial policy &\nSecond-order economic effects\n\nBecause in the next decade, chips won’t be scarce because of innovation gaps.\n\nThey’ll be scarce because of system constraints.Curious to hear your take: Will semiconductors remain a truly global industry…\nor evolve into regional power blocs with tightly controlled supply chains?",
-   "stat": null,
-   "keyPoints": [],
-   "sources": [],
-   "image": null,
-   "readMinutes": 2,
-   "origin": "Voxarc Lab on LinkedIn",
-   "deadlines": [],
-   "soWhat": {
-    "changed": "Most people are still analyzing semiconductors the wrong way.",
-    "who": "AI developers, compute and cloud providers, and the firms that deploy their models",
-    "watch": "No dated next step yet. Watch for formal follow-up from the governments named here"
+    "changed": "EIA says about 20 million barrels a day of oil moved through Hormuz in 2024, about a fifth of world use and about a fifth of global LNG trade.",
+    "who": "Oil and LNG importers, shippers and insurers pricing war-risk cover",
+    "watch": "War-risk insurance premiums and tanker transits through the strait."
    }
   },
   {
@@ -2679,43 +3164,31 @@
    ],
    "primary": "ai",
    "summary": "Canada just made a quiet $900M+ bet on the next era of strategic power. Most headlines called it \"innovation funding.\"",
-   "body": "Canada just made a quiet $900M+ bet on the next era of strategic power.\n\nMost headlines called it \"innovation funding.\"\n\nIt isn't.\n\nIt's sovereignty infrastructure — and the window to build it is closing fast.\n\n---\n\nWhat's actually moving:\n\nCanada's Defence Industrial Strategy is deploying $900M+ into quantum computing, quantum communications, and quantum sensing — anchored by the National Research Council and the broader defence ecosystem.\n\nThree vectors. Three distinct strategic advantages.\n\nQuantum computing doesn't just accelerate AI — it breaks the encryption that protects every government, financial system, and command network running today. First movers don't just gain speed. They gain access.\n\nQuantum communications builds networks that physically cannot be intercepted. Anti-jamming. Anti-spoofing. Secure command chains in contested environments where today's comms infrastructure fails.\n\nQuantum sensing creates invisible advantage — submarine detection, GPS-denied navigation, next-gen surveillance that emits no signal to intercept.\n\n---\n\nThe signal most are missing:\n\nThis isn't a technology race. It's a sovereignty race.\n\nThe US and China are competing on scale. Europe remains fragmented. Canada is making a calculated move — positioning as a high-trust, high-capability node inside the Western alliance architecture.\n\nThat's not a small bet. That's a strategic identity.\n\n---\n\nThe bottom line:\n\nThe next decade won't be defined by AI alone. It will be defined by who controls the quantum layers beneath it — the infrastructure that determines who can compute securely, communicate privately, and sense invisibly.\n\nCanada just placed its bet.\n\nThe question for every leader building in this era: Are you designing for today's stack — or for the reality that replaces it?\n\n---\n\n#Quantum",
+   "body": "Canada just made a quiet $900M+ bet on the next era of strategic power.\n\nMost headlines called it \"innovation funding.\"\n\nIt isn't.\n\nIt's sovereignty infrastructure — and the window to build it is closing fast.\n\n---\n\nWhat's actually moving:\n\nUnder Canada's Defence Industrial Strategy, the National Research Council is investing $900M+ in defence innovation, including more than $161M over five years for quantum sensing, quantum internetworking and quantum-safe communications.\n\nThree vectors. Three distinct strategic advantages.\n\nQuantum computing doesn't just accelerate AI — it breaks the encryption that protects every government, financial system, and command network running today. First movers don't just gain speed. They gain access.\n\nQuantum communications builds networks that physically cannot be intercepted. Anti-jamming. Anti-spoofing. Secure command chains in contested environments where today's comms infrastructure fails.\n\nQuantum sensing creates invisible advantage — submarine detection, GPS-denied navigation, next-gen surveillance that emits no signal to intercept.\n\n---\n\nThe signal most are missing:\n\nThis isn't a technology race. It's a sovereignty race.\n\nThe US and China are competing on scale. Europe remains fragmented. Canada is making a calculated move — positioning as a high-trust, high-capability node inside the Western alliance architecture.\n\nThat's not a small bet. That's a strategic identity.\n\n---\n\nThe bottom line:\n\nThe next decade won't be defined by AI alone. It will be defined by who controls the quantum layers beneath it — the infrastructure that determines who can compute securely, communicate privately, and sense invisibly.\n\nCanada just placed its bet.\n\nThe question for every leader building in this era: Are you designing for today's stack — or for the reality that replaces it?\n\n---\n\n#Quantum",
    "stat": null,
    "keyPoints": [],
-   "sources": [],
+   "sources": [
+    {
+     "publisher": "Innovation, Science and Economic Development Canada",
+     "date": "2026-03-19",
+     "title": "Minister McGuinty highlights $900 million to boost defence innovation and quantum technology",
+     "url": "https://www.canada.ca/en/innovation-science-economic-development/news/2026/03/canada-advances-defence-industrial-strategy-to-strengthen-security-sovereignty-and-prosperity0.html"
+    },
+    {
+     "publisher": "National Research Council of Canada",
+     "date": "2026-03-09",
+     "title": "New programs to support Canada's Defence Industrial Strategy",
+     "url": "https://www.canada.ca/en/national-research-council/news/2026/03/new-programs-to-support-canadas-defence-industrial-strategy.html"
+    }
+   ],
    "image": null,
    "readMinutes": 2,
    "origin": "Voxarc Lab on LinkedIn",
    "deadlines": [],
    "soWhat": {
-    "changed": "Canada just made a quiet $900M+ bet on the next era of strategic power.",
-    "who": "AI developers, compute and cloud providers, and the firms that deploy their models",
-    "watch": "No dated next step yet. Watch for formal follow-up from the governments named here"
-   }
-  },
-  {
-   "id": "6ac8edbd6722b5b4db1fbb1e",
-   "published": "2026-03-23T04:30:03.708Z",
-   "kicker": "Geoeconomics · Analysis",
-   "title": "Energy power will be decided by bottlenecks, not resources",
-   "titleMarkup": "Energy power will be decided by [[bottlenecks]], not resources",
-   "topics": [
-    "geo"
-   ],
-   "primary": "geo",
-   "summary": "The Global Energy Power Map: Why Bottlenecks — Not Resources — Will Decide the Next Decade (2026–2035) The global energy system is not undergoing a transition — it is undergoing a power redistribution.",
-   "body": "The Global Energy Power Map: Why Bottlenecks — Not Resources — Will Decide the Next Decade (2026–2035)\n\nThe global energy system is not undergoing a transition — it is undergoing a power redistribution.\n\nFor decades, energy dominance was defined by who owned the most resources. That model is now obsolete.\n\nA different frame:\n\n  Power now lies with those who control bottlenecks — the points that determine price, flow, and access.\n\nFrom LNG duopolies and shipping chokepoints…\n to critical mineral concentration and grid constraints…\n to AI-driven electricity demand reshaping global competitiveness…\n\nWe are entering a constraint economy, not an abundance one.\n\nKey points:\n • A new Energy Influence Index ranking global power actors\n • The rise of a US–Qatar LNG pricing duopoly\n • Why Europe is structurally exposed while Asia locks in advantage\n • How AI demand is becoming an energy geopolitics force multiplier\n • Three forward scenarios that define the 2030s\n\nThe conclusion is simple — and uncomfortable:\n\nEnergy power in the next decade will belong not to those who produce the most… but to those who control the constraint.",
-   "stat": null,
-   "keyPoints": [],
-   "sources": [],
-   "image": null,
-   "readMinutes": 1,
-   "origin": "Voxarc Lab on LinkedIn",
-   "deadlines": [],
-   "soWhat": {
-    "changed": "The Global Energy Power Map: Why Bottlenecks — Not Resources — Will Decide the Next Decade (2026–2035)",
-    "who": "Exporters, importers and investors exposed to trade and security policy",
-    "watch": "No dated next step yet. Watch for formal follow-up from the governments named here"
+    "changed": "The NRC is investing over $900 million under the Defence Industrial Strategy, including more than $161 million over five years for quantum technology.",
+    "who": "Canadian quantum firms, defence SMEs and university labs",
+    "watch": "NRC calls under the new Quantum Sensors and Quantum Internetworking Challenge programs."
    }
   },
   {
@@ -2732,15 +3205,22 @@
    "body": "The Last Commodity War\n\nThe global energy debate has been misframed.\n\nExecutives deliberate over oil-versus-renewables timelines. Investors model solar cost curves. Policymakers commission hydrogen strategies.\n\nMeanwhile, the decisive contest of this decade is already underway — fought in liquefied natural gas.\n\nA market remade\n\nGas was once pipeline-bound, regionally priced, geopolitically contained. That era is over. LNG is now a fully globalized, seaborne commodity — one where a single cold winter in Europe can reprice industrial energy costs across three continents.\n\nBy 2030, approximately 300 bcm/year of new liquefaction capacity enters service — the largest wave ever recorded. The US and Qatar alone account for 70% of that growth. Two nations. Seven years. A restructured global energy map.\n\nThe asymmetry that matters\n\nAsia read this early. China, Japan, South Korea, and India are locking in long-term, oil-indexed contracts — buying predictability, insulating their industrial cost base from spot market turbulence.\n\nEurope inherited the opposite: chronic exposure to marginal global pricing. Every demand shock, every weather event, every AI-driven power surge — Europe absorbs it first, hardest, longest. This is not a temporary imbalance. It is an architectural one.\n\nThe prediction most analysts are avoiding\n\nIf demand acceleration from electrification, heavy industry, and AI infrastructure arrives on current timelines, the 2028–2032 window triggers a supply-demand crossover that stress-tests every assumption in European industrial cost structures. Chemicals, metals, cement, glass — these don't face a cyclical headwind. They face a relocation trigger.\n\nThe organizations that navigate this well won't be those with the best renewable roadmaps. They'll be those who priced LNG bottleneck risk into capital allocation and hedging strategy before consensus caught up.\n\nStress-test your energy cost assumptions. Treat long-term LNG contract access as a strategic asset. Model the demand surprise case — because the cost of being wrong is asymmetric.\n\nLNG is the first arena. It will not be the last.\n\n#LNG",
    "stat": null,
    "keyPoints": [],
-   "sources": [],
+   "sources": [
+    {
+     "publisher": "International Energy Agency",
+     "date": "2025-10",
+     "title": "Gas 2025: Executive summary",
+     "url": "https://www.iea.org/reports/gas-2025/executive-summary"
+    }
+   ],
    "image": null,
    "readMinutes": 2,
    "origin": "Voxarc Lab on LinkedIn",
    "deadlines": [],
    "soWhat": {
-    "changed": "The global energy debate has been misframed.",
-    "who": "Exporters, importers and investors exposed to trade and security policy",
-    "watch": "No dated next step yet. Watch for formal follow-up from the governments named here"
+    "changed": "The IEA expects about 300 bcm a year of new LNG export capacity by 2030, with the US and Qatar providing about 70% of it.",
+    "who": "European and Asian gas buyers, LNG developers and energy-intensive industry",
+    "watch": "Final investment decisions and start-ups in the US and Qatar, and how much is signed under long-term contracts."
    }
   }
  ]

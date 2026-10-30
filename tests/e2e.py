@@ -316,6 +316,17 @@ with sync_playwright() as p:
         pg.evaluate('window.__opened = []'); pg.click('#reader .dc-link'); pg.wait_for_timeout(80)
         check(pg.evaluate('window.__opened') == [exp_dc[0]['dataCard']['url']], f'{label}: data card links to its source')
         if not wide: pg.click('#reader [data-back]'); pg.wait_for_timeout(330)
+        # ---------- Week 3: new primary sources, USGS cards, funding deadlines, backfilled links ----------
+        for nm in ['EUR-Lex', 'NRCan', 'Grants.gov']:
+            check(nm in ps_txt, f'{label}: {nm} items are in the feed')
+        check(any('USGS Mineral Commodity Summaries 2026' in t for t in dc_txt), f'{label}: a USGS annual minerals card is shown with its source')
+        exp_fund = sorted(min(nxt(i)) for i in FEED['items'] if any(d['type'] == 'funding' for d in i.get('deadlines') or []) and nxt(i))
+        dl_txt = pg.evaluate("[...document.querySelectorAll('#main .dlsec .dl-row')].map(e => e.textContent).join(' | ')")
+        check((not exp_fund or exp_fund[0] > dates[min(3, len(dates) - 1)]) or 'Applications due' in dl_txt, f'{label}: Grants.gov funding deadlines reach Upcoming deadlines')
+        pg.evaluate('id => document.querySelector(`#main .card[data-open="${id}"]`).click()', '6ac8edbd6722b5b4db1fbb20'); pg.wait_for_timeout(400)
+        check('US Energy Information Administration' in pg.inner_text('#reader'), f'{label}: back-catalogue briefing shows its backfilled source')
+        if not wide: pg.click('#reader [data-back]'); pg.wait_for_timeout(330)
+        check(pg.locator('#main .card[data-open="6ac8edbd6722b5b4db1fbb46"]').count() == 0, f'{label}: unsourced back-catalogue briefing is withdrawn')
         pg.click('[data-tab="brief"]'); pg.wait_for_timeout(150)
         check(pg.locator('#main .dlsec').count() == 1 and pg.locator('#main .tile').count() == 4, f'{label}: Daily Brief shows upcoming deadlines below the tiles')
         pg.click('[data-tab="feed"]'); pg.click('[data-topic="ai"]'); pg.wait_for_timeout(150)

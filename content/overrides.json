@@ -112,10 +112,163 @@
   [
    "^New Voxarc Lab Strategic Intelligence Report \\(May 2026\\):$",
    "Key findings from Voxarc Lab's May 2026 analysis:"
+  ],
+  [
+   "^\\u2022 \\$680M \\u2192 SCIP Infrastructure: Large-scale public supercomputers$",
+   "• Up to $1B → Public supercomputing, including $705M for the AI Sovereign Compute Infrastructure Program (SCIP)"
+  ],
+  [
+   "^Every day, ~21 million barrels of oil flow through it\\. That's 20% of global consumption\\. 30% of seaborne oil trade\\. 25% of global LNG\\.$",
+   "Every day, about 20 million barrels of oil flowed through it in 2024 (EIA). That's about 20% of global consumption, more than a quarter of seaborne oil trade, and about a fifth of global LNG trade."
+  ],
+  [
+   "^Iraq routes 98% of its exports through it\\. Kuwait, 100%\\.",
+   ""
+  ],
+  [
+   "^Canada's Defence Industrial Strategy is deploying \\$900M\\+ into quantum computing, quantum communications, and quantum sensing — anchored by the National Research Council and the broader defence ecosystem\\.$",
+   "Under Canada's Defence Industrial Strategy, the National Research Council is investing $900M+ in defence innovation, including more than $161M over five years for quantum sensing, quantum internetworking and quantum-safe communications."
   ]
  ],
  "dead_urls": [
   "https://www.gov.br/mdic/pt-br/assuntos/noticias/2026-periodo-eleitoral/setembro/presidente-sanciona-politica-nacional-de-minerais-criticos-e-estrategicos",
   "http://www.miningmx.com/2026-10-26-eu-looks-to-us-model-for-critical-minerals-security/"
- ]
+ ],
+ "so_what": {
+  "6adfaa09c6ab4e86516a9cb5": {
+   "changed": "DOE added helium to its Critical Material List on Oct 23; the notice ran in the Federal Register on Oct 27.",
+   "who": "Chipmakers in Canada, Japan, Korea and Taiwan, and helium producers seeking federal financing",
+   "watch": "Whether new processing capacity gets funded: DOE names refining and permitting, not geology, as the bottleneck."
+  },
+  "6adfaa09c6ab4e86516a9cb3": {
+   "changed": "Copper has flowed into US warehouses since the import investigation opened: the US holds 170+ days of use, the world about 48.",
+   "who": "Grid and data centre builders in Europe, Asia and Canada facing higher premiums and longer lead times",
+   "watch": "Codelco's 2027 European premium ($350/t over LME) and whether the US stockpile flows back out."
+  },
+  "6adbb54da4c20d730fe656d6": {
+   "changed": "NCSL counts about 280 state AI laws enacted in 2026, while Congress has yet to pass a federal framework.",
+   "who": "Any company deploying AI across several US states, especially frontier model developers",
+   "watch": "Governor Newsom's response to OpenAI's Oct 20 request to strengthen California's SB 53."
+  },
+  "6ad7c0a0a69d84a91a2bf0be": {
+   "changed": "The EU's new Arctic strategy backs a Greenland subsea cable and shared icebreakers, and drops its 2021 call for a ban on new Arctic oil and gas.",
+   "who": "Northern infrastructure builders, shipbuilders and Canadian partners on the proposed Asia cable route",
+   "watch": "A final route, budget and timeline for the Greenland cable; none is set yet."
+  },
+  "6ad7c0a0a69d84a91a2bf0c2": {
+   "changed": "BOEM's first offshore mineral lease sale, off American Samoa, is set for Nov 19, with a $3 million minimum bid per area.",
+   "who": "Seabed-mining investors and offtakers for nickel, cobalt, copper and manganese",
+   "watch": "Bids on Nov 19, then the ISA mining-code talks in March 2027 and Greenland's ban bill in spring 2027."
+  },
+  "6ad66e84a07c63635f98861a": {
+   "changed": "Statistics Canada counts about 7,000 cruise trips to Nunavut in July–September 2025, but cruise passengers left under 2% of visitor spending.",
+   "who": "Nunavut communities, tour operators and planners deciding where to put rooms, runways and guides",
+   "watch": "AECO's Pond Inlet season results and how the NWT's Tourism 2030 strategy funds workforce and infrastructure."
+  },
+  "6ad66e84a07c63635f9885eb": {
+   "changed": "Goldman Sachs estimates US AI investment at $581 billion in 2026, about 1.8% of GDP, increasingly paid for with hyperscaler bonds.",
+   "who": "Credit investors, utilities and Canadian sites offering firm power and cool climates",
+   "watch": "Hyperscaler bond issuance against Goldman's ~$250 billion forecast for 2026."
+  },
+  "6ad66e84a07c63635f9885f4": {
+   "changed": "NRCan approved up to $50 million for Grays Bay Road and Port planning on May 20, 2026, but no Nunavut town has the 10–15k people a corridor implies.",
+   "who": "Nunavut and Kitikmeot communities, mining companies and federal corridor planners",
+   "watch": "Grays Bay preconstruction milestones and progress on Nunavut 3000's 3,000-home target for 2030."
+  },
+  "6ad66e84a07c63635f9885fc": {
+   "changed": "Ottawa, Nunavut and partners agreed 750 public, affordable and supportive homes, with a target that 30% be factory-built.",
+   "who": "Northern housing builders, modular factories and Nunavut communities with Canada's highest core housing need (33%)",
+   "watch": "Delivery against Nunavut's own target of 3,000 new homes by 2030."
+  },
+  "6ad66e84a07c63635f9885fa": {
+   "changed": "56.4% of people in Nunavut lived in a food-insecure household in 2025, the highest rate in Canada (67.6% of children).",
+   "who": "Northern communities, greenhouse operators and data-centre developers weighing heat reuse",
+   "watch": "Results from the 3 MW Canaan–Bitforest tomato greenhouse pilot in Manitoba."
+  },
+  "6ad66e84a07c63635f98860f": {
+   "changed": "Ottawa signed a C$2.3 billion contract with Telesat in August for secure military satellite links north of the 65th parallel.",
+   "who": "Northern communities and builders supplying power, broadband, housing and logistics to defence sites",
+   "watch": "Service start for the Enhanced Satellite Communications Project – Polar, expected in 2028."
+  },
+  "6acf6f0f0708b0daf40ec136": {
+   "changed": "In one week in October, China, India and South Korea each moved closer to Russia's Northern Sea Route.",
+   "who": "Asian shippers, sanctions-compliance teams, and Canadian Arctic logistics planners",
+   "watch": "Whether the Russia–India NSR memorandum is signed by end-2026, as Russia's First Deputy PM says it could be."
+  },
+  "6ace51427d6da06c8ebdbdc9": {
+   "changed": "Meta's Odense data centre already sends 165,000 MWh of surplus heat a year to Danish district heating; northern Canada has no comparable scheme.",
+   "who": "Northern data-centre developers, greenhouse operators and Nutrition North planners",
+   "watch": "Whether northern data-centre approvals start asking for a heat-reuse plan."
+  },
+  "6ace51427d6da06c8ebdbdd9": {
+   "changed": "KatloTech's IceFox proposal at Hay River starts with two 35 kW pods, while Meta's Alberta campus is 1 GW and runs on a gas plant.",
+   "who": "Indigenous-owned developers, geothermal firms and fibre builders in the NWT",
+   "watch": "IceFox's $12M CanNor ask and the 329 km fibre line targeted for Q3 2027."
+  },
+  "6ace51427d6da06c8ebdbde8": {
+   "changed": "The Commission's draft rules for AI Office proceedings restart the five-year penalty clock with each investigative step, up to a 10-year ceiling.",
+   "who": "AI providers inside very large online platforms and search engines, and their counsel",
+   "watch": "Feedback closed Nov 9; adoption is planned for Q4 2026."
+  },
+  "6ace51427d6da06c8ebdbdd1": {
+   "changed": "Greenland's parliament sent the US–Denmark–Greenland defence agreement to a second reading; Article X screens non-allied investors out of sensitive sectors.",
+   "who": "Investors from outside NATO and the EU eyeing Greenland mining and infrastructure",
+   "watch": "The second reading in Inatsisartut (no date set) and approval in Denmark."
+  },
+  "6ace51427d6da06c8ebdbdf3": {
+   "changed": "On 9 Oct the Commission named 46 new Strategic Projects across 16 Member States, bringing the in-EU pipeline to 93.",
+   "who": "Miners, processors and recyclers seeking faster EU permits and finance for about €21.1 billion of projects",
+   "watch": "Permits and offtake deals: of the first wave, only 17 hold construction permits."
+  },
+  "6ac8edbd6722b5b4db1fbaf0": {
+   "changed": "Ottawa's March 2026 plan puts over $40 billion into Arctic roads, rail, ports and airstrips, including the Grays Bay Road and Port; no hyperloop is in it.",
+   "who": "Northern infrastructure planners, mining companies and investors pitched on hyperloop concepts",
+   "watch": "Grays Bay Road and Port milestones under the federal Arctic plan."
+  },
+  "6ac8edbd6722b5b4db1fbb12": {
+   "changed": "Canada's $2 billion AI compute strategy (Budget 2024) funds data centres ($700M), public supercomputing (up to $1B) and compute access ($300M).",
+   "who": "Canadian AI firms, data-centre builders and SMEs needing affordable compute",
+   "watch": "Which projects win AI Compute Challenge funding and the SCIP supercomputer award."
+  },
+  "6ac8edbd6722b5b4db1fbb66": {
+   "changed": "Ottawa will seed the Canada Strong Fund, a new arm's-length Crown corporation, with $25 billion over three years to invest alongside private capital.",
+   "who": "Infrastructure, energy and mining project sponsors, and Canadians offered a retail product",
+   "watch": "The Transition Office's consultation on the retail product and the fund's first CEO and board."
+  },
+  "6ac8edbd6722b5b4db1fbb14": {
+   "changed": "The IEA expects global data-centre electricity use to roughly double by 2030, with AI the main driver.",
+   "who": "Data-centre developers, utilities and northern jurisdictions with cold climates and clean power",
+   "watch": "Grid connection queues in today's hubs and which Nordic and Canadian sites sign hyperscale deals."
+  },
+  "6ac8edbd6722b5b4db1fbb0c": {
+   "changed": "NERC reviewed a 2024 Virginia event in which about 60 data centres, about 1,500 MW, dropped off the grid at once.",
+   "who": "Grid operators, data-centre developers and cold-climate jurisdictions competing for load",
+   "watch": "NERC's follow-up guidance on large-load ride-through requirements."
+  },
+  "6ac8edbd6722b5b4db1fbb20": {
+   "changed": "EIA says about 20 million barrels a day of oil moved through Hormuz in 2024, about a fifth of world use and about a fifth of global LNG trade.",
+   "who": "Oil and LNG importers, shippers and insurers pricing war-risk cover",
+   "watch": "War-risk insurance premiums and tanker transits through the strait."
+  },
+  "6ac8edbd6722b5b4db1fbb06": {
+   "changed": "The IEA expects about 300 bcm a year of new LNG export capacity by 2030, with the US and Qatar providing about 70% of it.",
+   "who": "European and Asian gas buyers, LNG developers and energy-intensive industry",
+   "watch": "Final investment decisions and start-ups in the US and Qatar, and how much is signed under long-term contracts."
+  },
+  "6ad91237fa09b1e62e3c12ab": {
+   "changed": "On Oct 19, Microsoft walked away from anchoring Nscale's 50 MW Essex AI data centre after grid officials said power would not come until the 2030s.",
+   "who": "AI data-centre developers and the cloud customers waiting on UK grid connections",
+   "watch": "Ofgem's final decision on its proposed £237,500–£712,500 per MW commitment fee for data centres above 40 MW."
+  },
+  "6ac8edbc6722b5b4db1fbae6": {
+   "changed": "The NRC is investing over $900 million under the Defence Industrial Strategy, including more than $161 million over five years for quantum technology.",
+   "who": "Canadian quantum firms, defence SMEs and university labs",
+   "watch": "NRC calls under the new Quantum Sensors and Quantum Internetworking Challenge programs."
+  },
+  "6ae0fb95987facb4c57e55ac": {
+   "changed": "On 27 Oct Australia rewrote its Critical Minerals Strategy around refining, with a refundable 10% processing tax offset from 1 July 2027.",
+   "who": "Refiners and processors, and partners in the US, Japan, Korea, Europe, Canada and the UK looking for allied supply",
+   "watch": "First stockpile purchases (antimony, gallium, rare earths) and the department's feedback on the update."
+  }
+ }
 }

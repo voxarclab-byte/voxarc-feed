@@ -1,9 +1,10 @@
 {
- "fetched": "2026-10-30T18:55:05+00:00",
+ "fetched": "2026-10-30T20:02:16+00:00",
  "status": {
   "worldbank": "ok",
   "bis": "ok",
-  "nsidc": "ok"
+  "nsidc": "ok",
+  "usgs": "ok (3)"
  },
  "cards": [
   {
@@ -166,6 +167,69 @@
    "source": "NSIDC Sea Ice Index, Version 4 (NOAA@NSIDC)",
    "license": "Free to use with citation",
    "url": "https://nsidc.org/data/g02135/versions/4"
+  },
+  {
+   "id": "usgs-lithium",
+   "kind": "level",
+   "title": "Lithium: world mine production",
+   "value": "290,000 t",
+   "unit": "lithium content, 2025 estimate (excludes US)",
+   "change": "+31% vs 2024; Top producer: Australia 32%",
+   "series": [
+    11700.0,
+    63700.0,
+    39000.0,
+    11800.0,
+    9000.0
+   ],
+   "seriesLabel": "Price, $/t, battery-grade lithium carbonate, 2021–2025",
+   "asOf": "2026-01-30",
+   "asOfLabel": "USGS MCS 2026 (Jan 2026)",
+   "source": "USGS Mineral Commodity Summaries 2026",
+   "license": "Public domain (US government work)",
+   "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-lithium.pdf"
+  },
+  {
+   "id": "usgs-cobalt",
+   "kind": "level",
+   "title": "Cobalt: world mine production",
+   "value": "310,000 t",
+   "unit": "cobalt content, 2025 estimate",
+   "change": "+3% vs 2024; Top producer: Congo (Kinshasa) 74%",
+   "series": [
+    24.21,
+    30.78,
+    17.2,
+    16.77,
+    21.0
+   ],
+   "seriesLabel": "Price, $/lb, US spot cathode, 2021–2025",
+   "asOf": "2026-01-30",
+   "asOfLabel": "USGS MCS 2026 (Jan 2026)",
+   "source": "USGS Mineral Commodity Summaries 2026",
+   "license": "Public domain (US government work)",
+   "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-cobalt.pdf"
+  },
+  {
+   "id": "usgs-ree",
+   "kind": "level",
+   "title": "Rare earths: world mine production",
+   "value": "390,000 t",
+   "unit": "rare-earth oxide, 2025 estimate",
+   "change": "+3% vs 2024; Top producer: China 69%",
+   "series": [
+    92.0,
+    124.0,
+    75.0,
+    55.0,
+    69.0
+   ],
+   "seriesLabel": "Price, $/kg, NdPr oxide, 2021–2025",
+   "asOf": "2026-01-30",
+   "asOfLabel": "USGS MCS 2026 (Jan 2026)",
+   "source": "USGS Mineral Commodity Summaries 2026",
+   "license": "Public domain (US government work)",
+   "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-rare-earths.pdf"
   }
  ]
 }

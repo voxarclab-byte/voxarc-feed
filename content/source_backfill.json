@@ -1,0 +1,90 @@
+{
+ "_note": "Source links backfilled for back-catalogue briefings (Sprint W3). Each link was opened and checked against the claim it supports: 'checked' = page text fetched and matched; 'checked-search' = page blocks automated fetches, content confirmed through a search-engine copy of the page. Original research links come from /workspace/voxarc/linkedin_posts/*/sources.txt and log.csv.",
+ "sources": {
+  "6ae0fb95987facb4c57e55ac": [
+   {"publisher": "Minister for Resources (Australia)", "date": "2026-10-27", "title": "Critical Minerals Strategy update to build resilience and security", "url": "https://www.minister.industry.gov.au/king/media/critical-minerals-strategy-update-build-resilience-and-security", "check": "checked"},
+   {"publisher": "Department of Industry, Science and Resources", "date": "2026-10-27", "title": "Critical Minerals Strategy 2023–2030 (2026 update)", "url": "https://www.industry.gov.au/publications/critical-minerals-strategy-2023-2030", "check": "linked from the minister's release"}],
+  "6adfaa09c6ab4e86516a9cb5": [
+   {"publisher": "US Department of Energy", "date": "2026-10-23", "title": "Energy Department designates helium a critical material", "url": "https://www.energy.gov/articles/energy-department-designates-helium-critical-material-strengthen-american-manufacturing", "check": "checked"},
+   {"publisher": "Federal Register", "date": "2026-10-27", "title": "Critical Material List; Addition of Helium", "url": "https://www.federalregister.gov/public-inspection/2026-21884/critical-material-list-addition-of-helium", "check": "checked"},
+   {"publisher": "USGS", "date": "2026-01", "title": "Mineral Commodity Summaries 2026: Helium", "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-helium.pdf", "check": "checked"}],
+  "6adfaa09c6ab4e86516a9cb3": [
+   {"publisher": "Wood Mackenzie", "date": "2026-10-22", "title": "Geopolitical supply shocks and AI power crunch collide across global base metals", "url": "https://www.woodmac.com/press-releases/wood-mackenzie-geopolitical-supply-shocks-and-ai-power-crunch-collide-across-global-base-metals/", "check": "checked"},
+   {"publisher": "MINING.COM", "date": "2026-10", "title": "AI boom could overwhelm metals supply: WoodMac", "url": "https://www.mining.com/ai-boom-could-overwhelm-metals-supply-woodmac/", "check": "checked"}],
+  "6adbb54da4c20d730fe656d6": [
+   {"publisher": "National Conference of State Legislatures", "date": "2026-10", "title": "As Congress deliberates, states lead the way on AI regulation", "url": "https://www.ncsl.org/state-legislatures-news/details/as-congress-deliberates-states-lead-the-way-on-ai-regulation", "check": "checked"},
+   {"publisher": "OpenAI", "date": "2026-10-20", "title": "Letter to Governor Newsom on SB 53", "url": "https://cdn.openai.com/pdf/openai-letter-to-governor-newsom-20261020.pdf", "check": "checked"}],
+  "6adbb54da4c20d730fe656b9": [
+   {"publisher": "ENTSOG", "date": "2026-10", "title": "Winter Supply Outlook 2026/27", "url": "https://www.entsog.eu/sites/default/files/2026-10/SO0072-26_Winter%20Supply%20Outlook%202026-27.pdf", "check": "checked (opened; named in the briefing)"},
+   {"publisher": "Gas Infrastructure Europe", "date": "2026-10", "title": "Europe enters winter with historically low storage levels", "url": "https://www.gie.eu/press/europe-enters-winter-with-historically-low-storage-levels-reinforcing-the-need-for-lng-imports-and-storage-flexibility/", "check": "checked"},
+   {"publisher": "European Parliament", "date": "2026-10-22", "title": "Methane rules: Parliament backs longer delay for energy importers and producers", "url": "https://www.europarl.europa.eu/news/en/press-room/20261021IPR48321/methane-rules-parliament-backs-longer-delay-for-energy-importers-and-producers", "check": "checked"}],
+  "6ad7c0a0a69d84a91a2bf0be": [
+   {"publisher": "European Commission", "date": "2026-10-20", "title": "EU sets out new strategy for the Arctic", "url": "https://digital-strategy.ec.europa.eu/en/news/eu-sets-out-new-strategy-arctic", "check": "checked"},
+   {"publisher": "European Commission (International Partnerships)", "date": "2026-10", "title": "The EU's Arctic strategy", "url": "https://international-partnerships.ec.europa.eu/policies/eus-arctic-strategy_en", "check": "checked"},
+   {"publisher": "Euronews", "date": "2026-10-19", "title": "EU eyes Arctic cable linking Greenland to Europe", "url": "https://www.euronews.com/2026/10/19/eu-eyes-arctic-cable-linking-greenland-to-europe-amid-growing-security-threats", "check": "checked"}],
+  "6ad7c0a0a69d84a91a2bf0c2": [
+   {"publisher": "BOEM", "date": "2026-10", "title": "MMA announces Final Leasing Notice for first-ever offshore mineral lease sale", "url": "https://www.boem.gov/newsroom/press-releases/mma-announces-final-leasing-notice-first-ever-offshore-mineral-lease-sale", "check": "checked"},
+   {"publisher": "Federal Register", "date": "2026-10-20", "title": "American Samoa OCS Pacific Mineral Lease Sale 1", "url": "https://public-inspection.federalregister.gov/2026-21462.pdf", "check": "checked"},
+   {"publisher": "MINING.COM", "date": "2026-10", "title": "Greenland to introduce ban on seabed mining", "url": "https://www.mining.com/greenland-to-introduce-ban-on-seabed-mining/", "check": "checked"}],
+  "6ad66e84a07c63635f9885ed": [
+   {"publisher": "USGS", "date": "2026-01", "title": "Mineral Commodity Summaries 2026: Gallium", "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-gallium.pdf", "check": "checked"},
+   {"publisher": "Xinhua", "date": "2025-11-09", "title": "China suspends export ban on gallium, germanium and antimony to the US", "url": "https://english.news.cn/20251109/5edd761a05be48a0b369f12cdea0e78c/c.html", "check": "checked"},
+   {"publisher": "US Department of Energy", "date": "2026", "title": "Office of Critical Minerals and Energy Innovation selects five organizations (TRACE-Ga)", "url": "https://www.energy.gov/cmei/articles/does-office-critical-minerals-and-energy-innovation-selects-five-organizations", "check": "checked"}],
+  "6ad66e84a07c63635f98861a": [
+   {"publisher": "Statistics Canada", "date": "2026-07-08", "title": "Nunavut Air Exit Survey and Nunavut Cruise Exit Survey, third quarter 2025", "url": "https://www150.statcan.gc.ca/n1/daily-quotidien/260708/dq260708d-eng.htm", "check": "checked"},
+   {"publisher": "AECO", "date": "2026", "title": "Community dialogue shapes expedition cruise tourism in Pond Inlet", "url": "https://aeco.no/community-dialogue-shapes-expedition-cruise-tourism-in-pond-inlet/", "check": "checked"}],
+  "6ad66e84a07c63635f9885eb": [
+   {"publisher": "Goldman Sachs Research", "date": "2026", "title": "Global AI investment is forecast to exceed $1 trillion in 2026", "url": "https://www.goldmansachs.com/insights/articles/global-investment-is-forecast-to-exceed-1-trillion-in-2026", "check": "checked-search"},
+   {"publisher": "J.P. Morgan", "date": "2026", "title": "Financing AI infrastructure and data centers", "url": "https://www.jpmorgan.com/insights/banking/capital-markets/financing-ai-infrastructure-data-centers", "check": "checked"}],
+  "6ad66e84a07c63635f9885f4": [
+   {"publisher": "Natural Resources Canada", "date": "2026-05", "title": "Canada invests in Arctic infrastructure to bring critical minerals to market", "url": "https://www.canada.ca/en/natural-resources-canada/news/2026/05/canada-invests-in-arctic-infrastructure-to-bring-critical-minerals-to-market-and-strengthen-northern-communities.html", "check": "checked"},
+   {"publisher": "Major Projects Office", "date": "2026", "title": "Grays Bay Road and Port", "url": "https://www.canada.ca/en/privy-council/major-projects-office/projects/national/grays-bay.html", "check": "checked"},
+   {"publisher": "Major Projects Office", "date": "2026", "title": "Arctic Economic and Security Corridor", "url": "https://www.canada.ca/en/privy-council/major-projects-office/projects/national/aesc.html", "check": "checked"}],
+  "6ad66e84a07c63635f9885fc": [
+   {"publisher": "Housing, Infrastructure and Communities Canada", "date": "2026-01", "title": "Delivering on more homes for Nunavut", "url": "https://www.canada.ca/en/housing-infrastructure-communities/news/2026/01/delivering-on-more-homes-for-nunavut.html", "check": "checked"},
+   {"publisher": "CMHC", "date": "2026", "title": "Modular housing factory increases supply for Canada's North", "url": "https://www.cmhc-schl.gc.ca/observer/stories/119-modular-housing-factory-increases-supply-for-canadas-north", "check": "checked"},
+   {"publisher": "KNOM", "date": "2025-09-02", "title": "Nome's first 3D-printed house underway", "url": "https://knom.org/2025/09/02/nomes-first-3d-printed-house-underway/", "check": "checked"}],
+  "6ad66e84a07c63635f9885fa": [
+   {"publisher": "PROOF (University of Toronto)", "date": "2026-04-29", "title": "New data on household food insecurity in 2025", "url": "https://proof.utoronto.ca/2026/new-data-on-household-food-insecurity-in-2025/", "check": "checked"},
+   {"publisher": "DCD", "date": "2026", "title": "Canaan pilot uses waste heat from bitcoin mining to grow tomatoes", "url": "https://www.datacenterdynamics.com/en/news/canaan-pilot-uses-waste-heat-from-bitcoin-mining-to-grow-tomatoes/", "check": "checked"},
+   {"publisher": "Nunatsiaq News", "date": "2026", "title": "Inside Gjoa Haven's greenhouse", "url": "https://nunatsiaq.com/stories/article/fresh-mint-strawberries-and-spicy-peppers-inside-gjoa-havens-greenhouse/", "check": "checked"}],
+  "6ad66e84a07c63635f98860f": [
+   {"publisher": "Telesat", "date": "2026-08", "title": "Telesat secures $2.3 billion Arctic military satcom contract", "url": "https://www.telesat.com/press/press-releases/telesat-secures-2-3-billion-arctic-military-satcom-contract-expanding-telesat-lightspeed-network-and-capacity-by-44/", "check": "checked"},
+   {"publisher": "Defence Investment Agency", "date": "2026-08", "title": "Government of Canada awards a military communications contract", "url": "https://www.canada.ca/en/defence-investment-agency/news/2026/08/the-government-of-canada-awards-a-military-communications-contract-to-support-arctic-sovereignty-and-national-security0.html", "check": "checked"},
+   {"publisher": "Prime Minister of Canada", "date": "2026-03-12", "title": "Plan to defend, build and transform Canada's North and Arctic", "url": "https://www.pm.gc.ca/en/news/news-releases/2026/03/12/prime-minister-carney-announces-ambitious-new-plan-defend-build-and", "check": "checked"}],
+  "6ace51427d6da06c8ebdbdc9": [
+   {"publisher": "Meta", "date": "2025-02", "title": "Meta's Odense Data Center (165,000 MWh of surplus heat a year)", "url": "https://datacenters.atmeta.com/wp-content/uploads/2025/02/Metas-Odense-Data-Center.pdf", "check": "checked"}],
+  "6ac8edbd6722b5b4db1fbaf0": [
+   {"publisher": "Prime Minister of Canada", "date": "2026-03-12", "title": "Over $40 billion plan to defend, build and transform Canada's North and Arctic (Grays Bay Road and Port)", "url": "https://www.pm.gc.ca/en/news/news-releases/2026/03/12/prime-minister-carney-announces-ambitious-new-plan-defend-build-and", "check": "checked"}],
+  "6ac8edbd6722b5b4db1fbb12": [
+   {"publisher": "Innovation, Science and Economic Development Canada", "date": "2024-12", "title": "Canadian Sovereign AI Compute Strategy", "url": "https://www.ised-isde.canada.ca/site/ised/en/canadian-sovereign-ai-compute-strategy", "check": "checked-search"},
+   {"publisher": "Government of Canada", "date": "2025-03", "title": "Government of Canada introduces AI Compute Access Fund", "url": "https://www.canada.ca/en/innovation-science-economic-development/news/2025/03/government-of-canada-introduces-ai-compute-access-fund-to-support-canadian-innovators.html", "check": "checked-search"}],
+  "6ac8edbd6722b5b4db1fbb66": [
+   {"publisher": "Prime Minister of Canada", "date": "2026-04-27", "title": "Prime Minister Carney announces the Canada Strong Fund, Canada's first sovereign wealth fund", "url": "https://www.pm.gc.ca/en/news/news-releases/2026/04/27/prime-minister-carney-announces-canada-strong-fund-canadas-first", "check": "checked"},
+   {"publisher": "Department of Finance Canada", "date": "2026-04", "title": "Canada Strong Fund", "url": "https://www.canada.ca/en/department-finance/news/2026/04/canada-strong-fund.html", "check": "checked-search"}],
+  "6ac8edbd6722b5b4db1fbb14": [
+   {"publisher": "International Energy Agency", "date": "2025-04-10", "title": "AI is set to drive surging electricity demand from data centres", "url": "https://www.iea.org/news/ai-is-set-to-drive-surging-electricity-demand-from-data-centres-while-offering-the-potential-to-transform-how-the-energy-sector-works", "check": "checked"}],
+  "6ac8edbd6722b5b4db1fbb0c": [
+   {"publisher": "NERC", "date": "2025", "title": "Incident Review: Considering Simultaneous Voltage-Sensitive Load Reductions (about 60 data centers, 1,500 MW)", "url": "https://www.nerc.com/globalassets/our-work/reports/event-reports/incident_review_large_load_loss.pdf", "check": "checked"},
+   {"publisher": "DCD", "date": "2025", "title": "Virginia narrowly avoided power cuts when 60 data centers dropped off the grid at once", "url": "https://www.datacenterdynamics.com/en/news/virginia-narrowly-avoided-power-cuts-when-60-data-centers-dropped-off-the-grid-at-once/", "check": "checked"}],
+  "6ac8edbd6722b5b4db1fbb20": [
+   {"publisher": "US Energy Information Administration", "date": "2025-06", "title": "Amid regional conflict, the Strait of Hormuz remains critical oil chokepoint", "url": "https://www.eia.gov/todayinEnergy/detail.php?id=65504", "check": "checked"},
+   {"publisher": "US Energy Information Administration", "date": "2026-02", "title": "World Oil Transit Chokepoints", "url": "https://www.eia.gov/international/content/analysis/special_topics/World_Oil_Transit_Chokepoints", "check": "checked-search"}],
+  "6ac8edbc6722b5b4db1fbae6": [
+   {"publisher": "Innovation, Science and Economic Development Canada", "date": "2026-03-19", "title": "Minister McGuinty highlights $900 million to boost defence innovation and quantum technology", "url": "https://www.canada.ca/en/innovation-science-economic-development/news/2026/03/canada-advances-defence-industrial-strategy-to-strengthen-security-sovereignty-and-prosperity0.html", "check": "checked-search"},
+   {"publisher": "National Research Council of Canada", "date": "2026-03-09", "title": "New programs to support Canada's Defence Industrial Strategy", "url": "https://www.canada.ca/en/national-research-council/news/2026/03/new-programs-to-support-canadas-defence-industrial-strategy.html", "check": "checked-search"}],
+  "6ac8edbd6722b5b4db1fbb06": [
+   {"publisher": "International Energy Agency", "date": "2025-10", "title": "Gas 2025: Executive summary", "url": "https://www.iea.org/reports/gas-2025/executive-summary", "check": "checked"}]
+ },
+ "dropped": {
+  "6ac8edbd6722b5b4db1fbb40": "Voxarc Lab's own PUE and synergy estimates; no public source for the figures",
+  "6ac8edbd6722b5b4db1fbb42": "Promotional essay; '$670B stranded projects' and corridor revenue figures could not be sourced",
+  "6ac8edbd6722b5b4db1fbb46": "Debt, war-cost and probability figures are unsourced scenario estimates",
+  "6ac8edbd6722b5b4db1fbb00": "Key claims contradicted by sources (SPR low was not 'since 1984'; Brent-WTI peak not 'largest since 1988')",
+  "6ac8edbd6722b5b4db1fbb68": "Opinion essay with no checkable claims",
+  "6ac8edbd6722b5b4db1fbb04": "Built on Voxarc Lab's unpublished adoption index; core figures not publicly sourced",
+  "6ac8edbd6722b5b4db1fbafe": "Freight and delay figures could not be sourced; promotional",
+  "6ac8edbd6722b5b4db1fbb22": "Opinion essay with no checkable claims",
+  "6ac8edbd6722b5b4db1fbb1e": "Teaser for an unpublished report; no checkable claims"
+ }
+}

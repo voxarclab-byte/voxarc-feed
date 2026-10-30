@@ -110,8 +110,11 @@ for d in glob.glob(os.path.join(A.daily, '*/')):
 
 posts = json.load(open(A.posts))
 OV = json.load(open(os.path.join(ROOT, 'content', 'overrides.json'))) if os.path.exists(os.path.join(ROOT, 'content', 'overrides.json')) else {'exclude': [], 'titles': {}}
+BF_PATH = os.path.join(ROOT, 'content', 'source_backfill.json')
+BF = json.load(open(BF_PATH)) if os.path.exists(BF_PATH) else {'sources': {}, 'dropped': {}}
 items, seen = [], set()
 for p in posts:
+    if p['id'] in BF.get('dropped', {}): continue  # could not be sourced: withdrawn from the app
     raw = p['text'] or ''
     if len(raw.split()) < MIN_WORDS or p['id'] in OV.get('exclude', []): continue
     if any(norm_math(strip_emoji(raw)).strip().startswith(x) for x in EXCLUDE_STARTS): continue
@@ -138,6 +141,9 @@ for p in posts:
         key_points = [re.sub(r'\[\[|\]\]', '', x) for x in spec.get('lines', [])]
         sources = spec.get('sources') or srcs
         sw = spec.get('so_what')
+    if p['id'] in BF.get('sources', {}):  # checked source links backfilled for the back catalogue
+        linked = [{k: v for k, v in x.items() if k != 'check'} for x in BF['sources'][p['id']]]
+        sources = linked + [x for x in sources if x.get('url') and x.get('url') not in {y['url'] for y in linked}]
     if not spec and p['id'] in OV.get('titles', {}):
         title_md = OV['titles'][p['id']]; title = re.sub(r'\[\[|\]\]', '', title_md)
     tps = topics(kicker or '', body)
@@ -156,17 +162,19 @@ for p in posts:
     if OV.get('so_what', {}).get(p['id']): sw = OV['so_what'][p['id']]
     if sw: it['soWhat'] = sw
     it['soWhat'] = V.so_what(it)
-legacy_ids = {i['id'] for i in items}  # back catalogue: published before the quality gate existed
+# Sprint W3: no grandfathering. Every item, old or new, needs a source link to publish.
+legacy_ids = set()
 primary = json.load(open(A.primary))['items'] if os.path.exists(A.primary) else []
 cards = json.load(open(A.cards))['cards'] if os.path.exists(A.cards) else []
 for it in primary:
     it['soWhat'] = V.so_what(it)
 items, report = V.quality_gate(items + primary, grandfathered=legacy_ids)
+report['withdrawn_unsourced'] = [{'id': k, 'reason': v} for k, v in BF.get('dropped', {}).items()]
 for it in items:
     c = V.attach_card(it, cards)
     if c: it['dataCard'] = c
 json.dump(report, open(os.path.join(ROOT, 'content', 'quality_report.json'), 'w'), ensure_ascii=False, indent=1)
-print('quality gate:', report['checked'], 'checked,', len(report['dropped']), 'dropped,', len(report['duplicates']), 'duplicates,', len(report['flagged']), 'back-catalogue items flagged (no source link),', report['published'], 'published')
+print('quality gate:', report['checked'], 'checked,', len(report['dropped']), 'dropped,', len(report['duplicates']), 'duplicates,', len(report['withdrawn_unsourced']), 'unsourced back-catalogue items withdrawn,', report['published'], 'published')
 for d in report['dropped']: print('  dropped:', d['id'], d['problems'])
 items.sort(key=lambda x: x['published'], reverse=True)
 feed = {'version': 1, 'publisher': 'Voxarc Lab', 'generated': datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds'), 'items': items}

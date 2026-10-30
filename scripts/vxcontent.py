@@ -11,7 +11,7 @@ import datetime, re
 TOPIC_RX = {
     'arctic': r'\barctic|greenland|nunavut|iqaluit|northern sea route|northwest passage|nuuk|high north|svalbard|inuit|beaufort|chukchi|polar bear|walrus',
     'ai': r'\bai\b|artificial intelligence|data[- ]cent|compute|gpu|semiconductor|chip|quantum|frontier model|llm|agentic',
-    'minerals': r'critical[- ]mineral|critical material|rare earth|gallium|copper|lithium|helium|yttrium|nickel|cobalt|graphite|seabed|mineral lease|mineral resources|nodules|\bmine[sd]?\b|mining|refin',
+    'minerals': r'critical[- ]mineral|critical material|raw material|rare earth|gallium|copper|lithium|helium|yttrium|nickel|cobalt|graphite|seabed|mineral lease|mineral resources|nodules|\bmine[sd]?\b|mining|refin',
     'geo': r'tariff|export[- ]control|export licen|export administration|entity list|trade|sanction|chokepoint|strait|sovereign|geopolit|geoeconom|stockpil|offtake|supply chain|oil|\bgas\b|energy|wealth fund|investment|security|defen[cs]e',
 }
 ORDER = ['arctic', 'ai', 'minerals', 'geo']
@@ -263,6 +263,9 @@ def quality_gate(items, grandfathered=()):
 # ---------------------------------------------------------------- data cards
 CARD_RULES = [  # (card id, topic it needs, pattern in the briefing text)
     ('bis-rules', None, r'export[- ]control|export licen|outbound investment|\bBIS\b|Bureau of Industry and Security'),
+    ('usgs-ree', 'minerals', r'rare[- ]earth|\bNdPr\b|neodymium'),
+    ('usgs-lithium', 'minerals', r'\blithium'),
+    ('usgs-cobalt', 'minerals', r'\bcobalt'),
     ('wb-nickel', 'minerals', r'\bnickel'),
     ('wb-copper', 'minerals', r'\bcopper'),
     ('wb-aluminum', 'minerals', r'\balumin'),
@@ -278,8 +281,9 @@ def attach_card(item, cards, today=None, max_age_days=60):
     except ValueError: return None
     if age > max_age_days: return None
     by = {c['id']: c for c in cards or []}
-    text = ' '.join([item.get('title') or '', item.get('summary') or '', item.get('body') or ''])
-    for cid, topic, rx in CARD_RULES:
-        if cid in by and (topic is None or topic in (item.get('topics') or [])) and re.search(rx, text, re.I):
-            return by[cid]
+    head = ' '.join([item.get('title') or '', item.get('summary') or ''])
+    for text in (head, head + ' ' + (item.get('body') or '')):  # a match in the headline beats one deep in the body
+        for cid, topic, rx in CARD_RULES:
+            if cid in by and (topic is None or topic in (item.get('topics') or [])) and re.search(rx, text, re.I):
+                return by[cid]
     return None
