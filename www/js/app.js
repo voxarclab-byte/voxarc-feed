@@ -7,8 +7,31 @@
     contactUrl: 'https://voxarclab.io/contact',
     siteUrl: 'https://voxarclab.io',
     feedbackEmail: 'hello@voxarc.io',
-    version: '1.0.0' // replaced on device by the native version (build) from App.getInfo()
+    version: '1.0.0', // replaced on device by the native version (build) from App.getInfo()
+    // Feature flags. marketOdds stays OFF until the Kalshi/Polymarket data-licence check, the Canadian legal review
+    // and the App Store / Play age-rating re-check are done (first_run_spec.md, P1-9). Only a test or preview harness
+    // can turn it on, through window.__VX_FLAGS set before this script runs; there is no user-facing switch.
+    flags: { marketOdds: false, marketLinkOut: false }
   };
+  (function () { var o = window.__VX_FLAGS; if (o && typeof o === 'object') for (var k in CFG.flags) if (typeof o[k] === 'boolean') CFG.flags[k] = o[k]; })();
+  // First-run personalization choices. Stored on this device only (vx.profile); nothing is sent anywhere.
+  var OB_TOPICS = [
+    { id: 'arctic', label: 'Arctic', d: 'Sovereignty, shipping lanes, defence and northern infrastructure', ic: 'M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9' },
+    { id: 'ai', label: 'AI policy', d: 'Compute, export controls, sovereign AI and regulation', ic: 'M8 8h8v8H8zM10 4v4M14 4v4M10 16v4M14 16v4M4 10h4M4 14h4M16 10h4M16 14h4' },
+    { id: 'minerals', label: 'Critical minerals', d: 'Rare earths, permitting, stockpiles and the midstream', ic: 'M12 3l7 5-2.7 9H7.7L5 8z' },
+    { id: 'geo', label: 'Geoeconomics', d: 'Trade, chokepoints, sanctions and industrial policy', ic: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z' }
+  ];
+  var OB_REGIONS = [
+    { id: 'canada', label: 'Canadian North', re: /\b(canad|ottawa|nunavut|yukon|northwest territories|inuit|quebec|ontario|manitoba|labrador)/i },
+    { id: 'nordics', label: 'Greenland and Nordics', re: /\b(greenland|denmark|danish|norw|iceland|swed|finland|finnish|nordic|svalbard|faroe)/i },
+    { id: 'us', label: 'Alaska and US', re: /\b(Alaska|United States|Washington|Congress|Pentagon|American|White House|US|U\.S\.)(?![a-z])/ },
+    { id: 'eu', label: 'European Union', re: /\b(EU|european|brussels|commission|europe)\b/ },
+    { id: 'global', label: 'Global', re: null }
+  ];
+  var OB_ROLES = [
+    { id: 'investor', label: 'Investor' }, { id: 'energy', label: 'Mining and energy' }, { id: 'gov', label: 'Government' },
+    { id: 'indigenous', label: 'Indigenous organization' }, { id: 'analyst', label: 'Consultant or analyst' }, { id: 'research', label: 'Researcher or journalist' }
+  ];
   var TOPICS = [
     { id: 'all', label: 'All' },
     { id: 'arctic', label: 'Arctic' },
@@ -34,7 +57,8 @@
   var S = {
     items: [], tab: 'feed', topic: 'all', query: '', searchOpen: false,
     saved: [], read: {}, reactions: {}, savedView: 'saved', current: null, online: true,
-    prefs: { fs: 17, notif: false, hour: 8, minute: 0 }, feedSource: 'bundled', updated: null
+    prefs: { fs: 17, notif: false, hour: 8, minute: 0 }, feedSource: 'bundled', updated: null,
+    booting: true, loadError: false, onboarded: true, profile: null, ob: null, rendered: false
   };
 
   /* ---------- storage (Preferences on device, localStorage on web) ---------- */
@@ -77,7 +101,8 @@
   function isSaved(id) { return S.saved.indexOf(id) >= 0; }
   function reactionOf(id) { var r = S.reactions[id]; return r && r.r ? r.r : null; }
   function wide() { return window.matchMedia('(min-width: 900px)').matches; }
-  function haptic() { var h = plugin('Haptics'); if (h) h.impact({ style: 'LIGHT' }).catch(function () {}); }
+  function haptic(style) { var h = plugin('Haptics'); if (h) h.impact({ style: style || 'LIGHT' }).catch(function () {}); }
+  function reducedMotion() { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }
   var toastT;
   function toast(msg) { var t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(function () { t.classList.remove('show'); }, 2200); }
   function safeUrl(url) { return typeof url === 'string' && /^https:\/\/[^\s]+$/i.test(url.trim()) ? url.trim() : null; }
@@ -96,6 +121,10 @@
     chev: '<svg class="chev" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>',
     aa: '<svg viewBox="0 0 24 24"><path d="M3 19 8 6l5 13M4.8 15h6.4"/><path d="M14 19l3.5-8 3.5 8M15 16.5h5"/></svg>',
     saved: '<svg viewBox="0 0 24 24"><path d="M7 4h10v16l-5-3.5L7 20z"/></svg>',
+    retry: '<svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>',
+    ext: '<svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>',
+    check: '<svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>',
+    spark: '<svg viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></svg>',
     off: '<svg viewBox="0 0 24 24"><path d="M2 8.5a15 15 0 0 1 20 0M5.5 12a10 10 0 0 1 13 0M9 15.5a5 5 0 0 1 6 0"/><circle cx="12" cy="19" r="1"/></svg>'
   };
 
@@ -128,6 +157,67 @@
       .catch(function () { clearTimeout(t); S.pendingOpen = null; if (manual) toast('Showing the latest saved briefings'); return false; });
   }
 
+  /* ---------- personalization ---------- */
+  function hay(i) { return [i.title, i.kicker, i.summary, i.body].join(' '); }
+  function quality(i) { return (i.stat && i.stat.value ? 1 : 0) + ((i.sources || []).length ? 1 : 0) + ((i.keyPoints || []).length ? 1 : 0); }
+  function matchReasons(i) {
+    var p = S.profile || {}, out = [];
+    (p.topics || []).forEach(function (t) { if ((i.topics || []).indexOf(t) >= 0 && TOPIC_LABEL[t]) out.push(TOPIC_LABEL[t]); });
+    var h = hay(i);
+    (p.regions || []).forEach(function (r) { var R = OB_REGIONS.filter(function (x) { return x.id === r; })[0]; if (R && R.re && R.re.test(h)) out.push(R.label); });
+    return out;
+  }
+  // Today's signals: ranked by match to the user's choices, briefing quality (stat, sources, key points) and recency.
+  function topSignals(n) {
+    var now = Date.now();
+    var scored = S.items.map(function (i) {
+      var age = Math.max(0, (now - d(i.published)) / 86400000);
+      var m = matchReasons(i).length;
+      return { i: i, s: Math.min(m, 2) * 2.5 + quality(i) * 1.5 + 8 * Math.exp(-age / 7) };
+    }).filter(function (x) { return x.i.stat && x.i.stat.value; });
+    var strong = scored.filter(function (x) { return (x.i.sources || []).length; });
+    var pool = strong.length >= n ? strong : scored;
+    pool.sort(function (a, b) { return b.s - a.s; });
+    return pool.slice(0, n).map(function (x) { return x.i; });
+  }
+
+  /* ---------- market odds badge (feature flag, OFF by default) ---------- */
+  // Data shape: item.market = { source: 'Kalshi'|'Polymarket', url, question, probability (0..1), updated (ISO), sensitive? }.
+  // Shown only on geopolitical briefings with a matching, fresh (< 24 h), non-sensitive market. Display and link-out only:
+  // no betting, no accounts, no affiliate links.
+  var MARKET_SOURCES = { kalshi: 'Kalshi', polymarket: 'Polymarket' };
+  function marketOf(i) {
+    if (!CFG.flags.marketOdds || !i || (i.topics || []).indexOf('geo') < 0) return null;
+    var m = i.market || (window.__VX_MARKETS && window.__VX_MARKETS[i.id]); // __VX_MARKETS: mock data injected by the test/preview harness only
+    if (!m || typeof m !== 'object' || m.sensitive) return null;
+    var src = MARKET_SOURCES[String(m.source || '').toLowerCase()]; var p = Number(m.probability); var up = d(m.updated);
+    if (!src || !(p >= 0 && p <= 1) || isNaN(up) || Date.now() - up > 86400000 || Date.now() - up < -300000) return null;
+    return { source: src, url: safeUrl(m.url), question: String(m.question || ''), pct: Math.round(p * 100), updated: up, mock: !!m.mock };
+  }
+  // Link-out is suppressed where trading on that venue is restricted. The app collects no location, so the device time
+  // zone is used as a coarse, on-device signal: Canada (all provinces, conservatively) and, for Polymarket, the US.
+  function marketRestricted(src) {
+    var tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+    var ca = /^America\/(Toronto|Montreal|Vancouver|Edmonton|Winnipeg|Halifax|St_Johns|Regina|Moncton|Whitehorse|Yellowknife|Iqaluit|Glace_Bay|Goose_Bay|Swift_Current|Dawson_Creek|Fort_Nelson|Creston|Cambridge_Bay|Rankin_Inlet|Resolute|Inuvik|Dawson|Atikokan|Blanc-Sablon|Nipigon|Thunder_Bay|Rainy_River|Pangnirtung)$|^Canada\//.test(tz);
+    var us = /^America\/(New_York|Chicago|Denver|Los_Angeles|Phoenix|Anchorage|Juneau|Sitka|Nome|Adak|Boise|Detroit|Indiana\/.*|Kentucky\/.*|North_Dakota\/.*|Menominee|Metlakatla|Yakutat)$|^Pacific\/Honolulu$|^US\//.test(tz);
+    return ca || (src === 'Polymarket' && us);
+  }
+  function fmtClock(dt) { return fmtTime(dt.getHours(), dt.getMinutes()); }
+  function marketHTML(i, full) {
+    var m = marketOf(i); if (!m) return '';
+    var lbl = m.pct + '% yes';
+    var h = '<div class="mkt' + (full ? ' full' : '') + '" aria-label="Market odds: ' + esc(lbl) + ' on ' + esc(m.source) + ', as of ' + esc(fmtClock(m.updated)) + '">' +
+      '<div class="mkt-top"><span class="mkt-k">Market odds' + (m.mock ? ' \u00B7 sample' : '') + '</span><span class="mkt-p">' + esc(lbl) + '</span></div>' +
+      '<div class="mkt-bar" aria-hidden="true"><i style="width:' + m.pct + '%"></i></div>' +
+      '<div class="mkt-meta">' + esc(m.source) + ' \u00B7 as of ' + esc(fmtClock(m.updated)) + (fmtDate(m.updated.toISOString()) === 'Today' ? '' : ', ' + esc(fmtDate(m.updated.toISOString()))) + '</div>';
+    if (full) {
+      if (m.question) h += '<div class="mkt-q">' + esc(m.question) + '</div>';
+      if (CFG.flags.marketLinkOut && m.url && !marketRestricted(m.source)) h += '<button class="mkt-link" data-url="' + esc(m.url) + '">View market on ' + esc(m.source) + ICON.ext + '</button>';
+      h += '<div class="mkt-note">Market odds, not advice. Voxarc Lab has no affiliation with ' + esc(m.source) + '.</div>';
+    }
+    return h + '</div>';
+  }
+
   /* ---------- rendering ---------- */
   function filtered(list) {
     var q = S.query.trim().toLowerCase();
@@ -138,40 +228,81 @@
       return q.split(/\s+/).every(function (w) { return hay.indexOf(w) >= 0; });
     });
   }
-  function cardHTML(i, hero) {
+  // A card is a plain container: the headline is the one button that opens the briefing, and the actions are sibling
+  // buttons, so there are no nested interactive controls for VoiceOver and TalkBack. Tapping anywhere else still opens it.
+  function cardHTML(i, hero, n) {
     var sel = S.current === i.id && wide() ? ' sel' : '';
-    var meta = '<div class="meta">' + (S.read[i.id] ? '' : '<span class="dot" title="Unread"></span>') + '<span>' + esc(fmtDate(i.published)) + ' · ' + readMins(i) + ' min read</span><span class="sp"></span>' +
+    var unread = !S.read[i.id];
+    var meta = '<div class="meta">' + (unread ? '<span class="dot" aria-hidden="true"></span>' : '') + '<span>' + esc(fmtDate(i.published)) + ' \u00B7 ' + readMins(i) + ' min read</span><span class="sp"></span>' +
       '<span class="acts">' + reactHTML(i.id, false) +
-      '<span class="act" data-share="' + esc(i.id) + '" role="button" aria-label="Share briefing">' + ICON.share + '</span>' +
-      '<span class="bm' + (isSaved(i.id) ? ' on' : '') + '" data-bm="' + esc(i.id) + '" role="button" aria-label="' + (isSaved(i.id) ? 'Remove from saved' : 'Save') + '">' + ICON.bm + '</span></span></div>';
-    if (hero) return '<button class="card hero' + sel + '" data-open="' + esc(i.id) + '">' + coverHTML(i) +
-      '<div class="kicker">' + esc(i.kicker) + '</div><h3>' + esc(i.title) + '</h3><p>' + esc(i.summary) + '</p>' + meta + '</button>';
-    return '<button class="card' + sel + '" data-open="' + esc(i.id) + '"><div class="row"><div class="txt"><div class="kicker">' + esc(i.kicker) + '</div><h3>' + esc(i.title) + '</h3><p>' + esc(i.summary) + '</p></div>' +
-      (i.stat && i.stat.value ? '<div class="thumb stat-thumb"><b>' + esc(i.stat.value) + '</b></div>' : '') + '</div>' + meta + '</button>';
+      '<button class="act" data-share="' + esc(i.id) + '" aria-label="Share briefing">' + ICON.share + '</button>' +
+      '<button class="bm' + (isSaved(i.id) ? ' on' : '') + '" data-bm="' + esc(i.id) + '" aria-pressed="' + isSaved(i.id) + '" aria-label="' + (isSaved(i.id) ? 'Remove from saved' : 'Save') + '">' + ICON.bm + '</button></span></div>';
+    var style = n != null && n < 12 && !S.rendered ? ' style="--i:' + n + '"' : '';
+    var head = '<button class="open" data-open="' + esc(i.id) + '"' + (unread ? ' aria-describedby="unread-l"' : '') + '><span class="kicker">' + esc(kickerOf(i)) + '</span><h3>' + esc(i.title) + '</h3></button>';
+    if (hero) return '<div class="card hero' + sel + (S.rendered ? '' : ' in') + '" data-open="' + esc(i.id) + '"' + style + '>' + coverHTML(i) +
+      head + '<p>' + esc(i.summary) + '</p>' + marketHTML(i, false) + meta + '</div>';
+    return '<div class="card' + sel + (S.rendered ? '' : ' in') + '" data-open="' + esc(i.id) + '"' + style + '><div class="row"><div class="txt">' + head + '<p>' + esc(i.summary) + '</p></div>' +
+      (i.stat && i.stat.value ? '<div class="thumb stat-thumb" aria-hidden="true"><b>' + esc(i.stat.value) + '</b></div>' : '') + '</div>' + marketHTML(i, false) + meta + '</div>';
   }
+  function kickerOf(i) { return String(i.kicker || TOPIC_LABEL[category(i)] || '').replace(/\s*\u00B7\s*Policy Signal$/i, ''); }
   function reactHTML(id, labels) {
     var cur = reactionOf(id);
     return REACTIONS.map(function (r) {
       var on = cur === r.id;
-      var a = ' data-react="' + r.id + '" data-rid="' + esc(id) + '" role="button" tabindex="0" aria-pressed="' + on + '" aria-label="' + r.label + (on ? ', selected' : '') + '"';
+      var a = ' data-react="' + r.id + '" data-rid="' + esc(id) + '" aria-pressed="' + on + '" aria-label="' + r.label + (on ? ', selected' : '') + '"';
       return labels ? '<button class="rx' + (on ? ' on' : '') + '"' + a + '><span class="em" aria-hidden="true">' + r.emoji + '</span>' + r.label + '</button>'
-        : '<span class="react' + (on ? ' on' : '') + '"' + a + '><span class="em" aria-hidden="true">' + r.emoji + '</span></span>';
+        : '<button class="react' + (on ? ' on' : '') + '"' + a + '><span class="em" aria-hidden="true">' + r.emoji + '</span></button>';
     }).join('');
   }
   function coverHTML(i) {
     var t = category(i);
-    return '<div class="cover cover-' + t + '"><div class="cover-k">' + esc(TOPIC_LABEL[t] || 'Policy signal') + '</div>' +
-      (i.stat && i.stat.value ? '<div class="cover-v">' + esc(i.stat.value) + '</div><div class="cover-l">' + esc(i.stat.label) + '</div>' : '<div class="cover-v">' + esc(i.title) + '</div>') + '</div>';
+    return '<div class="cover cover-' + t + '" aria-hidden="true"><div class="cover-k">' + esc(TOPIC_LABEL[t] || 'Policy signal') + '<span>' + esc(fmtDate(i.published)) + '</span></div>' +
+      (i.stat && i.stat.value ? '<div class="cover-v">' + esc(i.stat.value) + '</div><div class="cover-l">' + esc(i.stat.label) + '</div>' : '<div class="cover-art">' + POLAR_SVG(false) + '</div>') + '</div>';
   }
+  // North-polar mark: latitude rings, meridians, the Arctic Circle in orange and three pinned places
+  // (Greenland, the Northern Sea Route and a Canadian North mine site). Drawn in on first run unless reduced motion is on.
+  function POLAR_SVG(animated) {
+    var mer = ''; for (var k = 0; k < 12; k++) { var a = k * Math.PI / 6; mer += '<path d="M' + (100 + 14 * Math.cos(a)).toFixed(1) + ' ' + (100 + 14 * Math.sin(a)).toFixed(1) + 'L' + (100 + 92 * Math.cos(a)).toFixed(1) + ' ' + (100 + 92 * Math.sin(a)).toFixed(1) + '"/>'; }
+    return '<svg class="polar' + (animated ? ' draw' : '') + '" viewBox="0 0 200 200" aria-hidden="true"><g class="grid">' +
+      '<circle cx="100" cy="100" r="92"/><circle cx="100" cy="100" r="52"/><circle cx="100" cy="100" r="30"/><circle cx="100" cy="100" r="14"/>' + mer + '</g>' +
+      '<circle class="circle" cx="100" cy="100" r="72"/>' +
+      '<path class="route" d="M164 112A66 66 0 0 0 126 42"/>' +
+      '<g class="pins"><circle class="pin p1" cx="70" cy="50" r="4.5"/><circle class="pin p2" cx="152" cy="74" r="4.5"/><circle class="pin p3" cx="44" cy="138" r="4.5"/></g></svg>';
+  }
+  function skeletonHTML(n) {
+    var h = '<div class="skel-wrap" aria-hidden="true"><div class="sk sk-cover"></div>';
+    for (var k = 0; k < (n || 4); k++) h += '<div class="sk-card"><div class="sk sk-k"></div><div class="sk sk-t"></div><div class="sk sk-t short"></div><div class="sk sk-p"></div></div>';
+    return h + '</div>';
+  }
+  function signalsHTML() {
+    if (!S.onboarded || S.query || S.topic !== 'all' || S.searchOpen) return '';
+    var list = topSignals(3); if (!list.length) return '';
+    var p = S.profile || {}, picked = (p.topics || []).map(function (t) { return TOPIC_LABEL[t]; }).filter(Boolean);
+    var sub = picked.length ? 'Picked for you from ' + joinList(picked) + ', ranked by fit, evidence and recency.' : 'The briefings with the strongest numbers and sources right now.';
+    var h = '<section class="signals" aria-labelledby="sig-h"><div class="sig-head"><div class="brief-date">' + esc(longDate(new Date())) + '</div><h2 id="sig-h">Your 3 signals</h2><p>' + esc(sub) + '</p></div><ol class="sig-list">';
+    list.forEach(function (i, n) {
+      var why = matchReasons(i);
+      h += '<li class="sig' + (S.rendered ? '' : ' in') + '" style="--i:' + n + '"><button class="sig-btn" data-open="' + esc(i.id) + '"><span class="sig-n" aria-hidden="true">' + (n + 1) + '</span><span class="sig-body">' +
+        '<span class="kicker">' + esc(TOPIC_LABEL[category(i)]) + ' \u00B7 ' + esc(fmtDate(i.published)) + '</span>' +
+        '<span class="sig-v">' + esc(i.stat.value) + '</span><span class="sig-t">' + esc(i.title) + '</span>' +
+        (why.length ? '<span class="sig-why">' + ICON.check + 'Matches ' + esc(joinList(why.slice(0, 3))) + '</span>' : '') + '</span></button>' + marketHTML(i, false) + '</li>';
+    });
+    return h + '</ol></section>';
+  }
+  function joinList(a) { return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]; }
   function renderFeed() {
-    var list = filtered(S.items);
     var h = '<div class="ptr" id="ptr"><span class="spin"></span><span class="ptr-l">Pull to refresh</span></div>';
-    if (S.searchOpen || S.query) h += '<div class="searchwrap"><label class="search">' + ICON.search + '<input id="q" type="search" placeholder="Search briefings, places, sources" value="' + esc(S.query) + '" autocomplete="off" enterkeyhint="search">' + (S.query ? '<span class="clear" data-clear>Clear</span>' : '') + '</label></div>';
-    h += '<div class="chips" role="tablist">' + TOPICS.map(function (t) { return '<button class="chip' + (S.topic === t.id ? ' active' : '') + '" data-topic="' + t.id + '">' + t.label + '</button>'; }).join('') + '</div>';
+    if (S.booting) return h + skeletonHTML(4);
+    if (!S.items.length) return h + '<div class="empty err" role="alert">' + ICON.off + '<h3>Could not load briefings</h3><p>Check your connection and try again. Briefings you open are kept on this device for offline reading.</p><button class="btn primary sm" data-retry>' + ICON.retry + 'Retry</button></div>';
+    var list = filtered(S.items);
+    if (S.searchOpen || S.query) h += '<div class="searchwrap"><label class="search">' + ICON.search + '<input id="q" type="search" placeholder="Search briefings, places, sources" aria-label="Search briefings" value="' + esc(S.query) + '" autocomplete="off" enterkeyhint="search">' + (S.query ? '<button class="clear" data-clear>Clear</button>' : '') + '</label></div>';
+    h += '<div class="chips" role="tablist" aria-label="Topics">' + TOPICS.map(function (t) { var on = S.topic === t.id; return '<button role="tab" aria-selected="' + on + '" class="chip' + (on ? ' active' : '') + '" data-topic="' + t.id + '">' + t.label + '</button>'; }).join('') + '</div>';
+    h += signalsHTML();
     var title = S.query ? 'Results' : (S.topic === 'all' ? 'Latest signals' : TOPIC_LABEL[S.topic]);
-    h += '<div class="section-h"><h2>' + esc(title) + '</h2><span>' + list.length + ' briefing' + (list.length === 1 ? '' : 's') + '</span></div>';
-    if (!list.length) h += '<div class="empty">' + ICON.search + '<h3>No briefings found</h3><p>Try another word or topic.</p></div>';
-    list.forEach(function (i, n) { h += cardHTML(i, n === 0 && !S.query); });
+    h += '<div class="section-h"><h2>' + esc(title) + '</h2><span>' + list.length + ' briefing' + (list.length === 1 ? '' : 's') + '</span></div><span id="unread-l" hidden>Unread</span>';
+    if (!list.length) h += '<div class="empty">' + ICON.search + '<h3>No briefings found</h3><p>' + (S.query ? 'Nothing matches \u201C' + esc(S.query.trim()) + '\u201D. Try a place, a mineral or a policy name.' : 'Try another topic.') + '</p>' +
+      (S.query ? '<div class="sugg">' + ['Greenland', 'Rare earths', 'Export controls', 'Northern Sea Route'].map(function (w) { return '<button class="chip" data-suggest="' + esc(w) + '">' + esc(w) + '</button>'; }).join('') + '</div>' : '') + '</div>';
+    list.forEach(function (i, n) { h += cardHTML(i, n === 0 && !S.query, n); });
     return h;
   }
   function renderSaved() {
@@ -188,38 +319,47 @@
     h += '<div class="segbar" role="tablist"><button role="tab" data-savedview="saved" aria-selected="' + !liked + '" class="' + (liked ? '' : 'on') + '">Saved \u00B7 ' + S.saved.length + '</button>' +
       '<button role="tab" data-savedview="liked" aria-selected="' + liked + '" class="' + (liked ? 'on' : '') + '">\uD83D\uDC4D Liked \u00B7 ' + nLiked + '</button></div>';
     if (!list.length) return h + (liked
-      ? '<div class="empty"><div class="em-big">\uD83D\uDC4D</div><h3>No liked briefings yet</h3><p>Tap Like on any briefing to find it here. Reactions are stored only on this device.</p></div>'
-      : '<div class="empty">' + ICON.saved + '<h3>Nothing saved yet</h3><p>Tap the bookmark on any briefing to keep it here. Saved briefings are stored on this device and work offline.</p></div>');
+      ? '<div class="empty"><div class="em-big">\uD83D\uDC4D</div><h3>No liked briefings yet</h3><p>Tap Like on any briefing to find it here. Reactions are stored only on this device.</p><button class="btn ghost sm" data-tab="feed">Browse the feed</button></div>'
+      : '<div class="empty">' + ICON.saved + '<h3>Nothing saved yet</h3><p>Tap the bookmark on any briefing to keep it here. Saved briefings are stored on this device and work offline.</p><button class="btn ghost sm" data-tab="feed">Browse the feed</button></div>');
     return h + list.map(function (i) { return cardHTML(i, false); }).join('');
   }
+  function switchHTML(on, label) { return '<button class="switch' + (on ? ' on' : '') + '" data-notif role="switch" aria-checked="' + on + '" aria-label="' + esc(label) + '"></button>'; }
   function renderBrief() {
+    if (S.booting) return skeletonHTML(3);
     var now = new Date(); var latest = S.items[0];
     var week = S.items.filter(function (i) { return now - d(i.published) < 7 * 86400000; }).length;
     var unread = S.items.filter(function (i) { return !S.read[i.id]; }).length;
     var h = '<div class="brief-top"><div class="brief-date">' + esc(longDate(now)) + '</div><h2>Your daily brief</h2><p>The latest Voxarc Lab signal in each topic, with the number that matters.</p></div>';
     h += '<div class="stats"><div class="stat"><b>' + week + '</b><span>new this week</span></div><div class="stat"><b>' + unread + '</b><span>unread</span></div><div class="stat"><b>' + S.saved.length + '</b><span>saved</span></div></div>';
-    if (!S.prefs.notif) h += '<div class="remind">' + ICON.bell + '<div class="t"><b>Get the brief every morning</b>A local reminder at ' + fmtTime(S.prefs.hour, S.prefs.minute) + ' on this device.</div><div class="switch" data-notif role="switch" aria-checked="false"></div></div>';
+    if (!S.prefs.notif) h += '<div class="remind">' + ICON.bell + '<div class="t"><b>Get the brief every morning</b>A local reminder at ' + fmtTime(S.prefs.hour, S.prefs.minute) + ' on this device.</div>' + switchHTML(false, 'Morning reminder') + '</div>';
     ['ai', 'arctic', 'minerals', 'geo'].forEach(function (t) {
       var i = S.items.filter(function (x) { return x.primary === t; })[0] || S.items.filter(function (x) { return (x.topics || []).indexOf(t) >= 0; })[0];
       if (!i) return;
-      h += '<button class="tile" data-open="' + esc(i.id) + '"><div class="kicker">' + esc(TOPIC_LABEL[t]) + ' · ' + esc(fmtDate(i.published)) + '</div>' +
-        (i.stat && i.stat.value ? '<div style="height:8px"></div><div class="bignum">' + esc(i.stat.value) + '</div><div class="numlabel">' + esc(i.stat.label) + '</div>' : '') +
+      h += '<button class="tile" data-open="' + esc(i.id) + '"><div class="kicker">' + esc(TOPIC_LABEL[t]) + ' \u00B7 ' + esc(fmtDate(i.published)) + '</div>' +
+        (i.stat && i.stat.value ? '<div class="bignum">' + esc(i.stat.value) + '</div><div class="numlabel">' + esc(i.stat.label) + '</div>' : '') +
         '<h4>' + esc(i.title) + '</h4></button>';
     });
     if (latest) h += '<div class="foot">Briefings are cached on this device for offline reading.</div>';
     return h;
   }
   function fmtTime(h, m) { var ap = h >= 12 ? 'PM' : 'AM'; var hh = h % 12 || 12; return hh + ':' + (m < 10 ? '0' : '') + m + ' ' + ap; }
+  function profileSummary() {
+    var p = S.profile; if (!p) return 'Not set. Pick topics and regions for your 3 signals';
+    var parts = (p.topics || []).map(function (t) { return TOPIC_LABEL[t]; }).concat((p.regions || []).map(function (r) { var R = OB_REGIONS.filter(function (x) { return x.id === r; })[0]; return R ? R.label : ''; })).filter(Boolean);
+    return parts.length ? parts.join(', ') : 'All topics and regions';
+  }
   function renderSettings() {
     var times = []; for (var hh = 5; hh <= 21; hh++) times.push(hh);
     var h = '<div class="settings-inner"><div class="section-h"><h2>Settings</h2></div>';
+    h += '<div class="group-h">Your signals</div><div class="group">' +
+      '<button class="cell" data-editprofile><div class="l">Interests<small>' + esc(profileSummary()) + '</small></div>' + ICON.chev + '</button></div>';
     h += '<div class="group-h">Reading</div><div class="group">' +
-      '<div class="cell"><div class="l">Text size</div><div class="seg">' + [15, 17, 19, 21].map(function (f, n) { return '<button data-fs="' + f + '" class="' + (S.prefs.fs === f ? 'on' : '') + '">' + ['S', 'M', 'L', 'XL'][n] + '</button>'; }).join('') + '</div></div>' +
+      '<div class="cell"><div class="l" id="fs-l">Text size</div><div class="seg" role="group" aria-labelledby="fs-l">' + [15, 17, 19, 21].map(function (f, n) { return '<button data-fs="' + f + '" aria-pressed="' + (S.prefs.fs === f) + '" aria-label="' + ['Small', 'Medium', 'Large', 'Extra large'][n] + '" class="' + (S.prefs.fs === f ? 'on' : '') + '">' + ['S', 'M', 'L', 'XL'][n] + '</button>'; }).join('') + '</div></div>' +
       '<div class="cell"><div class="l">Offline library<small>' + S.items.length + ' briefings stored on this device' + (S.updated ? ', checked ' + (fmtDate(S.updated) === 'Today' ? 'today' : fmtDate(S.updated) === 'Yesterday' ? 'yesterday' : fmtDate(S.updated)) : '') + '</small></div><div class="r">' + (S.online ? 'Ready' : 'Offline') + '</div></div>' +
       '<button class="cell" data-refresh><div class="l">Check for new briefings</div>' + ICON.chev + '</button></div>';
     h += '<div class="group-h">Daily brief</div><div class="group">' +
-      '<div class="cell"><div class="l">Morning reminder<small>A local notification on this device</small></div><div class="switch' + (S.prefs.notif ? ' on' : '') + '" data-notif role="switch" aria-checked="' + S.prefs.notif + '"></div></div>' +
-      '<div class="cell"><div class="l">Time</div><select id="notifTime">' + times.map(function (t) { return '<option value="' + t + '"' + (S.prefs.hour === t ? ' selected' : '') + '>' + fmtTime(t, 0) + '</option>'; }).join('') + '</select></div></div>';
+      '<div class="cell"><div class="l">Morning reminder<small>A local notification on this device</small></div>' + switchHTML(S.prefs.notif, 'Morning reminder') + '</div>' +
+      '<div class="cell"><label class="l" for="notifTime">Time</label><select id="notifTime">' + times.map(function (t) { return '<option value="' + t + '"' + (S.prefs.hour === t ? ' selected' : '') + '>' + fmtTime(t, 0) + '</option>'; }).join('') + '</select></div></div>';
     h += '<div class="group-h">Your data</div><div class="group">' +
       '<button class="cell" data-clearsaved><div class="l">Clear saved briefings<small>' + S.saved.length + ' saved on this device</small></div>' + ICON.chev + '</button>' +
       '<button class="cell" data-clearread><div class="l">Clear reading history<small>Marks every briefing as unread</small></div>' + ICON.chev + '</button></div>';
@@ -238,10 +378,14 @@
     var m = $('#main'), y = m.scrollTop;
     m.innerHTML = S.tab === 'feed' ? renderFeed() : S.tab === 'saved' ? renderSaved() : S.tab === 'brief' ? renderBrief() : renderSettings();
     m.scrollTop = y;
-    var tabs = document.querySelectorAll('#tabbar button'); for (var i = 0; i < tabs.length; i++) tabs[i].classList.toggle('active', tabs[i].dataset.tab === S.tab);
+    m.setAttribute('aria-busy', S.booting ? 'true' : 'false');
+    var tabs = document.querySelectorAll('#tabbar button');
+    for (var i = 0; i < tabs.length; i++) { var on = tabs[i].dataset.tab === S.tab; tabs[i].classList.toggle('active', on); if (on) tabs[i].setAttribute('aria-current', 'page'); else tabs[i].removeAttribute('aria-current'); }
     $('#btnSearch').classList.toggle('on', S.searchOpen);
+    $('#btnSearch').setAttribute('aria-expanded', String(!!S.searchOpen));
     $('#offlineBar').hidden = S.online;
-    if (wide() && S.tab !== 'settings' && !S.current && S.items[0]) openArticle(S.items[0].id, true);
+    if (!S.booting) S.rendered = true;
+    if (wide() && S.tab !== 'settings' && !S.current && S.items[0] && !S.booting && (!S.ob)) openArticle(S.items[0].id, true);
   }
 
   function bodyHTML(text) {
@@ -268,11 +412,12 @@
       '<button class="icon-btn' + (isSaved(i.id) ? ' on' : '') + '" data-bm="' + esc(i.id) + '" aria-label="Save">' + ICON.bm + '</button>' +
       '<button class="icon-btn" data-share="' + esc(i.id) + '" aria-label="Share">' + ICON.share + '</button></div><div class="rprog" id="rprog"></div>';
     h += '<div class="rscroll" id="rscroll"><article>' +
-      '<div class="kicker">' + esc(i.kicker) + '</div><h1>' + markup(i.titleMarkup || i.title) + '</h1>' +
+      '<div class="kicker">' + esc(kickerOf(i)) + '</div><h1 tabindex="-1" id="rtitle">' + markup(i.titleMarkup || i.title) + '</h1>' +
       '<div class="ameta"><span>Voxarc Lab</span><span>·</span><span>' + esc(fmtDate(i.published)) + '</span><span>·</span><span>' + readMins(i) + ' min read</span></div>' +
       '<div class="tagrow">' + (i.topics || []).map(function (t) { return '<span class="tag">' + esc(TOPIC_LABEL[t] || t) + '</span>'; }).join('') + '</div>' +
       '<div class="ractions" role="group" aria-label="React or share">' + reactHTML(i.id, true) + '<span class="sp"></span><button class="rx" data-share="' + esc(i.id) + '" aria-label="Share briefing">' + ICON.share + 'Share</button></div>';
     if (i.stat && i.stat.value) h += '<div class="statbox"><b>' + esc(i.stat.value) + '</b><span>' + esc(i.stat.label) + '</span></div>';
+    h += marketHTML(i, true);
     if (i.keyPoints && i.keyPoints.length) h += '<div class="kp"><h5>At a glance</h5><ul>' + i.keyPoints.map(function (k) { return '<li>' + esc(k) + '</li>'; }).join('') + '</ul></div>';
     h += '<div class="body">' + bodyHTML(i.body) + '</div>';
     if (i.sources && i.sources.length) h += '<div class="sources"><h5>Sources</h5>' + i.sources.map(function (s) {
@@ -290,12 +435,102 @@
     sc.addEventListener('scroll', function () { var p = sc.scrollTop / Math.max(1, sc.scrollHeight - sc.clientHeight); $('#rprog').style.width = Math.min(100, p * 100) + '%'; }, { passive: true });
     if (!silent) { S.read[id] = Date.now(); store.set('vx.read', S.read); }
     if (wide()) { var cards = document.querySelectorAll('.card'); for (var k = 0; k < cards.length; k++) cards[k].classList.toggle('sel', cards[k].dataset.open === id); }
-    if (!silent && !wide()) history.pushState({ a: id }, '');
+    if (!silent && !wide()) {
+      history.pushState({ a: id }, '');
+      S.returnFocus = document.activeElement && document.activeElement.closest ? document.activeElement.closest('[data-open]') : null;
+      $('#main').setAttribute('aria-hidden', 'true'); $('#tabbar').setAttribute('aria-hidden', 'true');
+      var t = $('#rtitle'); if (t) setTimeout(function () { try { t.focus({ preventScroll: true }); } catch (e) {} }, 30);
+    }
   }
   function closeArticle() {
     var r = $('#reader'); r.classList.remove('open'); r.setAttribute('aria-hidden', 'true'); S.current = null;
+    $('#main').removeAttribute('aria-hidden'); $('#tabbar').removeAttribute('aria-hidden');
     if (!wide()) setTimeout(function () { if (!S.current) r.innerHTML = ''; }, 300);
+    var back = S.returnFocus && S.returnFocus.dataset ? S.returnFocus.dataset.open : null; S.returnFocus = null;
     render();
+    if (back) { var e = document.querySelector('#main .open[data-open="' + back.replace(/"/g, '') + '"], #main .sig-btn[data-open="' + back.replace(/"/g, '') + '"]'); if (e) try { e.focus({ preventScroll: true }); } catch (x) {} }
+  }
+
+  /* ---------- first-run onboarding ---------- */
+  // Intro, then 3 taps: topics, regions, role. Skip is always visible. Choices are stored on this device only.
+  var OB_STEPS = ['intro', 'topics', 'regions', 'role'];
+  function startOnboarding(step) {
+    var p = S.profile || {};
+    S.ob = { step: step || 0, topics: (p.topics || []).slice(), regions: (p.regions || []).slice(), roles: (p.roles || []).slice(), edit: !!step };
+    renderOnboarding(0);
+  }
+  function obChoice(kind, o, on, extra) {
+    return '<button class="ob-opt' + (extra ? ' big' : '') + (on ? ' on' : '') + '" data-ob="' + kind + '" data-v="' + o.id + '" aria-pressed="' + on + '">' +
+      (extra ? '<span class="ob-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="' + o.ic + '"/></svg></span><span class="ob-tx"><b>' + esc(o.label) + '</b><small>' + esc(o.d) + '</small><em>' + extra + '</em></span>' : esc(o.label)) +
+      '<span class="ob-tick" aria-hidden="true">' + ICON.check + '</span></button>';
+  }
+  function countTopic(t) { return S.items.filter(function (i) { return (i.topics || []).indexOf(t) >= 0; }).length; }
+  function renderOnboarding(dir) {
+    var o = S.ob, el = $('#onboard'); if (!o) { el.hidden = true; el.innerHTML = ''; return; }
+    var step = OB_STEPS[o.step], h = '';
+    var top = '<div class="ob-top">' + (o.step > 0 ? '<button class="ob-back" data-obback aria-label="Back">' + ICON.back + '</button>' : '<span></span>') +
+      (o.step > 0 ? '<div class="ob-prog" aria-label="Step ' + o.step + ' of 3">' + [1, 2, 3].map(function (n) { return '<i class="' + (n <= o.step ? 'on' : '') + '"></i>'; }).join('') + '</div>' : '<span></span>') +
+      '<button class="ob-skip" data-obskip>' + (o.edit ? 'Cancel' : 'Skip') + '</button></div>';
+    if (step === 'intro') {
+      h = '<div class="ob-body intro"><div class="ob-hero">' + POLAR_SVG(!reducedMotion()) + '<div class="ob-pinlabels" aria-hidden="true"><span class="l1">Greenland</span><span class="l2">Northern Sea Route</span><span class="l3">Canadian North</span></div></div>' +
+        '<div class="ob-copy"><div class="ob-brand"><img src="img/mark.png" alt=""><span>Voxarc Lab</span></div><h1 id="ob-h" tabindex="-1">Policy signals for the North.</h1>' +
+        '<p>Arctic, AI and critical-minerals policy, distilled into sourced briefings you can read in three minutes.</p>' +
+        '<ul class="ob-points"><li>' + ICON.spark + '<span><b>Your 3 signals, every morning</b>Ranked by what you follow, with the number that matters.</span></li>' +
+        '<li>' + ICON.check + '<span><b>Sources one tap away</b>Every claim links to the original document.</span></li>' +
+        '<li>' + ICON.saved + '<span><b>No sign-up, no tracking</b>Your choices stay on this device.</span></li></ul></div></div>' +
+        '<div class="ob-cta"><button class="btn primary" data-obnext>Personalize my feed</button></div>';
+    } else if (step === 'topics') {
+      h = '<div class="ob-body"><div class="ob-k">Step 1 of 3</div><h1 id="ob-h" tabindex="-1">What do you follow?</h1><p class="ob-sub">Pick any. You can change this later in Settings.</p><div class="ob-list">' +
+        OB_TOPICS.map(function (t) { var n = countTopic(t.id); return obChoice('topics', t, o.topics.indexOf(t.id) >= 0, n + ' briefing' + (n === 1 ? '' : 's')); }).join('') + '</div></div>' +
+        '<div class="ob-cta"><button class="btn primary" data-obnext>' + (o.topics.length ? 'Continue' : 'Continue with all topics') + '</button></div>';
+    } else if (step === 'regions') {
+      h = '<div class="ob-body"><div class="ob-k">Step 2 of 3</div><h1 id="ob-h" tabindex="-1">Which regions matter to you?</h1><p class="ob-sub">We weight briefings that name these places.</p><div class="ob-chips">' +
+        OB_REGIONS.map(function (r) { return obChoice('regions', r, o.regions.indexOf(r.id) >= 0); }).join('') + '</div></div>' +
+        '<div class="ob-cta"><button class="btn primary" data-obnext>' + (o.regions.length ? 'Continue' : 'Continue with all regions') + '</button></div>';
+    } else {
+      h = '<div class="ob-body"><div class="ob-k">Step 3 of 3</div><h1 id="ob-h" tabindex="-1">What best describes you?</h1><p class="ob-sub">Optional. It helps us decide what to build next, and never leaves this device.</p><div class="ob-chips">' +
+        OB_ROLES.map(function (r) { return obChoice('roles', r, o.roles.indexOf(r.id) >= 0); }).join('') + '</div></div>' +
+        '<div class="ob-cta"><button class="btn primary" data-obdone>' + (o.edit ? 'Save interests' : 'Show my signals') + '</button></div>';
+    }
+    el.innerHTML = '<div class="ob-screen ' + (dir > 0 ? 'fwd' : dir < 0 ? 'rev' : '') + '" data-step="' + step + '">' + top + h + '</div>';
+    el.hidden = false; document.body.classList.add('ob-open');
+    var hd = $('#ob-h'); if (hd) setTimeout(function () { try { hd.focus({ preventScroll: true }); } catch (e) {} }, 40);
+  }
+  function obToggle(kind, v) {
+    var a = S.ob[kind], k = a.indexOf(v);
+    if (kind === 'roles') S.ob.roles = k >= 0 ? [] : [v]; else if (k >= 0) a.splice(k, 1); else a.push(v);
+    haptic('LIGHT');
+    var btn = document.querySelector('#onboard [data-ob="' + kind + '"][data-v="' + v + '"]');
+    // update in place so the screen does not re-animate on every tap
+    var opts = document.querySelectorAll('#onboard [data-ob="' + kind + '"]');
+    for (var n = 0; n < opts.length; n++) { var on = S.ob[kind].indexOf(opts[n].dataset.v) >= 0; opts[n].classList.toggle('on', on); opts[n].setAttribute('aria-pressed', String(on)); }
+    var cta = $('#onboard [data-obnext]'); var step = OB_STEPS[S.ob.step];
+    if (cta && step !== 'intro') cta.textContent = S.ob[kind].length ? 'Continue' : 'Continue with all ' + (kind === 'topics' ? 'topics' : 'regions');
+    if (btn) { btn.classList.remove('pop'); void btn.offsetWidth; btn.classList.add('pop'); }
+  }
+  function finishOnboarding(skipped) {
+    var o = S.ob, first = !S.onboarded;
+    if (!skipped || !o.edit) {
+      S.profile = skipped && !o.edit ? null : { topics: o.topics, regions: o.regions, roles: o.roles, t: Date.now() };
+      store.set('vx.profile', S.profile);
+    }
+    S.onboarded = true; store.set('vx.onboarded', { t: Date.now(), v: 1 });
+    if (first) {
+      // Day one should feel like today, not homework: briefings older than 7 days start as read.
+      var now = Date.now(), changed = false;
+      S.items.forEach(function (i) { if (!S.read[i.id] && now - d(i.published) > 7 * 86400000) { S.read[i.id] = 1; changed = true; } });
+      if (changed) store.set('vx.read', S.read);
+    }
+    S.ob = null; document.body.classList.remove('ob-open');
+    var el = $('#onboard');
+    if (skipped || !S.profile) { el.hidden = true; el.innerHTML = ''; S.tab = 'feed'; S.rendered = false; render(); return; }
+    haptic('MEDIUM');
+    el.innerHTML = '<div class="ob-screen building" role="status"><div class="ob-build">' + POLAR_SVG(!reducedMotion()) + '<h2>Building your feed</h2><p>Ranking ' + S.items.length + ' briefings by ' + esc(joinList((S.profile.topics.length ? S.profile.topics.map(function (t) { return TOPIC_LABEL[t]; }) : ['all topics']))) + '…</p></div>' + skeletonHTML(2) + '</div>';
+    setTimeout(function () {
+      el.classList.add('out');
+      S.tab = 'feed'; S.topic = 'all'; S.query = ''; S.searchOpen = false; S.rendered = false; render(); $('#main').scrollTop = 0;
+      setTimeout(function () { el.hidden = true; el.innerHTML = ''; el.classList.remove('out'); var sh = $('#sig-h'); if (sh) { sh.setAttribute('tabindex', '-1'); try { sh.focus({ preventScroll: true }); } catch (e) {} } }, reducedMotion() ? 0 : 320);
+    }, reducedMotion() ? 200 : 1100);
   }
 
   /* ---------- actions ---------- */
@@ -356,6 +591,20 @@
 
   /* ---------- events ---------- */
   document.addEventListener('click', function (e) {
+    var ob = e.target.closest('[data-ob],[data-obnext],[data-obback],[data-obskip],[data-obdone]');
+    if (ob && S.ob) {
+      if (ob.dataset.ob) { obToggle(ob.dataset.ob, ob.dataset.v); return; }
+      if (ob.hasAttribute('data-obnext')) { haptic('LIGHT'); S.ob.step = Math.min(OB_STEPS.length - 1, S.ob.step + 1); renderOnboarding(1); return; }
+      if (ob.hasAttribute('data-obback')) { S.ob.step = Math.max(S.ob.edit ? 1 : 0, S.ob.step - 1); renderOnboarding(-1); return; }
+      if (ob.hasAttribute('data-obskip')) { finishOnboarding(true); return; }
+      if (ob.hasAttribute('data-obdone')) { finishOnboarding(false); return; }
+    }
+    var x = e.target.closest('[data-retry],[data-suggest],[data-editprofile]');
+    if (x) {
+      if (x.hasAttribute('data-retry')) { S.booting = true; render(); loadAll(); return; }
+      if (x.dataset.suggest) { S.query = x.dataset.suggest; S.searchOpen = true; render(); return; }
+      if (x.hasAttribute('data-editprofile')) { startOnboarding(1); return; }
+    }
     var t = e.target.closest('[data-react],[data-savedview],[data-bm],[data-open],[data-topic],[data-tab],[data-share],[data-back],[data-url],[data-notif],[data-fs],[data-clearsaved],[data-clearsavedok],[data-closesheet],[data-mail],[data-refresh],[data-clearread],[data-clear],[data-textsize],#btnSearch,#sheet');
     if (!t) return;
     if (t.id === 'sheet') { if (e.target === t) closeSheet(); return; }
@@ -382,6 +631,7 @@
   });
   document.addEventListener('keydown', function (e) {
     if ((e.key === 'Enter' || e.key === ' ') && e.target.getAttribute && e.target.getAttribute('role') === 'button' && e.target.tagName === 'SPAN') { e.preventDefault(); e.target.click(); }
+    if (e.key === 'Escape' && !$('#sheet').hidden) closeSheet();
   });
   var qT;
   document.addEventListener('input', function (e) {
@@ -391,7 +641,7 @@
     if (e.target.id === 'notifTime') { S.prefs.hour = +e.target.value; S.prefs.minute = 0; store.set('vx.prefs', S.prefs); scheduleNotif(); if (S.prefs.notif) toast('Daily brief at ' + fmtTime(S.prefs.hour, 0)); }
   });
   window.addEventListener('popstate', function () { if (S.current && !wide()) closeArticle(); });
-  window.addEventListener('resize', function () { render(); });
+  var rzT; window.addEventListener('resize', function () { clearTimeout(rzT); rzT = setTimeout(render, 60); });
   function applyFs() { document.documentElement.style.setProperty('--fs', S.prefs.fs + 'px'); }
 
   // pull to refresh on the feed
@@ -430,6 +680,8 @@
   var ROUTES = { latest: 1, saved: 1, search: 1, brief: 1, open: 1 };
   function handleRoute(r) {
     if (!r || typeof r.route !== 'string' || !ROUTES[r.route]) return;
+    // A widget, quick action or Spotlight launch goes straight to its target; first-run onboarding counts as skipped.
+    if (S.ob) { if (S.ob.edit) { S.ob = null; renderOnboarding(0); document.body.classList.remove('ob-open'); } else finishOnboarding(true); }
     if (!$('#sheet').hidden) closeSheet();
     S.pendingOpen = null;
     if (r.route === 'open') {
@@ -472,21 +724,31 @@
     var app = plugin('App');
     if (app) {
       app.getInfo().then(function (i) { if (i && i.version) { CFG.version = i.version + (i.build ? ' (' + i.build + ')' : ''); var v = $('#appVersion'); if (v) v.textContent = CFG.version; } }).catch(function () {});
-      app.addListener('backButton', function () { if (!$('#sheet').hidden) closeSheet(); else if (S.current && !wide()) closeArticle(); else if (S.tab !== 'feed') { S.tab = 'feed'; render(); } else app.exitApp(); });
+      app.addListener('backButton', function () { if (S.ob) { if (S.ob.step > (S.ob.edit ? 1 : 0)) { S.ob.step--; renderOnboarding(-1); } else if (S.ob.edit) finishOnboarding(true); return; } if (!$('#sheet').hidden) closeSheet(); else if (S.current && !wide()) closeArticle(); else if (S.tab !== 'feed') { S.tab = 'feed'; render(); } else app.exitApp(); });
       app.addListener('resume', function () { refreshRemote(false); scheduleNotif(); });
     }
   }
-  Promise.all([loadBundled(), store.get('vx.feedCache'), store.get('vx.saved'), store.get('vx.read'), store.get('vx.prefs'), store.get('vx.reactions')]).then(function (r) {
-    var bundled = r[0], cache = r[1];
-    S.items = mergeFeeds(validFeed(bundled) ? bundled.items : [], cache && Array.isArray(cache.items) ? cache.items : []);
-    S.saved = Array.isArray(r[2]) ? r[2] : []; S.read = r[3] || {}; if (cache && cache.updated) S.updated = cache.updated;
-    if (r[4]) for (var k in r[4]) S.prefs[k] = r[4][k];
-    S.reactions = r[5] && typeof r[5] === 'object' ? r[5] : {};
-    applyFs(); initNative(); render();
-    var ss = plugin('SplashScreen'); if (ss) setTimeout(function () { ss.hide().catch(function () {}); }, 150);
-    spotlightIndex();
-    var nx = plugin('VoxarcNative'); // a quick action or Spotlight result that launched the app
-    if (nx && typeof nx.takePendingRoute === 'function') { try { nx.takePendingRoute().then(handleRoute).catch(function () {}); } catch (e) {} }
-    refreshRemote(false); scheduleNotif();
-  });
+  var booted = false;
+  function loadAll() {
+    return Promise.all([loadBundled(), store.get('vx.feedCache'), store.get('vx.saved'), store.get('vx.read'), store.get('vx.prefs'), store.get('vx.reactions'), store.get('vx.onboarded'), store.get('vx.profile')]).then(function (r) {
+      var bundled = r[0], cache = r[1];
+      S.items = mergeFeeds(validFeed(bundled) ? bundled.items : [], cache && Array.isArray(cache.items) ? cache.items : []);
+      S.saved = Array.isArray(r[2]) ? r[2] : []; S.read = r[3] || {}; if (cache && cache.updated) S.updated = cache.updated;
+      if (r[4]) for (var k in r[4]) S.prefs[k] = r[4][k];
+      S.reactions = r[5] && typeof r[5] === 'object' ? r[5] : {};
+      S.onboarded = !!r[6];
+      var pf = r[7]; S.profile = pf && typeof pf === 'object' && Array.isArray(pf.topics) ? { topics: pf.topics.filter(function (t) { return TOPIC_LABEL[t]; }), regions: (pf.regions || []).filter(function (x) { return typeof x === 'string'; }), roles: (pf.roles || []).filter(function (x) { return typeof x === 'string'; }) } : null;
+      S.booting = false;
+      if (!booted) { booted = true; applyFs(); initNative(); }
+      if (!S.onboarded && S.items.length) startOnboarding(0);
+      render();
+      var ss = plugin('SplashScreen'); if (ss) requestAnimationFrame(function () { setTimeout(function () { ss.hide({ fadeOutDuration: 200 }).catch(function () {}); }, 50); });
+      spotlightIndex();
+      var nx = plugin('VoxarcNative'); // a quick action or Spotlight result that launched the app
+      if (nx && typeof nx.takePendingRoute === 'function') { try { nx.takePendingRoute().then(handleRoute).catch(function () {}); } catch (e) {} }
+      if (!S.items.length) { S.booting = true; render(); return refreshRemote(false).then(function () { S.booting = false; if (!S.onboarded && S.items.length) startOnboarding(0); render(); }); }
+      refreshRemote(false); scheduleNotif();
+    });
+  }
+  loadAll();
 })();

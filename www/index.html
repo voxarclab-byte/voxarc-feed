@@ -12,20 +12,21 @@
 <div id="app">
   <header id="topbar">
     <div class="brand"><img src="img/mark.png" alt="" class="mark"><div><div class="brand-name">Voxarc Feed</div><div class="brand-sub" id="brandSub">Policy intelligence by Voxarc Lab</div></div></div>
-    <button class="icon-btn" id="btnSearch" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+    <button class="icon-btn" id="btnSearch" aria-label="Search" aria-expanded="false"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
   </header>
   <div id="offlineBar" hidden>Offline. Showing briefings saved on this device.</div>
   <div id="content">
-    <main id="main" tabindex="-1"></main>
+    <main id="main" tabindex="-1" aria-busy="true"><div class="skel-wrap" aria-hidden="true"><div class="sk sk-cover"></div><div class="sk-card"><div class="sk sk-k"></div><div class="sk sk-t"></div><div class="sk sk-t short"></div><div class="sk sk-p"></div></div><div class="sk-card"><div class="sk sk-k"></div><div class="sk sk-t"></div><div class="sk sk-t short"></div><div class="sk sk-p"></div></div></div></main>
     <section id="reader" aria-label="Briefing" aria-hidden="true"></section>
   </div>
-  <nav id="tabbar">
-    <button data-tab="feed" class="active"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><span>Feed</span></button>
+  <nav id="tabbar" aria-label="Main">
+    <button data-tab="feed" class="active" aria-current="page"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><span>Feed</span></button>
     <button data-tab="brief"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg><span>Daily Brief</span></button>
     <button data-tab="saved"><svg viewBox="0 0 24 24"><path d="M7 4h10v16l-5-3.5L7 20z"/></svg><span>Saved</span></button>
     <button data-tab="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></svg><span>Settings</span></button>
   </nav>
   <div id="toast" role="status" aria-live="polite"></div>
+  <div id="onboard" hidden role="dialog" aria-modal="true" aria-label="Welcome to Voxarc Feed"></div>
   <div id="sheet" hidden><div class="sheet-card" role="dialog" aria-modal="true"></div></div>
 </div>
 <script src="js/vendor/capacitor.js"></script>
