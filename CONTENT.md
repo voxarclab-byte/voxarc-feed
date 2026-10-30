@@ -9,7 +9,13 @@ headline, key figure, "at a glance" points and source links. `content/overrides.
 older posts, the list of excluded promo/teaser posts, line edits that remove "deck attached"-style teaser lines,
 and source URLs known to be dead.
 
+## Official sources and data (Week 2)
+`scripts/ingest_primary.py` adds Federal Register and Canada Gazette items and data cards (World Bank Pink Sheet,
+BIS rule counts, NSIDC sea ice). `build_content.py` adds a So what block and deadlines to every briefing and runs the
+quality gate (`content/quality_report.json`). See `docs/SPRINT_W2.md`.
+
 ## Build and ship
+0. `python3 scripts/ingest_primary.py` refreshes official items and data cards.
 1. Export sent posts from Buffer into `content/linkedin_posts.json` (fields: id, sentAt, text).
 2. `python3 scripts/build_content.py` writes `www/data/feed.json` (bundled with the app, works offline).
 3. `scripts/publish_feed.sh` pushes the same file to the public `voxarc-daily-media` repo. Installed apps fetch it

@@ -9,12 +9,16 @@ from /workspace/voxarc/daily/<slug>/spec.json.
 Usage: python3 scripts/build_content.py [--posts content/linkedin_posts.json] [--daily /workspace/voxarc/daily] [--out www/data/feed.json]
 """
 import json, os, re, sys, glob, datetime, unicodedata, argparse
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import vxcontent as V
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ap = argparse.ArgumentParser()
 ap.add_argument('--posts', default=os.path.join(ROOT, 'content', 'linkedin_posts.json'))
 ap.add_argument('--daily', default='/workspace/voxarc/daily')
 ap.add_argument('--out', default=os.path.join(ROOT, 'www', 'data', 'feed.json'))
+ap.add_argument('--primary', default=os.path.join(ROOT, 'content', 'primary_items.json'), help='official-source briefings from ingest_primary.py')
+ap.add_argument('--cards', default=os.path.join(ROOT, 'content', 'datacards.json'), help='data cards from ingest_primary.py')
 A = ap.parse_args()
 
 # Brand / promotional posts are not briefings.
@@ -127,12 +131,13 @@ for p in posts:
     body = re.sub(r'(?<!\w)\*([^*\n]+)\*(?!\w)', r'\1', body)
     title, stat, summary, srcs = derive(body)
     spec = specs.get(k) or next((v for kk, v in specs.items() if kk[:40] == k[:40]), None)
-    kicker = None; key_points = []; title_md = None; sources = srcs
+    kicker = None; key_points = []; title_md = None; sources = srcs; sw = None
     if spec:
         title_md = spec['headline']; title = re.sub(r'\[\[|\]\]', '', title_md)
         kicker = spec.get('kicker'); stat = spec.get('stat') or stat
         key_points = [re.sub(r'\[\[|\]\]', '', x) for x in spec.get('lines', [])]
         sources = spec.get('sources') or srcs
+        sw = spec.get('so_what')
     if not spec and p['id'] in OV.get('titles', {}):
         title_md = OV['titles'][p['id']]; title = re.sub(r'\[\[|\]\]', '', title_md)
     tps = topics(kicker or '', body)
@@ -146,11 +151,29 @@ for p in posts:
         'sources': [dict(s, url='' if s.get('url') in OV.get('dead_urls', []) else s.get('url', '')) for s in sources if s.get('title')], 'image': None, 'readMinutes': max(1, -(-words // 200)),
         'origin': 'Voxarc Lab on LinkedIn',
     })
+    it = items[-1]
+    it['deadlines'] = V.text_deadlines(body, p['sentAt'], next((s.get('url') for s in it['sources'] if s.get('url')), ''))
+    if OV.get('so_what', {}).get(p['id']): sw = OV['so_what'][p['id']]
+    if sw: it['soWhat'] = sw
+    it['soWhat'] = V.so_what(it)
+legacy_ids = {i['id'] for i in items}  # back catalogue: published before the quality gate existed
+primary = json.load(open(A.primary))['items'] if os.path.exists(A.primary) else []
+cards = json.load(open(A.cards))['cards'] if os.path.exists(A.cards) else []
+for it in primary:
+    it['soWhat'] = V.so_what(it)
+items, report = V.quality_gate(items + primary, grandfathered=legacy_ids)
+for it in items:
+    c = V.attach_card(it, cards)
+    if c: it['dataCard'] = c
+json.dump(report, open(os.path.join(ROOT, 'content', 'quality_report.json'), 'w'), ensure_ascii=False, indent=1)
+print('quality gate:', report['checked'], 'checked,', len(report['dropped']), 'dropped,', len(report['duplicates']), 'duplicates,', len(report['flagged']), 'back-catalogue items flagged (no source link),', report['published'], 'published')
+for d in report['dropped']: print('  dropped:', d['id'], d['problems'])
 items.sort(key=lambda x: x['published'], reverse=True)
 feed = {'version': 1, 'publisher': 'Voxarc Lab', 'generated': datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds'), 'items': items}
 os.makedirs(os.path.dirname(A.out), exist_ok=True)
 json.dump(feed, open(A.out, 'w'), ensure_ascii=False, indent=1)
 from collections import Counter
 c = Counter(t for i in items for t in i['topics'])
-print(len(items), 'briefings ->', A.out, dict(c), 'with spec:', sum(1 for i in items if i['keyPoints']))
-for i in items: print(i['published'][:10], ','.join(i['topics']).ljust(20), (i['stat'] or {}).get('value', '-').ljust(14), i['title'][:80])
+print(len(items), 'briefings ->', A.out, dict(c), 'with spec:', sum(1 for i in items if i['keyPoints']), 'primary:', sum(1 for i in items if i.get('primarySource')),
+      'with deadlines:', sum(1 for i in items if i.get('deadlines')), 'with data cards:', sum(1 for i in items if i.get('dataCard')))
+for i in items: print(i['published'][:10], ','.join(i['topics']).ljust(20), ((i['stat'] or {}).get('value') or '-').ljust(14), i['title'][:70], ('[' + i['dataCard']['id'] + ']') if i.get('dataCard') else '')

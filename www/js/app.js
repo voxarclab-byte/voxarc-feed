@@ -218,6 +218,79 @@
     return h + '</div>';
   }
 
+  /* ---------- Week 2: So what, deadlines, primary sources, data cards ---------- */
+  // All of these come from the feed file (built by scripts/build_content.py); every value is escaped and checked here
+  // because a remote feed is untrusted input.
+  function soWhatOf(i) {
+    var w = i && i.soWhat; if (!w || typeof w !== 'object') return null;
+    var o = { changed: String(w.changed || '').trim(), who: String(w.who || '').trim(), watch: String(w.watch || '').trim() };
+    return o.changed && o.who && o.watch ? o : null;
+  }
+  function soWhatHTML(i, full) {
+    var w = soWhatOf(i); if (!w) return '';
+    var rows = [['What changed', w.changed], ['Who it affects', w.who], ['What to watch', w.watch]];
+    return '<div class="sowhat' + (full ? ' full' : '') + '" role="group" aria-label="So what">' + (full ? '<h5>So what</h5>' : '<div class="sw-k">So what</div>') +
+      rows.map(function (r) { return '<div class="sw-row"><span class="sw-l">' + r[0] + '</span><span class="sw-t">' + esc(r[1]) + '</span></div>'; }).join('') + '</div>';
+  }
+  var DL_TYPES = { comment: 1, consultation: 1, funding: 1, deadline: 1 }; // event and effective dates are shown in the reader only
+  function todayISO() { var n = new Date(); return n.getFullYear() + '-' + ('0' + (n.getMonth() + 1)).slice(-2) + '-' + ('0' + n.getDate()).slice(-2); }
+  function validDl(x) { return x && typeof x === 'object' && /^\d{4}-\d{2}-\d{2}$/.test(String(x.date || '')) && typeof x.label === 'string' && x.label.length < 60; }
+  function deadlinesOf(i, all) {
+    var t = todayISO();
+    return (Array.isArray(i.deadlines) ? i.deadlines : []).filter(function (x) { return validDl(x) && (all || (DL_TYPES[x.type] && x.date >= t)); })
+      .sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+  }
+  function dlDate(iso) { var p = iso.split('-'); return MON[+p[1] - 1] + ' ' + (+p[2]) + (+p[0] !== new Date().getFullYear() ? ', ' + p[0] : ''); }
+  function daysTo(iso) { var p = iso.split('-'), t = new Date(), a = new Date(+p[0], +p[1] - 1, +p[2]), b = new Date(t.getFullYear(), t.getMonth(), t.getDate()); return Math.round((a - b) / 86400000); }
+  function inDays(iso) { var n = daysTo(iso); return n === 0 ? 'today' : n === 1 ? 'tomorrow' : 'in ' + n + ' days'; }
+  function dlChipHTML(i) {
+    var x = deadlinesOf(i)[0]; if (!x) return '';
+    var soon = daysTo(x.date) <= 14;
+    return '<div class="dl-chip' + (soon ? ' soon' : '') + '" aria-label="Deadline: ' + esc(x.label) + ' ' + esc(dlDate(x.date)) + ', ' + inDays(x.date) + '"><b>Deadline</b><span>' + esc(x.label) + ' ' + esc(dlDate(x.date)) + ' \u00B7 ' + inDays(x.date) + '</span></div>';
+  }
+  function upcomingDeadlines(n) {
+    var out = [];
+    S.items.forEach(function (i) { var x = deadlinesOf(i)[0]; if (x) out.push({ i: i, x: x }); });
+    out.sort(function (a, b) { return a.x.date < b.x.date ? -1 : a.x.date > b.x.date ? 1 : 0; });
+    return out.slice(0, n);
+  }
+  function deadlinesSectionHTML(n) {
+    var list = upcomingDeadlines(n || 4); if (!list.length) return '';
+    return '<section class="dlsec" aria-labelledby="dl-h"><div class="dl-head"><h2 id="dl-h">Upcoming deadlines</h2><span>Comment periods, consultations and funding calls</span></div><ul class="dl-list">' +
+      list.map(function (r) {
+        var p = r.x.date.split('-');
+        return '<li><button class="dl-row" data-open="' + esc(r.i.id) + '"><span class="dl-date" aria-hidden="true"><b>' + (+p[2]) + '</b>' + MON[+p[1] - 1] + '</span><span class="dl-body"><span class="dl-l">' + esc(r.x.label) + ' \u00B7 ' + inDays(r.x.date) + '</span><span class="dl-t">' + esc(r.i.title) + '</span>' +
+          (r.i.primarySource ? '<span class="dl-s">' + esc(primaryName(r.i)) + '</span>' : '') + '</span></button></li>';
+      }).join('') + '</ul></section>';
+  }
+  function primaryName(i) { var p = i.primarySource; return p && typeof p === 'object' && p.name ? String(p.name).slice(0, 60) : ''; }
+  function primaryChipHTML(i) { var n = primaryName(i); return n ? '<span class="ps-chip">Primary source \u00B7 ' + esc(n) + '</span>' : ''; }
+  function cardOf(i) {
+    var c = i && i.dataCard; if (!c || typeof c !== 'object' || !c.title || !c.value || !c.source || !c.asOfLabel) return null;
+    var ser = (Array.isArray(c.series) ? c.series : []).map(Number).filter(function (v) { return isFinite(v); }).slice(-40);
+    return { title: String(c.title), value: String(c.value), unit: String(c.unit || ''), change: String(c.change || ''), kind: c.kind === 'count' ? 'count' : 'line', series: ser,
+      seriesLabel: String(c.seriesLabel || ''), asOf: String(c.asOfLabel), source: String(c.source), license: String(c.license || ''), url: safeUrl(c.url) };
+  }
+  function chartSVG(c) {
+    var s = c.series; if (s.length < 2) return '';
+    var W = 120, H = 34, mn = Math.min.apply(null, s), mx = Math.max.apply(null, s), r = mx - mn || 1;
+    if (c.kind === 'count') {
+      var bw = W / s.length;
+      return '<svg class="dc-chart" viewBox="0 0 ' + W + ' ' + H + '" aria-hidden="true" preserveAspectRatio="none">' + s.map(function (v, k) { var h = mx ? Math.max(1.5, v / mx * (H - 2)) : 1.5; return '<rect x="' + (k * bw + 1).toFixed(1) + '" y="' + (H - h).toFixed(1) + '" width="' + (bw - 2).toFixed(1) + '" height="' + h.toFixed(1) + '"' + (k === s.length - 1 ? ' class="last"' : '') + '/>'; }).join('') + '</svg>';
+    }
+    var pts = s.map(function (v, k) { return (k / (s.length - 1) * W).toFixed(1) + ',' + (H - 3 - (v - mn) / r * (H - 6)).toFixed(1); });
+    return '<svg class="dc-chart" viewBox="0 0 ' + W + ' ' + H + '" aria-hidden="true" preserveAspectRatio="none"><polyline points="' + pts.join(' ') + '"/><circle cx="' + pts[pts.length - 1].split(',')[0] + '" cy="' + pts[pts.length - 1].split(',')[1] + '" r="2.6"/></svg>';
+  }
+  function dataCardHTML(i, full) {
+    var c = cardOf(i); if (!c) return '';
+    var cite = 'Source: ' + c.source + ' \u00B7 as of ' + c.asOf;
+    return '<div class="dcard' + (full ? ' full' : '') + '" role="figure" aria-label="' + esc(c.title + ': ' + c.value + ' ' + c.unit + '. ' + c.change + '. ' + cite) + '">' +
+      '<div class="dc-top"><span class="dc-k">Data \u00B7 ' + esc(c.title) + '</span></div><div class="dc-mid"><div><b class="dc-v">' + esc(c.value) + '</b> <span class="dc-u">' + esc(c.unit) + '</span>' +
+      (c.change ? '<div class="dc-c">' + esc(c.change) + '</div>' : '') + '</div>' + chartSVG(c) + '</div>' +
+      '<div class="dc-src">' + esc(cite) + (full && c.license ? ' \u00B7 ' + esc(c.license) : '') + (full && c.seriesLabel ? '<br>' + esc(c.seriesLabel) : '') + '</div>' +
+      (full && c.url ? '<button class="dc-link" data-url="' + esc(c.url) + '">Open the data source' + ICON.ext + '</button>' : '') + '</div>';
+  }
+
   /* ---------- rendering ---------- */
   function filtered(list) {
     var q = S.query.trim().toLowerCase();
@@ -239,10 +312,12 @@
       '<button class="bm' + (isSaved(i.id) ? ' on' : '') + '" data-bm="' + esc(i.id) + '" aria-pressed="' + isSaved(i.id) + '" aria-label="' + (isSaved(i.id) ? 'Remove from saved' : 'Save') + '">' + ICON.bm + '</button></span></div>';
     var style = n != null && n < 12 && !S.rendered ? ' style="--i:' + n + '"' : '';
     var head = '<button class="open" data-open="' + esc(i.id) + '"' + (unread ? ' aria-describedby="unread-l"' : '') + '><span class="kicker">' + esc(kickerOf(i)) + '</span><h3>' + esc(i.title) + '</h3></button>';
+    var chips = (primaryChipHTML(i) || dlChipHTML(i)) ? '<div class="cchips">' + primaryChipHTML(i) + dlChipHTML(i) + '</div>' : '';
+    var extra = soWhatHTML(i, false) + dataCardHTML(i, false);
     if (hero) return '<div class="card hero' + sel + (S.rendered ? '' : ' in') + '" data-open="' + esc(i.id) + '"' + style + '>' + coverHTML(i) +
-      head + '<p>' + esc(i.summary) + '</p>' + marketHTML(i, false) + meta + '</div>';
-    return '<div class="card' + sel + (S.rendered ? '' : ' in') + '" data-open="' + esc(i.id) + '"' + style + '><div class="row"><div class="txt">' + head + '<p>' + esc(i.summary) + '</p></div>' +
-      (i.stat && i.stat.value ? '<div class="thumb stat-thumb" aria-hidden="true"><b>' + esc(i.stat.value) + '</b></div>' : '') + '</div>' + marketHTML(i, false) + meta + '</div>';
+      head + chips + '<p>' + esc(i.summary) + '</p>' + extra + marketHTML(i, false) + meta + '</div>';
+    return '<div class="card' + sel + (S.rendered ? '' : ' in') + '" data-open="' + esc(i.id) + '"' + style + '><div class="row"><div class="txt">' + head + chips + '<p>' + esc(i.summary) + '</p></div>' +
+      (i.stat && i.stat.value ? '<div class="thumb stat-thumb" aria-hidden="true"><b>' + esc(i.stat.value) + '</b></div>' : '') + '</div>' + extra + marketHTML(i, false) + meta + '</div>';
   }
   function kickerOf(i) { return String(i.kicker || TOPIC_LABEL[category(i)] || '').replace(/\s*\u00B7\s*Policy Signal$/i, ''); }
   function reactHTML(id, labels) {
@@ -298,6 +373,7 @@
     if (S.searchOpen || S.query) h += '<div class="searchwrap"><label class="search">' + ICON.search + '<input id="q" type="search" placeholder="Search briefings, places, sources" aria-label="Search briefings" value="' + esc(S.query) + '" autocomplete="off" enterkeyhint="search">' + (S.query ? '<button class="clear" data-clear>Clear</button>' : '') + '</label></div>';
     h += '<div class="chips" role="tablist" aria-label="Topics">' + TOPICS.map(function (t) { var on = S.topic === t.id; return '<button role="tab" aria-selected="' + on + '" class="chip' + (on ? ' active' : '') + '" data-topic="' + t.id + '">' + t.label + '</button>'; }).join('') + '</div>';
     h += signalsHTML();
+    if (!S.query && S.topic === 'all' && !S.searchOpen) h += deadlinesSectionHTML(4);
     var title = S.query ? 'Results' : (S.topic === 'all' ? 'Latest signals' : TOPIC_LABEL[S.topic]);
     h += '<div class="section-h"><h2>' + esc(title) + '</h2><span>' + list.length + ' briefing' + (list.length === 1 ? '' : 's') + '</span></div><span id="unread-l" hidden>Unread</span>';
     if (!list.length) h += '<div class="empty">' + ICON.search + '<h3>No briefings found</h3><p>' + (S.query ? 'Nothing matches \u201C' + esc(S.query.trim()) + '\u201D. Try a place, a mineral or a policy name.' : 'Try another topic.') + '</p>' +
@@ -339,6 +415,7 @@
         (i.stat && i.stat.value ? '<div class="bignum">' + esc(i.stat.value) + '</div><div class="numlabel">' + esc(i.stat.label) + '</div>' : '') +
         '<h4>' + esc(i.title) + '</h4></button>';
     });
+    h += deadlinesSectionHTML(3);
     if (latest) h += '<div class="foot">Briefings are cached on this device for offline reading.</div>';
     return h;
   }
@@ -413,10 +490,18 @@
       '<button class="icon-btn" data-share="' + esc(i.id) + '" aria-label="Share">' + ICON.share + '</button></div><div class="rprog" id="rprog"></div>';
     h += '<div class="rscroll" id="rscroll"><article>' +
       '<div class="kicker">' + esc(kickerOf(i)) + '</div><h1 tabindex="-1" id="rtitle">' + markup(i.titleMarkup || i.title) + '</h1>' +
+      (primaryName(i) ? '<div class="ps-line">' + primaryChipHTML(i) + '<span>Official document, summarized by Voxarc Lab</span></div>' : '') +
       '<div class="ameta"><span>Voxarc Lab</span><span>·</span><span>' + esc(fmtDate(i.published)) + '</span><span>·</span><span>' + readMins(i) + ' min read</span></div>' +
       '<div class="tagrow">' + (i.topics || []).map(function (t) { return '<span class="tag">' + esc(TOPIC_LABEL[t] || t) + '</span>'; }).join('') + '</div>' +
       '<div class="ractions" role="group" aria-label="React or share">' + reactHTML(i.id, true) + '<span class="sp"></span><button class="rx" data-share="' + esc(i.id) + '" aria-label="Share briefing">' + ICON.share + 'Share</button></div>';
     if (i.stat && i.stat.value) h += '<div class="statbox"><b>' + esc(i.stat.value) + '</b><span>' + esc(i.stat.label) + '</span></div>';
+    h += soWhatHTML(i, true);
+    var dls = deadlinesOf(i, true);
+    if (dls.length) h += '<div class="kdates"><h5>Key dates</h5>' + dls.map(function (x) {
+      var past = x.date < todayISO(), dl = DL_TYPES[x.type] && !past;
+      return '<div class="kd' + (past ? ' past' : '') + '">' + (dl ? '<span class="dl-chip"><b>Deadline</b></span>' : '') + '<span class="kd-l">' + esc(x.label) + '</span><span class="kd-d">' + esc(dlDate(x.date)) + (past ? ' (passed)' : ' \u00B7 ' + inDays(x.date)) + '</span></div>';
+    }).join('') + '</div>';
+    h += dataCardHTML(i, true);
     h += marketHTML(i, true);
     if (i.keyPoints && i.keyPoints.length) h += '<div class="kp"><h5>At a glance</h5><ul>' + i.keyPoints.map(function (k) { return '<li>' + esc(k) + '</li>'; }).join('') + '</ul></div>';
     h += '<div class="body">' + bodyHTML(i.body) + '</div>';

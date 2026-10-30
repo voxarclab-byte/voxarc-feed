@@ -1,6 +1,6 @@
 """End-to-end UI test of the bundled Voxarc Feed web UI (www/) in headless Chromium at iPhone and iPad sizes.
 Serves www/ from disk through request interception, so it also runs in simulated airplane mode."""
-import json, os, re, sys, mimetypes
+import json, os, re, sys, mimetypes, datetime
 from playwright.sync_api import sync_playwright
 WWW = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'www')
 CHROME = '/workspace/pw/browsers/chromium-1248/chrome-linux64/chrome'
@@ -89,16 +89,17 @@ with sync_playwright() as p:
         pg.click(f'#main .card[data-open="{c0}"] [data-share]'); pg.wait_for_timeout(100)
         check(pg.evaluate('!!window.__shared && window.__shared.title.length > 0 && window.__shared.url.startsWith("https://")'), f'{label}: Share on a card opens the share sheet with title, text and link')
         check(not pg.evaluate("document.getElementById('reader').classList.contains('open')") or wide, f'{label}: card Share does not open the article')
-        check(pg.locator('text=/comment/i').count() == 0, f'{label}: no comment button')
+        # Week 2 shows official "Comments close" deadlines as text; what must not exist is a social comment control.
+        check(pg.evaluate("[...document.querySelectorAll('button, [role=button], a')].filter(e => /comment/i.test(e.getAttribute('aria-label') || '') || /^\\s*(add (a )?|write (a )?)?comments?\\s*$/i.test(e.textContent)).length") == 0, f'{label}: no comment button')
         # open every article
         bad_articles = []
         for it in FEED['items']:
             pg.evaluate('id => { const e = document.querySelector(`[data-open="${id}"]`); e.scrollIntoView(); e.click(); }', it['id'])
             pg.wait_for_timeout(60)
             rt = pg.inner_text('#reader')
-            if it['title'][:30] not in rt or len(rt) < 600 or BAD.search(rt): bad_articles.append(it['id'])
+            if it['title'][:30] not in rt or len(rt) < 600 or BAD.search(rt) or pg.locator('#reader .sowhat.full .sw-row').count() != 3: bad_articles.append(it['id'])
             if not wide: pg.click('#reader [data-back]'); pg.wait_for_timeout(330)
-        check(not bad_articles, f'{label}: all {N} articles render fully in the reader' + (f' (bad: {bad_articles})' if bad_articles else ''))
+        check(not bad_articles, f'{label}: all {N} articles render fully in the reader with a 3-line So what' + (f' (bad: {bad_articles})' if bad_articles else ''))
         # reader actions
         first = FEED['items'][0]['id']
         pg.click(f'[data-open="{first}"]'); pg.wait_for_timeout(350)
@@ -278,6 +279,51 @@ with sync_playwright() as p:
                 pg.evaluate('window.__opened = []'); pg.click('#reader .mkt-link'); pg.wait_for_timeout(80)
                 check(pg.evaluate('window.__opened') == ['https://polymarket.com/'], f'{label}: link-out opens the public market page in the in-app browser')
             c.close()
+
+        # ---------- Week 2: So what, deadlines, primary sources and data cards ----------
+        today = datetime.date.today().isoformat()
+        DLT = {'comment', 'consultation', 'funding', 'deadline'}
+        nxt = lambda i: sorted(d['date'] for d in i.get('deadlines') or [] if d['type'] in DLT and d['date'] >= today)
+        exp_dl = [i for i in FEED['items'] if nxt(i)]
+        exp_ps = [i for i in FEED['items'] if i.get('primarySource')]
+        exp_dc = [i for i in FEED['items'] if i.get('dataCard')]
+        c, pg, errs = new_page(b, w, h)
+        check(pg.locator('#main .card .sowhat').count() == N and pg.locator('#main .card .sowhat .sw-row').count() == 3 * N, f'{label}: every card shows a 3-line So what block')
+        sw_text = pg.inner_text('#main .card .sowhat >> nth=0')
+        check(all(k in sw_text for k in ['What changed', 'Who it affects', 'What to watch']), f'{label}: So what labels read What changed, Who it affects, What to watch')
+        check(len(exp_ps) >= 1 and pg.locator('#main .card .ps-chip').count() == len(exp_ps), f'{label}: primary-source briefings carry a "Primary source" chip ({len(exp_ps)})')
+        ps_txt = ' '.join(pg.evaluate("[...document.querySelectorAll('#main .card .ps-chip')].map(e => e.textContent)"))
+        check('Federal Register' in ps_txt, f'{label}: Federal Register items are in the feed')
+        check(pg.locator('#main .card .dl-chip').count() == len(exp_dl), f'{label}: Deadline chip on every briefing with an open deadline ({len(exp_dl)})')
+        check(pg.locator('#main .card .dl-chip b').first.inner_text().strip().lower() == 'deadline' if exp_dl else True, f'{label}: chip reads "Deadline"')
+        rows = pg.locator('#main .dlsec .dl-row')
+        check(pg.locator('#main .dlsec h2').inner_text() == 'Upcoming deadlines' and 1 <= rows.count() <= 4, f'{label}: Upcoming deadlines section lists up to 4 items ({rows.count()})')
+        dates = [min(nxt(i)) for i in exp_dl]; dates.sort()
+        shown = pg.evaluate("[...document.querySelectorAll('#main .dlsec .dl-row')].map(e => e.dataset.open)")
+        shown_dates = [min(nxt([i for i in FEED['items'] if i['id'] == x][0])) for x in shown]
+        check(shown_dates == dates[:len(shown)], f'{label}: upcoming deadlines are the soonest, in date order ({shown_dates})')
+        rows.first.click(); pg.wait_for_timeout(400)
+        check(pg.evaluate("document.getElementById('reader').classList.contains('open')") and pg.locator('#reader .kdates .kd').count() >= 1, f'{label}: a deadline row opens its briefing with Key dates')
+        if not wide: pg.click('#reader [data-back]'); pg.wait_for_timeout(330)
+        check(pg.locator('#main .card .dcard').count() == len(exp_dc) and len(exp_dc) > 0, f'{label}: data cards on relevant briefings ({len(exp_dc)})')
+        dc_txt = pg.evaluate("[...document.querySelectorAll('#main .card .dcard .dc-src')].map(e => e.textContent)")
+        check(all(t.startswith('Source: ') and ' as of ' in t for t in dc_txt), f'{label}: every data card cites its source and date')
+        check(pg.locator('#main .card .dcard svg.dc-chart').count() == len(exp_dc), f'{label}: every data card has a chart')
+        check(pg.evaluate("document.querySelectorAll('#main .card .dcard button, #main .card .dcard [data-url]').length") == 0, f'{label}: card data cards are display-only (no nested link)')
+        dci = exp_dc[0]['id']
+        pg.evaluate('id => document.querySelector(`#main .card[data-open="${id}"]`).click()', dci); pg.wait_for_timeout(400)
+        check(pg.locator('#reader .dcard.full').count() == 1 and exp_dc[0]['dataCard']['license'] in pg.inner_text('#reader .dcard'), f'{label}: reader data card shows the licence')
+        pg.evaluate('window.__opened = []'); pg.click('#reader .dc-link'); pg.wait_for_timeout(80)
+        check(pg.evaluate('window.__opened') == [exp_dc[0]['dataCard']['url']], f'{label}: data card links to its source')
+        if not wide: pg.click('#reader [data-back]'); pg.wait_for_timeout(330)
+        pg.click('[data-tab="brief"]'); pg.wait_for_timeout(150)
+        check(pg.locator('#main .dlsec').count() == 1 and pg.locator('#main .tile').count() == 4, f'{label}: Daily Brief shows upcoming deadlines below the tiles')
+        pg.click('[data-tab="feed"]'); pg.click('[data-topic="ai"]'); pg.wait_for_timeout(150)
+        check(pg.locator('#main .dlsec').count() == 0, f'{label}: deadlines section only on the All view')
+        check(pg.evaluate("document.querySelectorAll('#main button button').length") == 0, f'{label}: Week 2 blocks add no nested controls')
+        check(pg.locator('.mkt').count() == 0, f'{label}: market odds badge still off')
+        check(not errs, f'{label}: Week 2 run has no JS errors ' + '; '.join(errs[:3]))
+        c.close()
         if label != 'iPhone 6.9': continue
         # live update + cache: remote feed adds an item, then offline restart keeps it
         extra = dict(FEED['items'][0]); extra.update({'id': 'test-remote-1', 'published': '2026-10-28T12:00:00Z', 'title': 'Remote update test item', 'titleMarkup': 'Remote update test item'})
@@ -316,6 +362,25 @@ with sync_playwright() as p:
         opened = pg.evaluate('window.__opened')
         check(opened == ['https://ok.example.com/y', 'HTTPS://upper.example.com'], f'{label}: openUrl opens only https:// links ({opened})')
         check(not errs, f'{label}: hardening run has no JS errors ' + ('; '.join(errs[:3])))
+        c.close()
+
+        # Week 2 hardening: hostile So what, deadlines and data card in a remote item
+        hw = dict(FEED['items'][0]); hw.update({'id': 'test-hostile-w2', 'published': '2027-02-01T08:00:00Z', 'title': 'Week 2 hardening item', 'titleMarkup': 'Week 2 hardening item',
+            'soWhat': {'changed': '<img src=x onerror=alert(1)>Changed', 'who': 'Who', 'watch': 'Watch'}, 'primarySource': {'name': '<b>Gazette</b>'},
+            'deadlines': [{'type': 'comment', 'label': 'Comments close', 'date': 'next week'}, {'type': 'comment', 'label': 'Past', 'date': '2020-01-01'},
+                          {'type': 'funding', 'label': '<i>Applications due</i>', 'date': '2099-01-02'}],
+            'dataCard': {'title': 'Evil', 'value': '<script>1</script>', 'source': 'Src', 'asOfLabel': 'Today', 'series': [1, 'x', None, 3], 'url': 'javascript:alert(1)'}})
+        hw2 = dict(hw); hw2.update({'id': 'test-hostile-w2b', 'published': '2027-01-31T08:00:00Z', 'title': 'Week 2 hardening item two', 'titleMarkup': 'Week 2 hardening item two', 'soWhat': 'nope', 'deadlines': 'nope', 'dataCard': ['nope'], 'primarySource': 7})
+        c, pg, errs = new_page(b, w, h, remote={'version': 1, 'items': [hw, hw2]}); pg.wait_for_timeout(900)
+        card = '#main .card[data-open="test-hostile-w2"]'
+        check(pg.locator(card).count() == 1 and pg.evaluate("document.querySelectorAll('#main img[onerror], #main script, #main .card i, #main .ps-chip b').length") == 0, f'{label}: hostile Week 2 fields cannot inject markup')
+        check(pg.locator(card + ' .dl-chip').count() == 1 and '2099' in pg.inner_text(card + ' .dl-chip'), f'{label}: invalid and past deadlines are ignored; the valid one shows')
+        check(pg.locator(card + ' .dcard').count() == 1 and pg.locator(card + ' .dc-chart').count() == 1, f'{label}: non-numeric series values are dropped')
+        c2 = '#main .card[data-open="test-hostile-w2b"]'
+        check(pg.locator(c2).count() == 1 and pg.locator(c2 + ' .sowhat, ' + c2 + ' .dl-chip, ' + c2 + ' .dcard, ' + c2 + ' .ps-chip').count() == 0, f'{label}: malformed Week 2 fields are skipped')
+        pg.evaluate('id => document.querySelector(`[data-open="${id}"]`).click()', 'test-hostile-w2'); pg.wait_for_timeout(350)
+        check(pg.locator('#reader .dc-link').count() == 0 and pg.locator('#reader .kd').count() == 2, f'{label}: non-https data source is not a link; invalid dates are not listed')
+        check(not errs, f'{label}: Week 2 hardening has no JS errors ' + '; '.join(errs[:3]))
         c.close()
         # iOS quick actions and Spotlight: the web layer's side of the VoxarcNative contract
         ids = [i['id'] for i in sorted(FEED['items'], key=lambda i: i['published'], reverse=True)]

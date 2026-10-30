@@ -1,8 +1,47 @@
 {
  "version": 1,
  "publisher": "Voxarc Lab",
- "generated": "2026-10-28T13:56:08+00:00",
+ "generated": "2026-10-30T18:55:05+00:00",
  "items": [
+  {
+   "id": "fr-2026-22094",
+   "published": "2026-10-29T12:00:00Z",
+   "kicker": "Geoeconomics · Federal Register",
+   "title": "Notice Regarding the Uyghur Forced Labor Prevention Act Entity List",
+   "topics": [
+    "geo"
+   ],
+   "primary": "geo",
+   "summary": "The U.S. Department of Homeland Security (DHS), as the Chair of the Forced Labor Enforcement Task Force (FLETF), announces the publication and availability of the updated Uyghur Forced Labor Prevention Act (UFLPA) Entity List…",
+   "body": "The U.S. Department of Homeland Security (DHS), as the Chair of the Forced Labor Enforcement Task Force (FLETF), announces the publication and availability of the updated Uyghur Forced Labor Prevention Act (UFLPA) Entity List, a consolidated register of the four lists required to be developed and maintained pursuant to the UFLPA, on the DHS UFLPA website. The updated UFLPA Entity List is also published as an appendix to this notice. This update adds three new entities to the UFLPA Entity List, two of which appear on two separate sub-lists.\n\nKey dates: This notice announces the publication and availability of the UFLPA Entity List updated as of October 29, 2026, included as an appendix to this notice.\n\nDocument type: Notice. Agency: Homeland Security.\n\nWhy it matters: This is the official text. Check the Federal Register notice for the exact scope, definitions and how to comment.",
+   "stat": null,
+   "keyPoints": [
+    "Notice from Homeland Security"
+   ],
+   "sources": [
+    {
+     "publisher": "Federal Register",
+     "date": "2026-10-29",
+     "title": "Notice Regarding the Uyghur Forced Labor Prevention Act Entity List",
+     "url": "https://www.federalregister.gov/documents/2026/10/29/2026-22094/notice-regarding-the-uyghur-forced-labor-prevention-act-entity-list"
+    }
+   ],
+   "image": null,
+   "readMinutes": 1,
+   "origin": "Federal Register",
+   "primarySource": {
+    "name": "Federal Register",
+    "kind": "Official US government publication",
+    "terms": "Public domain (US government work)"
+   },
+   "deadlines": [],
+   "titleMarkup": "Notice Regarding the Uyghur Forced Labor Prevention Act Entity List",
+   "soWhat": {
+    "changed": "Homeland Security published a notice: Notice Regarding the Uyghur Forced Labor Prevention Act Entity List",
+    "who": "This update adds three new entities to the UFLPA Entity List, two of which appear on two separate sub-lists.",
+    "watch": "Watch for the final rule or implementing guidance from Homeland Security"
+   }
+  },
   {
    "id": "6ae0c5aae1ae795666cb028a",
    "published": "2026-10-27T15:39:45.295Z",
@@ -58,7 +97,13 @@
    ],
    "image": null,
    "readMinutes": 2,
-   "origin": "Voxarc Lab on LinkedIn"
+   "origin": "Voxarc Lab on LinkedIn",
+   "deadlines": [],
+   "soWhat": {
+    "changed": "On Oct 20, the European Parliament backed changes to the Critical Raw Materials Act, 470 votes to 83.",
+    "who": "Miners, recyclers and investors",
+    "watch": "Talks with member states come next, and the lead MEP, Mohammed Chahim, says €2bn alone won't be enough."
+   }
   },
   {
    "id": "6ae0fb95987facb4c57e55ac",
@@ -78,7 +123,61 @@
    "sources": [],
    "image": null,
    "readMinutes": 2,
-   "origin": "Voxarc Lab on LinkedIn"
+   "origin": "Voxarc Lab on LinkedIn",
+   "deadlines": [],
+   "soWhat": {
+    "changed": "On 27 Oct, Resources Minister Madeleine King launched the 2026 update of Australia's Critical Minerals Strategy 2023–2030…",
+    "who": "Indigenous communities and processors",
+    "watch": "From 1 July 2027, the legislated Critical Minerals Production Tax Incentive gives a refundable 10% offset on eligible processing and…"
+   }
+  },
+  {
+   "id": "fr-2026-21896",
+   "published": "2026-10-27T12:00:00Z",
+   "kicker": "Critical Minerals · Federal Register",
+   "title": "Notice of Publication of U.S. Resources Management Industry Listing and Opportunity To Apply for the Listing",
+   "topics": [
+    "minerals",
+    "geo"
+   ],
+   "primary": "minerals",
+   "summary": "The International Trade Administration (ITA) announces the launch of the U.S. Resources Management Industry Listing (RMIL), or \"industry listing.\" The RMIL is intended to identify U.S. companies operating in water and wastewater treatment…",
+   "body": "The International Trade Administration (ITA) announces the launch of the U.S. Resources Management Industry Listing (RMIL), or \"industry listing.\" The RMIL is intended to identify U.S. companies operating in water and wastewater treatment; waste management and recycling, including critical minerals recycling; air quality measuring, monitoring and control; monitoring and instrumentation; weather and forecasting; and other resources management sectors for informational, engagement, and policy support purposes. The RMIL will provide a platform for U.S. companies to market their products and services, raising their visibility with international buyers seeking to purchase U.S. resources management solutions. The RMIL supports ITA's efforts to promote American technologies and services to overseas partners and position U.S. companies to compete for international project opportunities. Eligible companies may now apply to be listed in the RMIL. The industry listing will be published online and will be maintained by the International Trade Administration's Office of Energy and Environmental Industries.\n\nKey dates: Applications to be listed in the RMIL are now being accepted. To be included in the initial launch, companies should submit a complete application by December 11, 2026. Applications received after that date will be accepted and reviewed on a rolling basis.\n\nDocument type: Notice. Agency: Commerce.\n\nWhy it matters: This is the official text. Check the Federal Register notice for the exact scope, definitions and how to comment.",
+   "stat": null,
+   "keyPoints": [
+    "Notice from Commerce",
+    "Applications due Dec 11, 2026"
+   ],
+   "sources": [
+    {
+     "publisher": "Federal Register",
+     "date": "2026-10-27",
+     "title": "Notice of Publication of U.S. Resources Management Industry Listing and Opportunity To Apply for the Listing",
+     "url": "https://www.federalregister.gov/documents/2026/10/27/2026-21896/notice-of-publication-of-us-resources-management-industry-listing-and-opportunity-to-apply-for-the"
+    }
+   ],
+   "image": null,
+   "readMinutes": 2,
+   "origin": "Federal Register",
+   "primarySource": {
+    "name": "Federal Register",
+    "kind": "Official US government publication",
+    "terms": "Public domain (US government work)"
+   },
+   "deadlines": [
+    {
+     "type": "funding",
+     "label": "Applications due",
+     "date": "2026-12-11",
+     "url": "https://www.federalregister.gov/documents/2026/10/27/2026-21896/notice-of-publication-of-us-resources-management-industry-listing-and-opportunity-to-apply-for-the"
+    }
+   ],
+   "titleMarkup": "Notice of Publication of U.S. Resources Management Industry Listing and Opportunity To Apply for the Listing",
+   "soWhat": {
+    "changed": "Commerce published a notice: U.S. Resources Management Industry Listing and Opportunity To Apply for the Listing",
+    "who": "The RMIL will provide a platform for U.S. companies to market their products and services…",
+    "watch": "Applications due Dec 11, 2026"
+   }
   },
   {
    "id": "6adfaa09c6ab4e86516a9cb5",
@@ -99,7 +198,13 @@
    "sources": [],
    "image": null,
    "readMinutes": 2,
-   "origin": "Voxarc Lab on LinkedIn"
+   "origin": "Voxarc Lab on LinkedIn",
+   "deadlines": [],
+   "soWhat": {
+    "changed": "On 23 Oct, the U.S. Department of Energy (DOE) added helium to its Critical Material List…",
+    "who": "Chipmakers in Canada, Japan, Korea and Taiwan",
+    "watch": "The notice is due in the Federal Register on 27 Oct."
+   }
   },
   {
    "id": "6adfaa09c6ab4e86516a9cb3",
@@ -120,7 +225,42 @@
    "sources": [],
    "image": null,
    "readMinutes": 2,
-   "origin": "Voxarc Lab on LinkedIn"
+   "origin": "Voxarc Lab on LinkedIn",
+   "deadlines": [],
+   "soWhat": {
+    "changed": "Metal has flowed into US warehouses since Washington opened its copper import investigation in February 2025.",
+    "who": "Grid and data centre builders in Europe, Asia and Canada",
+    "watch": "Analysts disagree on the global balance."
+   },
+   "dataCard": {
+    "id": "wb-copper",
+    "kind": "price",
+    "title": "Copper price",
+    "value": "$14,474",
+    "unit": "per tonne",
+    "change": "+45% vs a year earlier",
+    "series": [
+     9984.0,
+     10740.0,
+     10812.0,
+     11785.0,
+     13012.0,
+     12951.0,
+     12529.0,
+     12951.0,
+     13543.0,
+     13552.0,
+     13543.0,
+     14326.0,
+     14474.0
+    ],
+    "seriesLabel": "Monthly average, last 13 months",
+    "asOf": "2026-09",
+    "asOfLabel": "Sep 2026",
+    "source": "World Bank Commodity Price Data (Pink Sheet)",
+    "license": "CC BY 4.0",
+    "url": "https://www.worldbank.org/en/research/commodity-markets"
+   }
   },
   {
    "id": "6adf4da21af33188f8df116a",
@@ -171,7 +311,89 @@
    ],
    "image": null,
    "readMinutes": 2,
-   "origin": "Voxarc Lab on LinkedIn"
+   "origin": "Voxarc Lab on LinkedIn",
+   "deadlines": [],
+   "soWhat": {
+    "changed": "The guideline (Guobanfa No. 29), released Oct 23, treats AI job displacement as a risk to plan for, not a side effect.",
+    "who": "Companies deploying AI in China",
+    "watch": "The real detail will come from ministries and provinces."
+   }
+  },
+  {
+   "id": "fr-2026-21786",
+   "published": "2026-10-26T12:00:00Z",
+   "kicker": "Geoeconomics · Federal Register",
+   "title": "Outbound Investment Security Program Regulations",
+   "topics": [
+    "geo"
+   ],
+   "primary": "geo",
+   "summary": "This proposed rule sets forth regulations that would implement Subtitle C of the Comprehensive Outbound Investment National Security Act, which is codified at Title VIII of the Defense Production Act. The proposed rule would require United States persons to…",
+   "body": "This proposed rule sets forth regulations that would implement Subtitle C of the Comprehensive Outbound Investment National Security Act, which is codified at Title VIII of the Defense Production Act. The proposed rule would require United States persons to provide notification to the U.S. Department of the Treasury regarding certain transactions involving foreign persons that are engaged in notifiable technologies; and prohibit United States persons from engaging in certain other transactions involving foreign persons that are engaged in prohibited technologies. Where consistent with Title VIII, the proposed rule incorporates certain definitions and concepts from the current regulations governing the Outbound Investment Security Program. The proposed rule also would add applicability dates to the regulations, such that those regulations would continue to apply to activities that occurred within the relevant timeframe.\n\nKey dates: Written comments must be received by December 7, 2026.\n\nDocument type: Proposed rule. Agency: Treasury, Investment Security Office. Docket: Docket No. TREAS-DO-2026-0595.\n\nWhy it matters: This is the official text. Check the Federal Register notice for the exact scope, definitions and how to comment.",
+   "stat": null,
+   "keyPoints": [
+    "Proposed rule from Investment Security Office",
+    "Comments close Dec 7, 2026",
+    "Docket Docket No. TREAS-DO-2026-0595"
+   ],
+   "sources": [
+    {
+     "publisher": "Federal Register",
+     "date": "2026-10-26",
+     "title": "Outbound Investment Security Program Regulations",
+     "url": "https://www.federalregister.gov/documents/2026/10/26/2026-21786/outbound-investment-security-program-regulations"
+    }
+   ],
+   "image": null,
+   "readMinutes": 1,
+   "origin": "Federal Register",
+   "primarySource": {
+    "name": "Federal Register",
+    "kind": "Official US government publication",
+    "terms": "Public domain (US government work)"
+   },
+   "deadlines": [
+    {
+     "type": "comment",
+     "label": "Comments close",
+     "date": "2026-12-07",
+     "url": "https://www.federalregister.gov/documents/2026/10/26/2026-21786/outbound-investment-security-program-regulations"
+    }
+   ],
+   "titleMarkup": "Outbound Investment Security Program Regulations",
+   "soWhat": {
+    "changed": "Investment Security Office proposed a rule: Outbound Investment Security Program Regulations",
+    "who": "The proposed rule would require United States persons to provide notification to the U.S. Department of the Treasury regarding certain transactions involving…",
+    "watch": "Comments close Dec 7, 2026 on federalregister.gov"
+   },
+   "dataCard": {
+    "id": "bis-rules",
+    "kind": "count",
+    "title": "US export-control rules (BIS)",
+    "value": "12",
+    "unit": "final rules in 2026 so far",
+    "change": "15 in the last 12 months",
+    "series": [
+     2,
+     1,
+     2,
+     1,
+     0,
+     1,
+     0,
+     0,
+     2,
+     5,
+     1,
+     0
+    ],
+    "seriesLabel": "Final rules per month, last 12 months",
+    "asOf": "2026-10-30",
+    "asOfLabel": "Oct 30, 2026",
+    "source": "Federal Register API, Bureau of Industry and Security",
+    "license": "Public domain (US government work)",
+    "url": "https://www.federalregister.gov/agencies/industry-and-security-bureau"
+   }
   },
   {
    "id": "6adbb54da4c20d730fe656d6",
@@ -193,7 +415,13 @@
    "sources": [],
    "image": null,
    "readMinutes": 2,
-   "origin": "Voxarc Lab on LinkedIn"
+   "origin": "Voxarc Lab on LinkedIn",
+   "deadlines": [],
+   "soWhat": {
+    "changed": "In 2025 it was 1,262 introduced and 227 enacted.",
+    "who": "Any company deploying AI across the US",
+    "watch": "NCSL's \"enacted\" count covers bills enacted and resolutions adopted, so not every item is a binding statute."
+   }
   },
   {
    "id": "6adbb54da4c20d730fe656b9",
@@ -215,7 +443,13 @@
    "sources": [],
    "image": null,
    "readMinutes": 2,
-   "origin": "Voxarc Lab on LinkedIn"
+   "origin": "Voxarc Lab on LinkedIn",
+   "deadlines": [],
+   "soWhat": {
+    "changed": "72% full, against a 90% target: Where EU gas storage stood on 1 October, per the Winter Supply Outlook from ENTSOG",
+    "who": "LNG exporters",
+    "watch": "The three-year delay is Parliament's position and still needs a deal with EU governments in the Council."
+   }
   },
   {
    "id": "6adbb54da4c20d730fe656c5",
@@ -280,7 +514,41 @@
    ],
    "image": null,
    "readMinutes": 2,
-   "origin": "Voxarc Lab on LinkedIn"
+   "origin": "Voxarc Lab on LinkedIn",
+   "deadlines": [],
+   "soWhat": {
+    "changed": "4,000 kg: of yttrium oxide shipped from China to Japan in September, down from 51,000 kg a year earlier (Chinese customs data)",
+    "who": "Miners, processors, offtakers and investors in critical-mineral supply chains",
+    "watch": "New supply from Lynas Rare Earths Ltd isn't expected until early 2028."
+   },
+   "dataCard": {
+    "id": "bis-rules",
+    "kind": "count",
+    "title": "US export-control rules (BIS)",
+    "value": "12",
+    "unit": "final rules in 2026 so far",
+    "change": "15 in the last 12 months",
+    "series": [
+     2,
+     1,
+     2,
+     1,
+     0,
+     1,
+     0,
+     0,
+     2,
+     5,
+     1,
+     0
+    ],
+    "seriesLabel": "Final rules per month, last 12 months",
+    "asOf": "2026-10-30",
+    "asOfLabel": "Oct 30, 2026",
+    "source": "Federal Register API, Bureau of Industry and Security",
+    "license": "Public domain (US government work)",
+    "url": "https://www.federalregister.gov/agencies/industry-and-security-bureau"
+   }
   },
   {
    "id": "6ad91237fa09b1e62e3c12ab",
@@ -343,7 +611,13 @@
    ],
    "image": null,
    "readMinutes": 2,
-   "origin": "Voxarc Lab on LinkedIn"
+   "origin": "Voxarc Lab on LinkedIn",
+   "deadlines": [],
+   "soWhat": {
+    "changed": "73 GW: of data centres in Britain's grid queue (mid-2025) vs 45 GW peak demand, per Ofgem",
+    "who": "AI infrastructure",
+    "watch": "Ofgem's fee is a consultation proposal, not a final rule, and the 73 GW figure dates from June 2025."
+   }
   },
   {
    "id": "6ad7c0a0a69d84a91a2bf0be",
@@ -366,7 +640,107 @@
    "sources": [],
    "image": null,
    "readMinutes": 2,
-   "origin": "Voxarc Lab on LinkedIn"
+   "origin": "Voxarc Lab on LinkedIn",
+   "deadlines": [],
+   "soWhat": {
+    "changed": "1 subsea cable system: All that connects Greenland to Europe today",
+    "who": "Anyone building in the North",
+    "watch": "The EU will map industrial capacity and look at joint procurement, pooling and sharing of icebreakers…"
+   },
+   "dataCard": {
+    "id": "nsidc-ice",
+    "kind": "level",
+    "title": "Arctic sea-ice extent",
+    "value": "7.74M km²",
+    "unit": "daily extent",
+    "change": "-1.67M km² vs the 1981–2010 average for the date",
+    "series": [
+     5.478,
+     5.65,
+     5.714,
+     5.771,
+     5.8,
+     5.86,
+     5.959,
+     6.007,
+     6.073,
+     6.018,
+     6.076,
+     6.178,
+     6.297,
+     6.33,
+     6.538,
+     6.809,
+     6.731,
+     6.717,
+     6.777,
+     6.792,
+     6.817,
+     6.954,
+     7.178,
+     7.364,
+     7.344,
+     7.438,
+     7.525,
+     7.601,
+     7.673,
+     7.743
+    ],
+    "seriesLabel": "Daily, last 30 days",
+    "asOf": "2026-10-29",
+    "asOfLabel": "Oct 29, 2026",
+    "source": "NSIDC Sea Ice Index, Version 4 (NOAA@NSIDC)",
+    "license": "Free to use with citation",
+    "url": "https://nsidc.org/data/g02135/versions/4"
+   }
+  },
+  {
+   "id": "fr-2026-21462",
+   "published": "2026-10-20T12:00:00Z",
+   "kicker": "Critical Minerals · Federal Register",
+   "title": "American Samoa Outer Continental Shelf Pacific Mineral Lease Sale 1",
+   "topics": [
+    "minerals"
+   ],
+   "primary": "minerals",
+   "summary": "The Marine Minerals Administration (MMA) will conduct an auction for lease areas offered in the American Samoa Outer Continental Shelf (OCS) Pacific Mineral Lease Sale 1 (Lease Sale PACM-1), in accordance with the Outer Continental Shelf Lands Act (OCSLA)…",
+   "body": "The Marine Minerals Administration (MMA) will conduct an auction for lease areas offered in the American Samoa Outer Continental Shelf (OCS) Pacific Mineral Lease Sale 1 (Lease Sale PACM-1), in accordance with the Outer Continental Shelf Lands Act (OCSLA), as amended, and its implementing regulations. The Final Leasing Notice (FLN) package for this lease sale contains information essential to potential bidders, including Information to Lessees and Lease Stipulations.\n\nKey dates: MMA will hold Lease Sale PACM-1 on Thursday, November 19, 2026, at 9:00 a.m. All times referred to in this document will be Pacific Time, unless otherwise specified. Lease areas will be awarded through an ascending oral auction. For more information on bid submission and auction rules, see Section VII of this document, \"Bidding Instructions.\"\n\nDocument type: Notice. Agency: Interior, Ocean Energy Management Bureau. Docket: Docket No. BOEM-2026-0331.\n\nWhy it matters: This is the official text. Check the Federal Register notice for the exact scope, definitions and how to comment.",
+   "stat": null,
+   "keyPoints": [
+    "Notice from Ocean Energy Management Bureau",
+    "Key date Nov 19, 2026",
+    "Docket Docket No. BOEM-2026-0331"
+   ],
+   "sources": [
+    {
+     "publisher": "Federal Register",
+     "date": "2026-10-20",
+     "title": "American Samoa Outer Continental Shelf Pacific Mineral Lease Sale 1",
+     "url": "https://www.federalregister.gov/documents/2026/10/20/2026-21462/american-samoa-outer-continental-shelf-pacific-mineral-lease-sale-1"
+    }
+   ],
+   "image": null,
+   "readMinutes": 1,
+   "origin": "Federal Register",
+   "primarySource": {
+    "name": "Federal Register",
+    "kind": "Official US government publication",
+    "terms": "Public domain (US government work)"
+   },
+   "deadlines": [
+    {
+     "type": "event",
+     "label": "Key date",
+     "date": "2026-11-19",
+     "url": "https://www.federalregister.gov/documents/2026/10/20/2026-21462/american-samoa-outer-continental-shelf-pacific-mineral-lease-sale-1"
+    }
+   ],
+   "titleMarkup": "American Samoa Outer Continental Shelf Pacific Mineral Lease Sale 1",
+   "soWhat": {
+    "changed": "Ocean Energy Management Bureau published a notice: American Samoa Outer Continental Shelf Pacific Mineral Lease Sale 1",
+    "who": "The Final Leasing Notice (FLN) package for this lease sale contains information essential to potential bidders…",
+    "watch": "Key date Nov 19, 2026"
+   }
   },
   {
    "id": "6ad7c0a0a69d84a91a2bf0c2",
@@ -385,7 +759,42 @@
    "sources": [],
    "image": null,
    "readMinutes": 2,
-   "origin": "Voxarc Lab on LinkedIn"
+   "origin": "Voxarc Lab on LinkedIn",
+   "deadlines": [],
+   "soWhat": {
+    "changed": "The minimum bid is $3 million per area and the primary term is 20 years.",
+    "who": "Investors and offtakers",
+    "watch": "The targets are polymetallic nodules and ferromanganese crusts, which can hold nickel, cobalt, copper and manganese."
+   },
+   "dataCard": {
+    "id": "wb-nickel",
+    "kind": "price",
+    "title": "Nickel price",
+    "value": "$16,324",
+    "unit": "per tonne",
+    "change": "+8% vs a year earlier",
+    "series": [
+     15106.0,
+     15092.0,
+     14671.0,
+     14884.0,
+     17769.0,
+     17173.0,
+     17076.0,
+     17962.0,
+     18806.0,
+     17588.0,
+     16651.0,
+     16751.0,
+     16324.0
+    ],
+    "seriesLabel": "Monthly average, last 13 months",
+    "asOf": "2026-09",
+    "asOfLabel": "Sep 2026",
+    "source": "World Bank Commodity Price Data (Pink Sheet)",
+    "license": "CC BY 4.0",
+    "url": "https://www.worldbank.org/en/research/commodity-markets"
+   }
   },
   {
    "id": "6ad66e84a07c63635f9885ed",
@@ -408,7 +817,41 @@
    "sources": [],
    "image": null,
    "readMinutes": 2,
-   "origin": "Voxarc Lab on LinkedIn"
+   "origin": "Voxarc Lab on LinkedIn",
+   "deadlines": [],
+   "soWhat": {
+    "changed": "99%: China's share of the world's primary gallium, the metal inside the GaN and GaAs chips used in defence, telecom and high-performance computing…",
+    "who": "Miners, processors, offtakers and investors in critical-mineral supply chains",
+    "watch": "A deadline: China's one-year suspension of its US-specific ban on gallium, germanium and antimony exports ends on Nov 27, 2026…"
+   },
+   "dataCard": {
+    "id": "bis-rules",
+    "kind": "count",
+    "title": "US export-control rules (BIS)",
+    "value": "12",
+    "unit": "final rules in 2026 so far",
+    "change": "15 in the last 12 months",
+    "series": [
+     2,
+     1,
+     2,
+     1,
+     0,
+     1,
+     0,
+     0,
+     2,
+     5,
+     1,
+     0
+    ],
+    "seriesLabel": "Final rules per month, last 12 months",
+    "asOf": "2026-10-30",
+    "asOfLabel": "Oct 30, 2026",
+    "source": "Federal Register API, Bureau of Industry and Security",
+    "license": "Public domain (US government work)",
+    "url": "https://www.federalregister.gov/agencies/industry-and-security-bureau"
+   }
   },
   {
    "id": "6ad66e84a07c63635f9885f2",
@@ -466,7 +909,191 @@
    ],
    "image": null,
    "readMinutes": 2,
-   "origin": "Voxarc Lab on LinkedIn"
+   "origin": "Voxarc Lab on LinkedIn",
+   "deadlines": [
+    {
+     "type": "comment",
+     "label": "Comments close",
+     "date": "2026-11-15",
+     "url": "https://www.mofcom.gov.cn/zcfb/blgg/gg/2026/art/2026/art_05e2643a8ca04eb9adf9dd0542991fe4.html"
+    }
+   ],
+   "soWhat": {
+    "changed": "On Oct 16, China's Ministry of Commerce and Ministry of Science and Technology published a draft adding 40 technologies to the national…",
+    "who": "AI developers, compute and cloud providers, and the firms that deploy their models",
+    "watch": "Comments close Nov 15, 2026"
+   },
+   "dataCard": {
+    "id": "bis-rules",
+    "kind": "count",
+    "title": "US export-control rules (BIS)",
+    "value": "12",
+    "unit": "final rules in 2026 so far",
+    "change": "15 in the last 12 months",
+    "series": [
+     2,
+     1,
+     2,
+     1,
+     0,
+     1,
+     0,
+     0,
+     2,
+     5,
+     1,
+     0
+    ],
+    "seriesLabel": "Final rules per month, last 12 months",
+    "asOf": "2026-10-30",
+    "asOfLabel": "Oct 30, 2026",
+    "source": "Federal Register API, Bureau of Industry and Security",
+    "license": "Public domain (US government work)",
+    "url": "https://www.federalregister.gov/agencies/industry-and-security-bureau"
+   }
+  },
+  {
+   "id": "fr-2026-21371",
+   "published": "2026-10-19T12:00:00Z",
+   "kicker": "Arctic · Federal Register",
+   "title": "Marine Mammals; Incidental Take of Polar Bears and Pacific Walruses in the Beaufort Sea and North Slope of…",
+   "topics": [
+    "arctic",
+    "geo"
+   ],
+   "primary": "arctic",
+   "summary": "We, the U.S. Fish and Wildlife Service (FWS), in response to a request under the Marine Mammal Protection Act (MMPA) of 1972 from the Alaska Oil and Gas Association (AOGA), finalize regulations facilitating the authorization of incidental…",
+   "body": "We, the U.S. Fish and Wildlife Service (FWS), in response to a request under the Marine Mammal Protection Act (MMPA) of 1972 from the Alaska Oil and Gas Association (AOGA), finalize regulations facilitating the authorization of incidental, unintentional take of small numbers of polar bears (Ursus maritimus) and Pacific walruses (Odobenus rosmarus divergens) during year-round oil and gas industry activities in the Beaufort Sea (Alaska and the Outer Continental Shelf (OCS)) and adjacent northern coast of Alaska. Take may result from oil and gas exploration, development, production, and transportation activities occurring for a period of 5 years. Oil and gas industry operations include similar types of activities covered by the previous 5-year Beaufort Sea incidental take regulations effective from August 6, 2021, through August 5, 2026. We will issue letters of authorization, upon request, for specific activities in accordance with these regulations.\n\nKey dates: This rule is effective October 19, 2026 and remains effective through October 19, 2031.\n\nDocument type: Final rule. Agency: Interior, Fish and Wildlife Service. Docket: Docket No. FWS-R7-ES-2026-0694, FXES111607MRG01-267-FF07CAMM00.\n\nWhy it matters: This is the official text. Check the Federal Register notice for the exact scope, definitions and how to comment.",
+   "stat": null,
+   "keyPoints": [
+    "Final rule from Fish and Wildlife Service",
+    "Takes effect Oct 19, 2026",
+    "Docket Docket No. FWS-R7-ES-2026-0694"
+   ],
+   "sources": [
+    {
+     "publisher": "Federal Register",
+     "date": "2026-10-19",
+     "title": "Marine Mammals; Incidental Take of Polar Bears and Pacific Walruses in the Beaufort Sea and North Slope of Alaska",
+     "url": "https://www.federalregister.gov/documents/2026/10/19/2026-21371/marine-mammals-incidental-take-of-polar-bears-and-pacific-walruses-in-the-beaufort-sea-and-north"
+    }
+   ],
+   "image": null,
+   "readMinutes": 1,
+   "origin": "Federal Register",
+   "primarySource": {
+    "name": "Federal Register",
+    "kind": "Official US government publication",
+    "terms": "Public domain (US government work)"
+   },
+   "deadlines": [
+    {
+     "type": "effective",
+     "label": "Takes effect",
+     "date": "2026-10-19",
+     "url": "https://www.federalregister.gov/documents/2026/10/19/2026-21371/marine-mammals-incidental-take-of-polar-bears-and-pacific-walruses-in-the-beaufort-sea-and-north"
+    }
+   ],
+   "titleMarkup": "Marine Mammals; Incidental Take of Polar Bears and Pacific Walruses in the Beaufort Sea and North Slope of…",
+   "soWhat": {
+    "changed": "Fish and Wildlife Service issued a final rule: Marine Mammals; Incidental Take of Polar Bears and Pacific Walruses in the Beaufort Sea and North Slope of…",
+    "who": "Arctic governments, Indigenous communities, shipping and defence planners",
+    "watch": "Takes effect Oct 19, 2026"
+   },
+   "dataCard": {
+    "id": "nsidc-ice",
+    "kind": "level",
+    "title": "Arctic sea-ice extent",
+    "value": "7.74M km²",
+    "unit": "daily extent",
+    "change": "-1.67M km² vs the 1981–2010 average for the date",
+    "series": [
+     5.478,
+     5.65,
+     5.714,
+     5.771,
+     5.8,
+     5.86,
+     5.959,
+     6.007,
+     6.073,
+     6.018,
+     6.076,
+     6.178,
+     6.297,
+     6.33,
+     6.538,
+     6.809,
+     6.731,
+     6.717,
+     6.777,
+     6.792,
+     6.817,
+     6.954,
+     7.178,
+     7.364,
+     7.344,
+     7.438,
+     7.525,
+     7.601,
+     7.673,
+     7.743
+    ],
+    "seriesLabel": "Daily, last 30 days",
+    "asOf": "2026-10-29",
+    "asOfLabel": "Oct 29, 2026",
+    "source": "NSIDC Sea Ice Index, Version 4 (NOAA@NSIDC)",
+    "license": "Free to use with citation",
+    "url": "https://nsidc.org/data/g02135/versions/4"
+   }
+  },
+  {
+   "id": "cg-2026-10-17-reg1",
+   "published": "2026-10-17T14:00:00Z",
+   "kicker": "AI Policy · Canada Gazette",
+   "title": "Proposed: Non-Financial Activities (Banks and Bank Holding Companies) Regulations",
+   "topics": [
+    "ai",
+    "geo"
+   ],
+   "primary": "ai",
+   "summary": "Canada’s financial sector is facing a period of digital transformation where advances in software, hardware, cloud computing, and artificial intelligence…",
+   "body": "Canada’s financial sector is facing a period of digital transformation where advances in software, hardware, cloud computing, and artificial intelligence (AI) are changing how financial services are delivered. Traditional financial institutions must adapt to new technologies and shifting consumer preferences to remain competitive with disruptive and technologically sophisticated challengers. Current financial sector legislation includes a number of restrictions on undertaking and investing in non-financial activities (NFA) such as information technologies or investments in financial technology companies (fintechs) that offer services beyond traditional financial services.\n\nThe following four new sets of regulations are being proposed: Non-Financial Activities (Banks and Bank Holding Companies) Regulations ; Non-Financial Activities (Foreign Banks) Regulations ; Non-Financial Activities (Insurance Companies, Societies and Insurance Holding Companies) Regulations ; and Non-Financial Activities (Trust and Loan Companies) Regulations . The four sets of regulations are substantively similar. Each proposed set of regulations would create conditions on the implementation of the NFA Amendments for collectively over 400 FRFIs who operate under their governing legislation.\n\nSponsoring department: Department of Finance. Published in the Canada Gazette, Part I, on Oct 17, 2026. Interested persons may comment within 30 days of publication.\n\nWhy it matters: This is a proposed regulation, open for comment before it is made final. Read the Gazette notice for the full text and the Regulatory Impact Analysis Statement.",
+   "stat": null,
+   "keyPoints": [
+    "Proposed regulation from Department of Finance",
+    "Comments close Nov 16, 2026"
+   ],
+   "sources": [
+    {
+     "publisher": "Canada Gazette, Part I",
+     "date": "2026-10-17",
+     "title": "Non-Financial Activities (Banks and Bank Holding Companies) Regulations",
+     "url": "https://gazette.gc.ca/rp-pr/p1/2026/2026-10-17/html/reg1-eng.html"
+    }
+   ],
+   "image": null,
+   "readMinutes": 2,
+   "origin": "Canada Gazette",
+   "primarySource": {
+    "name": "Canada Gazette",
+    "kind": "Official Government of Canada publication",
+    "terms": "Excerpt with link; not the official version"
+   },
+   "deadlines": [
+    {
+     "type": "comment",
+     "label": "Comments close",
+     "date": "2026-11-16",
+     "url": "https://gazette.gc.ca/rp-pr/p1/2026/2026-10-17/html/reg1-eng.html"
+    }
+   ],
+   "titleMarkup": "Proposed: Non-Financial Activities (Banks and Bank Holding Companies) Regulations",
+   "soWhat": {
+    "changed": "Department of Finance proposed the Non-Financial Activities (Banks and Bank Holding Companies) Regulations",
+    "who": "Each proposed set of regulations would create conditions on the implementation of the NFA Amendments for collectively over 400 FRFIs who operate under their…",
+    "watch": "Comments close Nov 16, 2026 (30 days after publication)"
+   }
   },
   {
    "id": "6ad66e84a07c63635f98861a",
@@ -488,7 +1115,59 @@
    "sources": [],
    "image": null,
    "readMinutes": 2,
-   "origin": "Voxarc Lab on LinkedIn"
+   "origin": "Voxarc Lab on LinkedIn",
+   "deadlines": [],
+   "soWhat": {
+    "changed": "7,000: How many cruise-ship trips non-residents made to Nunavut in July–September 2025, up 25% year over year (Statistics Canada, released July 2026)",
+    "who": "Arctic governments, Indigenous communities, shipping and defence planners",
+    "watch": "Demand is reaching small ports: AECO expected about 20 expedition-cruise calls at Pond Inlet in the 2026 season."
+   },
+   "dataCard": {
+    "id": "nsidc-ice",
+    "kind": "level",
+    "title": "Arctic sea-ice extent",
+    "value": "7.74M km²",
+    "unit": "daily extent",
+    "change": "-1.67M km² vs the 1981–2010 average for the date",
+    "series": [
+     5.478,
+     5.65,
+     5.714,
+     5.771,
+     5.8,
+     5.86,
+     5.959,
+     6.007,
+     6.073,
+     6.018,
+     6.076,
+     6.178,
+     6.297,
+     6.33,
+     6.538,
+     6.809,
+     6.731,
+     6.717,
+     6.777,
+     6.792,
+     6.817,
+     6.954,
+     7.178,
+     7.364,
+     7.344,
+     7.438,
+     7.525,
+     7.601,
+     7.673,
+     7.743
+    ],
+    "seriesLabel": "Daily, last 30 days",
+    "asOf": "2026-10-29",
+    "asOfLabel": "Oct 29, 2026",
+    "source": "NSIDC Sea Ice Index, Version 4 (NOAA@NSIDC)",
+    "license": "Free to use with citation",
+    "url": "https://nsidc.org/data/g02135/versions/4"
+   }
   },
   {
    "id": "6ad66e84a07c63635f9885eb",
@@ -510,7 +1189,13 @@
    "sources": [],
    "image": null,
    "readMinutes": 2,
-   "origin": "Voxarc Lab on LinkedIn"
+   "origin": "Voxarc Lab on LinkedIn",
+   "deadlines": [],
+   "soWhat": {
+    "changed": "The debt binge: Alphabet, Amazon, Meta and Oracle issued about $194 billion of bonds through July 7…",
+    "who": "Canada",
+    "watch": "The GDP impulse: Goldman projects U.S. AI capex rising from 1.8% of GDP in 2026 to 2.5% in 2027 and 2.8% in 2028…"
+   }
   },
   {
    "id": "6ad66e84a07c63635f9885f4",
@@ -533,7 +1218,42 @@
    "sources": [],
    "image": null,
    "readMinutes": 2,
-   "origin": "Voxarc Lab on LinkedIn"
+   "origin": "Voxarc Lab on LinkedIn",
+   "deadlines": [],
+   "soWhat": {
+    "changed": "The corridor: A proposed ~400 km Arctic Economic and Security Corridor through the Slave Geological Province would meet a ~230 km Grays Bay…",
+    "who": "Arctic governments, Indigenous communities, shipping and defence planners",
+    "watch": "In May 2026 Ottawa put real money behind the roads that unlock those deposits."
+   },
+   "dataCard": {
+    "id": "wb-copper",
+    "kind": "price",
+    "title": "Copper price",
+    "value": "$14,474",
+    "unit": "per tonne",
+    "change": "+45% vs a year earlier",
+    "series": [
+     9984.0,
+     10740.0,
+     10812.0,
+     11785.0,
+     13012.0,
+     12951.0,
+     12529.0,
+     12951.0,
+     13543.0,
+     13552.0,
+     13543.0,
+     14326.0,
+     14474.0
+    ],
+    "seriesLabel": "Monthly average, last 13 months",
+    "asOf": "2026-09",
+    "asOfLabel": "Sep 2026",
+    "source": "World Bank Commodity Price Data (Pink Sheet)",
+    "license": "CC BY 4.0",
+    "url": "https://www.worldbank.org/en/research/commodity-markets"
+   }
   },
   {
    "id": "6ad66e84a07c63635f9885fc",
@@ -555,7 +1275,13 @@
    "sources": [],
    "image": null,
    "readMinutes": 2,
-   "origin": "Voxarc Lab on LinkedIn"
+   "origin": "Voxarc Lab on LinkedIn",
+   "deadlines": [],
+   "soWhat": {
+    "changed": "750: How many public, affordable and supportive homes Ottawa, the Government of Nunavut and Nunavut Tunngavik Incorporated agreed in January to…",
+    "who": "Arctic governments, Indigenous communities, shipping and defence planners",
+    "watch": "Nunavut's own target is 3,000 new homes by 2030."
+   }
   },
   {
    "id": "6ad66e84a07c63635f9885fa",
@@ -578,7 +1304,59 @@
    "sources": [],
    "image": null,
    "readMinutes": 2,
-   "origin": "Voxarc Lab on LinkedIn"
+   "origin": "Voxarc Lab on LinkedIn",
+   "deadlines": [],
+   "soWhat": {
+    "changed": "56.4%: The share of people in Nunavut living in a food-insecure household in 2025, the highest in Canada, according to Statistics Canada data",
+    "who": "Children",
+    "watch": "Canaan estimates about 90% of the servers' electricity will be recaptured as heat."
+   },
+   "dataCard": {
+    "id": "nsidc-ice",
+    "kind": "level",
+    "title": "Arctic sea-ice extent",
+    "value": "7.74M km²",
+    "unit": "daily extent",
+    "change": "-1.67M km² vs the 1981–2010 average for the date",
+    "series": [
+     5.478,
+     5.65,
+     5.714,
+     5.771,
+     5.8,
+     5.86,
+     5.959,
+     6.007,
+     6.073,
+     6.018,
+     6.076,
+     6.178,
+     6.297,
+     6.33,
+     6.538,
+     6.809,
+     6.731,
+     6.717,
+     6.777,
+     6.792,
+     6.817,
+     6.954,
+     7.178,
+     7.364,
+     7.344,
+     7.438,
+     7.525,
+     7.601,
+     7.673,
+     7.743
+    ],
+    "seriesLabel": "Daily, last 30 days",
+    "asOf": "2026-10-29",
+    "asOfLabel": "Oct 29, 2026",
+    "source": "NSIDC Sea Ice Index, Version 4 (NOAA@NSIDC)",
+    "license": "Free to use with citation",
+    "url": "https://nsidc.org/data/g02135/versions/4"
+   }
   },
   {
    "id": "6ad66e84a07c63635f98860f",
@@ -601,7 +1379,13 @@
    "sources": [],
    "image": null,
    "readMinutes": 1,
-   "origin": "Voxarc Lab on LinkedIn"
+   "origin": "Voxarc Lab on LinkedIn",
+   "deadlines": [],
+   "soWhat": {
+    "changed": "C$2.3 billion: The initial contract Ottawa signed with Telesat in August to deliver secure military satellite links across the Arctic…",
+    "who": "Exporters, importers and investors exposed to trade and security policy",
+    "watch": "Space: The Enhanced Satellite Communications Project – Polar adds 69 satellites to Telesat Lightspeed…"
+   }
   },
   {
    "id": "6ad0c1add38f38895d8ec75b",
@@ -658,7 +1442,20 @@
    ],
    "image": null,
    "readMinutes": 2,
-   "origin": "Voxarc Lab on LinkedIn"
+   "origin": "Voxarc Lab on LinkedIn",
+   "deadlines": [
+    {
+     "type": "consultation",
+     "label": "Consultation closes",
+     "date": "2026-11-20",
+     "url": "https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/10/20261015-3/"
+    }
+   ],
+   "soWhat": {
+    "changed": "Oct 15 (Hong Kong): The HKMA launched its ART Framework — Accountability, Resilience and Trust — for bank AI, with new guidance, a data platform…",
+    "who": "AI developers, regulators and lenders",
+    "watch": "Consultation closes Nov 20, 2026"
+   }
   },
   {
    "id": "6acf6f0f0708b0daf40ec136",
@@ -721,7 +1518,59 @@
    ],
    "image": null,
    "readMinutes": 2,
-   "origin": "Voxarc Lab on LinkedIn"
+   "origin": "Voxarc Lab on LinkedIn",
+   "deadlines": [],
+   "soWhat": {
+    "changed": "India: First Deputy PM Denis Manturov says a Russia-India NSR memorandum could be signed by end-2026…",
+    "who": "Canada",
+    "watch": "The India memorandum isn't signed, the tonnage targets are Russian estimates, and the Beijing meeting produced no signed agreement."
+   },
+   "dataCard": {
+    "id": "nsidc-ice",
+    "kind": "level",
+    "title": "Arctic sea-ice extent",
+    "value": "7.74M km²",
+    "unit": "daily extent",
+    "change": "-1.67M km² vs the 1981–2010 average for the date",
+    "series": [
+     5.478,
+     5.65,
+     5.714,
+     5.771,
+     5.8,
+     5.86,
+     5.959,
+     6.007,
+     6.073,
+     6.018,
+     6.076,
+     6.178,
+     6.297,
+     6.33,
+     6.538,
+     6.809,
+     6.731,
+     6.717,
+     6.777,
+     6.792,
+     6.817,
+     6.954,
+     7.178,
+     7.364,
+     7.344,
+     7.438,
+     7.525,
+     7.601,
+     7.673,
+     7.743
+    ],
+    "seriesLabel": "Daily, last 30 days",
+    "asOf": "2026-10-29",
+    "asOfLabel": "Oct 29, 2026",
+    "source": "NSIDC Sea Ice Index, Version 4 (NOAA@NSIDC)",
+    "license": "Free to use with citation",
+    "url": "https://nsidc.org/data/g02135/versions/4"
+   }
   },
   {
    "id": "6ad66e84a07c63635f988615",
@@ -785,7 +1634,13 @@
    ],
    "image": null,
    "readMinutes": 2,
-   "origin": "Voxarc Lab on LinkedIn"
+   "origin": "Voxarc Lab on LinkedIn",
+   "deadlines": [],
+   "soWhat": {
+    "changed": "Since its 2024 launch, 218 projects have created or maintained over 1,100 jobs and leveraged about $1.77 for every dollar approved.",
+    "who": "AI developers, compute and cloud providers, and the firms that deploy their models",
+    "watch": "60% adoption by 2034 and 250,000 jobs by 2031 are government targets, not forecasts."
+   }
   },
   {
    "id": "6ad66e84a07c63635f9885ef",
@@ -837,7 +1692,59 @@
    ],
    "image": null,
    "readMinutes": 2,
-   "origin": "Voxarc Lab on LinkedIn"
+   "origin": "Voxarc Lab on LinkedIn",
+   "deadlines": [],
+   "soWhat": {
+    "changed": "On Oct 12, Ottawa signed a pledge about who sets the rules in straits.",
+    "who": "Arctic governments, Indigenous communities, shipping and defence planners",
+    "watch": "The 2026 NWP count is published around Nov 1."
+   },
+   "dataCard": {
+    "id": "nsidc-ice",
+    "kind": "level",
+    "title": "Arctic sea-ice extent",
+    "value": "7.74M km²",
+    "unit": "daily extent",
+    "change": "-1.67M km² vs the 1981–2010 average for the date",
+    "series": [
+     5.478,
+     5.65,
+     5.714,
+     5.771,
+     5.8,
+     5.86,
+     5.959,
+     6.007,
+     6.073,
+     6.018,
+     6.076,
+     6.178,
+     6.297,
+     6.33,
+     6.538,
+     6.809,
+     6.731,
+     6.717,
+     6.777,
+     6.792,
+     6.817,
+     6.954,
+     7.178,
+     7.364,
+     7.344,
+     7.438,
+     7.525,
+     7.601,
+     7.673,
+     7.743
+    ],
+    "seriesLabel": "Daily, last 30 days",
+    "asOf": "2026-10-29",
+    "asOfLabel": "Oct 29, 2026",
+    "source": "NSIDC Sea Ice Index, Version 4 (NOAA@NSIDC)",
+    "license": "Free to use with citation",
+    "url": "https://nsidc.org/data/g02135/versions/4"
+   }
   },
   {
    "id": "6ace51427d6da06c8ebdbdc9",
@@ -857,7 +1764,13 @@
    "sources": [],
    "image": null,
    "readMinutes": 1,
-   "origin": "Voxarc Lab on LinkedIn"
+   "origin": "Voxarc Lab on LinkedIn",
+   "deadlines": [],
+   "soWhat": {
+    "changed": "A 3 GW hyperscaler campus throws off heat on the scale of a city.",
+    "who": "Cloud providers and Indigenous communities",
+    "watch": "No dated next step yet. Watch for formal follow-up from the governments named here"
+   }
   },
   {
    "id": "6ace51427d6da06c8ebdbdd9",
@@ -915,7 +1828,13 @@
    ],
    "image": null,
    "readMinutes": 2,
-   "origin": "Voxarc Lab on LinkedIn"
+   "origin": "Voxarc Lab on LinkedIn",
+   "deadlines": [],
+   "soWhat": {
+    "changed": "Next-gen tech could cut costs another 40–50%.",
+    "who": "Cloud providers and Indigenous communities",
+    "watch": "IceFox still needs $12M from CanNor, power from the proposed Taltson hydro expansion and an environmental assessment; its site targets 2028."
+   }
   },
   {
    "id": "6ace51427d6da06c8ebdbdcd",
@@ -973,7 +1892,13 @@
    ],
    "image": null,
    "readMinutes": 2,
-   "origin": "Voxarc Lab on LinkedIn"
+   "origin": "Voxarc Lab on LinkedIn",
+   "deadlines": [],
+   "soWhat": {
+    "changed": "6 mo: of demand an Indian minerals reserve could cover (under consideration)",
+    "who": "Processors and lenders",
+    "watch": "India's stockpile policy is still a proposal; Brazil's law is enacted, but the Lynas plant is not committed."
+   }
   },
   {
    "id": "6ace51427d6da06c8ebdbde8",
@@ -1024,7 +1949,20 @@
    ],
    "image": null,
    "readMinutes": 2,
-   "origin": "Voxarc Lab on LinkedIn"
+   "origin": "Voxarc Lab on LinkedIn",
+   "deadlines": [
+    {
+     "type": "consultation",
+     "label": "Consultation closes",
+     "date": "2026-11-09",
+     "url": "https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/19292-AI-Act-Implementing-Act-Articles-75c-75d_en"
+    }
+   ],
+   "soWhat": {
+    "changed": "Oct 12 (Brussels): The Commission opened feedback on a draft implementing regulation for AI Office proceedings under Articles 75c and 75d of the AI…",
+    "who": "Continuing non-compliance",
+    "watch": "Consultation closes Nov 9, 2026"
+   }
   },
   {
    "id": "6ace51427d6da06c8ebdbdd1",
@@ -1076,7 +2014,13 @@
    ],
    "image": null,
    "readMinutes": 2,
-   "origin": "Voxarc Lab on LinkedIn"
+   "origin": "Voxarc Lab on LinkedIn",
+   "deadlines": [],
+   "soWhat": {
+    "changed": "Greenland’s new defence pact with the US just cleared its first debate in Nuuk.",
+    "who": "Investors, miners, Indigenous communities and lenders",
+    "watch": "Not in force."
+   }
   },
   {
    "id": "6ace51427d6da06c8ebdbdf3",
@@ -1127,7 +2071,42 @@
    ],
    "image": null,
    "readMinutes": 2,
-   "origin": "Voxarc Lab on LinkedIn"
+   "origin": "Voxarc Lab on LinkedIn",
+   "deadlines": [],
+   "soWhat": {
+    "changed": "Brussels just named the next wave of Europe’s critical-minerals buildout.",
+    "who": "Miners, processors, offtakers and investors in critical-mineral supply chains",
+    "watch": "On 9 October 2026 the European Commission selected 46 new Strategic Projects under the Critical Raw Materials Act — across 16 Member States."
+   },
+   "dataCard": {
+    "id": "wb-nickel",
+    "kind": "price",
+    "title": "Nickel price",
+    "value": "$16,324",
+    "unit": "per tonne",
+    "change": "+8% vs a year earlier",
+    "series": [
+     15106.0,
+     15092.0,
+     14671.0,
+     14884.0,
+     17769.0,
+     17173.0,
+     17076.0,
+     17962.0,
+     18806.0,
+     17588.0,
+     16651.0,
+     16751.0,
+     16324.0
+    ],
+    "seriesLabel": "Monthly average, last 13 months",
+    "asOf": "2026-09",
+    "asOfLabel": "Sep 2026",
+    "source": "World Bank Commodity Price Data (Pink Sheet)",
+    "license": "CC BY 4.0",
+    "url": "https://www.worldbank.org/en/research/commodity-markets"
+   }
   },
   {
    "id": "6acab8dbf6dba531c0671d1b",
@@ -1185,7 +2164,41 @@
    ],
    "image": null,
    "readMinutes": 2,
-   "origin": "Voxarc Lab on LinkedIn"
+   "origin": "Voxarc Lab on LinkedIn",
+   "deadlines": [],
+   "soWhat": {
+    "changed": "Jan 10: 2027 date Bessent cited for the U.S.–China Busan truce extension on rare earths",
+    "who": "Miners, processors, offtakers and investors in critical-mineral supply chains",
+    "watch": "Treat Jan 10 as a political clock until MOFCOM updates Notice 70."
+   },
+   "dataCard": {
+    "id": "bis-rules",
+    "kind": "count",
+    "title": "US export-control rules (BIS)",
+    "value": "12",
+    "unit": "final rules in 2026 so far",
+    "change": "15 in the last 12 months",
+    "series": [
+     2,
+     1,
+     2,
+     1,
+     0,
+     1,
+     0,
+     0,
+     2,
+     5,
+     1,
+     0
+    ],
+    "seriesLabel": "Final rules per month, last 12 months",
+    "asOf": "2026-10-30",
+    "asOfLabel": "Oct 30, 2026",
+    "source": "Federal Register API, Bureau of Industry and Security",
+    "license": "Public domain (US government work)",
+    "url": "https://www.federalregister.gov/agencies/industry-and-security-bureau"
+   }
   },
   {
    "id": "6acab8dbf6dba531c0671d0a",
@@ -1230,7 +2243,20 @@
    ],
    "image": null,
    "readMinutes": 2,
-   "origin": "Voxarc Lab on LinkedIn"
+   "origin": "Voxarc Lab on LinkedIn",
+   "deadlines": [
+    {
+     "type": "consultation",
+     "label": "Consultation closes",
+     "date": "2026-11-20",
+     "url": "https://ico.org.uk/about-the-ico/media-centre/news-and-blogs/2026/10/ico-secures-changes-from-leading-ai-developers-as-scrutiny-extends-to-ai-agents/"
+    }
+   ],
+   "soWhat": {
+    "changed": "Oct 8, UK: A six-week call for evidence on agentic AI risks opened (deadline 20 November 2026).",
+    "who": "AI developers, compute and cloud providers, and the firms that deploy their models",
+    "watch": "Consultation closes Nov 20, 2026"
+   }
   },
   {
    "id": "6acab8dbf6dba531c0671d32",
@@ -1275,7 +2301,13 @@
    ],
    "image": null,
    "readMinutes": 2,
-   "origin": "Voxarc Lab on LinkedIn"
+   "origin": "Voxarc Lab on LinkedIn",
+   "deadlines": [],
+   "soWhat": {
+    "changed": "19: allied aircraft in Op ARCTIC VANGUARD 26 across Labrador and Greenland",
+    "who": "Arctic governments, Indigenous communities, shipping and defence planners",
+    "watch": "The JEF recommendation is not membership."
+   }
   },
   {
    "id": "6ac8edbd6722b5b4db1fbaf0",
@@ -1294,7 +2326,13 @@
    "sources": [],
    "image": null,
    "readMinutes": 2,
-   "origin": "Voxarc Lab on LinkedIn"
+   "origin": "Voxarc Lab on LinkedIn",
+   "deadlines": [],
+   "soWhat": {
+    "changed": "Everyone wants to talk about a hyperloop to the Arctic.",
+    "who": "Arctic governments, Indigenous communities, shipping and defence planners",
+    "watch": "No dated next step yet. Watch for formal follow-up from the governments named here"
+   }
   },
   {
    "id": "6ac8edbd6722b5b4db1fbb12",
@@ -1314,7 +2352,13 @@
    "sources": [],
    "image": null,
    "readMinutes": 1,
-   "origin": "Voxarc Lab on LinkedIn"
+   "origin": "Voxarc Lab on LinkedIn",
+   "deadlines": [],
+   "soWhat": {
+    "changed": "The $2 Billion Bet That Could Change Canada’s AI Destiny",
+    "who": "Investors, cloud providers and regulators",
+    "watch": "No dated next step yet. Watch for formal follow-up from the governments named here"
+   }
   },
   {
    "id": "6ac8edbd6722b5b4db1fbb40",
@@ -1333,7 +2377,13 @@
    "sources": [],
    "image": null,
    "readMinutes": 1,
-   "origin": "Voxarc Lab on LinkedIn"
+   "origin": "Voxarc Lab on LinkedIn",
+   "deadlines": [],
+   "soWhat": {
+    "changed": "Arctic Data Centers + Waste Heat Agriculture: The Integrated Thesis is Real — But Execution is Everything.",
+    "who": "Investors and Indigenous communities",
+    "watch": "No dated next step yet. Watch for formal follow-up from the governments named here"
+   }
   },
   {
    "id": "6ac8edbd6722b5b4db1fbb42",
@@ -1352,7 +2402,13 @@
    "sources": [],
    "image": null,
    "readMinutes": 1,
-   "origin": "Voxarc Lab on LinkedIn"
+   "origin": "Voxarc Lab on LinkedIn",
+   "deadlines": [],
+   "soWhat": {
+    "changed": "We export 96% of our oil and critical minerals through a single trade corridor.",
+    "who": "Arctic governments, Indigenous communities, shipping and defence planners",
+    "watch": "No dated next step yet. Watch for formal follow-up from the governments named here"
+   }
   },
   {
    "id": "6ac8edbd6722b5b4db1fbb0c",
@@ -1371,7 +2427,13 @@
    "sources": [],
    "image": null,
    "readMinutes": 1,
-   "origin": "Voxarc Lab on LinkedIn"
+   "origin": "Voxarc Lab on LinkedIn",
+   "deadlines": [],
+   "soWhat": {
+    "changed": "Beyond cooling economics: Canada holds 34 critical minerals, Athabasca uranium grades that dwarf global peers…",
+    "who": "AI developers, compute and cloud providers, and the firms that deploy their models",
+    "watch": "No dated next step yet. Watch for formal follow-up from the governments named here"
+   }
   },
   {
    "id": "6ac8edbd6722b5b4db1fbb46",
@@ -1391,7 +2453,13 @@
    "sources": [],
    "image": null,
    "readMinutes": 2,
-   "origin": "Voxarc Lab on LinkedIn"
+   "origin": "Voxarc Lab on LinkedIn",
+   "deadlines": [],
+   "soWhat": {
+    "changed": "The United States is executing the most consequential strategic pivot since the Truman Doctrine.",
+    "who": "Arctic governments, Indigenous communities, shipping and defence planners",
+    "watch": "No dated next step yet. Watch for formal follow-up from the governments named here"
+   }
   },
   {
    "id": "6ac8edbd6722b5b4db1fbb00",
@@ -1410,7 +2478,13 @@
    "sources": [],
    "image": null,
    "readMinutes": 2,
-   "origin": "Voxarc Lab on LinkedIn"
+   "origin": "Voxarc Lab on LinkedIn",
+   "deadlines": [],
+   "soWhat": {
+    "changed": "The United States and Canada are experiencing a public fracture in their relationship.",
+    "who": "Exporters, importers and investors exposed to trade and security policy",
+    "watch": "No dated next step yet. Watch for formal follow-up from the governments named here"
+   }
   },
   {
    "id": "6ac8edbd6722b5b4db1fbb68",
@@ -1430,7 +2504,13 @@
    "sources": [],
    "image": null,
    "readMinutes": 2,
-   "origin": "Voxarc Lab on LinkedIn"
+   "origin": "Voxarc Lab on LinkedIn",
+   "deadlines": [],
+   "soWhat": {
+    "changed": "Canada's biggest opportunity isn't in Toronto or Vancouver.",
+    "who": "Exporters, importers and investors exposed to trade and security policy",
+    "watch": "No dated next step yet. Watch for formal follow-up from the governments named here"
+   }
   },
   {
    "id": "6ac8edbd6722b5b4db1fbb66",
@@ -1450,7 +2530,13 @@
    "sources": [],
    "image": null,
    "readMinutes": 2,
-   "origin": "Voxarc Lab on LinkedIn"
+   "origin": "Voxarc Lab on LinkedIn",
+   "deadlines": [],
+   "soWhat": {
+    "changed": "Canada has announced a $25B national sovereign wealth fund — a structural shift in how the country allocates capital.",
+    "who": "Exporters, importers and investors exposed to trade and security policy",
+    "watch": "No dated next step yet. Watch for formal follow-up from the governments named here"
+   }
   },
   {
    "id": "6ac8edbd6722b5b4db1fbb14",
@@ -1471,7 +2557,13 @@
    "sources": [],
    "image": null,
    "readMinutes": 2,
-   "origin": "Voxarc Lab on LinkedIn"
+   "origin": "Voxarc Lab on LinkedIn",
+   "deadlines": [],
+   "soWhat": {
+    "changed": "The places hosting it today — Virginia, Singapore, Ireland — are running out of grid capacity, water, and clean energy simultaneously.",
+    "who": "AI developers, compute and cloud providers, and the firms that deploy their models",
+    "watch": "No dated next step yet. Watch for formal follow-up from the governments named here"
+   }
   },
   {
    "id": "6ac8edbd6722b5b4db1fbb04",
@@ -1490,7 +2582,13 @@
    "sources": [],
    "image": null,
    "readMinutes": 2,
-   "origin": "Voxarc Lab on LinkedIn"
+   "origin": "Voxarc Lab on LinkedIn",
+   "deadlines": [],
+   "soWhat": {
+    "changed": "Ireland imposed a de facto data centre moratorium because its grid couldn't cope.",
+    "who": "AI developers, compute and cloud providers, and the firms that deploy their models",
+    "watch": "South Korea wants to be a top-5 AI power by 2027 — with 60% of its electricity still coming from coal and LNG."
+   }
   },
   {
    "id": "6ac8edbd6722b5b4db1fbb20",
@@ -1509,7 +2607,13 @@
    "sources": [],
    "image": null,
    "readMinutes": 1,
-   "origin": "Voxarc Lab on LinkedIn"
+   "origin": "Voxarc Lab on LinkedIn",
+   "deadlines": [],
+   "soWhat": {
+    "changed": "The Strait of Hormuz is the most consequential 21 miles of water on Earth.",
+    "who": "Exporters, importers and investors exposed to trade and security policy",
+    "watch": "No dated next step yet. Watch for formal follow-up from the governments named here"
+   }
   },
   {
    "id": "6ac8edbd6722b5b4db1fbafe",
@@ -1529,7 +2633,13 @@
    "sources": [],
    "image": null,
    "readMinutes": 2,
-   "origin": "Voxarc Lab on LinkedIn"
+   "origin": "Voxarc Lab on LinkedIn",
+   "deadlines": [],
+   "soWhat": {
+    "changed": "The world runs on 4 chokepoints, all under pressure",
+    "who": "Exporters, importers and investors exposed to trade and security policy",
+    "watch": "No dated next step yet. Watch for formal follow-up from the governments named here"
+   }
   },
   {
    "id": "6ac8edbd6722b5b4db1fbb22",
@@ -1549,7 +2659,13 @@
    "sources": [],
    "image": null,
    "readMinutes": 2,
-   "origin": "Voxarc Lab on LinkedIn"
+   "origin": "Voxarc Lab on LinkedIn",
+   "deadlines": [],
+   "soWhat": {
+    "changed": "Most people are still analyzing semiconductors the wrong way.",
+    "who": "AI developers, compute and cloud providers, and the firms that deploy their models",
+    "watch": "No dated next step yet. Watch for formal follow-up from the governments named here"
+   }
   },
   {
    "id": "6ac8edbc6722b5b4db1fbae6",
@@ -1569,7 +2685,13 @@
    "sources": [],
    "image": null,
    "readMinutes": 2,
-   "origin": "Voxarc Lab on LinkedIn"
+   "origin": "Voxarc Lab on LinkedIn",
+   "deadlines": [],
+   "soWhat": {
+    "changed": "Canada just made a quiet $900M+ bet on the next era of strategic power.",
+    "who": "AI developers, compute and cloud providers, and the firms that deploy their models",
+    "watch": "No dated next step yet. Watch for formal follow-up from the governments named here"
+   }
   },
   {
    "id": "6ac8edbd6722b5b4db1fbb1e",
@@ -1588,7 +2710,13 @@
    "sources": [],
    "image": null,
    "readMinutes": 1,
-   "origin": "Voxarc Lab on LinkedIn"
+   "origin": "Voxarc Lab on LinkedIn",
+   "deadlines": [],
+   "soWhat": {
+    "changed": "The Global Energy Power Map: Why Bottlenecks — Not Resources — Will Decide the Next Decade (2026–2035)",
+    "who": "Exporters, importers and investors exposed to trade and security policy",
+    "watch": "No dated next step yet. Watch for formal follow-up from the governments named here"
+   }
   },
   {
    "id": "6ac8edbd6722b5b4db1fbb06",
@@ -1607,7 +2735,13 @@
    "sources": [],
    "image": null,
    "readMinutes": 2,
-   "origin": "Voxarc Lab on LinkedIn"
+   "origin": "Voxarc Lab on LinkedIn",
+   "deadlines": [],
+   "soWhat": {
+    "changed": "The global energy debate has been misframed.",
+    "who": "Exporters, importers and investors exposed to trade and security policy",
+    "watch": "No dated next step yet. Watch for formal follow-up from the governments named here"
+   }
   }
  ]
 }
