@@ -19,10 +19,12 @@ FAKE_NATIVE = '''window.Capacitor = { isNativePlatform: function () { return tru
   takePendingRoute: function () { return Promise.resolve(window.__nxPending || {}); }
 } } };'''
 
-def serve(route, remote_feed=None, offline=False, fake_native=False):
+def serve(route, remote_feed=None, offline=False, fake_native=False, no_bundle=False):
     url = route.request.url
     if url.startswith(ORIGIN):
         path = url[len(ORIGIN):].split('?')[0] or 'index.html'
+        if no_bundle and path == 'data/feed.json':
+            return route.fulfill(status=404, body='')
         if fake_native and path.startswith('js/vendor/'):
             return route.fulfill(status=200, body=FAKE_NATIVE if path.endswith('capacitor.js') else '', content_type='application/javascript')
         fp = os.path.join(WWW, path)
@@ -33,10 +35,13 @@ def serve(route, remote_feed=None, offline=False, fake_native=False):
         return route.fulfill(status=200, body=json.dumps(remote_feed), content_type='text/plain; charset=utf-8', headers={'access-control-allow-origin': '*'})
     return route.abort('internetdisconnected' if offline else 'failed')
 
-def new_page(b, w, h, state=None, remote=None, offline=False, fake_native=False, init=''):
-    c = b.new_context(viewport={'width': w, 'height': h}, device_scale_factor=1, is_mobile=w < 900, has_touch=True, storage_state=state)
+# Existing suites test the feed itself, so they start as a returning user (first-run onboarding already done).
+ONBOARDED = "if (!localStorage.getItem('vx.onboarded')) localStorage.setItem('vx.onboarded', JSON.stringify({t: 1, v: 1}));"
+def new_page(b, w, h, state=None, remote=None, offline=False, fake_native=False, init='', onboarded=True, no_bundle=False, ctx=None):
+    c = b.new_context(viewport={'width': w, 'height': h}, device_scale_factor=1, is_mobile=w < 900, has_touch=True, storage_state=state, **(ctx or {}))
     errs = []
-    c.route('**/*', lambda r: serve(r, remote, offline, fake_native))
+    if onboarded: init = ONBOARDED + init
+    c.route('**/*', lambda r: serve(r, remote, offline, fake_native, no_bundle))
     pg = c.new_page()
     pg.on('pageerror', lambda e: errs.append('pageerror: ' + str(e)))
     pg.on('console', lambda m: m.type == 'error' and 'Failed to load resource' not in m.text and 'ERR_' not in m.text and errs.append('console: ' + m.text))
@@ -169,6 +174,110 @@ with sync_playwright() as p:
         check('offline' in pg.inner_text('#toast').lower(), f'{label} offline: refresh explains offline state')
         check(not errs, f'{label} offline: no JS errors ' + ('; '.join(errs[:3])))
         c.close()
+
+        # ---------- Week 1: first-run onboarding ----------
+        c, pg, errs = new_page(b, w, h, onboarded=False); pg.wait_for_timeout(300)
+        ot = pg.inner_text('#onboard')
+        check(pg.is_visible('#onboard') and 'Policy signals for the North.' in ot, f'{label}: first launch shows the onboarding intro with the value promise')
+        check(pg.is_visible('#onboard [data-obskip]') and not re.search(r'(?i)sign.?in|log.?in|account|password', ot), f'{label}: onboarding has Skip and no sign-in of any kind')
+        check(not BAD.search(ot), f'{label}: onboarding text clean')
+        pg.click('#onboard [data-obnext]'); pg.wait_for_timeout(450)
+        check(pg.locator('#onboard [data-ob="topics"]').count() == 4 and 'step 1 of 3' in pg.inner_text('#onboard').lower(), f'{label}: step 1 offers 4 topics')
+        pg.click('#onboard [data-v="arctic"]'); pg.click('#onboard [data-v="minerals"]')
+        check(pg.get_attribute('#onboard [data-v="arctic"]', 'aria-pressed') == 'true' and pg.get_attribute('#onboard [data-v="ai"]', 'aria-pressed') == 'false', f'{label}: topic choices toggle and expose aria-pressed')
+        pg.click('#onboard [data-obnext]'); pg.wait_for_timeout(450)
+        check(pg.locator('#onboard [data-ob="regions"]').count() == 5, f'{label}: step 2 offers 5 regions')
+        pg.click('#onboard [data-v="canada"]'); pg.click('#onboard [data-obback]'); pg.wait_for_timeout(450)
+        check(pg.get_attribute('#onboard [data-v="arctic"]', 'aria-pressed') == 'true', f'{label}: Back keeps earlier choices')
+        pg.click('#onboard [data-obnext]'); pg.wait_for_timeout(450); pg.click('#onboard [data-obnext]'); pg.wait_for_timeout(450)
+        check(pg.locator('#onboard [data-ob="roles"]').count() == 6, f'{label}: step 3 offers 6 roles')
+        pg.click('#onboard [data-v="investor"]'); pg.click('#onboard [data-v="gov"]')
+        check(pg.locator('#onboard [data-ob="roles"][aria-pressed="true"]').count() == 1, f'{label}: role is single-select')
+        pg.click('#onboard [data-obdone]'); pg.wait_for_timeout(1700)
+        prof = pg.evaluate("JSON.parse(localStorage.getItem('vx.profile') || 'null')")
+        check(prof and prof['topics'] == ['arctic', 'minerals'] and prof['regions'] == ['canada'] and prof['roles'] == ['gov'], f'{label}: choices are stored on the device ({prof and prof.get("topics")})')
+        check(not pg.is_visible('#onboard') and 'Your 3 signals' in visible_text(pg), f'{label}: onboarding lands on "Your 3 signals" within 2 s')
+        sigs = pg.locator('#main .sig').count(); check(sigs == 3, f'{label}: exactly 3 personalized signals ({sigs})')
+        sig_topics = pg.evaluate("[...document.querySelectorAll('#main .sig .kicker')].map(e => e.textContent)")
+        check(sum(1 for k in sig_topics if 'Arctic' in k or 'Critical minerals' in k) >= 2, f'{label}: signals follow the chosen topics ({sig_topics})')
+        check(pg.locator('#main .card').count() == N, f'{label}: full feed still listed below the signals')
+        read = pg.evaluate("JSON.parse(localStorage.getItem('vx.read') || '{}')")
+        old = [i['id'] for i in FEED['items'] if i['published'] < '2026-10-23']
+        check(all(i in read for i in old) and pg.locator('#main .card .dot').count() < 15, f'{label}: briefings older than 7 days start as read ({pg.locator("#main .card .dot").count()} unread dots)')
+        check(not errs, f'{label}: onboarding has no JS errors ' + '; '.join(errs[:3]))
+        st_ob = c.storage_state(); c.close()
+        c, pg, errs = new_page(b, w, h, state=st_ob, onboarded=False)
+        check(not pg.is_visible('#onboard') and pg.locator('#main .sig').count() == 3, f'{label}: onboarding shows once; relaunch opens the feed')
+        pg.click('[data-tab="settings"]'); pg.wait_for_timeout(150)
+        check('Arctic, Critical minerals, Canadian North' in visible_text(pg), f'{label}: Settings shows the chosen interests')
+        pg.click('[data-editprofile]'); pg.wait_for_timeout(450)
+        check(pg.is_visible('#onboard') and pg.get_attribute('#onboard [data-v="minerals"]', 'aria-pressed') == 'true', f'{label}: interests can be edited from Settings')
+        pg.click('#onboard [data-v="ai"]'); pg.click('#onboard [data-obskip]'); pg.wait_for_timeout(300)
+        check(pg.evaluate("JSON.parse(localStorage.getItem('vx.profile')).topics.length") == 2, f'{label}: Cancel while editing keeps the saved interests')
+        check(not errs, f'{label}: edit interests has no JS errors ' + '; '.join(errs[:3]))
+        c.close()
+        c, pg, errs = new_page(b, w, h, onboarded=False); pg.wait_for_timeout(200)
+        pg.click('#onboard [data-obskip]'); pg.wait_for_timeout(300)
+        check(not pg.is_visible('#onboard') and pg.evaluate("!!localStorage.getItem('vx.onboarded')") and pg.locator('#main .card').count() == N, f'{label}: Skip goes straight to the feed and is remembered')
+        check(pg.locator('#main .sig').count() == 3, f'{label}: skipped users still get 3 signals')
+        c.close()
+        c, pg, errs = new_page(b, w, h, onboarded=False, ctx={'reduced_motion': 'reduce'})
+        check(pg.locator('#onboard svg.polar').count() == 1 and pg.locator('#onboard svg.polar.draw').count() == 0, f'{label}: reduced motion shows a static intro')
+        c.close()
+        # ---------- Week 1: accessibility of cards and controls ----------
+        c, pg, errs = new_page(b, w, h)
+        check(pg.evaluate("document.querySelectorAll('#main button button, #main [role=button] button, #main button [role=button]').length") == 0, f'{label}: no nested interactive controls in the feed')
+        check(pg.locator('#main .card .open[data-open]').count() == N, f'{label}: every card has one headline button that opens it')
+        check(pg.get_attribute('[data-tab="feed"]', 'aria-current') == 'page' and pg.locator('.chips [role="tab"][aria-selected="true"]').count() == 1, f'{label}: tab bar and topic chips expose the current selection')
+        pg.click('[data-tab="brief"]'); pg.wait_for_timeout(100)
+        sw = pg.locator('#main [role="switch"]').first
+        check(sw.evaluate("e => e.tagName") == 'BUTTON' and (sw.get_attribute('aria-label') or '') != '', f'{label}: switches are focusable buttons with a name')
+        pg.click('[data-tab="feed"]'); pg.wait_for_timeout(100)
+        if not wide:
+            pg.locator('#main .card .open').nth(3).focus(); pg.keyboard.press('Enter'); pg.wait_for_timeout(400)
+            check(pg.evaluate("document.activeElement && document.activeElement.id") == 'rtitle' and pg.get_attribute('#main', 'aria-hidden') == 'true', f'{label}: opening a briefing moves focus into the reader')
+            pg.click('#reader [data-back]'); pg.wait_for_timeout(400)
+            check(pg.evaluate("document.activeElement && document.activeElement.classList.contains('open')") and pg.get_attribute('#main', 'aria-hidden') is None, f'{label}: closing the reader returns focus to the card')
+        check(not errs, f'{label}: accessibility run has no JS errors ' + '; '.join(errs[:3]))
+        c.close()
+        # ---------- Week 1: loading and error states ----------
+        html = open(os.path.join(WWW, 'index.html')).read()
+        check('skel-wrap' in html and 'class="spin"' not in html, f'{label}: launch placeholder is a skeleton, not a spinner')
+        c, pg, errs = new_page(b, w, h, no_bundle=True, offline=True); pg.wait_for_timeout(500)
+        et = visible_text(pg)
+        check('Could not load briefings' in et and pg.locator('#main [data-retry]').count() == 1 and 'No briefings found' not in et, f'{label}: load failure shows "Could not load briefings" with Retry')
+        c.close()
+        # ---------- Week 1: market odds badge (flag OFF by default, mock data only) ----------
+        mk = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fixtures', 'markets.mock.json')))
+        mk_js = "window.__VX_MARKETS = (function (m) { var o = {}; for (var k in m) { if (k[0] === '_') continue; var x = Object.assign({}, m[k]); x.updated = new Date(Date.now() - x.updatedMinutesAgo * 60000).toISOString(); o[k] = x; } return o; })(" + json.dumps(mk) + ");"
+        gas = '6adbb54da4c20d730fe656b9'
+        c, pg, errs = new_page(b, w, h, init=mk_js)
+        check(pg.locator('.mkt').count() == 0, f'{label}: market odds badge is hidden when the flag is off (default)')
+        pg.evaluate('id => document.querySelector(`#main .card[data-open="${id}"]`).click()', gas); pg.wait_for_timeout(350)
+        check(pg.locator('#reader .mkt').count() == 0, f'{label}: no market badge in the reader when the flag is off')
+        c.close()
+        c, pg, errs = new_page(b, w, h, init="window.__VX_FLAGS = {marketOdds: true};" + mk_js, ctx={'timezone_id': 'America/Toronto'})
+        card = f'#main .card[data-open="{gas}"]'
+        check(pg.locator(card + ' .mkt').count() == 1 and '62% yes' in pg.inner_text(card + ' .mkt') and 'Polymarket' in pg.inner_text(card + ' .mkt'), f'{label}: flag on: geopolitical briefing shows probability and source')
+        check(pg.locator('#main .card .mkt').count() == 2, f'{label}: badge hidden for stale (>24 h), sensitive and non-geopolitical markets ({pg.locator("#main .card .mkt").count()} shown)')
+        check(pg.locator('#main .card .mkt button, #main .card .mkt [data-url]').count() == 0, f'{label}: card badge is display-only (no nested link)')
+        pg.evaluate('id => document.querySelector(`#main .card[data-open="${id}"]`).click()', gas); pg.wait_for_timeout(350)
+        rt = pg.inner_text('#reader .mkt')
+        check('Market odds, not advice' in rt and 'as of' in rt, f'{label}: reader badge has the not-advice label and last-updated time')
+        check(pg.locator('#reader .mkt-link').count() == 0, f'{label}: no link-out while marketLinkOut is off')
+        mk_text = ' '.join(pg.evaluate("[...document.querySelectorAll('.mkt')].map(e => e.innerText)"))
+        check(mk_text and not re.search(r'(?i)\bbet|wager|place (a )?trade|buy (yes|no)|deposit|sign up', mk_text), f'{label}: badges have no betting or trading wording')
+        check(not errs, f'{label}: market badge run has no JS errors ' + '; '.join(errs[:3]))
+        c.close()
+        for tz, want in [('Europe/London', 1), ('America/Toronto', 0)]:
+            c, pg, errs = new_page(b, w, h, init="window.__VX_FLAGS = {marketOdds: true, marketLinkOut: true};" + mk_js, ctx={'timezone_id': tz})
+            pg.evaluate('id => document.querySelector(`#main .card[data-open="${id}"]`).click()', gas); pg.wait_for_timeout(350)
+            n_link = pg.locator('#reader .mkt-link').count()
+            check(n_link == want, f'{label}: market link-out {"shown" if want else "suppressed"} for time zone {tz}')
+            if want:
+                pg.evaluate('window.__opened = []'); pg.click('#reader .mkt-link'); pg.wait_for_timeout(80)
+                check(pg.evaluate('window.__opened') == ['https://polymarket.com/'], f'{label}: link-out opens the public market page in the in-app browser')
+            c.close()
         if label != 'iPhone 6.9': continue
         # live update + cache: remote feed adds an item, then offline restart keeps it
         extra = dict(FEED['items'][0]); extra.update({'id': 'test-remote-1', 'published': '2026-10-28T12:00:00Z', 'title': 'Remote update test item', 'titleMarkup': 'Remote update test item'})
@@ -177,7 +286,7 @@ with sync_playwright() as p:
         check(pg.locator('#main .card').count() == N + 1, f'{label}: live feed update merges new briefings')
         st2 = c.storage_state(); c.close()
         c, pg, errs = new_page(b, w, h, state=st2, offline=True)
-        check(pg.locator('[data-open="test-remote-1"]').count() == 1, f'{label} offline: downloaded briefings are cached for offline')
+        check(pg.locator('#main .card[data-open="test-remote-1"]').count() == 1, f'{label} offline: downloaded briefings are cached for offline')
         c.close()
         # hardening: hostile values in a remote feed item are neutralized
         hostile = dict(FEED['items'][0]); hostile.update({'id': 'test-hostile-1', 'published': '2027-01-01T08:00:00Z', 'title': 'Hardening test item', 'titleMarkup': 'Hardening test item',

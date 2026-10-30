@@ -1,0 +1,44 @@
+{
+ "_note": "SAMPLE data for the market-odds badge (feature flag marketOdds, OFF by default). Not real markets or prices. 'updatedMinutesAgo' is turned into an ISO time by the harness.",
+ "6adbb54da4c20d730fe656b9": {
+  "source": "Polymarket",
+  "url": "https://polymarket.com/",
+  "question": "Sample: Will EU gas storage reach 90% by Nov 1?",
+  "probability": 0.62,
+  "updatedMinutesAgo": 35,
+  "mock": true
+ },
+ "6ad7c0a0a69d84a91a2bf0be": {
+  "source": "Kalshi",
+  "url": "https://kalshi.com/",
+  "question": "Sample: Will the EU sign an Arctic cable funding agreement this year?",
+  "probability": 0.41,
+  "updatedMinutesAgo": 50,
+  "mock": true
+ },
+ "6ad66e84a07c63635f9885ed": {
+  "source": "Kalshi",
+  "url": "https://kalshi.com/",
+  "question": "Sample: Will China tighten gallium export licensing before Dec 31?",
+  "probability": 0.55,
+  "updatedMinutesAgo": 1700,
+  "mock": true
+ },
+ "6ad66e84a07c63635f9885f2": {
+  "source": "Polymarket",
+  "url": "https://polymarket.com/",
+  "question": "Sample: sensitive market that must stay hidden",
+  "probability": 0.3,
+  "updatedMinutesAgo": 10,
+  "sensitive": true,
+  "mock": true
+ },
+ "6ae0c5aae1ae795666cb028a": {
+  "source": "Kalshi",
+  "url": "https://kalshi.com/",
+  "question": "Sample: non-geo briefing that must stay hidden",
+  "probability": 0.5,
+  "updatedMinutesAgo": 10,
+  "mock": true
+ }
+}
