@@ -411,7 +411,7 @@
     var style = n != null && n < 12 && !S.rendered ? ' style="--i:' + n + '"' : '';
     var head = '<button class="open" data-open="' + esc(i.id) + '"' + (unread ? ' aria-describedby="unread-l"' : '') + '><span class="kicker">' + esc(kickerOf(i)) + '</span><h3>' + esc(i.title) + '</h3></button>';
     var chips = (dlChipHTML(i) ? '<div class="cchips">' + dlChipHTML(i) + '</div>' : '') + trustHTML(i);
-    var extra = soWhatHTML(i, false) + dataCardHTML(i, false);
+    var extra = soWhatHTML(i, false) + dataCardHTML(i, false) + expertHTML(i);
     if (hero) return '<div class="card hero' + sel + (S.rendered ? '' : ' in') + '" data-open="' + esc(i.id) + '"' + style + '>' + coverHTML(i, S.sigIds && S.sigIds.indexOf(i.id) >= 0) +
       head + chips + '<p>' + esc(i.summary) + '</p>' + extra + marketHTML(i, false) + meta + '</div>';
     return '<div class="card' + sel + (S.rendered ? '' : ' in') + '" data-open="' + esc(i.id) + '"' + style + '><div class="row"><div class="txt">' + head + chips + '<p>' + esc(i.summary) + '</p></div>' +
@@ -431,7 +431,7 @@
   function coverHTML(i, noStat) {
     var t = category(i);
     return '<div class="cover cover-' + t + '" aria-hidden="true"><div class="cover-k">' + esc(TOPIC_LABEL[t] || 'Policy signal') + '<span>' + esc(fmtDate(i.published)) + '</span></div>' +
-      (i.stat && i.stat.value && !noStat ? '<div class="cover-v">' + esc(i.stat.value) + '</div><div class="cover-l">' + esc(i.stat.label) + '</div>' : '<div class="cover-art">' + POLAR_SVG(false) + '</div>') + '</div>';
+      (i.stat && i.stat.value && !noStat ? '<div class="cover-v">' + esc(i.stat.value) + '</div><div class="cover-l">' + esc(i.stat.label) + '</div>' : (S.tab === 'feed' ? '<div class="cover-art">' + POLAR_SVG(false) + '</div>' : '')) + '</div>';
   }
   // North-polar mark: latitude rings, meridians, the Arctic Circle in orange and three pinned places
   // (Greenland, the Northern Sea Route and a Canadian North mine site). Drawn in on first run unless reduced motion is on.
@@ -491,6 +491,7 @@
     }
     if (!list.length) h += '<div class="empty">' + ICON.search + '<h3>No briefings found</h3><p>' + (S.query ? 'Nothing matches \u201C' + esc(S.query.trim()) + '\u201D. Try a place, a mineral or a policy name.' : 'Try another topic, or follow more topics in Settings.') + '</p>' +
       (S.query ? '<div class="sugg">' + ['Greenland', 'Rare earths', 'Export controls', 'Northern Sea Route'].map(function (w) { return '<button class="chip" data-suggest="' + esc(w) + '">' + esc(w) + '</button>'; }).join('') + '</div>' : '') + '</div>';
+    if (!desk && !S.query) list = focusOrder(list);
     list.forEach(function (i, n) { h += cardHTML(i, n === 0 && !S.query && !desk, n); });
     return h;
   }
@@ -520,6 +521,7 @@
     var unread = S.items.filter(function (i) { return !S.read[i.id]; }).length;
     var h = '<div class="brief-top"><div class="brief-date">' + esc(longDate(now)) + '</div><h2>Dashboard</h2><p>The latest Voxarc Lab signal in each topic, with the number that matters.</p></div>';
     h += '<div class="stats"><div class="stat"><b>' + week + '</b><span>new this week</span></div><div class="stat"><b>' + unread + '</b><span>unread</span></div><div class="stat"><b>' + S.saved.length + '</b><span>saved</span></div></div>';
+    if (S.tab === 'brief') h += dashCardsHTML();
     if (!S.prefs.notif) h += '<div class="remind">' + ICON.bell + '<div class="t"><b>Get the brief every morning</b>A local reminder at ' + fmtTime(S.prefs.hour, S.prefs.minute) + ' on this device.</div>' + switchHTML(false, 'Morning reminder') + '</div>';
     ['ai', 'arctic', 'minerals', 'geo'].filter(isFollowed).forEach(function (t) {
       var i = S.items.filter(function (x) { return x.primary === t; })[0] || S.items.filter(function (x) { return (x.topics || []).indexOf(t) >= 0; })[0];
@@ -578,6 +580,44 @@
     h += '<div class="foot">Voxarc Feed by Voxarc Lab. Analysis summarizes public sources, which are linked in every briefing. Not legal or investment advice.</div></div>';
     return h;
   }
+  // Batch 2: Dashboard data cards (official free sources only, each with source, as-of date and link)
+  function dashCardsHTML() {
+    var seen = {}, cs = (S.cards || []).filter(function (c) { if (!c || !c.id || seen[c.id]) return false; seen[c.id] = 1; return true; })
+      .map(function (c) { var o = cardOf({ dataCard: c }); if (o) { o.url = safeUrl(c.url); o.desk = (c.desks || [])[0]; } return o; }).filter(Boolean);
+    if (!cs.length) return '';
+    return '<div class="section-h"><h2>Data</h2><span>Official sources</span></div><div class="dgrid">' + cs.map(function (c) {
+      return '<div class="dcell"><div class="dc-t">' + esc(c.title) + '</div><div class="dc-v">' + esc(c.value) + ' <small>' + esc(c.unit) + '</small></div>' +
+        (c.change ? '<div class="dc-c">' + esc(c.change) + '</div>' : '') + (c.series.length > 2 ? chartSVG(c, 140, 34) : '') +
+        '<div class="dc-s">' + esc(c.source) + ' \u00B7 ' + esc(c.asOfLabel || c.asOf) + '</div>' + (c.url ? '<button class="tr-link" data-url="' + esc(c.url) + '">Source \u2197</button>' : '') + '</div>';
+    }).join('') + '</div><p class="dc-gap">Arctic shipping transits and lithium price: no free official feed wired yet, so no card is shown.</p>';
+  }
+  // Batch 2: expert notes. Only notes with approved:true and a named author render; otherwise an honest placeholder.
+  function expertNoteOf(i) { var n = i && i.expertNote; return n && n.approved === true && n.author && n.text ? n : null; }
+  function expertHTML(i) { var n = expertNoteOf(i); return n ? '<div class="xnote"><div class="xn-k">Expert note \u00B7 ' + esc(n.author) + (n.role ? ', ' + esc(n.role) : '') + '</div><p>' + esc(n.text) + '</p></div>' : ''; }
+  function expertSectionHTML() {
+    var list = S.items.filter(expertNoteOf);
+    return '<div class="section-h"><h2>Expert notes</h2><span>' + list.length + ' published</span></div>' + (list.length ? list.slice(0, 3).map(function (i) { return '<button class="tile" data-open="' + esc(i.id) + '">' + expertHTML(i) + '<h4>' + esc(i.title) + '</h4></button>'; }).join('')
+      : '<div class="empty sm"><p>No expert notes are published yet. Bylined notes appear here once an expert has written and approved them.</p></div>');
+  }
+  // Batch 2: Ask answers only from bundled briefings, with numbered citations and an as-of date; refuses when nothing matches.
+  function askAnswerHTML(list) {
+    if (!list.length) return '<div class="ask-ans refuse" role="status"><b>I can\u2019t answer that from Voxarc sources yet.</b><p>No sourced briefing covers \u201C' + esc(S.query.trim()) + '\u201D. Nothing is guessed.</p></div>';
+    var top = list.slice(0, 3), cites = [], asOf = '';
+    var lines = top.map(function (i, k) {
+      var t = trustOf(i); if (t) cites.push(t); var dt = t && t.date ? t.date : String(i.published || '').slice(0, 10); if (dt > asOf) asOf = dt;
+      var sent = String(i.summary || '').split(/(?<=[.!?])\s/)[0].replace(/\u2026$/, '');
+      return '<li>' + esc(sent) + ' <sup>[' + (k + 1) + ']</sup></li>';
+    });
+    return '<div class="ask-ans" role="status"><div class="xn-k">Answer from ' + top.length + ' sourced briefing' + (top.length > 1 ? 's' : '') + (asOf ? ' \u00B7 as of ' + esc(dlDate(asOf)) : '') + '</div><ul>' + lines.join('') + '</ul><ol class="ask-cites">' +
+      top.map(function (i, k) { var t = trustOf(i); return '<li>[' + (k + 1) + '] ' + (t ? '<button class="tr-link" data-url="' + esc(t.url) + '">' + esc(t.name) + (t.date ? ', ' + esc(dlDate(t.date)) : '') + ' \u2197</button>' : esc(i.title)) + '</li>'; }).join('') + '</ol></div>';
+  }
+  // Batch 2 focus: keep For you ~80% Arctic, AI and critical minerals (at most 1 in 5 Geoeconomics-only items near the top).
+  function focusOrder(list) {
+    var core = [], geo = [], out = [];
+    list.forEach(function (i) { ((i.topics || []).some(function (t) { return t !== 'geo'; }) ? core : geo).push(i); });
+    while (core.length || geo.length) { for (var k = 0; k < 4 && core.length; k++) out.push(core.shift()); if (geo.length) out.push(geo.shift()); }
+    return out;
+  }
   function renderSignals() {
     if (S.booting) return skeletonHTML(4);
     var q = S.query, tp = S.topic, so = S.searchOpen; S.query = ''; S.topic = 'all'; S.searchOpen = false;
@@ -589,12 +629,13 @@
   function renderDashboard() {
     var h = renderBrief();
     if (S.booting) return h;
-    DESK_ORDER.filter(isFollowed).forEach(function (t) { h += deskHeroHTML(t); });
+    h += expertSectionHTML();
     return h;
   }
   function renderAsk() {
     var h = '<div class="brief-top"><h2>Ask</h2><p>Search every briefing and its sources. Each result links to the original document.</p></div>' +
       '<div class="searchwrap"><label class="search">' + ICON.search + '<input id="q" type="search" placeholder="Ask about a place, mineral or policy" aria-label="Ask Voxarc Feed" value="' + esc(S.query) + '" autocomplete="off" enterkeyhint="search">' + (S.query ? '<button class="clear" data-clear>Clear</button>' : '') + '</label></div>';
+    if (S.query) { var tq = S.topic; S.topic = 'all'; h += askAnswerHTML(filtered(S.items)); S.topic = tq; }
     if (!S.query) return h + '<div class="sugg">' + ['Greenland', 'Rare earths', 'Export controls', 'Northern Sea Route'].map(function (w) { return '<button class="chip" data-suggest="' + esc(w) + '">' + esc(w) + '</button>'; }).join('') + '</div>';
     var tp = S.topic; S.topic = 'all'; var list = filtered(S.items); S.topic = tp;
     h += '<div class="section-h"><h2>Results</h2><span>' + list.length + ' briefing' + (list.length === 1 ? '' : 's') + '</span></div>';

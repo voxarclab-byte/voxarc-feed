@@ -9,6 +9,7 @@ with sync_playwright() as p:
     b = p.chromium.launch(executable_path=H.CHROME, args=['--no-sandbox'])
     c, pg, errs = H.new_page(b, 393, 852, onboarded=True, ctx={'device_scale_factor': 3, 'timezone_id': 'America/Toronto'})
     pg.wait_for_timeout(1500)
+    OUT2 = OUT
     for n, (tab, name) in enumerate([('feed', 'home'), ('signals', 'signals'), ('brief', 'dashboard'), ('saved', 'watchlist'), ('ask', 'ask')]):
         pg.click(f'#tabbar [data-tab="{tab}"]'); pg.wait_for_timeout(300)
         if tab == 'feed': pg.click('#tabbar [data-tab="feed"]')
@@ -16,7 +17,7 @@ with sync_playwright() as p:
             pg.click('#tabbar [data-tab="feed"]'); pg.wait_for_timeout(200)
             pg.locator('#main [data-bm]').first.click(); pg.locator('#main [data-bm]').nth(2).click()
             pg.click('#tabbar [data-tab="saved"]')
-        if tab == 'ask': pg.fill('#q', 'rare earths'); pg.wait_for_timeout(600)
+        if tab == 'ask': pg.fill('#q', os.environ.get('ASKQ', 'rare earths')); pg.wait_for_timeout(600)
         pg.evaluate("document.getElementById('main').scrollTop = 0; document.getElementById('toast').classList.remove('show')"); pg.wait_for_timeout(400)
         path = os.path.join(OUT, f'0{n+1}_{name}.png'); pg.screenshot(path=path); print(path)
     print('errors:', errs)
