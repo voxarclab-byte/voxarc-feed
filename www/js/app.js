@@ -73,7 +73,7 @@
   function plugin(n) { return isNative && P[n] ? P[n] : null; }
 
   var S = {
-    items: [], sigSort: 'latest', fImp: 'all', fHz: 'all', trends: null, tab: 'feed', topic: 'all', query: '', searchOpen: false,
+    items: [], reposts: {}, sigSort: 'latest', fImp: 'all', fHz: 'all', trends: null, tab: 'feed', topic: 'all', query: '', searchOpen: false,
     saved: [], read: {}, reactions: {}, savedView: 'saved', current: null, online: true,
     prefs: { fs: 17, notif: false, hour: 7, minute: 0 }, feedSource: 'bundled', updated: null,
     booting: true, loadError: false, onboarded: true, profile: null, ob: null, rendered: false,
@@ -426,11 +426,31 @@
   }
   var HZ_SHORT = { 'Near term': 'Near term \u00B7 <3 mo', 'Medium term': 'Medium \u00B7 3 to 12 mo', 'Long term': 'Long term \u00B7 >1 yr' };
   function lvl(x) { return String(x || '').toLowerCase(); }
-  function sigBadge(g) { return '<span class="sg-imp ' + lvl(g.importance) + '"><b>' + esc(g.importance) + '</b><span>' + (+g.impact_score) + '</span></span>'; }
+  function sigBadge(g) { return '<span class="sg-imp ' + lvl(g.importance) + '"><b>Impact: ' + esc(g.importance) + '</b><span>' + (+g.impact_score) + '</span></span>'; }
+  var INFO_BTN = '<button class="info-btn" data-sinfo="1" aria-label="What do these labels mean?">i</button>';
+  function indHTML(g) {
+    var a = (g && g.affected_sectors) || []; if (!a.length) return '';
+    return '<div class="ind"><span class="ind-l">Related industries:</span>' + a.slice(0, 3).map(function (x) { return '<span class="sg-sec">' + esc(x) + '</span>'; }).join('') + (a.length > 3 ? '<span class="sg-sec more">+' + (a.length - 3) + '</span>' : '') + '</div>';
+  }
+  function infoSheet() {
+    sheet('<h3>Reading a signal</h3>' +
+      '<p><b>Impact</b> How much this shift matters to policy, markets and industry. Score 0 to 100: High is 65 and up, Medium 40 to 64, Low under 40.</p>' +
+      '<p><b>Horizon</b> When effects are likely. Near term: under 3 months. Medium term: 3 to 12 months. Long term: over 1 year.</p>' +
+      '<p><b>Related industries</b> The allied sectors most exposed to the change, so you can see who feels it first.</p>' +
+      '<p><b>Risk and Opportunity</b> Downside and upside for those industries, from Low to Medium, High and Critical.</p>' +
+      '<p><b>Confidence</b> 0 to 100, based on how many sources back the signal and whether they are official.</p>' +
+      '<p class="sd-note">Ratings are Voxarc Lab editorial judgment on the cited sources.</p><button class="btn primary" data-closesheet>Got it</button>');
+  }
+  function tipHTML() {
+    if (S.tipDone) return '';
+    return '<div class="ftip" role="note"><div><b>New: signal badges</b><p><span class="hb high">Impact: High</span> shows how much a story matters. Horizon is when it bites. Related industries are the sectors it touches. Tap <span class="info-btn sm">i</span> on any card for the full key.</p></div><button class="ftip-x" data-tipdone aria-label="Dismiss tip">\u00D7</button></div>';
+  }
+  function repostOf(id) { return S.reposts[id] || null; }
+  function saveReposts() { store.set('vx.reposts', S.reposts); }
   function actRowHTML(i) {
     return '<div class="arow" role="group" aria-label="Actions">' + reactHTML(i.id, false) +
       '<button class="act" data-share="' + esc(i.id) + '" aria-label="Share">' + ICON.share + '</button>' +
-      '<button class="act" data-repost="' + esc(i.id) + '" aria-label="Repost">' + ICON.repost + '</button>' +
+      '<button class="act' + (repostOf(i.id) ? ' on' : '') + '" data-repost="' + esc(i.id) + '" aria-pressed="' + !!repostOf(i.id) + '" aria-label="Repost">' + ICON.repost + '</button>' +
       '<button class="bm' + (isSaved(i.id) ? ' on' : '') + '" data-bm="' + esc(i.id) + '" aria-pressed="' + isSaved(i.id) + '" aria-label="' + (isSaved(i.id) ? 'Remove from Watchlist' : 'Save to Watchlist') + '">' + ICON.bm + '</button></div>';
   }
   var TOPIC_ART = {
@@ -448,11 +468,11 @@
     var style = n != null && n < 12 && !S.rendered ? ' style="--i:' + n + '"' : '';
     return '<div class="card hc' + (S.rendered ? '' : ' in') + '" data-open="' + esc(i.id) + '"' + style + '><div class="hc-row">' + thumbHTML(i) + '<div class="hc-b">' +
       '<button class="open" data-open="' + esc(i.id) + '"><h3>' + esc(g.signal_title || i.title) + '</h3></button>' +
-      (g.importance ? '<span class="hb ' + lvl(g.importance) + '">' + esc(g.importance) + '</span>' : '') +
+      (g.importance ? '<div class="hb-row"><span class="hb ' + lvl(g.importance) + '">Impact: ' + esc(g.importance) + '</span><span class="hz-s">Horizon: ' + esc(g.time_horizon) + '</span>' + INFO_BTN + '</div>' : '') +
       '<p class="hc-why"><b>Why it matters</b> ' + esc(g.crux || i.summary) + '</p>' +
       (t && t.name ? '<span class="vchip">' + esc(t.name) + (t.verified ? '<span class="vok" aria-label="Verified official source">\u2713</span>' : '') + '</span>' : '') +
       (x ? '<span class="vchip xn">Expert note</span>' : '') + marketHTML(i, false) +
-      '</div></div>' + actRowHTML(i) + '</div>';
+      '</div></div>' + indHTML(g) + actRowHTML(i) + '</div>';
   }
   function sparkSVG(ser) {
     ser = (ser || []).map(Number).filter(isFinite); if (ser.length < 2) return '';
@@ -486,11 +506,11 @@
     var g = i.signal, unread = !S.read[i.id];
     var style = n != null && n < 12 && !S.rendered ? ' style="--i:' + n + '"' : '';
     return '<div class="card sgc' + (S.rendered ? '' : ' in') + '" data-open="' + esc(i.id) + '"' + style + '>' +
-      '<div class="sg-top">' + sigBadge(g) + '<span class="sg-hz">' + esc(HZ_SHORT[g.time_horizon] || g.time_horizon) + '</span><span class="sp"></span><span class="sg-date">' + (unread ? '<span class="dot" aria-hidden="true"></span>' : '') + esc(fmtDate(i.published)) + '</span></div>' +
+      '<div class="sg-top">' + sigBadge(g) + '<span class="sg-hz">Horizon: ' + esc(g.time_horizon) + '</span>' + INFO_BTN + '<span class="sp"></span><span class="sg-date">' + (unread ? '<span class="dot" aria-hidden="true"></span>' : '') + esc(fmtDate(i.published)) + '</span></div>' +
       '<button class="open" data-open="' + esc(i.id) + '"><span class="kicker">' + esc(kickerOf(i)) + '</span><h3>' + esc(g.signal_title) + '</h3></button>' +
       '<p class="sg-crux">' + esc(g.crux) + '</p>' +
-      '<div class="sg-chips">' + g.affected_sectors.slice(0, 4).map(function (x) { return '<span class="sg-sec">' + esc(x) + '</span>'; }).join('') + '</div>' +
-      '<div class="sg-ro"><span class="sg-l">Risk</span><span class="sg-lv ' + lvl(g.risk_level) + '">' + esc(g.risk_level) + '</span><span class="sg-l">Opportunity</span><span class="sg-lv opp ' + lvl(g.opportunity_level) + '">' + esc(g.opportunity_level) + '</span></div>' + actRowHTML(i) + '</div>';
+      indHTML(g) +
+      '<div class="sg-ro"><span class="sg-l">Risk:</span><span class="sg-lv ' + lvl(g.risk_level) + '">' + esc(g.risk_level) + '</span><span class="sg-l">Opportunity:</span><span class="sg-lv opp ' + lvl(g.opportunity_level) + '">' + esc(g.opportunity_level) + '</span></div>' + actRowHTML(i) + '</div>';
   }
   var TREND_ARROW = { up: '\u2191', down: '\u2193', steady: '\u2192' };
   function trendHTML() {
@@ -507,7 +527,7 @@
   function sigControlsHTML() {
     function seg(key, val, label) { var on = S[key] === val; return '<button class="chip sm' + (on ? ' active' : '') + '" aria-pressed="' + on + '" data-sf="' + key + '" data-sv="' + esc(val) + '">' + esc(label) + '</button>'; }
     return '<div class="sg-ctl"><div class="sg-ctl-r"><span class="sg-cl">Sort</span>' + seg('sigSort', 'latest', 'Latest') + seg('sigSort', 'top', 'Top Signals') + '</div>' +
-      '<div class="sg-ctl-r"><span class="sg-cl">Importance</span>' + ['all', 'High', 'Medium', 'Low'].map(function (v) { return seg('fImp', v, v === 'all' ? 'All' : v); }).join('') + '</div>' +
+      '<div class="sg-ctl-r"><span class="sg-cl">Impact</span>' + ['all', 'High', 'Medium', 'Low'].map(function (v) { return seg('fImp', v, v === 'all' ? 'All' : v); }).join('') + '</div>' +
       '<div class="sg-ctl-r"><span class="sg-cl">Horizon</span>' + [['all', 'All'], ['Near term', 'Near'], ['Medium term', 'Medium'], ['Long term', 'Long']].map(function (v) { return seg('fHz', v[0], v[1]); }).join('') + '</div></div>';
   }
   function signalDetailHTML(i) {
@@ -516,12 +536,12 @@
     var rel = g.related_signals.map(byId).filter(Boolean);
     var u = safeUrl(g.source_url);
     return '<section class="sd" aria-label="Signal">' +
-      '<div class="sd-h"><span>Signal</span>' + sigBadge(g) + '</div><h2 class="sd-t">' + esc(g.signal_title) + '</h2>' +
+      '<div class="sd-h"><span>Signal</span><span class="sd-hb">' + sigBadge(g) + INFO_BTN + '</span></div><h2 class="sd-t">' + esc(g.signal_title) + '</h2>' +
       '<p class="sd-crux"><b>What changed</b>' + esc(g.crux) + '</p>' +
       '<div class="sd-grid">' + row('Time horizon', esc(g.time_horizon)) + row('Risk', '<span class="sg-lv ' + lvl(g.risk_level) + '">' + esc(g.risk_level) + '</span>') +
       row('Opportunity', '<span class="sg-lv opp ' + lvl(g.opportunity_level) + '">' + esc(g.opportunity_level) + '</span>') + row('Confidence', (+g.confidence_score) + ' / 100') +
       row('Published', esc(g.published_date)) + row('Source', u ? '<button class="link-btn" data-url="' + esc(u) + '">' + esc(g.source_name) + '</button>' : esc(g.source_name)) + '</div>' +
-      '<h5>Sectors affected</h5><div class="sg-chips">' + g.affected_sectors.map(function (x) { return '<span class="sg-sec">' + esc(x) + '</span>'; }).join('') + '</div>' +
+      '<h5>Related industries</h5><div class="sg-chips">' + g.affected_sectors.map(function (x) { return '<span class="sg-sec">' + esc(x) + '</span>'; }).join('') + '</div>' +
       '<h5>Regions affected</h5><div class="sg-chips">' + g.affected_regions.map(function (x) { return '<span class="sg-sec rg">' + esc(x) + '</span>'; }).join('') + '</div>' +
       '<div class="sd-watch"><h5>Watch next</h5><p>' + esc(g.watch_next) + '</p></div>' +
       (rel.length ? '<h5>Related signals</h5><div class="sd-rel">' + rel.map(function (r) { return '<button class="sd-rb" data-open="' + esc(r.id) + '">' + sigBadge(r.signal) + '<span>' + esc(r.signal.signal_title) + '</span></button>'; }).join('') + '</div>' : '') +
@@ -584,7 +604,7 @@
     h += '<div class="chips-wrap"><div class="chips" role="tablist" aria-label="Topics">' + TOPICS.map(function (t) { var on = S.topic === t.id; return '<button role="tab" aria-selected="' + on + '" class="chip' + (on ? ' active' : '') + '" data-topic="' + t.id + '">' + topicIcon(t.ic) + '<span>' + esc(t.label) + '</span></button>'; }).join('') + '</div></div>';
     if (!S.query && !S.searchOpen && S.topic === 'all') {
       var hl = focusOrder(list);
-      return h.replace(/<div class="chips-wrap">[\s\S]*?<\/div><\/div>/, '') + '<header class="tb"><h1>Today\u2019s Briefing</h1><p>' + esc(asOfText()) + '</p></header>' + homeDataHTML() + hl.map(function (i, n) { return homeCardHTML(i, n); }).join('');
+      return h.replace(/<div class="chips-wrap">[\s\S]*?<\/div><\/div>/, '') + '<header class="tb"><h1>Today\u2019s Briefing</h1><p>' + esc(asOfText()) + '</p></header>' + tipHTML() + homeDataHTML() + hl.map(function (i, n) { return homeCardHTML(i, n); }).join('');
     }
     var desk = !S.query && S.topic !== 'all';
     if (desk) {
@@ -610,8 +630,11 @@
     return h;
   }
   function renderSaved() {
-    var liked = S.savedView === 'liked', list;
-    if (liked) {
+    var liked = S.savedView === 'liked', reps = S.savedView === 'reposts', list;
+    if (reps) {
+      list = S.items.filter(function (i) { return repostOf(i.id); });
+      list.sort(function (a, b) { return repostOf(b.id).createdAt < repostOf(a.id).createdAt ? -1 : 1; });
+    } else if (liked) {
       list = S.items.filter(function (i) { return reactionOf(i.id) === 'like'; });
       list.sort(function (a, b) { return (S.reactions[b.id].t || 0) - (S.reactions[a.id].t || 0); });
     } else {
@@ -621,7 +644,9 @@
     var nLiked = S.items.filter(function (i) { return reactionOf(i.id) === 'like'; }).length;
     var h = '<div class="section-h"><h2>Watchlist' + (liked ? ' \u00B7 Liked' : '') + '</h2><span>' + list.length + ' on this device</span></div>';
     h += '<div class="segbar" role="tablist"><button role="tab" data-savedview="saved" aria-selected="' + !liked + '" class="' + (liked ? '' : 'on') + '">Saved \u00B7 ' + S.saved.length + '</button>' +
-      '<button role="tab" data-savedview="liked" aria-selected="' + liked + '" class="' + (liked ? 'on' : '') + '">\uD83D\uDC4D Liked \u00B7 ' + nLiked + '</button></div>';
+      '<button role="tab" data-savedview="liked" aria-selected="' + liked + '" class="' + (liked ? 'on' : '') + '">\uD83D\uDC4D Liked \u00B7 ' + nLiked + '</button><button role="tab" data-savedview="reposts" aria-selected="' + reps + '" class="' + (reps ? 'on' : '') + '">My Reposts \u00B7 ' + Object.keys(S.reposts).length + '</button></div>';
+    if (reps) return h + (list.length ? list.map(function (i) { var r = repostOf(i.id); return '<div class="rp-h">' + ICON.repost + '<span>You reposted \u00B7 ' + esc(fmtDate(r.createdAt)) + '</span></div>' + (r.comment ? '<p class="rp-c">' + esc(r.comment) + '</p>' : '') + (i.signal ? sigCardHTML(i) : cardHTML(i, false)); }).join('')
+      : '<div class="empty"><h3>No reposts yet</h3><p>Tap Repost on any story and choose Repost in Voxarc. Reposts are kept on this device for now.</p></div>');
     if (!list.length) return h + (liked
       ? '<div class="empty"><div class="em-big">\uD83D\uDC4D</div><h3>No liked briefings yet</h3><p>Tap Like on any briefing to find it here. Reactions are stored only on this device.</p><button class="btn ghost sm" data-tab="feed">Browse the feed</button></div>'
       : '<div class="empty">' + ICON.saved + '<h3>Nothing saved yet</h3><p>Tap the bookmark on any briefing to keep it here. Saved briefings are stored on this device and work offline.</p><button class="btn ghost sm" data-tab="feed">Browse the feed</button></div>');
@@ -830,7 +855,7 @@
       (primaryName(i) ? '<div class="ps-line">' + primaryChipHTML(i) + '<span>Official document, summarized by Voxarc Lab</span></div>' : '') +
       '<div class="ameta"><span>Voxarc Lab</span><span>·</span><span>' + esc(fmtDate(i.published)) + '</span><span>·</span><span>' + readMins(i) + ' min read</span></div>' +
       '<div class="tagrow">' + (i.topics || []).map(function (t) { return '<span class="tag">' + esc(TOPIC_LABEL[t] || t) + '</span>'; }).join('') + '</div>' +
-      '<div class="ractions" role="group" aria-label="React or share">' + reactHTML(i.id, true) + '<span class="sp"></span><button class="rx" data-share="' + esc(i.id) + '" aria-label="Share briefing">' + ICON.share + 'Share</button><button class="rx" data-repost="' + esc(i.id) + '" aria-label="Repost">' + ICON.repost + 'Repost</button></div>' + signalDetailHTML(i);
+      '<div class="ractions" role="group" aria-label="React or share">' + reactHTML(i.id, true) + '<span class="sp"></span><button class="rx" data-share="' + esc(i.id) + '" aria-label="Share briefing">' + ICON.share + 'Share</button><button class="rx' + (repostOf(i.id) ? ' on' : '') + '" data-repost="' + esc(i.id) + '" aria-label="Repost">' + ICON.repost + (repostOf(i.id) ? 'Reposted' : 'Repost') + '</button></div>' + signalDetailHTML(i);
     if (i.stat && i.stat.value) h += '<div class="statbox"><b>' + esc(i.stat.value) + '</b><span>' + esc(i.stat.label) + '</span></div>';
     h += soWhatHTML(i, true);
     var dls = deadlinesOf(i, true);
@@ -997,7 +1022,10 @@
     var u = linkOf(i), crux = (i.signal ? i.signal.crux : i.title).replace(/\s*[\u2014\u2013]\s*/g, ', ');
     var li = 'https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(u);
     var x = 'https://x.com/intent/post?text=' + encodeURIComponent(crux + ' via @Voxarc ' + u);
-    sheet('<h3>Repost</h3><p>Opens outside the app. You post it yourself on your own page.</p>' +
+    var mine = repostOf(id);
+    sheet('<h3>Repost</h3>' + (mine ? '<p>You reposted this in Voxarc' + (mine.comment ? ': \u201C' + esc(mine.comment) + '\u201D' : '') + '</p><button class="btn ghost" data-repundo="' + esc(id) + '">Undo repost in Voxarc</button>'
+        : '<textarea id="repc" class="repc" maxlength="280" placeholder="Add a comment (optional)" aria-label="Comment"></textarea><button class="btn primary" data-repin="' + esc(id) + '">Repost in Voxarc</button>') +
+      '<p class="rep-n">LinkedIn and X open outside the app. You post it yourself on your own page.</p>' +
       '<button class="btn primary" data-repurl="' + esc(li) + '">Repost to LinkedIn</button><button class="btn primary" data-repurl="' + esc(x) + '">Repost to X</button>' +
       '<button class="btn ghost" data-repshare="' + esc(id) + '">Other apps</button><button class="btn ghost" data-closesheet>Cancel</button>');
   }
@@ -1068,8 +1096,15 @@
       if (x.dataset.follow) { toggleFollow(x.dataset.follow); return; }
       if (x.hasAttribute('data-followall')) { setFollow(CATEGORIES); haptic(); render(); toast('Following all topics'); return; }
     }
-    var t = e.target.closest('[data-react],[data-savedview],[data-bm],[data-open],[data-topic],[data-tab],[data-share],[data-back],[data-url],[data-notif],[data-fs],[data-clearsaved],[data-clearsavedok],[data-closesheet],[data-mail],[data-refresh],[data-clearread],[data-clear],[data-textsize],[data-sf],[data-repost],[data-repurl],[data-repshare],#btnSearch,#sheet');
+    var t = e.target.closest('[data-react],[data-savedview],[data-bm],[data-open],[data-topic],[data-tab],[data-share],[data-back],[data-url],[data-notif],[data-fs],[data-clearsaved],[data-clearsavedok],[data-closesheet],[data-mail],[data-refresh],[data-clearread],[data-clear],[data-textsize],[data-sf],[data-repost],[data-sinfo],[data-tipdone],[data-repin],[data-repundo],[data-repurl],[data-repshare],#btnSearch,#sheet');
     if (!t) return;
+    if (t.dataset.sinfo) { e.stopPropagation(); infoSheet(); return; }
+    if (t.hasAttribute('data-tipdone')) { e.stopPropagation(); S.tipDone = true; store.set('vx.tipSignals', 1); render(); return; }
+    if (t.dataset.repin) { var cm = ($('#repc') || {}).value || ''; cm = cm.replace(/\s*[\u2014\u2013]\s*/g, ', ').trim().slice(0, 280);
+      // Local-only for now. Shape mirrors a future shared reposts table: one row per user and story.
+      S.reposts[t.dataset.repin] = { v: 1, storyId: t.dataset.repin, comment: cm, createdAt: new Date().toISOString(), userId: 'local', synced: false };
+      saveReposts(); closeSheet(); haptic(); render(); refreshReader(); toast('Reposted in Voxarc'); return; }
+    if (t.dataset.repundo) { delete S.reposts[t.dataset.repundo]; saveReposts(); closeSheet(); render(); refreshReader(); toast('Repost removed'); return; }
     if (t.dataset.repost) { e.stopPropagation(); repostSheet(t.dataset.repost); return; }
     if (t.dataset.repurl) { closeSheet(); openUrl(t.dataset.repurl); return; }
     if (t.dataset.repshare) { closeSheet(); shareItem(t.dataset.repshare); return; }
@@ -1205,6 +1240,8 @@
       var bundled = r[0], cache = r[1];
       var bc = validFeed(bundled) && Array.isArray(bundled.dataCards) ? bundled.dataCards : [], cc = cache && Array.isArray(cache.dataCards) ? cache.dataCards : [];
       S.cards = cc.length ? cc : bc;
+      store.get('vx.tipSignals').then(function (v) { if (v) { S.tipDone = true; render(); } });
+      store.get('vx.reposts').then(function (v) { if (v && typeof v === 'object') { S.reposts = v; render(); } });
       S.generated = validFeed(bundled) ? bundled.generated : null;
       S.trends = validFeed(bundled) && bundled.signalTrends ? bundled.signalTrends : null;
       S.items = mergeFeeds(validFeed(bundled) ? bundled.items : [], cache && Array.isArray(cache.items) ? cache.items : []);
