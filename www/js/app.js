@@ -75,7 +75,7 @@
   var S = {
     items: [], tab: 'feed', topic: 'all', query: '', searchOpen: false,
     saved: [], read: {}, reactions: {}, savedView: 'saved', current: null, online: true,
-    prefs: { fs: 17, notif: false, hour: 8, minute: 0 }, feedSource: 'bundled', updated: null,
+    prefs: { fs: 17, notif: false, hour: 7, minute: 0 }, feedSource: 'bundled', updated: null,
     booting: true, loadError: false, onboarded: true, profile: null, ob: null, rendered: false,
     follow: ['arctic', 'ai', 'minerals', 'geo'], cards: [], setView: null
   };
@@ -164,7 +164,8 @@
       .then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (t) { return JSON.parse(t); })
       .then(function (f) {
         clearTimeout(t); if (!validFeed(f)) throw 0;
-        var before = S.items.length; S.items = mergeFeeds(S.items, f.items); S.updated = new Date().toISOString();
+        var before = S.items.length, had = {}; S.items.forEach(function (x) { had[x.id] = 1; }); S.items = mergeFeeds(S.items, f.items);
+        topicAlert(f.items.filter(function (x) { return x && !had[x.id] && inFollow(x); })); S.updated = new Date().toISOString();
         if (Array.isArray(f.dataCards) && f.dataCards.length) S.cards = f.dataCards;
         store.set('vx.feedCache', { items: S.items, updated: S.updated, dataCards: S.cards });
         render(); var n = S.items.length - before;
@@ -618,6 +619,17 @@
     while (core.length || geo.length) { for (var k = 0; k < 4 && core.length; k++) out.push(core.shift()); if (geo.length) out.push(geo.shift()); }
     return out;
   }
+  // Batch 3 policy trackers: items with real dated milestones (published, then each deadline), status from today's date.
+  function trackersHTML() {
+    var t = todayISO(), rows = S.items.filter(function (i) { return inFollow(i) && deadlinesOf(i, true).length; }).slice(0, 4);
+    if (!rows.length) return '';
+    return '<div class="section-h"><h2>Policy trackers</h2><span>' + rows.length + ' tracked</span></div>' + rows.map(function (i) {
+      var steps = [{ date: String(i.published).slice(0, 10), label: 'Published' }].concat(deadlinesOf(i, true));
+      var open = steps.some(function (x) { return x.date >= t; });
+      return '<button class="tile trk" data-open="' + esc(i.id) + '"><div class="kicker">' + esc(TOPIC_LABEL[category(i)]) + ' \u00B7 ' + (open ? 'Open' : 'Closed') + '</div><h4>' + esc(i.title) + '</h4><ol class="tl">' +
+        steps.map(function (x) { return '<li class="' + (x.date < t ? 'done' : 'next') + '"><span class="tl-d">' + esc(dlDate(x.date)) + '</span><span>' + esc(x.label) + '</span></li>'; }).join('') + '</ol></button>';
+    }).join('');
+  }
   function renderSignals() {
     if (S.booting) return skeletonHTML(4);
     var q = S.query, tp = S.topic, so = S.searchOpen; S.query = ''; S.topic = 'all'; S.searchOpen = false;
@@ -629,7 +641,7 @@
   function renderDashboard() {
     var h = renderBrief();
     if (S.booting) return h;
-    h += expertSectionHTML();
+    h += trackersHTML() + expertSectionHTML();
     return h;
   }
   function renderAsk() {
@@ -887,6 +899,12 @@
       if (p.display !== 'granted') { toast(Cap && typeof Cap.getPlatform === 'function' && Cap.getPlatform() === 'android' ? 'Allow notifications in Settings to get the brief' : 'Allow notifications in iOS Settings to get the brief'); return; }
       S.prefs.notif = true; store.set('vx.prefs', S.prefs); scheduleNotif().then(function () { toast('Daily brief at ' + fmtTime(S.prefs.hour, S.prefs.minute)); }); render();
     }).catch(function () { toast('Notifications are unavailable'); });
+  }
+  // Batch 3 smart alert: when a refresh brings new briefings in a followed topic, one local notification (only if reminders are on).
+  function topicAlert(fresh) {
+    var ln = plugin('LocalNotifications'); if (!ln || !S.prefs.notif || !fresh.length) return;
+    var t = TOPIC_LABEL[category(fresh[0])] || 'your topics';
+    ln.schedule({ notifications: [{ id: NOTIF_ID + 1, title: fresh.length + ' new in ' + t, body: fresh[0].title, extra: { tab: 'feed' } }] }).catch(function () {});
   }
   function scheduleNotif() {
     var ln = plugin('LocalNotifications'); if (!ln || !S.prefs.notif) return Promise.resolve();
