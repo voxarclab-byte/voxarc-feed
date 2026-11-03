@@ -490,3 +490,43 @@ input[type=search]::-webkit-search-cancel-button,input[type=search]::-webkit-sea
 .tl li::before{content:"";position:absolute;left:-19px;top:8px;width:8px;height:8px;border-radius:50%;background:var(--line)}
 .tl li.next::before{background:var(--orange)}.tl li.next{color:var(--text)}.tl-d{min-width:52px;color:var(--orange);font-weight:600}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+
+/* 1.1.0 signal cards */
+.sgc .sg-top{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.sg-imp{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 9px;border-radius:12px;font-size:12px;font-weight:700;letter-spacing:.02em}
+.sg-imp span{font-variant-numeric:tabular-nums;opacity:.85}
+.sg-imp.high{background:var(--orange);color:#0A0A0A}
+.sg-imp.medium{background:rgba(255,107,53,.18);color:var(--orange);border:1px solid rgba(255,107,53,.5)}
+.sg-imp.low{background:#242424;color:#A0A0A0;border:1px solid var(--line)}
+.sg-hz{font-size:12px;color:#D8D8D8;border:1px solid var(--line);border-radius:12px;padding:3px 9px}
+.sg-date{font-size:12px;color:#8A8A8A;display:flex;align-items:center;gap:6px}
+.sgc h3{font-size:18px;line-height:1.25;margin:4px 0 6px}
+.sg-crux{color:#E6E6E6;font-size:15px;line-height:1.45;margin:0 0 10px}
+.sg-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.sg-sec{font-size:12px;color:#CFCFCF;background:#161616;border:1px solid var(--line);border-radius:8px;padding:3px 8px}
+.sg-sec.rg{color:var(--orange)}
+.sg-ro{display:flex;align-items:center;gap:6px;font-size:12px}
+.sg-l{color:#8A8A8A}.sg-lv{font-weight:700;margin-right:8px}
+.sg-lv.low{color:#9A9A9A}.sg-lv.medium{color:#FFB38F}.sg-lv.high{color:var(--orange)}.sg-lv.critical{color:#0A0A0A;background:var(--orange);border-radius:6px;padding:1px 6px}
+.sg-lv.opp.high,.sg-lv.opp.critical{color:#FFD2BD;background:none}
+.sg-ctl{margin:6px 0 14px;display:flex;flex-direction:column;gap:8px}
+.sg-ctl-r{display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none}
+.sg-cl{flex:none;width:92px;font-size:11px;color:#8A8A8A;text-transform:uppercase;letter-spacing:.06em}
+.chip.sm{height:30px;padding:0 12px;font-size:13px}
+.trend{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:8px 0 12px}
+.tr-h{font-weight:700;font-size:14px;display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}.tr-h span{font-weight:400;font-size:11px;color:#8A8A8A}
+.tr-row{display:flex;align-items:center;gap:8px;padding:4px 0;font-size:13px}.tr-t{flex:1;color:#E6E6E6}
+.tr-w{width:58px;text-align:center;border-radius:8px;padding:2px 0;font-size:12px;font-weight:700}
+.tr-w.up{color:#0A0A0A;background:var(--orange)}.tr-w.steady{color:#D8D8D8;background:#262626}.tr-w.down{color:var(--orange);border:1px solid rgba(255,107,53,.5)}.tr-w.na{color:#666;font-weight:400}
+.tr-n{font-size:11px;color:#777;margin:6px 0 0}
+.sd{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--orange);border-radius:14px;padding:14px 16px;margin:14px 0 18px}
+.sd-h{display:flex;justify-content:space-between;align-items:center;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--orange);font-weight:700}
+.sd-t{font-size:19px;margin:8px 0}
+.sd-crux b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:#8A8A8A;margin-bottom:3px}.sd-crux{margin:0 0 12px;line-height:1.45}
+.sd-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;margin-bottom:12px}
+.sd-row{display:flex;flex-direction:column;gap:2px}.sd-l{font-size:11px;color:#8A8A8A;text-transform:uppercase;letter-spacing:.05em}.sd-v{font-size:14px}
+.sd h5{margin:10px 0 6px;font-size:12px;color:#8A8A8A;text-transform:uppercase;letter-spacing:.06em}
+.sd-watch p{margin:0;color:#FFD2BD;line-height:1.45}
+.sd-rel{display:flex;flex-direction:column;gap:6px}
+.sd-rb{display:flex;align-items:center;gap:10px;text-align:left;background:#141414;border:1px solid var(--line);border-radius:10px;padding:9px 10px;color:#EEE;font-size:14px}
+.sd-note{font-size:11px;color:#777;margin:12px 0 0}

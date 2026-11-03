@@ -73,7 +73,7 @@
   function plugin(n) { return isNative && P[n] ? P[n] : null; }
 
   var S = {
-    items: [], tab: 'feed', topic: 'all', query: '', searchOpen: false,
+    items: [], sigSort: 'latest', fImp: 'all', fHz: 'all', trends: null, tab: 'feed', topic: 'all', query: '', searchOpen: false,
     saved: [], read: {}, reactions: {}, savedView: 'saved', current: null, online: true,
     prefs: { fs: 17, notif: false, hour: 7, minute: 0 }, feedSource: 'bundled', updated: null,
     booting: true, loadError: false, onboarded: true, profile: null, ob: null, rendered: false,
@@ -150,7 +150,7 @@
   /* ---------- content ---------- */
   function validFeed(f) { return f && Array.isArray(f.items) && f.items.length && f.items.every(function (i) { return i && i.id && i.title && i.body; }); }
   function mergeFeeds(a, b) {
-    var m = {}; (a || []).concat(b || []).forEach(function (i) { m[i.id] = i; });
+    var m = {}; (a || []).concat(b || []).forEach(function (i) { m[i.id] = m[i.id] && m[i.id].signal && !i.signal ? m[i.id] : i; });
     return Object.keys(m).map(function (k) { return m[k]; }).sort(function (x, y) { return d(y.published) - d(x.published); });
   }
   function loadBundled() {
@@ -393,6 +393,10 @@
   function filtered(list) {
     var q = S.query.trim().toLowerCase();
     return list.filter(function (i) {
+      if (i.signal && i.signal.duplicate_of) return false;
+      var g = i.signal;
+      if (S.fImp !== 'all' && (!g || g.importance !== S.fImp)) return false;
+      if (S.fHz !== 'all' && (!g || g.time_horizon !== S.fHz)) return false;
       if (S.topic !== 'all' && (i.topics || []).indexOf(S.topic) < 0) return false;
       if (S.topic === 'all' && !q && !inFollow(i)) return false;
       if (!q) return true;
@@ -417,6 +421,55 @@
       head + chips + '<p>' + esc(i.summary) + '</p>' + extra + marketHTML(i, false) + meta + '</div>';
     return '<div class="card' + sel + (S.rendered ? '' : ' in') + '" data-open="' + esc(i.id) + '"' + style + '><div class="row"><div class="txt">' + head + chips + '<p>' + esc(i.summary) + '</p></div>' +
       (i.stat && i.stat.value ? '<div class="thumb stat-thumb" aria-hidden="true"><b>' + esc(i.stat.value) + '</b></div>' : '') + '</div>' + extra + marketHTML(i, false) + meta + '</div>';
+  }
+  var HZ_SHORT = { 'Near term': 'Near term \u00B7 <3 mo', 'Medium term': 'Medium \u00B7 3 to 12 mo', 'Long term': 'Long term \u00B7 >1 yr' };
+  function lvl(x) { return String(x || '').toLowerCase(); }
+  function sigBadge(g) { return '<span class="sg-imp ' + lvl(g.importance) + '"><b>' + esc(g.importance) + '</b><span>' + (+g.impact_score) + '</span></span>'; }
+  function sigCardHTML(i, n) {
+    var g = i.signal, unread = !S.read[i.id];
+    var style = n != null && n < 12 && !S.rendered ? ' style="--i:' + n + '"' : '';
+    return '<div class="card sgc' + (S.rendered ? '' : ' in') + '" data-open="' + esc(i.id) + '"' + style + '>' +
+      '<div class="sg-top">' + sigBadge(g) + '<span class="sg-hz">' + esc(HZ_SHORT[g.time_horizon] || g.time_horizon) + '</span><span class="sp"></span><span class="sg-date">' + (unread ? '<span class="dot" aria-hidden="true"></span>' : '') + esc(fmtDate(i.published)) + '</span></div>' +
+      '<button class="open" data-open="' + esc(i.id) + '"><span class="kicker">' + esc(kickerOf(i)) + '</span><h3>' + esc(g.signal_title) + '</h3></button>' +
+      '<p class="sg-crux">' + esc(g.crux) + '</p>' +
+      '<div class="sg-chips">' + g.affected_sectors.slice(0, 4).map(function (x) { return '<span class="sg-sec">' + esc(x) + '</span>'; }).join('') + '</div>' +
+      '<div class="sg-ro"><span class="sg-l">Risk</span><span class="sg-lv ' + lvl(g.risk_level) + '">' + esc(g.risk_level) + '</span><span class="sg-l">Opportunity</span><span class="sg-lv opp ' + lvl(g.opportunity_level) + '">' + esc(g.opportunity_level) + '</span><span class="sp"></span>' +
+      '<button class="bm' + (isSaved(i.id) ? ' on' : '') + '" data-bm="' + esc(i.id) + '" aria-pressed="' + isSaved(i.id) + '" aria-label="Save">' + ICON.bm + '</button></div></div>';
+  }
+  var TREND_ARROW = { up: '\u2191', down: '\u2193', steady: '\u2192' };
+  function trendHTML() {
+    var t = S.trends; if (!t || !t.topics) return '';
+    var cells = Object.keys(t.topics).filter(function (k) { return TOPIC_LABEL[k]; }).map(function (k) {
+      var w = t.topics[k], wins = ['7', '30', '90'].map(function (n) {
+        var x = w[n]; if (!x) return '';
+        return x.reliable ? '<span class="tr-w ' + x.dir + '" aria-label="' + n + ' days ' + x.dir + '">' + n + 'd ' + TREND_ARROW[x.dir] + '</span>' : '<span class="tr-w na" aria-label="' + n + ' days not enough history">' + n + 'd n/a</span>';
+      }).join('');
+      return '<div class="tr-row"><span class="tr-t">' + esc(TOPIC_LABEL[k]) + '</span>' + wins + '</div>';
+    }).join('');
+    return '<div class="trend"><div class="tr-h">Topic momentum<span>story volume vs prior window</span></div>' + cells + '<p class="tr-n">30d and 90d show n/a until the feed holds enough history to compare.</p></div>';
+  }
+  function sigControlsHTML() {
+    function seg(key, val, label) { var on = S[key] === val; return '<button class="chip sm' + (on ? ' active' : '') + '" aria-pressed="' + on + '" data-sf="' + key + '" data-sv="' + esc(val) + '">' + esc(label) + '</button>'; }
+    return '<div class="sg-ctl"><div class="sg-ctl-r"><span class="sg-cl">Sort</span>' + seg('sigSort', 'latest', 'Latest') + seg('sigSort', 'top', 'Top Signals') + '</div>' +
+      '<div class="sg-ctl-r"><span class="sg-cl">Importance</span>' + ['all', 'High', 'Medium', 'Low'].map(function (v) { return seg('fImp', v, v === 'all' ? 'All' : v); }).join('') + '</div>' +
+      '<div class="sg-ctl-r"><span class="sg-cl">Horizon</span>' + [['all', 'All'], ['Near term', 'Near'], ['Medium term', 'Medium'], ['Long term', 'Long']].map(function (v) { return seg('fHz', v[0], v[1]); }).join('') + '</div></div>';
+  }
+  function signalDetailHTML(i) {
+    var g = i.signal; if (!g) return '';
+    function row(l, v) { return '<div class="sd-row"><span class="sd-l">' + l + '</span><span class="sd-v">' + v + '</span></div>'; }
+    var rel = g.related_signals.map(byId).filter(Boolean);
+    var u = safeUrl(g.source_url);
+    return '<section class="sd" aria-label="Signal">' +
+      '<div class="sd-h"><span>Signal</span>' + sigBadge(g) + '</div><h2 class="sd-t">' + esc(g.signal_title) + '</h2>' +
+      '<p class="sd-crux"><b>What changed</b>' + esc(g.crux) + '</p>' +
+      '<div class="sd-grid">' + row('Time horizon', esc(g.time_horizon)) + row('Risk', '<span class="sg-lv ' + lvl(g.risk_level) + '">' + esc(g.risk_level) + '</span>') +
+      row('Opportunity', '<span class="sg-lv opp ' + lvl(g.opportunity_level) + '">' + esc(g.opportunity_level) + '</span>') + row('Confidence', (+g.confidence_score) + ' / 100') +
+      row('Published', esc(g.published_date)) + row('Source', u ? '<button class="link-btn" data-url="' + esc(u) + '">' + esc(g.source_name) + '</button>' : esc(g.source_name)) + '</div>' +
+      '<h5>Sectors affected</h5><div class="sg-chips">' + g.affected_sectors.map(function (x) { return '<span class="sg-sec">' + esc(x) + '</span>'; }).join('') + '</div>' +
+      '<h5>Regions affected</h5><div class="sg-chips">' + g.affected_regions.map(function (x) { return '<span class="sg-sec rg">' + esc(x) + '</span>'; }).join('') + '</div>' +
+      '<div class="sd-watch"><h5>Watch next</h5><p>' + esc(g.watch_next) + '</p></div>' +
+      (rel.length ? '<h5>Related signals</h5><div class="sd-rel">' + rel.map(function (r) { return '<button class="sd-rb" data-open="' + esc(r.id) + '">' + sigBadge(r.signal) + '<span>' + esc(r.signal.signal_title) + '</span></button>'; }).join('') + '</div>' : '') +
+      '<p class="sd-note">Signal fields are Voxarc Lab editorial judgment on the sources below.</p></section>';
   }
   function kickerOf(i) { return String(i.kicker || TOPIC_LABEL[category(i)] || '').replace(/\s*\u00B7\s*Policy Signal$/i, ''); }
   function reactHTML(id, labels) {
@@ -484,7 +537,8 @@
     } else {
       S.sigIds = null; h += signalsHTML();
       if (!S.query && !S.searchOpen) h += deadlinesSectionHTML(4);
-      var title = S.query ? 'Results' : 'Latest signals';
+      if (!S.query) h += trendHTML() + sigControlsHTML();
+      var title = S.query ? 'Results' : S.sigSort === 'top' ? 'Top Signals' : 'Latest signals';
       var sub = S.query ? list.length + ' briefing' + (list.length === 1 ? '' : 's') : freshness(list).text;
       h += '<div class="section-h"><h2>' + esc(title) + '</h2><span>' + esc(sub) + '</span></div>';
       if (!S.query) h += '<div class="following"><span>Following ' + esc(followsAll() ? 'all ' + CATEGORIES.length + ' topics' : followLabel()) + '</span><button class="link-btn" data-managetopics>Edit topics</button></div>';
@@ -492,8 +546,8 @@
     }
     if (!list.length) h += '<div class="empty">' + ICON.search + '<h3>No briefings found</h3><p>' + (S.query ? 'Nothing matches \u201C' + esc(S.query.trim()) + '\u201D. Try a place, a mineral or a policy name.' : 'Try another topic, or follow more topics in Settings.') + '</p>' +
       (S.query ? '<div class="sugg">' + ['Greenland', 'Rare earths', 'Export controls', 'Northern Sea Route'].map(function (w) { return '<button class="chip" data-suggest="' + esc(w) + '">' + esc(w) + '</button>'; }).join('') + '</div>' : '') + '</div>';
-    if (!desk && !S.query) list = focusOrder(list);
-    list.forEach(function (i, n) { h += cardHTML(i, n === 0 && !S.query && !desk, n); });
+    if (!desk && !S.query) list = S.sigSort === 'top' ? list.slice().sort(function (a, b) { return ((b.signal || {}).impact_score || 0) - ((a.signal || {}).impact_score || 0); }) : focusOrder(list);
+    list.forEach(function (i, n) { h += i.signal ? sigCardHTML(i, n) : cardHTML(i, n === 0 && !S.query && !desk, n); });
     return h;
   }
   function renderSaved() {
@@ -715,7 +769,7 @@
       (primaryName(i) ? '<div class="ps-line">' + primaryChipHTML(i) + '<span>Official document, summarized by Voxarc Lab</span></div>' : '') +
       '<div class="ameta"><span>Voxarc Lab</span><span>·</span><span>' + esc(fmtDate(i.published)) + '</span><span>·</span><span>' + readMins(i) + ' min read</span></div>' +
       '<div class="tagrow">' + (i.topics || []).map(function (t) { return '<span class="tag">' + esc(TOPIC_LABEL[t] || t) + '</span>'; }).join('') + '</div>' +
-      '<div class="ractions" role="group" aria-label="React or share">' + reactHTML(i.id, true) + '<span class="sp"></span><button class="rx" data-share="' + esc(i.id) + '" aria-label="Share briefing">' + ICON.share + 'Share</button></div>';
+      '<div class="ractions" role="group" aria-label="React or share">' + reactHTML(i.id, true) + '<span class="sp"></span><button class="rx" data-share="' + esc(i.id) + '" aria-label="Share briefing">' + ICON.share + 'Share</button></div>' + signalDetailHTML(i);
     if (i.stat && i.stat.value) h += '<div class="statbox"><b>' + esc(i.stat.value) + '</b><span>' + esc(i.stat.label) + '</span></div>';
     h += soWhatHTML(i, true);
     var dls = deadlinesOf(i, true);
@@ -943,8 +997,9 @@
       if (x.dataset.follow) { toggleFollow(x.dataset.follow); return; }
       if (x.hasAttribute('data-followall')) { setFollow(CATEGORIES); haptic(); render(); toast('Following all topics'); return; }
     }
-    var t = e.target.closest('[data-react],[data-savedview],[data-bm],[data-open],[data-topic],[data-tab],[data-share],[data-back],[data-url],[data-notif],[data-fs],[data-clearsaved],[data-clearsavedok],[data-closesheet],[data-mail],[data-refresh],[data-clearread],[data-clear],[data-textsize],#btnSearch,#sheet');
+    var t = e.target.closest('[data-react],[data-savedview],[data-bm],[data-open],[data-topic],[data-tab],[data-share],[data-back],[data-url],[data-notif],[data-fs],[data-clearsaved],[data-clearsavedok],[data-closesheet],[data-mail],[data-refresh],[data-clearread],[data-clear],[data-textsize],[data-sf],#btnSearch,#sheet');
     if (!t) return;
+    if (t.dataset.sf) { S[t.dataset.sf] = t.dataset.sv; haptic(); render(); return; }
     if (t.id === 'sheet') { if (e.target === t) closeSheet(); return; }
     if (t.dataset.react) { e.stopPropagation(); toggleReact(t.dataset.rid, t.dataset.react); return; }
     if (t.dataset.savedview) { S.savedView = t.dataset.savedview; haptic(); render(); $('#main').scrollTop = 0; return; }
@@ -1076,6 +1131,7 @@
       var bundled = r[0], cache = r[1];
       var bc = validFeed(bundled) && Array.isArray(bundled.dataCards) ? bundled.dataCards : [], cc = cache && Array.isArray(cache.dataCards) ? cache.dataCards : [];
       S.cards = cc.length ? cc : bc;
+      S.trends = validFeed(bundled) && bundled.signalTrends ? bundled.signalTrends : null;
       S.items = mergeFeeds(validFeed(bundled) ? bundled.items : [], cache && Array.isArray(cache.items) ? cache.items : []);
       S.saved = Array.isArray(r[2]) ? r[2] : []; S.read = r[3] || {}; if (cache && cache.updated) S.updated = cache.updated;
       if (r[4]) for (var k in r[4]) S.prefs[k] = r[4][k];
