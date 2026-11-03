@@ -41,6 +41,12 @@
     "who": "This update adds three new entities to the UFLPA Entity List, two of which appear on two separate sub-lists.",
     "watch": "Watch for the final rule or implementing guidance from Homeland Security"
    },
+   "photo": {
+    "src": "img/photos/geo-port.webp",
+    "credit": "Photo: biofriendly, CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Container_ship_being_loaded_in_Long_Beach_container_port.jpg",
+    "key": "geo-port"
+   },
    "signal": {
     "signal_title": "UFLPA list adds three entities",
     "crux": "DHS added three entities to the UFLPA Entity List, widening US import bans tied to Xinjiang forced labour.",
@@ -109,6 +115,12 @@
     "changed": "The EU published Council Decision (EU) 2026/2457 in the Official Journal on Oct 29, 2026, on the signing of the Agreement in the form of an Exchange of Letters…",
     "who": "Exporters, importers and investors exposed to trade and security policy",
     "watch": "The date it applies from, set in the act's final article on EUR-Lex"
+   },
+   "photo": {
+    "src": "img/photos/geo-port.webp",
+    "credit": "Photo: biofriendly, CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Container_ship_being_loaded_in_Long_Beach_container_port.jpg",
+    "key": "geo-port"
    },
    "signal": {
     "signal_title": "EU signs a new exchange-of-letters agreement",
@@ -199,6 +211,12 @@
     "source": "USGS Mineral Commodity Summaries 2026",
     "license": "Public domain (US government work)",
     "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-lithium.pdf"
+   },
+   "photo": {
+    "src": "img/photos/minerals-lithium.webp",
+    "credit": "Photo: Runa 59, CC BY 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Crep%C3%BAsculo_salino_(Explore)_-_Flickr_-_Runa_59.jpg",
+    "key": "minerals-lithium"
    },
    "signal": {
     "signal_title": "Ottawa funds northern Quebec lithium access",
@@ -291,6 +309,12 @@
     "who": "Miners, recyclers and investors",
     "watch": "Talks with member states come next, and the lead MEP, Mohammed Chahim, says €2bn alone won't be enough."
    },
+   "photo": {
+    "src": "img/photos/minerals-openpit.webp",
+    "credit": "Photo: Doc Searls from Santa Barbara, USA, CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Bingham_Canyon_mine_dumps,_2004.jpg",
+    "key": "minerals-openpit"
+   },
    "signal": {
     "signal_title": "EU moves toward equity stakes in mines",
     "crux": "Parliament backed a €2bn EU Critical Raw Materials Centre that could buy stakes in mining firms, 470 to 83.",
@@ -379,6 +403,12 @@
     "license": "Public domain (US government work)",
     "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-rare-earths.pdf"
    },
+   "photo": {
+    "src": "img/photos/minerals-openpit.webp",
+    "credit": "Photo: Doc Searls from Santa Barbara, USA, CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Bingham_Canyon_mine_dumps,_2004.jpg",
+    "key": "minerals-openpit"
+   },
    "signal": {
     "signal_title": "Australia pivots its minerals plan to refining",
     "crux": "Australia rebuilt its Critical Minerals Strategy around refining, with a 10% processing tax offset from July 2027.",
@@ -455,6 +485,12 @@
     "who": "The RMIL will provide a platform for U.S. companies to market their products and services…",
     "watch": "Applications due Dec 11, 2026"
    },
+   "photo": {
+    "src": "img/photos/geo-port.webp",
+    "credit": "Photo: biofriendly, CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Container_ship_being_loaded_in_Long_Beach_container_port.jpg",
+    "key": "geo-port"
+   },
    "signal": {
     "signal_title": "US opens a resources industry listing",
     "crux": "Commerce invited firms to apply for a US Resources Management Industry Listing; applications due Dec 11.",
@@ -521,6 +557,12 @@
     "changed": "The EU published Council Regulation (EU) 2026/2374 in the Official Journal on Oct 27, 2026…",
     "who": "Exporters, importers and investors exposed to trade and security policy",
     "watch": "The date it applies from, set in the act's final article on EUR-Lex"
+   },
+   "photo": {
+    "src": "img/photos/geo-eu.webp",
+    "credit": "Photo: Trougnouf (Benoit Brummer), CC BY 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Berlaymont_building_(DSCF7542-DSCF7548).jpg",
+    "key": "geo-eu"
    },
    "signal": {
     "signal_title": "EU updates DR Congo sanctions regime",
@@ -595,6 +637,12 @@
     "changed": "DOE added helium to its Critical Material List on Oct 23; the notice ran in the Federal Register on Oct 27.",
     "who": "Chipmakers in Canada, Japan, Korea and Taiwan, and helium producers seeking federal financing",
     "watch": "Whether new processing capacity gets funded: DOE names refining and permitting, not geology, as the bottleneck."
+   },
+   "photo": {
+    "src": "img/photos/ai-datacenter.webp",
+    "credit": "Photo: Carl Lender from Sunrise, USA, CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Datacenter_Server_Racks_(22370909788).jpg",
+    "key": "ai-datacenter"
    },
    "signal": {
     "signal_title": "Helium joins the US critical materials list",
@@ -693,6 +741,12 @@
     "license": "CC BY 4.0",
     "url": "https://www.worldbank.org/en/research/commodity-markets"
    },
+   "photo": {
+    "src": "img/photos/geo-port.webp",
+    "credit": "Photo: biofriendly, CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Container_ship_being_loaded_in_Long_Beach_container_port.jpg",
+    "key": "geo-port"
+   },
    "signal": {
     "signal_title": "US copper stockpile dwarfs the world",
     "crux": "Tariff fears pulled copper into US warehouses: 170+ days of use versus about 48 globally.",
@@ -779,6 +833,12 @@
     "changed": "The guideline (Guobanfa No. 29), released Oct 23, treats AI job displacement as a risk to plan for, not a side effect.",
     "who": "Companies deploying AI in China",
     "watch": "The real detail will come from ministries and provinces."
+   },
+   "photo": {
+    "src": "img/photos/ai-datacenter.webp",
+    "credit": "Photo: Carl Lender from Sunrise, USA, CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Datacenter_Server_Racks_(22370909788).jpg",
+    "key": "ai-datacenter"
    },
    "signal": {
     "signal_title": "China adds a jobs test to AI rollouts",
@@ -883,6 +943,12 @@
     "license": "Public domain (US government work)",
     "url": "https://www.federalregister.gov/agencies/industry-and-security-bureau"
    },
+   "photo": {
+    "src": "img/photos/ai-chip.webp",
+    "credit": "Photo: Steve Jurvetson from Menlo Park, USA, CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:A_Wafer_of_the_Latest_D-Wave_Quantum_Computers_(39188583425).jpg",
+    "key": "ai-chip"
+   },
    "signal": {
     "signal_title": "US tightens outbound investment rules",
     "crux": "Treasury proposed updated Outbound Investment Security Program rules; comments close Dec 7.",
@@ -952,6 +1018,12 @@
     "changed": "NCSL counts about 280 state AI laws enacted in 2026, while Congress has yet to pass a federal framework.",
     "who": "Any company deploying AI across several US states, especially frontier model developers",
     "watch": "Governor Newsom's response to OpenAI's Oct 20 request to strengthen California's SB 53."
+   },
+   "photo": {
+    "src": "img/photos/geo-capitol.webp",
+    "credit": "Photo: Diliff, CC BY 2.5",
+    "url": "https://commons.wikimedia.org/wiki/File:US_Capitol_dome_Jan_2006.jpg",
+    "key": "geo-capitol"
    },
    "signal": {
     "signal_title": "US AI rules fragment at state level",
@@ -1026,6 +1098,12 @@
     "changed": "72% full, against a 90% target: Where EU gas storage stood on 1 October, per the Winter Supply Outlook from ENTSOG",
     "who": "LNG exporters",
     "watch": "The three-year delay is Parliament's position and still needs a deal with EU governments in the Council."
+   },
+   "photo": {
+    "src": "img/photos/geo-tanker.webp",
+    "credit": "Photo: Jernej Furman from Slovenia, CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Oil_tanker,_gas_tanker_in_the_high_sea_Refinery_Industry_cargo_ship_(52848038105).jpg",
+    "key": "geo-tanker"
    },
    "signal": {
     "signal_title": "EU gas storage lags its winter target",
@@ -1145,6 +1223,12 @@
     "license": "Public domain (US government work)",
     "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-rare-earths.pdf"
    },
+   "photo": {
+    "src": "img/photos/minerals-rare-earth.webp",
+    "credit": "Photo: Peggy Greb, US department of agriculture, Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Rareearthoxides.jpg",
+    "key": "minerals-rare-earth"
+   },
    "signal": {
     "signal_title": "Yttrium supply collapses for jet and chip makers",
     "crux": "China shipped 4,000 kg of yttrium oxide to Japan in September, down from 51,000 kg a year earlier.",
@@ -1243,6 +1327,12 @@
     "changed": "On Oct 19, Microsoft walked away from anchoring Nscale's 50 MW Essex AI data centre after grid officials said power would not come until the 2030s.",
     "who": "AI data-centre developers and the cloud customers waiting on UK grid connections",
     "watch": "Ofgem's final decision on its proposed £237,500–£712,500 per MW commitment fee for data centres above 40 MW."
+   },
+   "photo": {
+    "src": "img/photos/grid-power.webp",
+    "credit": "Photo: Foto3821, CC0",
+    "url": "https://commons.wikimedia.org/wiki/File:Electric_transmission_power_tower2.jpg",
+    "key": "grid-power"
    },
    "signal": {
     "signal_title": "Grid queues, not chips, now cap AI",
@@ -1365,6 +1455,12 @@
     "license": "Free to use with citation",
     "url": "https://nsidc.org/data/g02135/versions/4"
    },
+   "photo": {
+    "src": "img/photos/arctic-greenland.webp",
+    "credit": "Photo: Quintin Soloviev, CC BY 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Port_of_Nuuk_(SIKUKI_-_Nuuk_Harbour_AS).jpg",
+    "key": "arctic-greenland"
+   },
    "signal": {
     "signal_title": "EU Arctic strategy pivots to infrastructure",
     "crux": "The EU backs a Greenland subsea cable and shared icebreakers and drops its call to ban new Arctic oil and gas.",
@@ -1442,6 +1538,12 @@
     "changed": "Ocean Energy Management Bureau published a notice: American Samoa Outer Continental Shelf Pacific Mineral Lease Sale 1",
     "who": "The Final Leasing Notice (FLN) package for this lease sale contains information essential to potential bidders…",
     "watch": "Key date Nov 19, 2026"
+   },
+   "photo": {
+    "src": "img/photos/minerals-seabed.webp",
+    "credit": "Photo: James St. John, CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Pelagite_(deep_seafloor_manganese_nodule)_(Pacific_Ocean)_2.jpg",
+    "key": "minerals-seabed"
    },
    "signal": {
     "signal_title": "American Samoa offshore mineral lease sale",
@@ -1534,6 +1636,12 @@
     "source": "USGS Mineral Commodity Summaries 2026",
     "license": "Public domain (US government work)",
     "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-cobalt.pdf"
+   },
+   "photo": {
+    "src": "img/photos/minerals-seabed.webp",
+    "credit": "Photo: James St. John, CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Pelagite_(deep_seafloor_manganese_nodule)_(Pacific_Ocean)_2.jpg",
+    "key": "minerals-seabed"
    },
    "signal": {
     "signal_title": "First US seabed mineral lease sale is set",
@@ -1639,6 +1747,12 @@
     "source": "Federal Register API, Bureau of Industry and Security",
     "license": "Public domain (US government work)",
     "url": "https://www.federalregister.gov/agencies/industry-and-security-bureau"
+   },
+   "photo": {
+    "src": "img/photos/minerals-rare-earth.webp",
+    "credit": "Photo: Peggy Greb, US department of agriculture, Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Rareearthoxides.jpg",
+    "key": "minerals-rare-earth"
    },
    "signal": {
     "signal_title": "Gallium deadline puts chips on a clock",
@@ -1767,6 +1881,12 @@
     "license": "Public domain (US government work)",
     "url": "https://www.federalregister.gov/agencies/industry-and-security-bureau"
    },
+   "photo": {
+    "src": "img/photos/ai-supercomputer.webp",
+    "credit": "Photo: U.S. Department of Energy from United States, Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Theta_supercomputer_-_389_071_002_(36954713450).jpg",
+    "key": "ai-supercomputer"
+   },
    "signal": {
     "signal_title": "China moves to export-control AI know-how",
     "crux": "MOFCOM and MOST drafted 40 additions to the restricted technology list, aimed at AI methods, not apps.",
@@ -1890,6 +2010,12 @@
     "license": "Free to use with citation",
     "url": "https://nsidc.org/data/g02135/versions/4"
    },
+   "photo": {
+    "src": "img/photos/arctic-polar-bear.webp",
+    "credit": "Photo: USFWS, Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Polar_bears_on_the_Beaufort_Sea_coast.jpg",
+    "key": "arctic-polar-bear"
+   },
    "signal": {
     "signal_title": "Alaska North Slope polar bear take rule",
     "crux": "FWS finalised incidental take rules for polar bears and walruses on the Beaufort Sea and North Slope.",
@@ -1965,6 +2091,12 @@
     "changed": "Department of Finance proposed the Non-Financial Activities (Banks and Bank Holding Companies) Regulations",
     "who": "Each proposed set of regulations would create conditions on the implementation of the NFA Amendments for collectively over 400 FRFIs who operate under their…",
     "watch": "Comments close Nov 16, 2026 (30 days after publication)"
+   },
+   "photo": {
+    "src": "img/photos/ai-datacenter.webp",
+    "credit": "Photo: Carl Lender from Sunrise, USA, CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Datacenter_Server_Racks_(22370909788).jpg",
+    "key": "ai-datacenter"
    },
    "signal": {
     "signal_title": "Canada widens what banks may do",
@@ -2080,6 +2212,12 @@
     "license": "Free to use with citation",
     "url": "https://nsidc.org/data/g02135/versions/4"
    },
+   "photo": {
+    "src": "img/photos/arctic-nunavut.webp",
+    "credit": "Photo: Petty Officer 3rd Class George Degener, Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:USCGC_Alder_off_Pond_Inlet,_Nunavut,_during_Operation_Nanook_2010_-_100819-G-4702D-105.jpg",
+    "key": "arctic-nunavut"
+   },
    "signal": {
     "signal_title": "Nunavut cruise growth leaks local value",
     "crux": "About 7,000 cruise trips reached Nunavut, but passengers left under 2% of visitor spending.",
@@ -2147,6 +2285,12 @@
     "changed": "Goldman Sachs estimates US AI investment at $581 billion in 2026, about 1.8% of GDP, increasingly paid for with hyperscaler bonds.",
     "who": "Credit investors, utilities and Canadian sites offering firm power and cool climates",
     "watch": "Hyperscaler bond issuance against Goldman's ~$250 billion forecast for 2026."
+   },
+   "photo": {
+    "src": "img/photos/geo-capitol.webp",
+    "credit": "Photo: Diliff, CC BY 2.5",
+    "url": "https://commons.wikimedia.org/wiki/File:US_Capitol_dome_Jan_2006.jpg",
+    "key": "geo-capitol"
    },
    "signal": {
     "signal_title": "Debt now funds the US AI build",
@@ -2244,6 +2388,12 @@
     "source": "World Bank Commodity Price Data (Pink Sheet)",
     "license": "CC BY 4.0",
     "url": "https://www.worldbank.org/en/research/commodity-markets"
+   },
+   "photo": {
+    "src": "img/photos/minerals-nickel.webp",
+    "credit": "Photo: Arthur Philemon Coleman, Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Victoria_Mine_nickel_smelter_General_view.png",
+    "key": "minerals-nickel"
    },
    "signal": {
     "signal_title": "Thompson nickel complex changes hands",
@@ -2350,6 +2500,12 @@
     "license": "CC BY 4.0",
     "url": "https://www.worldbank.org/en/research/commodity-markets"
    },
+   "photo": {
+    "src": "img/photos/arctic-nunavut.webp",
+    "credit": "Photo: Petty Officer 3rd Class George Degener, Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:USCGC_Alder_off_Pond_Inlet,_Nunavut,_during_Operation_Nanook_2010_-_100819-G-4702D-105.jpg",
+    "key": "arctic-nunavut"
+   },
    "signal": {
     "signal_title": "Arctic corridors lack the towns to staff them",
     "crux": "Ottawa funded Grays Bay planning, but no Nunavut town has the 10 to 15k people a corridor implies.",
@@ -2424,6 +2580,12 @@
     "changed": "Ottawa, Nunavut and partners agreed 750 public, affordable and supportive homes, with a target that 30% be factory-built.",
     "who": "Northern housing builders, modular factories and Nunavut communities with Canada's highest core housing need (33%)",
     "watch": "Delivery against Nunavut's own target of 3,000 new homes by 2030."
+   },
+   "photo": {
+    "src": "img/photos/arctic-nunavut.webp",
+    "credit": "Photo: Petty Officer 3rd Class George Degener, Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:USCGC_Alder_off_Pond_Inlet,_Nunavut,_during_Operation_Nanook_2010_-_100819-G-4702D-105.jpg",
+    "key": "arctic-nunavut"
    },
    "signal": {
     "signal_title": "Nunavut bets on factory-built homes",
@@ -2547,6 +2709,12 @@
     "license": "Free to use with citation",
     "url": "https://nsidc.org/data/g02135/versions/4"
    },
+   "photo": {
+    "src": "img/photos/arctic-nunavut.webp",
+    "credit": "Photo: Petty Officer 3rd Class George Degener, Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:USCGC_Alder_off_Pond_Inlet,_Nunavut,_during_Operation_Nanook_2010_-_100819-G-4702D-105.jpg",
+    "key": "arctic-nunavut"
+   },
    "signal": {
     "signal_title": "Data-centre heat could feed Nunavut",
     "crux": "56.4% of Nunavut lived in food-insecure households in 2025; waste-heat greenhouses are one answer.",
@@ -2622,6 +2790,12 @@
     "changed": "Ottawa signed a C$2.3 billion contract with Telesat in August for secure military satellite links north of the 65th parallel.",
     "who": "Northern communities and builders supplying power, broadband, housing and logistics to defence sites",
     "watch": "Service start for the Enhanced Satellite Communications Project – Polar, expected in 2028."
+   },
+   "photo": {
+    "src": "img/photos/arctic-icebreaker.webp",
+    "credit": "Photo: Petty Officer 3rd Class Patrick Kelley, Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Icebreakers_Louis_S._St-Laurent_and_Healy_in_the_Arctic_Ocean.jpg",
+    "key": "arctic-icebreaker"
    },
    "signal": {
     "signal_title": "Arctic security turns into contracts",
@@ -2720,6 +2894,12 @@
     "changed": "Oct 15 (Hong Kong): The HKMA launched its ART Framework — Accountability, Resilience and Trust — for bank AI, with new guidance, a data platform…",
     "who": "AI developers, regulators and lenders",
     "watch": "Consultation closes Nov 20, 2026"
+   },
+   "photo": {
+    "src": "img/photos/ai-datacenter.webp",
+    "credit": "Photo: Carl Lender from Sunrise, USA, CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Datacenter_Server_Racks_(22370909788).jpg",
+    "key": "ai-datacenter"
    },
    "signal": {
     "signal_title": "Hong Kong sets supervision for agentic AI",
@@ -2863,6 +3043,12 @@
     "license": "Free to use with citation",
     "url": "https://nsidc.org/data/g02135/versions/4"
    },
+   "photo": {
+    "src": "img/photos/arctic-icebreaker.webp",
+    "credit": "Photo: Petty Officer 3rd Class Patrick Kelley, Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Icebreakers_Louis_S._St-Laurent_and_Healy_in_the_Arctic_Ocean.jpg",
+    "key": "arctic-icebreaker"
+   },
    "signal": {
     "signal_title": "Asia lines up behind the Northern Sea Route",
     "crux": "China, India and South Korea each moved closer to Russia's Northern Sea Route in one week.",
@@ -2963,6 +3149,12 @@
     "changed": "Since its 2024 launch, 218 projects have created or maintained over 1,100 jobs and leveraged about $1.77 for every dollar approved.",
     "who": "AI developers, compute and cloud providers, and the firms that deploy their models",
     "watch": "60% adoption by 2034 and 250,000 jobs by 2031 are government targets, not forecasts."
+   },
+   "photo": {
+    "src": "img/photos/ai-supercomputer.webp",
+    "credit": "Photo: U.S. Department of Energy from United States, Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Theta_supercomputer_-_389_071_002_(36954713450).jpg",
+    "key": "ai-supercomputer"
    },
    "signal": {
     "signal_title": "Ottawa adds $500M for AI adoption",
@@ -3095,6 +3287,12 @@
     "license": "Free to use with citation",
     "url": "https://nsidc.org/data/g02135/versions/4"
    },
+   "photo": {
+    "src": "img/photos/arctic-icebreaker.webp",
+    "credit": "Photo: Petty Officer 3rd Class Patrick Kelley, Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Icebreakers_Louis_S._St-Laurent_and_Healy_in_the_Arctic_Ocean.jpg",
+    "key": "arctic-icebreaker"
+   },
    "signal": {
     "signal_title": "Canada contests strait rules as NSR grows",
     "crux": "Ottawa signed a pledge on who sets the rules in straits while the Northwest Passage stays quiet.",
@@ -3155,6 +3353,12 @@
     "changed": "Meta's Odense data centre already sends 165,000 MWh of surplus heat a year to Danish district heating; northern Canada has no comparable scheme.",
     "who": "Northern data-centre developers, greenhouse operators and Nutrition North planners",
     "watch": "Whether northern data-centre approvals start asking for a heat-reuse plan."
+   },
+   "photo": {
+    "src": "img/photos/ai-datacenter.webp",
+    "credit": "Photo: Carl Lender from Sunrise, USA, CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Datacenter_Server_Racks_(22370909788).jpg",
+    "key": "ai-datacenter"
    },
    "signal": {
     "signal_title": "Waste-heat farming for the North",
@@ -3248,6 +3452,12 @@
     "changed": "KatloTech's IceFox proposal at Hay River starts with two 35 kW pods, while Meta's Alberta campus is 1 GW and runs on a gas plant.",
     "who": "Indigenous-owned developers, geothermal firms and fibre builders in the NWT",
     "watch": "IceFox's $12M CanNor ask and the 329 km fibre line targeted for Q3 2027."
+   },
+   "photo": {
+    "src": "img/photos/ai-supercomputer.webp",
+    "credit": "Photo: U.S. Department of Energy from United States, Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Theta_supercomputer_-_389_071_002_(36954713450).jpg",
+    "key": "ai-supercomputer"
    },
    "signal": {
     "signal_title": "Arctic compute starts small",
@@ -3362,6 +3572,12 @@
     "license": "Public domain (US government work)",
     "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-rare-earths.pdf"
    },
+   "photo": {
+    "src": "img/photos/minerals-openpit.webp",
+    "credit": "Photo: Doc Searls from Santa Barbara, USA, CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Bingham_Canyon_mine_dumps,_2004.jpg",
+    "key": "minerals-openpit"
+   },
    "signal": {
     "signal_title": "States race to own mineral processing",
     "crux": "India weighs a six-month minerals reserve and Brazil enacted a law, as states chase the midstream.",
@@ -3455,6 +3671,12 @@
     "who": "AI providers inside very large online platforms and search engines, and their counsel",
     "watch": "Feedback closed Nov 9; adoption is planned for Q4 2026."
    },
+   "photo": {
+    "src": "img/photos/geo-eu.webp",
+    "credit": "Photo: Trougnouf (Benoit Brummer), CC BY 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Berlaymont_building_(DSCF7542-DSCF7548).jpg",
+    "key": "geo-eu"
+   },
    "signal": {
     "signal_title": "EU AI Office gets a long fining clock",
     "crux": "Draft rules restart the five-year penalty clock with each step, up to 10 years, for platform AI.",
@@ -3539,6 +3761,12 @@
     "changed": "Greenland's parliament sent the US–Denmark–Greenland defence agreement to a second reading; Article X screens non-allied investors out of sensitive sectors.",
     "who": "Investors from outside NATO and the EU eyeing Greenland mining and infrastructure",
     "watch": "The second reading in Inatsisartut (no date set) and approval in Denmark."
+   },
+   "photo": {
+    "src": "img/photos/arctic-greenland.webp",
+    "credit": "Photo: Quintin Soloviev, CC BY 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Port_of_Nuuk_(SIKUKI_-_Nuuk_Harbour_AS).jpg",
+    "key": "arctic-greenland"
    },
    "signal": {
     "signal_title": "Greenland pact screens foreign investors",
@@ -3646,6 +3874,12 @@
     "source": "USGS Mineral Commodity Summaries 2026",
     "license": "Public domain (US government work)",
     "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-rare-earths.pdf"
+   },
+   "photo": {
+    "src": "img/photos/minerals-openpit.webp",
+    "credit": "Photo: Doc Searls from Santa Barbara, USA, CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Bingham_Canyon_mine_dumps,_2004.jpg",
+    "key": "minerals-openpit"
    },
    "signal": {
     "signal_title": "EU names 46 new strategic mineral projects",
@@ -3759,6 +3993,12 @@
     "license": "Public domain (US government work)",
     "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-rare-earths.pdf"
    },
+   "photo": {
+    "src": "img/photos/minerals-rare-earth.webp",
+    "credit": "Photo: Peggy Greb, US department of agriculture, Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Rareearthoxides.jpg",
+    "key": "minerals-rare-earth"
+   },
    "signal": {
     "signal_title": "Rare earth access runs on a truce clock",
     "crux": "US officials cite Jan 10, 2027 for the US and China Busan truce on rare earths.",
@@ -3846,6 +4086,12 @@
     "who": "AI developers, compute and cloud providers, and the firms that deploy their models",
     "watch": "Consultation closes Nov 20, 2026"
    },
+   "photo": {
+    "src": "img/photos/ai-datacenter.webp",
+    "credit": "Photo: Carl Lender from Sunrise, USA, CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Datacenter_Server_Racks_(22370909788).jpg",
+    "key": "ai-datacenter"
+   },
    "signal": {
     "signal_title": "Regulators move from AI principles to supervision",
     "crux": "The UK ICO opened a six-week call for evidence on agentic AI risks, due Nov 20.",
@@ -3923,6 +4169,12 @@
     "changed": "19: allied aircraft in Op ARCTIC VANGUARD 26 across Labrador and Greenland",
     "who": "Arctic governments, Indigenous communities, shipping and defence planners",
     "watch": "The JEF recommendation is not membership."
+   },
+   "photo": {
+    "src": "img/photos/arctic-sea-ice.webp",
+    "credit": "Photo: U.S. Navy photo by Aerographer’s Mate 1st Class Gene Swope, Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:US_Navy_050824-N-8108S-001_A_U.S._Coast_Guard_HH-65_Dolphin_helicopter_prepares_to_depart_the_Coast_Guard_cutter_USCGC_Healy_(WAGB_20)_to_fly_members_of_a_science_party_to_a_remote_ice_floe.jpg",
+    "key": "arctic-sea-ice"
    },
    "signal": {
     "signal_title": "Canada layers Arctic diplomacy on operations",
@@ -4003,6 +4255,12 @@
     "who": "Researchers, companies and institutions eligible for US federal awards",
     "watch": "Applications due Nov 4, 2026 on Grants.gov"
    },
+   "photo": {
+    "src": "img/photos/minerals-openpit.webp",
+    "credit": "Photo: Doc Searls from Santa Barbara, USA, CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Bingham_Canyon_mine_dumps,_2004.jpg",
+    "key": "minerals-openpit"
+   },
    "signal": {
     "signal_title": "NSF funds regional AI infrastructure hubs",
     "crux": "NSF opened call 26-513 for state and regional AI infrastructure hubs; due Nov 4.",
@@ -4082,6 +4340,12 @@
     "who": "Researchers, companies and institutions eligible for US federal awards",
     "watch": "Applications due Nov 4, 2026 on Grants.gov"
    },
+   "photo": {
+    "src": "img/photos/minerals-openpit.webp",
+    "credit": "Photo: Doc Searls from Santa Barbara, USA, CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Bingham_Canyon_mine_dumps,_2004.jpg",
+    "key": "minerals-openpit"
+   },
    "signal": {
     "signal_title": "NSF funds AI-ready science datasets",
     "crux": "NSF opened call 26-512 to unlock datasets for AI science; due Nov 4.",
@@ -4140,6 +4404,12 @@
     "changed": "Ottawa's March 2026 plan puts over $40 billion into Arctic roads, rail, ports and airstrips, including the Grays Bay Road and Port; no hyperloop is in it.",
     "who": "Northern infrastructure planners, mining companies and investors pitched on hyperloop concepts",
     "watch": "Grays Bay Road and Port milestones under the federal Arctic plan."
+   },
+   "photo": {
+    "src": "img/photos/arctic-sea-ice.webp",
+    "credit": "Photo: U.S. Navy photo by Aerographer’s Mate 1st Class Gene Swope, Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:US_Navy_050824-N-8108S-001_A_U.S._Coast_Guard_HH-65_Dolphin_helicopter_prepares_to_depart_the_Coast_Guard_cutter_USCGC_Healy_(WAGB_20)_to_fly_members_of_a_science_party_to_a_remote_ice_floe.jpg",
+    "key": "arctic-sea-ice"
    },
    "signal": {
     "signal_title": "Arctic hyperloop is not in the plan",
@@ -4207,6 +4477,12 @@
     "who": "Canadian AI firms, data-centre builders and SMEs needing affordable compute",
     "watch": "Which projects win AI Compute Challenge funding and the SCIP supercomputer award."
    },
+   "photo": {
+    "src": "img/photos/ai-supercomputer.webp",
+    "credit": "Photo: U.S. Department of Energy from United States, Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Theta_supercomputer_-_389_071_002_(36954713450).jpg",
+    "key": "ai-supercomputer"
+   },
    "signal": {
     "signal_title": "Canada's $2B sovereign compute plan",
     "crux": "The $2B strategy splits into $700M data centres, up to $1B supercomputing and $300M access.",
@@ -4271,6 +4547,12 @@
     "changed": "NERC reviewed a 2024 Virginia event in which about 60 data centres, about 1,500 MW, dropped off the grid at once.",
     "who": "Grid operators, data-centre developers and cold-climate jurisdictions competing for load",
     "watch": "NERC's follow-up guidance on large-load ride-through requirements."
+   },
+   "photo": {
+    "src": "img/photos/grid-power.webp",
+    "credit": "Photo: Foto3821, CC0",
+    "url": "https://commons.wikimedia.org/wiki/File:Electric_transmission_power_tower2.jpg",
+    "key": "grid-power"
    },
    "signal": {
     "signal_title": "Data centres are a grid stability risk",
@@ -4340,6 +4622,12 @@
     "who": "Infrastructure, energy and mining project sponsors, and Canadians offered a retail product",
     "watch": "The Transition Office's consultation on the retail product and the fund's first CEO and board."
    },
+   "photo": {
+    "src": "img/photos/ai-supercomputer.webp",
+    "credit": "Photo: U.S. Department of Energy from United States, Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Theta_supercomputer_-_389_071_002_(36954713450).jpg",
+    "key": "ai-supercomputer"
+   },
    "signal": {
     "signal_title": "Canada seeds a $25B sovereign fund",
     "crux": "Ottawa will seed the Canada Strong Fund with $25B over three years alongside private capital.",
@@ -4400,6 +4688,12 @@
     "changed": "The IEA expects global data-centre electricity use to roughly double by 2030, with AI the main driver.",
     "who": "Data-centre developers, utilities and northern jurisdictions with cold climates and clean power",
     "watch": "Grid connection queues in today's hubs and which Nordic and Canadian sites sign hyperscale deals."
+   },
+   "photo": {
+    "src": "img/photos/grid-power.webp",
+    "credit": "Photo: Foto3821, CC0",
+    "url": "https://commons.wikimedia.org/wiki/File:Electric_transmission_power_tower2.jpg",
+    "key": "grid-power"
    },
    "signal": {
     "signal_title": "AI power demand makes the North strategic",
@@ -4481,6 +4775,12 @@
     "who": "Researchers, companies and institutions eligible for US federal awards",
     "watch": "Applications due Dec 15, 2026 on Grants.gov"
    },
+   "photo": {
+    "src": "img/photos/minerals-openpit.webp",
+    "credit": "Photo: Doc Searls from Santa Barbara, USA, CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Bingham_Canyon_mine_dumps,_2004.jpg",
+    "key": "minerals-openpit"
+   },
    "signal": {
     "signal_title": "NSF Arctic social science doctoral grants",
     "crux": "NSF reopened Arctic DDRIG doctoral grants; applications due Dec 15.",
@@ -4545,6 +4845,12 @@
     "changed": "EIA says about 20 million barrels a day of oil moved through Hormuz in 2024, about a fifth of world use and about a fifth of global LNG trade.",
     "who": "Oil and LNG importers, shippers and insurers pricing war-risk cover",
     "watch": "War-risk insurance premiums and tanker transits through the strait."
+   },
+   "photo": {
+    "src": "img/photos/arctic-icebreaker.webp",
+    "credit": "Photo: Petty Officer 3rd Class Patrick Kelley, Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Icebreakers_Louis_S._St-Laurent_and_Healy_in_the_Arctic_Ocean.jpg",
+    "key": "arctic-icebreaker"
    },
    "signal": {
     "signal_title": "Hormuz remains the oil market chokepoint",
@@ -4614,6 +4920,12 @@
     "who": "Canadian quantum firms, defence SMEs and university labs",
     "watch": "NRC calls under the new Quantum Sensors and Quantum Internetworking Challenge programs."
    },
+   "photo": {
+    "src": "img/photos/ai-supercomputer.webp",
+    "credit": "Photo: U.S. Department of Energy from United States, Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Theta_supercomputer_-_389_071_002_(36954713450).jpg",
+    "key": "ai-supercomputer"
+   },
    "signal": {
     "signal_title": "Canada funds $900M+ in sovereign tech",
     "crux": "The NRC is investing $900M+ under the Defence Industrial Strategy, incl. $161M for quantum.",
@@ -4672,6 +4984,12 @@
     "changed": "The IEA expects about 300 bcm a year of new LNG export capacity by 2030, with the US and Qatar providing about 70% of it.",
     "who": "European and Asian gas buyers, LNG developers and energy-intensive industry",
     "watch": "Final investment decisions and start-ups in the US and Qatar, and how much is signed under long-term contracts."
+   },
+   "photo": {
+    "src": "img/photos/geo-tanker.webp",
+    "credit": "Photo: Jernej Furman from Slovenia, CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Oil_tanker,_gas_tanker_in_the_high_sea_Refinery_Industry_cargo_ship_(52848038105).jpg",
+    "key": "geo-tanker"
    },
    "signal": {
     "signal_title": "An LNG glut is coming by 2030",

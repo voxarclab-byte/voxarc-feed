@@ -72,6 +72,9 @@ def words(t): return set(w for w in re.findall(r'[a-z]{4,}', t.lower()))
 def apply(f, fallback=None):
     """Attach signals; stories without a curated entry go to fallback(item) -> same tuple as C values."""
     items = f['items']
+    import os as _o; sys.path.insert(0, _o.path.dirname(_o.path.abspath(__file__))); from photos import photo_for
+    for i in items:
+        if not i.get('image'): i['photo'] = photo_for(i)
     for i in items:
         t, crux, sc, hz, sec, reg, risk, opp, watch = look(i, fallback)
         src = [s for s in (i.get('sources') or []) if s.get('url')]

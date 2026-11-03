@@ -570,3 +570,4 @@ input[type=search]::-webkit-search-cancel-button,input[type=search]::-webkit-sea
 .rp-h{display:flex;align-items:center;gap:6px;margin:14px var(--gutter) 4px;color:var(--orange);font-size:13px;font-weight:600}.rp-h svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2}
 .rp-c{margin:0 var(--gutter) 8px;font-size:14px;color:#E6E6E6}
 .sg-imp,.sg-hz,.hb,.hz-s{white-space:nowrap}
+.phero{margin:0 0 14px}.phero img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;display:block;background:#222}.phero figcaption{font-size:11px;color:#8A8A8A;margin-top:5px}.pcred{font-size:11px;color:#8A8A8A;padding:0;text-align:left}

@@ -461,7 +461,14 @@
   };
   function thumbHTML(i) {
     if (i.image && safeUrl(i.image)) return '<img class="hthumb" src="' + esc(i.image) + '" alt="">';
+    if (localPhoto(i)) return '<img class="hthumb" src="' + esc(i.photo.src) + '" alt="" loading="lazy" decoding="async">';
     return '<svg class="hthumb" viewBox="0 0 120 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' + (TOPIC_ART[category(i)] || TOPIC_ART.geo) + '</svg>';
+  }
+  function localPhoto(i) { return i.photo && /^img\/photos\/[a-z0-9-]+\.webp$/.test(i.photo.src || '') ? i.photo : null; }
+  function photoHeroHTML(i) {
+    var p = localPhoto(i); if (!p) return '';
+    var u = safeUrl(p.url);
+    return '<figure class="phero"><img src="' + esc(p.src) + '" alt=""><figcaption>' + (u ? '<button class="link-btn pcred" data-url="' + esc(u) + '">' + esc(p.credit) + '</button>' : esc(p.credit)) + '</figcaption></figure>';
   }
   function homeCardHTML(i, n) {
     var g = i.signal || {}, t = trustOf(i), x = expertNoteOf(i);
@@ -851,7 +858,7 @@
       '<button class="icon-btn' + (isSaved(i.id) ? ' on' : '') + '" data-bm="' + esc(i.id) + '" aria-label="Save">' + ICON.bm + '</button>' +
       '<button class="icon-btn" data-share="' + esc(i.id) + '" aria-label="Share">' + ICON.share + '</button></div><div class="rprog" id="rprog"></div>';
     h += '<div class="rscroll" id="rscroll"><article>' +
-      '<div class="kicker">' + esc(kickerOf(i)) + '</div><h1 tabindex="-1" id="rtitle">' + markup(i.titleMarkup || i.title) + '</h1>' +
+      photoHeroHTML(i) + '<div class="kicker">' + esc(kickerOf(i)) + '</div><h1 tabindex="-1" id="rtitle">' + markup(i.titleMarkup || i.title) + '</h1>' +
       (primaryName(i) ? '<div class="ps-line">' + primaryChipHTML(i) + '<span>Official document, summarized by Voxarc Lab</span></div>' : '') +
       '<div class="ameta"><span>Voxarc Lab</span><span>·</span><span>' + esc(fmtDate(i.published)) + '</span><span>·</span><span>' + readMins(i) + ' min read</span></div>' +
       '<div class="tagrow">' + (i.topics || []).map(function (t) { return '<span class="tag">' + esc(TOPIC_LABEL[t] || t) + '</span>'; }).join('') + '</div>' +
