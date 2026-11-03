@@ -132,6 +132,8 @@
     window.open(url, '_blank', 'noopener');
   }
   var ICON = {
+    repost: '<svg viewBox="0 0 24 24"><path d="M4 9V7a2 2 0 0 1 2-2h12l-3-3M20 15v2a2 2 0 0 1-2 2H6l3 3"/></svg>',
+    bell: '<svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>',
     bm: '<svg viewBox="0 0 24 24"><path d="M7 4h10v16l-5-3.5L7 20z"/></svg>',
     share: '<svg viewBox="0 0 24 24"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>',
     back: '<svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg>',
@@ -425,6 +427,61 @@
   var HZ_SHORT = { 'Near term': 'Near term \u00B7 <3 mo', 'Medium term': 'Medium \u00B7 3 to 12 mo', 'Long term': 'Long term \u00B7 >1 yr' };
   function lvl(x) { return String(x || '').toLowerCase(); }
   function sigBadge(g) { return '<span class="sg-imp ' + lvl(g.importance) + '"><b>' + esc(g.importance) + '</b><span>' + (+g.impact_score) + '</span></span>'; }
+  function actRowHTML(i) {
+    return '<div class="arow" role="group" aria-label="Actions">' + reactHTML(i.id, false) +
+      '<button class="act" data-share="' + esc(i.id) + '" aria-label="Share">' + ICON.share + '</button>' +
+      '<button class="act" data-repost="' + esc(i.id) + '" aria-label="Repost">' + ICON.repost + '</button>' +
+      '<button class="bm' + (isSaved(i.id) ? ' on' : '') + '" data-bm="' + esc(i.id) + '" aria-pressed="' + isSaved(i.id) + '" aria-label="' + (isSaved(i.id) ? 'Remove from Watchlist' : 'Save to Watchlist') + '">' + ICON.bm + '</button></div>';
+  }
+  var TOPIC_ART = {
+    minerals: '<rect width="120" height="150" fill="#3a2e24"/><path d="M0 70 30 50 55 64 85 40 120 58V150H0z" fill="#5a4636"/><path d="M0 100 40 84 80 98 120 82V150H0z" fill="#2a211a"/><rect x="40" y="88" width="34" height="26" fill="#6b6f73"/><rect x="48" y="70" width="6" height="20" fill="#8a8f94"/><rect x="62" y="76" width="5" height="14" fill="#8a8f94"/><circle cx="96" cy="28" r="10" fill="#FF6B35" opacity=".55"/>',
+    arctic: '<rect width="120" height="150" fill="#8fb3cc"/><rect y="92" width="120" height="58" fill="#3d6a88"/><path d="M0 104h30l8 4H0zM70 112h50v6H62z" fill="#e8f1f6"/><path d="M22 88h66l-8 14H30z" fill="#1d2630"/><rect x="40" y="72" width="26" height="16" fill="#f1f1f1"/><rect x="50" y="62" width="6" height="10" fill="#FF6B35"/><path d="M22 99h66" stroke="#c0392b" stroke-width="2"/>',
+    ai: '<rect width="120" height="150" fill="#111"/><g fill="#222"><rect x="10" y="20" width="28" height="120"/><rect x="46" y="20" width="28" height="120"/><rect x="82" y="20" width="28" height="120"/></g><g fill="#FF6B35"><circle cx="16" cy="34" r="2"/><circle cx="52" cy="54" r="2"/><circle cx="88" cy="40" r="2"/><circle cx="16" cy="80" r="2"/><circle cx="52" cy="104" r="2"/><circle cx="88" cy="92" r="2"/></g><g stroke="#333"><path d="M12 46h24M48 70h24M84 60h24M12 96h24M48 118h24M84 110h24"/></g>',
+    geo: '<rect width="120" height="150" fill="#2b2f3a"/><rect y="100" width="120" height="50" fill="#1a2230"/><g><rect x="8" y="80" width="22" height="10" fill="#FF6B35"/><rect x="30" y="80" width="22" height="10" fill="#3b6e8f"/><rect x="8" y="90" width="22" height="10" fill="#8a8f94"/><rect x="30" y="90" width="22" height="10" fill="#c0392b"/><rect x="60" y="86" width="22" height="14" fill="#3b6e8f"/></g><path d="M90 100V30h4v70M70 34h40" stroke="#d0a040" stroke-width="3" fill="none"/><path d="M100 34v24" stroke="#999"/>'
+  };
+  function thumbHTML(i) {
+    if (i.image && safeUrl(i.image)) return '<img class="hthumb" src="' + esc(i.image) + '" alt="">';
+    return '<svg class="hthumb" viewBox="0 0 120 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' + (TOPIC_ART[category(i)] || TOPIC_ART.geo) + '</svg>';
+  }
+  function homeCardHTML(i, n) {
+    var g = i.signal || {}, t = trustOf(i), x = expertNoteOf(i);
+    var style = n != null && n < 12 && !S.rendered ? ' style="--i:' + n + '"' : '';
+    return '<div class="card hc' + (S.rendered ? '' : ' in') + '" data-open="' + esc(i.id) + '"' + style + '><div class="hc-row">' + thumbHTML(i) + '<div class="hc-b">' +
+      '<button class="open" data-open="' + esc(i.id) + '"><h3>' + esc(g.signal_title || i.title) + '</h3></button>' +
+      (g.importance ? '<span class="hb ' + lvl(g.importance) + '">' + esc(g.importance) + '</span>' : '') +
+      '<p class="hc-why"><b>Why it matters</b> ' + esc(g.crux || i.summary) + '</p>' +
+      (t && t.name ? '<span class="vchip">' + esc(t.name) + (t.verified ? '<span class="vok" aria-label="Verified official source">\u2713</span>' : '') + '</span>' : '') +
+      (x ? '<span class="vchip xn">Expert note</span>' : '') + marketHTML(i, false) +
+      '</div></div>' + actRowHTML(i) + '</div>';
+  }
+  function sparkSVG(ser) {
+    ser = (ser || []).map(Number).filter(isFinite); if (ser.length < 2) return '';
+    var mn = Math.min.apply(0, ser), mx = Math.max.apply(0, ser), r = mx - mn || 1, W = 100, Hh = 28;
+    var pts = ser.map(function (v, k) { return (k / (ser.length - 1) * W).toFixed(1) + ',' + (Hh - 2 - (v - mn) / r * (Hh - 4)).toFixed(1); });
+    return '<svg class="spark" viewBox="0 0 ' + W + ' ' + Hh + '" preserveAspectRatio="none" aria-hidden="true"><path d="M0,' + Hh + ' L' + pts.join(' L') + ' L' + W + ',' + Hh + 'Z" fill="rgba(255,107,53,.15)"/><polyline points="' + pts.join(' ') + '" fill="none" stroke="#FF6B35" stroke-width="1.6"/></svg>';
+  }
+  // Home data strip. Lithium and Arctic shipping are the latest published official figures (not live quotes); BIS comes from the feed's Federal Register card.
+  var HOME_DATA = [
+    { k: 'Lithium', v: '$9,000', u: '/t', ch: '-24% vs 2024', src: 'USGS MCS, Feb 2026', note: '2025 avg, battery-grade carbonate', ser: [11700, 63700, 39000, 11800, 9000], url: 'https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-lithium.pdf' },
+    { k: 'Export controls', card: 'bis-rules' },
+    { k: 'Arctic shipping', v: '104', u: ' transits', ch: '2025 total: 103', src: 'CHNL, Oct 9', note: 'NSR, Jan 1 to Sep 30, 2026', ser: [103, 104], url: 'https://chnl.no/news/overview-of-nsr-transit-voyages-as-of-september-30-2026/' }
+  ];
+  function homeDataHTML() {
+    return '<div class="hdata">' + HOME_DATA.map(function (d) {
+      if (d.card) {
+        var c = (S.cards || []).filter(function (x) { return x.id === d.card; })[0]; if (!c) return '';
+        var last = (c.series || []).slice(-1)[0];
+        d = { k: d.k, v: String(last), u: ' new', ch: 'last month', src: 'BIS ' + String(c.asOfLabel || c.asOf).replace(/, \d{4}$/, ''), note: c.value + ' ' + c.unit, ser: c.series, url: c.url };
+      }
+      var neg = /^-/.test(d.ch);
+      return '<button class="hd" data-url="' + esc(d.url) + '" aria-label="' + esc(d.k + ': ' + d.v + d.u + ', ' + d.ch + '. Source ' + d.src) + '"><span class="hd-k">' + esc(d.k) + '</span><span class="hd-v">' + esc(d.v) + '<small>' + esc(d.u) + '</small></span>' +
+        '<span class="hd-c' + (neg ? ' neg' : '') + '">' + esc(d.ch) + '</span><span class="hd-s">' + esc(d.src) + '</span>' + sparkSVG(d.ser) + '</button>';
+    }).join('') + '</div>';
+  }
+  function asOfText() {
+    var g = S.generated ? new Date(S.generated) : new Date();
+    try { return 'As of ' + g.toLocaleString('en-US', { timeZone: 'America/Toronto', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) + ' ET'; } catch (e) { return 'As of ' + fmtDate(g.toISOString()); }
+  }
   function sigCardHTML(i, n) {
     var g = i.signal, unread = !S.read[i.id];
     var style = n != null && n < 12 && !S.rendered ? ' style="--i:' + n + '"' : '';
@@ -433,8 +490,7 @@
       '<button class="open" data-open="' + esc(i.id) + '"><span class="kicker">' + esc(kickerOf(i)) + '</span><h3>' + esc(g.signal_title) + '</h3></button>' +
       '<p class="sg-crux">' + esc(g.crux) + '</p>' +
       '<div class="sg-chips">' + g.affected_sectors.slice(0, 4).map(function (x) { return '<span class="sg-sec">' + esc(x) + '</span>'; }).join('') + '</div>' +
-      '<div class="sg-ro"><span class="sg-l">Risk</span><span class="sg-lv ' + lvl(g.risk_level) + '">' + esc(g.risk_level) + '</span><span class="sg-l">Opportunity</span><span class="sg-lv opp ' + lvl(g.opportunity_level) + '">' + esc(g.opportunity_level) + '</span><span class="sp"></span>' +
-      '<button class="bm' + (isSaved(i.id) ? ' on' : '') + '" data-bm="' + esc(i.id) + '" aria-pressed="' + isSaved(i.id) + '" aria-label="Save">' + ICON.bm + '</button></div></div>';
+      '<div class="sg-ro"><span class="sg-l">Risk</span><span class="sg-lv ' + lvl(g.risk_level) + '">' + esc(g.risk_level) + '</span><span class="sg-l">Opportunity</span><span class="sg-lv opp ' + lvl(g.opportunity_level) + '">' + esc(g.opportunity_level) + '</span></div>' + actRowHTML(i) + '</div>';
   }
   var TREND_ARROW = { up: '\u2191', down: '\u2193', steady: '\u2192' };
   function trendHTML() {
@@ -526,6 +582,10 @@
     var list = filtered(S.items);
     if (S.searchOpen || S.query) h += '<div class="searchwrap"><label class="search">' + ICON.search + '<input id="q" type="search" placeholder="Search briefings, places, sources" aria-label="Search briefings" value="' + esc(S.query) + '" autocomplete="off" enterkeyhint="search">' + (S.query ? '<button class="clear" data-clear>Clear</button>' : '') + '</label></div>';
     h += '<div class="chips-wrap"><div class="chips" role="tablist" aria-label="Topics">' + TOPICS.map(function (t) { var on = S.topic === t.id; return '<button role="tab" aria-selected="' + on + '" class="chip' + (on ? ' active' : '') + '" data-topic="' + t.id + '">' + topicIcon(t.ic) + '<span>' + esc(t.label) + '</span></button>'; }).join('') + '</div></div>';
+    if (!S.query && !S.searchOpen && S.topic === 'all') {
+      var hl = focusOrder(list);
+      return h.replace(/<div class="chips-wrap">[\s\S]*?<\/div><\/div>/, '') + '<header class="tb"><h1>Today\u2019s Briefing</h1><p>' + esc(asOfText()) + '</p></header>' + homeDataHTML() + hl.map(function (i, n) { return homeCardHTML(i, n); }).join('');
+    }
     var desk = !S.query && S.topic !== 'all';
     if (desk) {
       // Topic desk: title, focus line, freshness, then the desk's live data card (no hero when the topic has no real data).
@@ -537,7 +597,6 @@
     } else {
       S.sigIds = null; h += signalsHTML();
       if (!S.query && !S.searchOpen) h += deadlinesSectionHTML(4);
-      if (!S.query) h += trendHTML() + sigControlsHTML();
       var title = S.query ? 'Results' : S.sigSort === 'top' ? 'Top Signals' : 'Latest signals';
       var sub = S.query ? list.length + ' briefing' + (list.length === 1 ? '' : 's') : freshness(list).text;
       h += '<div class="section-h"><h2>' + esc(title) + '</h2><span>' + esc(sub) + '</span></div>';
@@ -687,10 +746,12 @@
   function renderSignals() {
     if (S.booting) return skeletonHTML(4);
     var q = S.query, tp = S.topic, so = S.searchOpen; S.query = ''; S.topic = 'all'; S.searchOpen = false;
-    var top = signalsHTML(); S.query = q; S.topic = tp; S.searchOpen = so;
-    var list = S.items.filter(inFollow);
-    var h = top + '<div class="section-h"><h2>All signals</h2><span>' + list.length + ' from topics you follow</span></div><span id="unread-l" hidden>Unread</span>';
-    return h + list.map(function (i) { return cardHTML(i, false); }).join('');
+    S.query = q; S.topic = tp; S.searchOpen = so;
+    var q2 = S.query; S.query = ''; var list = filtered(S.items); S.query = q2;
+    if (S.sigSort === 'top') list = list.slice().sort(function (a, b) { return ((b.signal || {}).impact_score || 0) - ((a.signal || {}).impact_score || 0); });
+    var h = '<header class="tb"><h1>Signals</h1><p>' + list.length + ' signals \u00B7 ' + esc(asOfText()) + '</p></header>' + sigControlsHTML() + trendHTML() +
+      '<div class="section-h"><h2>' + (S.sigSort === 'top' ? 'Top Signals' : 'Latest signals') + '</h2><span>' + list.length + ' shown</span></div><span id="unread-l" hidden>Unread</span>';
+    return h + (list.length ? list.map(function (i, n) { return i.signal ? sigCardHTML(i, n) : cardHTML(i, false); }).join('') : '<div class="empty"><h3>No signals match</h3><p>Try another importance or horizon.</p></div>');
   }
   function renderDashboard() {
     var h = renderBrief();
@@ -769,7 +830,7 @@
       (primaryName(i) ? '<div class="ps-line">' + primaryChipHTML(i) + '<span>Official document, summarized by Voxarc Lab</span></div>' : '') +
       '<div class="ameta"><span>Voxarc Lab</span><span>·</span><span>' + esc(fmtDate(i.published)) + '</span><span>·</span><span>' + readMins(i) + ' min read</span></div>' +
       '<div class="tagrow">' + (i.topics || []).map(function (t) { return '<span class="tag">' + esc(TOPIC_LABEL[t] || t) + '</span>'; }).join('') + '</div>' +
-      '<div class="ractions" role="group" aria-label="React or share">' + reactHTML(i.id, true) + '<span class="sp"></span><button class="rx" data-share="' + esc(i.id) + '" aria-label="Share briefing">' + ICON.share + 'Share</button></div>' + signalDetailHTML(i);
+      '<div class="ractions" role="group" aria-label="React or share">' + reactHTML(i.id, true) + '<span class="sp"></span><button class="rx" data-share="' + esc(i.id) + '" aria-label="Share briefing">' + ICON.share + 'Share</button><button class="rx" data-repost="' + esc(i.id) + '" aria-label="Repost">' + ICON.repost + 'Repost</button></div>' + signalDetailHTML(i);
     if (i.stat && i.stat.value) h += '<div class="statbox"><b>' + esc(i.stat.value) + '</b><span>' + esc(i.stat.label) + '</span></div>';
     h += soWhatHTML(i, true);
     var dls = deadlinesOf(i, true);
@@ -930,6 +991,16 @@
     store.set('vx.reactions', S.reactions); haptic();
     var m = $('#main'), y = m.scrollTop; render(); m.scrollTop = y; refreshReader();
   }
+  function linkOf(i) { return safeUrl(i.signal && i.signal.source_url) || (trustOf(i) || {}).url || CFG.siteUrl; }
+  function repostSheet(id) {
+    var i = byId(id); if (!i) return;
+    var u = linkOf(i), crux = (i.signal ? i.signal.crux : i.title).replace(/\s*[\u2014\u2013]\s*/g, ', ');
+    var li = 'https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(u);
+    var x = 'https://x.com/intent/post?text=' + encodeURIComponent(crux + ' via @Voxarc ' + u);
+    sheet('<h3>Repost</h3><p>Opens outside the app. You post it yourself on your own page.</p>' +
+      '<button class="btn primary" data-repurl="' + esc(li) + '">Repost to LinkedIn</button><button class="btn primary" data-repurl="' + esc(x) + '">Repost to X</button>' +
+      '<button class="btn ghost" data-repshare="' + esc(id) + '">Other apps</button><button class="btn ghost" data-closesheet>Cancel</button>');
+  }
   function shareItem(id) {
     var i = byId(id); if (!i) return;
     var lead = (i.stat && i.stat.value ? i.stat.value + ': ' + i.stat.label : (i.summary || '')).replace(/\s+/g, ' ');
@@ -937,9 +1008,9 @@
     var text = i.title + '\n\n' + lead + '\n\nVoxarc Lab policy signal, read more in Voxarc Feed.';
     haptic();
     var sh = plugin('Share');
-    if (sh) return sh.share({ title: i.title, text: text, url: CFG.siteUrl, dialogTitle: 'Share briefing' }).catch(function () {});
-    if (navigator.share) return navigator.share({ title: i.title, text: text, url: CFG.siteUrl }).catch(function () {});
-    if (navigator.clipboard) navigator.clipboard.writeText(text + '\n' + CFG.siteUrl).then(function () { toast('Copied to clipboard'); });
+    if (sh) return sh.share({ title: i.title, text: text, url: linkOf(i), dialogTitle: 'Share briefing' }).catch(function () {});
+    if (navigator.share) return navigator.share({ title: i.title, text: text, url: linkOf(i) }).catch(function () {});
+    if (navigator.clipboard) navigator.clipboard.writeText(text + '\n' + linkOf(i)).then(function () { toast('Copied to clipboard'); });
   }
   function setNotif(on) {
     var ln = plugin('LocalNotifications');
@@ -997,8 +1068,11 @@
       if (x.dataset.follow) { toggleFollow(x.dataset.follow); return; }
       if (x.hasAttribute('data-followall')) { setFollow(CATEGORIES); haptic(); render(); toast('Following all topics'); return; }
     }
-    var t = e.target.closest('[data-react],[data-savedview],[data-bm],[data-open],[data-topic],[data-tab],[data-share],[data-back],[data-url],[data-notif],[data-fs],[data-clearsaved],[data-clearsavedok],[data-closesheet],[data-mail],[data-refresh],[data-clearread],[data-clear],[data-textsize],[data-sf],#btnSearch,#sheet');
+    var t = e.target.closest('[data-react],[data-savedview],[data-bm],[data-open],[data-topic],[data-tab],[data-share],[data-back],[data-url],[data-notif],[data-fs],[data-clearsaved],[data-clearsavedok],[data-closesheet],[data-mail],[data-refresh],[data-clearread],[data-clear],[data-textsize],[data-sf],[data-repost],[data-repurl],[data-repshare],#btnSearch,#sheet');
     if (!t) return;
+    if (t.dataset.repost) { e.stopPropagation(); repostSheet(t.dataset.repost); return; }
+    if (t.dataset.repurl) { closeSheet(); openUrl(t.dataset.repurl); return; }
+    if (t.dataset.repshare) { closeSheet(); shareItem(t.dataset.repshare); return; }
     if (t.dataset.sf) { S[t.dataset.sf] = t.dataset.sv; haptic(); render(); return; }
     if (t.id === 'sheet') { if (e.target === t) closeSheet(); return; }
     if (t.dataset.react) { e.stopPropagation(); toggleReact(t.dataset.rid, t.dataset.react); return; }
@@ -1131,6 +1205,7 @@
       var bundled = r[0], cache = r[1];
       var bc = validFeed(bundled) && Array.isArray(bundled.dataCards) ? bundled.dataCards : [], cc = cache && Array.isArray(cache.dataCards) ? cache.dataCards : [];
       S.cards = cc.length ? cc : bc;
+      S.generated = validFeed(bundled) ? bundled.generated : null;
       S.trends = validFeed(bundled) && bundled.signalTrends ? bundled.signalTrends : null;
       S.items = mergeFeeds(validFeed(bundled) ? bundled.items : [], cache && Array.isArray(cache.items) ? cache.items : []);
       S.saved = Array.isArray(r[2]) ? r[2] : []; S.read = r[3] || {}; if (cache && cache.updated) S.updated = cache.updated;
