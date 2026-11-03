@@ -63,58 +63,64 @@ C = {
 }
 OFFICIAL = re.compile(r'(\.gov|europa\.eu|\.gc\.ca|canada\.ca|gov\.cn|iea\.org|nerc\.com|hkma|ico\.org\.uk|ofgem|federalregister|eur-lex|grants\.gov)', re.I)
 def nodash(s): return re.sub(r'\s*[\u2014\u2013]\s*', ', ', s) if s else s
-def look(i):
+def look(i, fallback=None):
     for k, v in C.items():
         if i['id'].startswith(k): return v
+    if fallback: return fallback(i)
     raise SystemExit('no curated signal for ' + i['id'])
 def words(t): return set(w for w in re.findall(r'[a-z]{4,}', t.lower()))
-f = json.load(open(P)); items = f['items']
-for i in items:
-    t, crux, sc, hz, sec, reg, risk, opp, watch = look(i)
-    src = [s for s in (i.get('sources') or []) if s.get('url')]
-    s0 = next((s for s in src if OFFICIAL.search(s['url'])), src[0] if src else (i.get('sources') or [{}])[0])
-    off = sum(1 for s in src if OFFICIAL.search(s['url']))
-    conf = min(95, 55 + 8 * off + 4 * min(3, len(src)) + (5 if i.get('stat') else 0))
-    sw = i.get('soWhat') or {}
-    i['signal'] = {'signal_title': t, 'crux': nodash(crux or sw.get('changed') or i['summary']),
-        'importance': 'High' if sc >= 65 else 'Medium' if sc >= 40 else 'Low', 'impact_score': sc,
-        'time_horizon': H[hz], 'affected_sectors': sec, 'affected_regions': reg, 'risk_level': risk, 'opportunity_level': opp,
-        'related_signals': [], 'watch_next': nodash(watch or sw.get('watch') or 'Follow-on official notices.'),
-        'confidence_score': conf, 'source_name': s0.get('publisher', ''), 'source_url': s0.get('url', ''),
-        'published_date': i['published'][:10]}
-# near-duplicate detection: same title-word overlap >= 0.35 within 7 days and shared sectors; keep the richer story
-for a in items:
-    for b in items:
-        if a is b or 'duplicate_of' in a['signal'] or 'duplicate_of' in b['signal']: continue
-        wa, wb = words(a['title'] + ' ' + a['signal']['crux']), words(b['title'] + ' ' + b['signal']['crux'])
-        j = len(wa & wb) / max(1, len(wa | wb))
-        days = abs((dt.date.fromisoformat(a['signal']['published_date']) - dt.date.fromisoformat(b['signal']['published_date'])).days)
-        if j >= 0.3 and days <= 7 and set(a['signal']['affected_sectors']) & set(b['signal']['affected_sectors']):
-            r = lambda x: (20 if re.fullmatch(r'[0-9a-f]{24}', x['id']) else 0) + 3 * len(x.get('keyPoints') or []) + len(x.get('sources') or []) + (2 if x.get('stat') else 0)
-            keep, drop = (a, b) if r(a) >= r(b) else (b, a)
-            drop['signal']['duplicate_of'] = keep['id']
-# related: shared sectors x2 + shared regions + shared topics, excluding duplicates, top 3
-live = [i for i in items if 'duplicate_of' not in i['signal']]
-for i in items:
-    s = i['signal']; sc = []
-    for o in live:
-        if o is i or o['id'] == s.get('duplicate_of'): continue
-        v = 2 * len(set(s['affected_sectors']) & set(o['signal']['affected_sectors'])) + len(set(s['affected_regions']) & set(o['signal']['affected_regions'])) + len(set(i['topics']) & set(o['topics']))
-        if v >= 3: sc.append((v, o['signal']['impact_score'], o['id']))
-    s['related_signals'] = [x[2] for x in sorted(sc, reverse=True)[:3]]
-# topic trends: story counts per topic in the last N days vs the N days before, anchored to feed generation date
-now = dt.datetime.fromisoformat(f['generated'].replace('Z', '+00:00'))
-# the bundle is dense only from its 2nd-oldest week of steady coverage; a window is reliable only if 2N days are covered densely
-dense_from = sorted(dt.datetime.fromisoformat(i['published'].replace('Z', '+00:00')) for i in live)[-40]
-dense = (now - dense_from).days // 2
-tr = {}
-for t in sorted(set(x for i in live for x in i['topics'])):
-    tr[t] = {}
-    for n in (7, 30, 90):
-        cur = sum(1 for i in live if t in i['topics'] and 0 <= (now - dt.datetime.fromisoformat(i['published'].replace('Z', '+00:00'))).days < n)
-        prev = sum(1 for i in live if t in i['topics'] and n <= (now - dt.datetime.fromisoformat(i['published'].replace('Z', '+00:00'))).days < 2 * n)
-        tr[t][str(n)] = {'cur': cur, 'prev': prev, 'dir': 'up' if cur > prev * 1.2 else 'down' if cur < prev * 0.8 else 'steady', 'reliable': n <= dense}
-f['signalTrends'] = {'asOf': f['generated'], 'basis': 'story count in the bundled feed, window vs prior window', 'topics': tr}
-json.dump(f, open(P, 'w'), ensure_ascii=False, indent=1)
-print(len(items), 'signals;', sum(1 for i in items if 'duplicate_of' in i['signal']), 'duplicates:', [(i['id'], i['signal']['duplicate_of']) for i in items if 'duplicate_of' in i['signal']])
-print(json.dumps(tr))
+def apply(f, fallback=None):
+    """Attach signals; stories without a curated entry go to fallback(item) -> same tuple as C values."""
+    items = f['items']
+    for i in items:
+        t, crux, sc, hz, sec, reg, risk, opp, watch = look(i, fallback)
+        src = [s for s in (i.get('sources') or []) if s.get('url')]
+        s0 = next((s for s in src if OFFICIAL.search(s['url'])), src[0] if src else (i.get('sources') or [{}])[0])
+        off = sum(1 for s in src if OFFICIAL.search(s['url']))
+        conf = min(95, 55 + 8 * off + 4 * min(3, len(src)) + (5 if i.get('stat') else 0))
+        sw = i.get('soWhat') or {}
+        i['signal'] = {'signal_title': t, 'crux': nodash(crux or sw.get('changed') or i['summary']),
+            'importance': 'High' if sc >= 65 else 'Medium' if sc >= 40 else 'Low', 'impact_score': sc,
+            'time_horizon': H[hz], 'affected_sectors': sec, 'affected_regions': reg, 'risk_level': risk, 'opportunity_level': opp,
+            'related_signals': [], 'watch_next': nodash(watch or sw.get('watch') or 'Follow-on official notices.'),
+            'confidence_score': conf, 'source_name': s0.get('publisher', ''), 'source_url': s0.get('url', ''),
+            'published_date': i['published'][:10]}
+    # near-duplicate detection: same title-word overlap >= 0.35 within 7 days and shared sectors; keep the richer story
+    for a in items:
+        for b in items:
+            if a is b or 'duplicate_of' in a['signal'] or 'duplicate_of' in b['signal']: continue
+            wa, wb = words(a['title'] + ' ' + a['signal']['crux']), words(b['title'] + ' ' + b['signal']['crux'])
+            j = len(wa & wb) / max(1, len(wa | wb))
+            days = abs((dt.date.fromisoformat(a['signal']['published_date']) - dt.date.fromisoformat(b['signal']['published_date'])).days)
+            if j >= 0.3 and days <= 7 and set(a['signal']['affected_sectors']) & set(b['signal']['affected_sectors']):
+                r = lambda x: (20 if re.fullmatch(r'[0-9a-f]{24}', x['id']) else 0) + 3 * len(x.get('keyPoints') or []) + len(x.get('sources') or []) + (2 if x.get('stat') else 0)
+                keep, drop = (a, b) if r(a) >= r(b) else (b, a)
+                drop['signal']['duplicate_of'] = keep['id']
+    # related: shared sectors x2 + shared regions + shared topics, excluding duplicates, top 3
+    live = [i for i in items if 'duplicate_of' not in i['signal']]
+    for i in items:
+        s = i['signal']; sc = []
+        for o in live:
+            if o is i or o['id'] == s.get('duplicate_of'): continue
+            v = 2 * len(set(s['affected_sectors']) & set(o['signal']['affected_sectors'])) + len(set(s['affected_regions']) & set(o['signal']['affected_regions'])) + len(set(i['topics']) & set(o['topics']))
+            if v >= 3: sc.append((v, o['signal']['impact_score'], o['id']))
+        s['related_signals'] = [x[2] for x in sorted(sc, reverse=True)[:3]]
+    # topic trends: story counts per topic in the last N days vs the N days before, anchored to feed generation date
+    now = dt.datetime.fromisoformat(f['generated'].replace('Z', '+00:00'))
+    # the bundle is dense only from its 2nd-oldest week of steady coverage; a window is reliable only if 2N days are covered densely
+    dense_from = sorted(dt.datetime.fromisoformat(i['published'].replace('Z', '+00:00')) for i in live)[-min(40, len(live))]
+    dense = (now - dense_from).days // 2
+    tr = {}
+    for t in sorted(set(x for i in live for x in i['topics'])):
+        tr[t] = {}
+        for n in (7, 30, 90):
+            cur = sum(1 for i in live if t in i['topics'] and 0 <= (now - dt.datetime.fromisoformat(i['published'].replace('Z', '+00:00'))).days < n)
+            prev = sum(1 for i in live if t in i['topics'] and n <= (now - dt.datetime.fromisoformat(i['published'].replace('Z', '+00:00'))).days < 2 * n)
+            tr[t][str(n)] = {'cur': cur, 'prev': prev, 'dir': 'up' if cur > prev * 1.2 else 'down' if cur < prev * 0.8 else 'steady', 'reliable': n <= dense}
+    f['signalTrends'] = {'asOf': f['generated'], 'basis': 'story count in the bundled feed, window vs prior window', 'topics': tr}
+    return f, tr
+if __name__ == '__main__':
+    f = json.load(open(P)); items = f['items']; f, tr = apply(f)
+    json.dump(f, open(P, 'w'), ensure_ascii=False, indent=1)
+    print(len(items), 'signals;', sum(1 for i in items if 'duplicate_of' in i['signal']), 'duplicates:', [(i['id'], i['signal']['duplicate_of']) for i in items if 'duplicate_of' in i['signal']])
+    print(json.dumps(tr))
