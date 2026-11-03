@@ -61,7 +61,7 @@ C = {
  '6ac8edbc6722b5b4db1fbae6': ('Canada funds $900M+ in sovereign tech', 'The NRC is investing $900M+ under the Defence Industrial Strategy, incl. $161M for quantum.', 56, 'L', ['Defence', 'Quantum', 'Research'], ['Canada'], 'Low', 'High', None),
  '6ac8edbd6722b5b4db1fbb06': ('An LNG glut is coming by 2030', 'The IEA sees about 300 bcm a year of new LNG capacity by 2030, 70% from the US and Qatar.', 64, 'L', ['LNG', 'Utilities', 'Shipping'], ['United States', 'Qatar', 'Global'], 'Medium', 'High', None),
 }
-OFFICIAL = re.compile(r'(\.gov|europa\.eu|\.gc\.ca|canada\.ca|gov\.cn|iea\.org|nerc\.com|hkma|ico\.org\.uk|ofgem|federalregister|eur-lex|grants\.gov)', re.I)
+sys.path.insert(0, __import__('os').path.dirname(__import__('os').path.abspath(__file__))); from copyright import OFFICIAL
 def nodash(s): return re.sub(r'\s*[\u2014\u2013]\s*', ', ', s) if s else s
 def look(i, fallback=None):
     for k, v in C.items():
@@ -73,7 +73,9 @@ def apply(f, fallback=None):
     """Attach signals; stories without a curated entry go to fallback(item) -> same tuple as C values."""
     items = f['items']
     import os as _o; sys.path.insert(0, _o.path.dirname(_o.path.abspath(__file__))); from photos import photo_for
+    from copyright import clean as _clean
     for i in items:
+        _clean(i)
         if not i.get('image'): i['photo'] = photo_for(i)
     for i in items:
         t, crux, sc, hz, sec, reg, risk, opp, watch = look(i, fallback)
