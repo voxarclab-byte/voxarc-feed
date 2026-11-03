@@ -82,7 +82,11 @@ def apply(f, fallback=None):
         off = sum(1 for s in src if OFFICIAL.search(s['url']))
         conf = min(95, 55 + 8 * off + 4 * min(3, len(src)) + (5 if i.get('stat') else 0))
         sw = i.get('soWhat') or {}
-        i['signal'] = {'signal_title': t, 'crux': nodash(crux or sw.get('changed') or i['summary']),
+        from signal_copy import X as _X
+        _x = next((v for k, v in _X.items() if i['id'].startswith(k)), None)
+        if _x: t = _x[0]
+        _sw = _x[1] if _x else nodash((i.get('soWhat') or {}).get('who') and ((i.get('soWhat') or {}).get('who') + ' are most exposed.')) or None
+        i['signal'] = {'so_what': _sw, 'n_sources': len(src), 'signal_title': t, 'crux': nodash(crux or sw.get('changed') or i['summary']),
             'importance': 'High' if sc >= 65 else 'Medium' if sc >= 40 else 'Low', 'impact_score': sc,
             'time_horizon': H[hz], 'affected_sectors': sec, 'affected_regions': reg, 'risk_level': risk, 'opportunity_level': opp,
             'related_signals': [], 'watch_next': nodash(watch or sw.get('watch') or 'Follow-on official notices.'),

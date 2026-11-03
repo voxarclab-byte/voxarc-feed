@@ -48,7 +48,9 @@
     "key": "geo-port"
    },
    "signal": {
-    "signal_title": "UFLPA list adds three entities",
+    "so_what": "Importers in apparel, solar and batteries need to re-screen suppliers against the three new entities.",
+    "n_sources": 1,
+    "signal_title": "More Xinjiang-linked suppliers now barred from US import",
     "crux": "DHS added three entities to the UFLPA Entity List, widening US import bans tied to Xinjiang forced labour.",
     "importance": "Medium",
     "impact_score": 58,
@@ -123,7 +125,9 @@
     "key": "geo-port"
    },
    "signal": {
-    "signal_title": "EU signs a new exchange-of-letters agreement",
+    "so_what": "Low direct market effect; check the act for which trade or partner it covers.",
+    "n_sources": 1,
+    "signal_title": "EU formalises a new bilateral arrangement by exchange of letters",
     "crux": "The Council authorised signing an agreement by exchange of letters, published in the Official Journal on Oct 29.",
     "importance": "Low",
     "impact_score": 22,
@@ -219,7 +223,9 @@
     "key": "minerals-lithium"
    },
    "signal": {
-    "signal_title": "Ottawa funds northern Quebec lithium access",
+    "so_what": "Small sum, but a signal Ottawa will fund access to northern battery-metal deposits.",
+    "n_sources": 1,
+    "signal_title": "Northern Quebec lithium gets early federal backing",
     "crux": "NRCan put over $1.2M into lithium potential and connectivity in northern Quebec.",
     "importance": "Low",
     "impact_score": 34,
@@ -316,7 +322,9 @@
     "key": "minerals-openpit"
    },
    "signal": {
-    "signal_title": "EU moves toward equity stakes in mines",
+    "so_what": "Miners and recyclers could gain a state co-investor; magnet scrap exporters could lose access.",
+    "n_sources": 4,
+    "signal_title": "EU edges toward owning stakes in its own supply chain",
     "crux": "Parliament backed a €2bn EU Critical Raw Materials Centre that could buy stakes in mining firms, 470 to 83.",
     "importance": "High",
     "impact_score": 78,
@@ -410,7 +418,9 @@
     "key": "minerals-openpit"
    },
    "signal": {
-    "signal_title": "Australia pivots its minerals plan to refining",
+    "so_what": "Refiners gain a 10% tax offset from July 2027; pure-play miners gain less.",
+    "n_sources": 2,
+    "signal_title": "Australia now pays to refine, not just to dig",
     "crux": "Australia rebuilt its Critical Minerals Strategy around refining, with a 10% processing tax offset from July 2027.",
     "importance": "High",
     "impact_score": 74,
@@ -492,7 +502,9 @@
     "key": "geo-port"
    },
    "signal": {
-    "signal_title": "US opens a resources industry listing",
+    "so_what": "US mining service firms can apply by Dec 11 for export promotion.",
+    "n_sources": 1,
+    "signal_title": "US is building a showcase list of resource-management firms",
     "crux": "Commerce invited firms to apply for a US Resources Management Industry Listing; applications due Dec 11.",
     "importance": "Medium",
     "impact_score": 40,
@@ -565,7 +577,9 @@
     "key": "geo-eu"
    },
    "signal": {
-    "signal_title": "EU updates DR Congo sanctions regime",
+    "so_what": "Mineral buyers with Congo exposure should recheck counterparties under the amended regime.",
+    "n_sources": 1,
+    "signal_title": "EU tightens its Congo sanctions rulebook",
     "crux": "The Council amended the Congo restrictive measures regulation (EC 1183/2005) on Oct 27.",
     "importance": "Low",
     "impact_score": 36,
@@ -645,7 +659,9 @@
     "key": "ai-datacenter"
    },
    "signal": {
-    "signal_title": "Helium joins the US critical materials list",
+    "so_what": "Chip, medical imaging and space users may see processing support; the bottleneck is refining, not geology.",
+    "n_sources": 3,
+    "signal_title": "Helium supply is now a US security priority",
     "crux": "DOE added helium to its Critical Material List, opening the door to processing support.",
     "importance": "Medium",
     "impact_score": 62,
@@ -748,7 +764,9 @@
     "key": "geo-port"
    },
    "signal": {
-    "signal_title": "US copper stockpile dwarfs the world",
+    "so_what": "Buyers outside the US face tighter supply and premiums; US holders gain leverage.",
+    "n_sources": 2,
+    "signal_title": "Copper is pooling in the US while the world runs thin",
     "crux": "Tariff fears pulled copper into US warehouses: 170+ days of use versus about 48 globally.",
     "importance": "High",
     "impact_score": 70,
@@ -841,7 +859,9 @@
     "key": "ai-datacenter"
    },
    "signal": {
-    "signal_title": "China adds a jobs test to AI rollouts",
+    "so_what": "AI vendors in China face jobs checks; detail will come from ministries and provinces.",
+    "n_sources": 4,
+    "signal_title": "China now treats AI job loss as a risk to manage",
     "crux": "A State Council guideline treats AI job displacement as a planned risk, not a side effect.",
     "importance": "Medium",
     "impact_score": 60,
@@ -950,7 +970,9 @@
     "key": "ai-chip"
    },
    "signal": {
-    "signal_title": "US tightens outbound investment rules",
+    "so_what": "Funds investing in Chinese chips, AI or quantum should review deals before Dec 7 comments close.",
+    "n_sources": 1,
+    "signal_title": "US outbound tech investment rules are tightening",
     "crux": "Treasury proposed updated Outbound Investment Security Program rules; comments close Dec 7.",
     "importance": "High",
     "impact_score": 72,
@@ -1026,7 +1048,9 @@
     "key": "geo-capitol"
    },
    "signal": {
-    "signal_title": "US AI rules fragment at state level",
+    "so_what": "AI firms carry compliance cost across about 280 state laws until Congress acts.",
+    "n_sources": 2,
+    "signal_title": "US AI rules are splintering state by state",
     "crux": "States enacted about 280 AI laws in 2026 while Congress has no federal framework.",
     "importance": "High",
     "impact_score": 66,
@@ -1106,7 +1130,9 @@
     "key": "geo-tanker"
    },
    "signal": {
-    "signal_title": "EU gas storage lags its winter target",
+    "so_what": "Utilities and chemical makers face price risk if winter is cold.",
+    "n_sources": 3,
+    "signal_title": "Europe enters winter with thin gas buffers",
     "crux": "EU storage stood at 72% on Oct 1 against a 90% target, tightening the winter margin.",
     "importance": "Medium",
     "impact_score": 64,
@@ -1230,7 +1256,9 @@
     "key": "minerals-rare-earth"
    },
    "signal": {
-    "signal_title": "Yttrium supply collapses for jet and chip makers",
+    "so_what": "Aerospace and chip-tool makers lose supply until new Lynas output, not expected before early 2028.",
+    "n_sources": 6,
+    "signal_title": "Yttrium shortage now threatens jet and chip output",
     "crux": "China shipped 4,000 kg of yttrium oxide to Japan in September, down from 51,000 kg a year earlier.",
     "importance": "High",
     "impact_score": 82,
@@ -1335,7 +1363,9 @@
     "key": "grid-power"
    },
    "signal": {
-    "signal_title": "Grid queues, not chips, now cap AI",
+    "so_what": "Sites with power in hand gain; projects in queues face 2030s connection dates.",
+    "n_sources": 6,
+    "signal_title": "Grid access, not chips, now caps AI build-out",
     "crux": "Microsoft walked from a 50 MW Essex AI site after grid power was pushed to the 2030s.",
     "importance": "High",
     "impact_score": 76,
@@ -1462,7 +1492,9 @@
     "key": "arctic-greenland"
    },
    "signal": {
-    "signal_title": "EU Arctic strategy pivots to infrastructure",
+    "so_what": "Telecom, shipping and icebreaker suppliers gain; the oil and gas ban call is gone.",
+    "n_sources": 3,
+    "signal_title": "EU Arctic policy shifts from limits to infrastructure",
     "crux": "The EU backs a Greenland subsea cable and shared icebreakers and drops its call to ban new Arctic oil and gas.",
     "importance": "High",
     "impact_score": 68,
@@ -1546,7 +1578,9 @@
     "key": "minerals-seabed"
    },
    "signal": {
-    "signal_title": "American Samoa offshore mineral lease sale",
+    "so_what": "Deep-sea miners can bid Nov 19 off American Samoa.",
+    "n_sources": 1,
+    "signal_title": "US seabed mining opens for bids",
     "crux": "BOEM set the first Pacific OCS mineral lease sale off American Samoa for Nov 19.",
     "importance": "High",
     "impact_score": 70,
@@ -1644,7 +1678,9 @@
     "key": "minerals-seabed"
    },
    "signal": {
-    "signal_title": "First US seabed mineral lease sale is set",
+    "so_what": "Deep-sea miners need $3M per area to bid; global seabed rules are still unsettled.",
+    "n_sources": 3,
+    "signal_title": "US seabed mining opens for bids Nov 19",
     "crux": "BOEM opens bidding off American Samoa on Nov 19 with a $3M minimum bid per area.",
     "importance": "High",
     "impact_score": 72,
@@ -1755,7 +1791,9 @@
     "key": "minerals-rare-earth"
    },
    "signal": {
-    "signal_title": "Gallium deadline puts chips on a clock",
+    "so_what": "GaN and GaAs chip users face supply risk when China's export ban pause ends.",
+    "n_sources": 3,
+    "signal_title": "Gallium access for US chips runs on a deadline",
     "crux": "China holds 99% of primary gallium, and its pause on the US export ban has an end date.",
     "importance": "High",
     "impact_score": 84,
@@ -1888,7 +1926,9 @@
     "key": "ai-supercomputer"
    },
    "signal": {
-    "signal_title": "China moves to export-control AI know-how",
+    "so_what": "Firms licensing Chinese AI methods may need approvals; comments close Nov 15.",
+    "n_sources": 5,
+    "signal_title": "China moves to restrict export of AI know-how",
     "crux": "MOFCOM and MOST drafted 40 additions to the restricted technology list, aimed at AI methods, not apps.",
     "importance": "High",
     "impact_score": 74,
@@ -2017,7 +2057,9 @@
     "key": "arctic-polar-bear"
    },
    "signal": {
-    "signal_title": "Alaska North Slope polar bear take rule",
+    "so_what": "Oil and gas work in the Beaufort Sea area gains regulatory certainty.",
+    "n_sources": 1,
+    "signal_title": "North Slope operators get a five-year wildlife permit path",
     "crux": "FWS finalised incidental take rules for polar bears and walruses on the Beaufort Sea and North Slope.",
     "importance": "Low",
     "impact_score": 38,
@@ -2099,7 +2141,9 @@
     "key": "ai-datacenter"
    },
    "signal": {
-    "signal_title": "Canada widens what banks may do",
+    "so_what": "Banks and fintechs should comment by Nov 16 on what activities are allowed.",
+    "n_sources": 1,
+    "signal_title": "Canadian banks may get room for non-banking activities",
     "crux": "Finance proposed rules on non-financial activities for banks and holding companies; comments close Nov 16.",
     "importance": "Medium",
     "impact_score": 46,
@@ -2219,7 +2263,9 @@
     "key": "arctic-nunavut"
    },
    "signal": {
-    "signal_title": "Nunavut cruise growth leaks local value",
+    "so_what": "Local tourism operators capture little; policy focus shifts to workforce and infrastructure.",
+    "n_sources": 2,
+    "signal_title": "Arctic cruise growth is not reaching local economies",
     "crux": "About 7,000 cruise trips reached Nunavut, but passengers left under 2% of visitor spending.",
     "importance": "Low",
     "impact_score": 30,
@@ -2293,7 +2339,9 @@
     "key": "geo-capitol"
    },
    "signal": {
-    "signal_title": "Debt now funds the US AI build",
+    "so_what": "Credit markets carry more AI risk; utilities and data-centre builders keep demand.",
+    "n_sources": 2,
+    "signal_title": "Debt is now financing the AI build-out",
     "crux": "Goldman puts 2026 US AI investment at $581B, about 1.8% of GDP, increasingly bond-financed.",
     "importance": "High",
     "impact_score": 80,
@@ -2396,7 +2444,9 @@
     "key": "minerals-nickel"
    },
    "signal": {
-    "signal_title": "Thompson nickel complex changes hands",
+    "so_what": "Battery-metal supply chains gain a domestic nickel source if the complex restarts.",
+    "n_sources": 1,
+    "signal_title": "Canadian nickel capacity gets a second life",
     "crux": "The Thompson Mine Complex sale closed with federal and Manitoba backing for Canadian nickel.",
     "importance": "Medium",
     "impact_score": 52,
@@ -2507,7 +2557,9 @@
     "key": "arctic-nunavut"
    },
    "signal": {
-    "signal_title": "Arctic corridors lack the towns to staff them",
+    "so_what": "Corridor projects face labour and housing gaps that roads alone will not fix.",
+    "n_sources": 3,
+    "signal_title": "Arctic mineral corridors lack the towns to run them",
     "crux": "Ottawa funded Grays Bay planning, but no Nunavut town has the 10 to 15k people a corridor implies.",
     "importance": "Medium",
     "impact_score": 48,
@@ -2588,7 +2640,9 @@
     "key": "arctic-nunavut"
    },
    "signal": {
-    "signal_title": "Nunavut bets on factory-built homes",
+    "so_what": "Modular builders gain a 30% factory-built target across 750 homes.",
+    "n_sources": 3,
+    "signal_title": "Factory-built housing gets a northern test",
     "crux": "Ottawa and Nunavut agreed 750 homes, with 30% targeted to be factory-built.",
     "importance": "Medium",
     "impact_score": 40,
@@ -2716,7 +2770,9 @@
     "key": "arctic-nunavut"
    },
    "signal": {
-    "signal_title": "Data-centre heat could feed Nunavut",
+    "so_what": "An idea to watch: a pilot greenhouse result will show if it pencils out.",
+    "n_sources": 3,
+    "signal_title": "Data-centre heat could become northern food supply",
     "crux": "56.4% of Nunavut lived in food-insecure households in 2025; waste-heat greenhouses are one answer.",
     "importance": "Low",
     "impact_score": 34,
@@ -2798,7 +2854,9 @@
     "key": "arctic-icebreaker"
    },
    "signal": {
-    "signal_title": "Arctic security turns into contracts",
+    "so_what": "Space and telecom suppliers gain; Telesat holds a C$2.3B polar deal.",
+    "n_sources": 3,
+    "signal_title": "Arctic defence spending is turning into contracts",
     "crux": "Ottawa signed a C$2.3B Telesat deal for secure military satellite links above the 65th parallel.",
     "importance": "Medium",
     "impact_score": 64,
@@ -2902,7 +2960,9 @@
     "key": "ai-datacenter"
    },
    "signal": {
-    "signal_title": "Hong Kong sets supervision for agentic AI",
+    "so_what": "Banks using AI agents face new guidance; consultation closes Nov 20.",
+    "n_sources": 5,
+    "signal_title": "Bank AI in Hong Kong moves under supervision",
     "crux": "The HKMA launched its ART framework for bank AI, with guidance and a consultation to Nov 20.",
     "importance": "Medium",
     "impact_score": 56,
@@ -3050,7 +3110,9 @@
     "key": "arctic-icebreaker"
    },
    "signal": {
-    "signal_title": "Asia lines up behind the Northern Sea Route",
+    "so_what": "Shippers and LNG buyers gain a shorter route; sanctions risk rises with use.",
+    "n_sources": 6,
+    "signal_title": "Asia is building demand for Russia's Arctic route",
     "crux": "China, India and South Korea each moved closer to Russia's Northern Sea Route in one week.",
     "importance": "High",
     "impact_score": 72,
@@ -3157,7 +3219,9 @@
     "key": "ai-supercomputer"
    },
    "signal": {
-    "signal_title": "Ottawa adds $500M for AI adoption",
+    "so_what": "Canadian SMEs can tap a new $500M for AI adoption projects.",
+    "n_sources": 6,
+    "signal_title": "Canada doubles down on AI adoption funding",
     "crux": "Canada topped up AI adoption funding by $500M; past projects leveraged about $1.77 per dollar.",
     "importance": "Medium",
     "impact_score": 54,
@@ -3294,7 +3358,9 @@
     "key": "arctic-icebreaker"
    },
    "signal": {
-    "signal_title": "Canada contests strait rules as NSR grows",
+    "so_what": "Shippers face a Northwest Passage that stays quiet while the Russian route grows.",
+    "n_sources": 4,
+    "signal_title": "Canada stakes its strait rules as Arctic traffic grows",
     "crux": "Ottawa signed a pledge on who sets the rules in straits while the Northwest Passage stays quiet.",
     "importance": "Medium",
     "impact_score": 50,
@@ -3361,7 +3427,9 @@
     "key": "ai-datacenter"
    },
    "signal": {
-    "signal_title": "Waste-heat farming for the North",
+    "so_what": "Watch whether northern approvals begin asking for heat-reuse plans.",
+    "n_sources": 1,
+    "signal_title": "Data-centre heat reuse has no northern Canadian model yet",
     "crux": "Meta Odense ships 165,000 MWh of heat a year to district heating; northern Canada has no equivalent.",
     "importance": "Low",
     "impact_score": 30,
@@ -3460,7 +3528,9 @@
     "key": "ai-supercomputer"
    },
    "signal": {
-    "signal_title": "Arctic compute starts small",
+    "so_what": "Edge and telecom builders gain first; hyperscale in the Arctic is not near.",
+    "n_sources": 5,
+    "signal_title": "Arctic compute will start small",
     "crux": "The IceFox proposal at Hay River starts with two 35 kW pods, not a gigawatt campus.",
     "importance": "Low",
     "impact_score": 36,
@@ -3579,7 +3649,9 @@
     "key": "minerals-openpit"
    },
    "signal": {
-    "signal_title": "States race to own mineral processing",
+    "so_what": "Refiners in India and Brazil gain policy support; most plans are not final.",
+    "n_sources": 4,
+    "signal_title": "States now want to own mineral processing, not just mines",
     "crux": "India weighs a six-month minerals reserve and Brazil enacted a law, as states chase the midstream.",
     "importance": "High",
     "impact_score": 66,
@@ -3678,7 +3750,9 @@
     "key": "geo-eu"
    },
    "signal": {
-    "signal_title": "EU AI Office gets a long fining clock",
+    "so_what": "Platforms face a longer fining window once the AI Office rules are adopted.",
+    "n_sources": 4,
+    "signal_title": "EU AI penalty exposure could last up to 10 years",
     "crux": "Draft rules restart the five-year penalty clock with each step, up to 10 years, for platform AI.",
     "importance": "Medium",
     "impact_score": 58,
@@ -3769,7 +3843,9 @@
     "key": "arctic-greenland"
    },
    "signal": {
-    "signal_title": "Greenland pact screens foreign investors",
+    "so_what": "Allied investors gain access to sensitive sectors; others face screening.",
+    "n_sources": 4,
+    "signal_title": "Greenland is filtering out non-allied investors",
     "crux": "The US, Denmark and Greenland defence pact includes an article that screens non-allied investors.",
     "importance": "High",
     "impact_score": 70,
@@ -3882,7 +3958,9 @@
     "key": "minerals-openpit"
    },
    "signal": {
-    "signal_title": "EU names 46 new strategic mineral projects",
+    "so_what": "Project developers gain faster permits; only 17 first-wave projects hold construction permits.",
+    "n_sources": 4,
+    "signal_title": "EU mineral pipeline doubles to 93 strategic projects",
     "crux": "The Commission named 46 Strategic Projects in 16 states, lifting the EU pipeline to 93.",
     "importance": "High",
     "impact_score": 72,
@@ -4000,7 +4078,9 @@
     "key": "minerals-rare-earth"
    },
    "signal": {
-    "signal_title": "Rare earth access runs on a truce clock",
+    "so_what": "Magnet and EV makers should plan around Jan 10, 2027 until China updates its rules.",
+    "n_sources": 5,
+    "signal_title": "Rare earth access now runs on a political clock",
     "crux": "US officials cite Jan 10, 2027 for the US and China Busan truce on rare earths.",
     "importance": "High",
     "impact_score": 80,
@@ -4093,7 +4173,9 @@
     "key": "ai-datacenter"
    },
    "signal": {
-    "signal_title": "Regulators move from AI principles to supervision",
+    "so_what": "UK firms building AI agents can shape rules by Nov 20.",
+    "n_sources": 3,
+    "signal_title": "AI oversight is moving from principles to supervision",
     "crux": "The UK ICO opened a six-week call for evidence on agentic AI risks, due Nov 20.",
     "importance": "Medium",
     "impact_score": 52,
@@ -4177,7 +4259,9 @@
     "key": "arctic-sea-ice"
    },
    "signal": {
-    "signal_title": "Canada layers Arctic diplomacy on operations",
+    "so_what": "Defence suppliers gain from more allied Arctic exercises.",
+    "n_sources": 3,
+    "signal_title": "Canada is layering Arctic diplomacy on its military presence",
     "crux": "19 allied aircraft joined Op ARCTIC VANGUARD 26 across Labrador and Greenland.",
     "importance": "Medium",
     "impact_score": 50,
@@ -4262,7 +4346,9 @@
     "key": "minerals-openpit"
    },
    "signal": {
-    "signal_title": "NSF funds regional AI infrastructure hubs",
+    "so_what": "Research groups and states can apply by Nov 4.",
+    "n_sources": 1,
+    "signal_title": "US funds regional AI infrastructure hubs",
     "crux": "NSF opened call 26-513 for state and regional AI infrastructure hubs; due Nov 4.",
     "importance": "Low",
     "impact_score": 32,
@@ -4347,7 +4433,9 @@
     "key": "minerals-openpit"
    },
    "signal": {
-    "signal_title": "NSF funds AI-ready science datasets",
+    "so_what": "Research data teams can apply by Nov 4.",
+    "n_sources": 1,
+    "signal_title": "US funds AI-ready science datasets",
     "crux": "NSF opened call 26-512 to unlock datasets for AI science; due Nov 4.",
     "importance": "Low",
     "impact_score": 28,
@@ -4412,7 +4500,9 @@
     "key": "arctic-sea-ice"
    },
    "signal": {
-    "signal_title": "Arctic hyperloop is not in the plan",
+    "so_what": "Road, port and airstrip builders gain from the $40B+ federal plan.",
+    "n_sources": 1,
+    "signal_title": "Arctic transport money goes to roads and ports, not hyperloop",
     "crux": "Ottawa's $40B+ Arctic plan funds roads, rail, ports and airstrips; no hyperloop.",
     "importance": "Low",
     "impact_score": 26,
@@ -4484,7 +4574,9 @@
     "key": "ai-supercomputer"
    },
    "signal": {
-    "signal_title": "Canada's $2B sovereign compute plan",
+    "so_what": "Data-centre and supercomputing bidders compete for up to $2B.",
+    "n_sources": 2,
+    "signal_title": "Canada is buying sovereign AI compute",
     "crux": "The $2B strategy splits into $700M data centres, up to $1B supercomputing and $300M access.",
     "importance": "Medium",
     "impact_score": 60,
@@ -4555,7 +4647,9 @@
     "key": "grid-power"
    },
    "signal": {
-    "signal_title": "Data centres are a grid stability risk",
+    "so_what": "Grid operators may set ride-through rules that raise data-centre costs.",
+    "n_sources": 2,
+    "signal_title": "Data centres are now a grid stability risk",
     "crux": "NERC reviewed 60 data centres, about 1,500 MW, dropping off Virginia's grid at once.",
     "importance": "Medium",
     "impact_score": 62,
@@ -4629,7 +4723,9 @@
     "key": "ai-supercomputer"
    },
    "signal": {
-    "signal_title": "Canada seeds a $25B sovereign fund",
+    "so_what": "Private capital in strategic sectors gains a partner; design and governance decide results.",
+    "n_sources": 2,
+    "signal_title": "Canada adds a $25B state co-investor",
     "crux": "Ottawa will seed the Canada Strong Fund with $25B over three years alongside private capital.",
     "importance": "High",
     "impact_score": 68,
@@ -4696,7 +4792,9 @@
     "key": "grid-power"
    },
    "signal": {
-    "signal_title": "AI power demand makes the North strategic",
+    "so_what": "Nordic and Canadian sites with power gain hyperscale interest.",
+    "n_sources": 1,
+    "signal_title": "AI power demand is making the North strategic",
     "crux": "The IEA expects data-centre power use to roughly double by 2030, led by AI.",
     "importance": "High",
     "impact_score": 66,
@@ -4782,7 +4880,9 @@
     "key": "minerals-openpit"
    },
    "signal": {
-    "signal_title": "NSF Arctic social science doctoral grants",
+    "so_what": "Doctoral students can apply by Dec 15.",
+    "n_sources": 1,
+    "signal_title": "US funds Arctic social science doctoral research",
     "crux": "NSF reopened Arctic DDRIG doctoral grants; applications due Dec 15.",
     "importance": "Low",
     "impact_score": 14,
@@ -4853,7 +4953,9 @@
     "key": "arctic-icebreaker"
    },
    "signal": {
-    "signal_title": "Hormuz remains the oil market chokepoint",
+    "so_what": "Shippers and insurers price war risk first; energy importers carry the exposure.",
+    "n_sources": 2,
+    "signal_title": "Hormuz remains the single point of failure for oil",
     "crux": "About 20M barrels a day, a fifth of world oil use and of LNG trade, moves through Hormuz.",
     "importance": "High",
     "impact_score": 70,
@@ -4927,7 +5029,9 @@
     "key": "ai-supercomputer"
    },
    "signal": {
-    "signal_title": "Canada funds $900M+ in sovereign tech",
+    "so_what": "Quantum and defence researchers can tap new NRC programs.",
+    "n_sources": 2,
+    "signal_title": "Canada is funding sovereign defence tech",
     "crux": "The NRC is investing $900M+ under the Defence Industrial Strategy, incl. $161M for quantum.",
     "importance": "Medium",
     "impact_score": 56,
@@ -4992,7 +5096,9 @@
     "key": "geo-tanker"
    },
    "signal": {
-    "signal_title": "An LNG glut is coming by 2030",
+    "so_what": "Buyers gain leverage; sellers without long-term contracts face price risk.",
+    "n_sources": 1,
+    "signal_title": "An LNG supply wave is coming by 2030",
     "crux": "The IEA sees about 300 bcm a year of new LNG capacity by 2030, 70% from the US and Qatar.",
     "importance": "Medium",
     "impact_score": 64,

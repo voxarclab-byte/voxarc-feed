@@ -571,3 +571,12 @@ input[type=search]::-webkit-search-cancel-button,input[type=search]::-webkit-sea
 .rp-c{margin:0 var(--gutter) 8px;font-size:14px;color:#E6E6E6}
 .sg-imp,.sg-hz,.hb,.hz-s{white-space:nowrap}
 .phero{margin:0 0 14px}.phero img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;display:block;background:#222}.phero figcaption{font-size:11px;color:#8A8A8A;margin-top:5px}.pcred{font-size:11px;color:#8A8A8A;padding:0;text-align:left}
+
+.smeta{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:12px;color:#CFCFCF}.smeta .sm-t{white-space:nowrap}
+.srcl{margin:2px 0 0;font-size:11px;color:#8A8A8A;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.srcl .vok{width:12px;height:12px;font-size:8px}
+.xsrc{font-size:10px;color:#6F6F6F;letter-spacing:.03em;text-transform:uppercase}
+.hc-why b{color:var(--orange)}.hc-why.big{font-size:15px;margin:10px 0 6px;-webkit-line-clamp:unset}
+.hstrip{display:flex;align-items:center;gap:8px;width:100%;margin-top:12px;padding:10px 12px;border-radius:12px;background:rgba(255,107,53,.12);border:1px solid rgba(255,107,53,.45);color:#FFD2BD;font-size:14px;font-weight:600}
+.hs-dot{width:8px;height:8px;border-radius:50%;background:var(--orange)}
+#reader h1 + .smeta{margin:8px 0 4px}
+.card .srcl,.hc .srcl,.sgc .srcl{font-size:11px;color:#8A8A8A;margin:0}

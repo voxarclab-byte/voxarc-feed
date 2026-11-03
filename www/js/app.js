@@ -470,14 +470,19 @@
     var u = safeUrl(p.url);
     return '<figure class="phero"><img src="' + esc(p.src) + '" alt=""><figcaption>' + (u ? '<button class="link-btn pcred" data-url="' + esc(u) + '">' + esc(p.credit) + '</button>' : esc(p.credit)) + '</figcaption></figure>';
   }
+  function srcLineHTML(i, t) {
+    t = t || trustOf(i); var g = i.signal || {}, n = g.n_sources || (i.sources || []).length;
+    return '<p class="srcl">Source: ' + esc((t && t.name) || g.source_name || '') + (t && t.verified ? ' <span class="vok" aria-label="Verified official source">\u2713</span>' : '') + ', ' + esc(i.title) + '</p>' +
+      (n > 1 ? '<span class="xsrc">Extracted from ' + n + ' sources</span>' : '');
+  }
   function homeCardHTML(i, n) {
     var g = i.signal || {}, t = trustOf(i), x = expertNoteOf(i);
     var style = n != null && n < 12 && !S.rendered ? ' style="--i:' + n + '"' : '';
     return '<div class="card hc' + (S.rendered ? '' : ' in') + '" data-open="' + esc(i.id) + '"' + style + '><div class="hc-row">' + thumbHTML(i) + '<div class="hc-b">' +
       '<button class="open" data-open="' + esc(i.id) + '"><h3>' + esc(g.signal_title || i.title) + '</h3></button>' +
-      (g.importance ? '<div class="hb-row"><span class="hb ' + lvl(g.importance) + '">Impact: ' + esc(g.importance) + '</span><span class="hz-s">Horizon: ' + esc(g.time_horizon) + '</span>' + INFO_BTN + '</div>' : '') +
-      '<p class="hc-why"><b>Why it matters</b> ' + esc(g.crux || i.summary) + '</p>' +
-      (t && t.name ? '<span class="vchip">' + esc(t.name) + (t.verified ? '<span class="vok" aria-label="Verified official source">\u2713</span>' : '') + '</span>' : '') +
+      (g.importance ? '<div class="smeta"><span class="hb ' + lvl(g.importance) + '">Impact: ' + esc(g.importance) + '</span><span class="sm-t">\u00B7 ' + esc(g.time_horizon) + ' \u00B7 Risk: ' + esc(g.risk_level) + '</span>' + INFO_BTN + '</div>' : '') +
+      '<p class="hc-why"><b>So what:</b> ' + esc(g.so_what || g.crux || i.summary) + '</p>' +
+      srcLineHTML(i, t) +
       (x ? '<span class="vchip xn">Expert note</span>' : '') + marketHTML(i, false) +
       '</div></div>' + indHTML(g) + actRowHTML(i) + '</div>';
   }
@@ -505,6 +510,13 @@
         '<span class="hd-c' + (neg ? ' neg' : '') + '">' + esc(d.ch) + '</span><span class="hd-s">' + esc(d.src) + '</span>' + sparkSVG(d.ser) + '</button>';
     }).join('') + '</div>';
   }
+  function highStripHTML(list) {
+    var g0 = S.generated ? new Date(S.generated) : new Date();
+    var hi = list.filter(function (i) { return i.signal && i.signal.importance === 'High'; });
+    var day = hi.filter(function (i) { return g0 - d(i.published) < 86400000; }).length, wk = hi.filter(function (i) { return g0 - d(i.published) < 7 * 86400000; }).length;
+    var txt = day ? day + ' High-impact signal' + (day === 1 ? '' : 's') + ' today' : wk + ' High-impact signal' + (wk === 1 ? '' : 's') + ' this week';
+    return '<button class="hstrip" data-tab="signals"><span class="hs-dot"></span>' + esc(txt) + '<span class="sp"></span>View \u203A</button>';
+  }
   function asOfText() {
     var g = S.generated ? new Date(S.generated) : new Date();
     try { return 'As of ' + g.toLocaleString('en-US', { timeZone: 'America/Toronto', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) + ' ET'; } catch (e) { return 'As of ' + fmtDate(g.toISOString()); }
@@ -515,7 +527,7 @@
     return '<div class="card sgc' + (S.rendered ? '' : ' in') + '" data-open="' + esc(i.id) + '"' + style + '>' +
       '<div class="sg-top">' + sigBadge(g) + '<span class="sg-hz">Horizon: ' + esc(g.time_horizon) + '</span>' + INFO_BTN + '<span class="sp"></span><span class="sg-date">' + (unread ? '<span class="dot" aria-hidden="true"></span>' : '') + esc(fmtDate(i.published)) + '</span></div>' +
       '<button class="open" data-open="' + esc(i.id) + '"><span class="kicker">' + esc(kickerOf(i)) + '</span><h3>' + esc(g.signal_title) + '</h3></button>' +
-      '<p class="sg-crux">' + esc(g.crux) + '</p>' +
+      '<p class="sg-crux">' + esc(g.crux) + '</p>' + (g.so_what ? '<p class="hc-why"><b>So what:</b> ' + esc(g.so_what) + '</p>' : '') + srcLineHTML(i) +
       indHTML(g) +
       '<div class="sg-ro"><span class="sg-l">Risk:</span><span class="sg-lv ' + lvl(g.risk_level) + '">' + esc(g.risk_level) + '</span><span class="sg-l">Opportunity:</span><span class="sg-lv opp ' + lvl(g.opportunity_level) + '">' + esc(g.opportunity_level) + '</span></div>' + actRowHTML(i) + '</div>';
   }
@@ -611,7 +623,7 @@
     h += '<div class="chips-wrap"><div class="chips" role="tablist" aria-label="Topics">' + TOPICS.map(function (t) { var on = S.topic === t.id; return '<button role="tab" aria-selected="' + on + '" class="chip' + (on ? ' active' : '') + '" data-topic="' + t.id + '">' + topicIcon(t.ic) + '<span>' + esc(t.label) + '</span></button>'; }).join('') + '</div></div>';
     if (!S.query && !S.searchOpen && S.topic === 'all') {
       var hl = focusOrder(list);
-      return h.replace(/<div class="chips-wrap">[\s\S]*?<\/div><\/div>/, '') + '<header class="tb"><h1>Today\u2019s Briefing</h1><p>' + esc(asOfText()) + '</p></header>' + tipHTML() + homeDataHTML() + hl.map(function (i, n) { return homeCardHTML(i, n); }).join('');
+      return h.replace(/<div class="chips-wrap">[\s\S]*?<\/div><\/div>/, '') + '<header class="tb"><h1>Today\u2019s Signals</h1><p>' + esc(asOfText()) + '</p>' + highStripHTML(hl) + '</header>' + tipHTML() + homeDataHTML() + hl.map(function (i, n) { return homeCardHTML(i, n); }).join('');
     }
     var desk = !S.query && S.topic !== 'all';
     if (desk) {
@@ -858,7 +870,9 @@
       '<button class="icon-btn' + (isSaved(i.id) ? ' on' : '') + '" data-bm="' + esc(i.id) + '" aria-label="Save">' + ICON.bm + '</button>' +
       '<button class="icon-btn" data-share="' + esc(i.id) + '" aria-label="Share">' + ICON.share + '</button></div><div class="rprog" id="rprog"></div>';
     h += '<div class="rscroll" id="rscroll"><article>' +
-      photoHeroHTML(i) + '<div class="kicker">' + esc(kickerOf(i)) + '</div><h1 tabindex="-1" id="rtitle">' + markup(i.titleMarkup || i.title) + '</h1>' +
+      photoHeroHTML(i) + '<div class="kicker">' + esc(kickerOf(i)) + '</div><h1 tabindex="-1" id="rtitle">' + (i.signal ? esc(i.signal.signal_title) : markup(i.titleMarkup || i.title)) + '</h1>' +
+      (i.signal ? '<div class="smeta"><span class="hb ' + lvl(i.signal.importance) + '">Impact: ' + esc(i.signal.importance) + '</span><span class="sm-t">\u00B7 ' + esc(i.signal.time_horizon) + ' \u00B7 Risk: ' + esc(i.signal.risk_level) + '</span>' + INFO_BTN + '</div>' +
+        (i.signal.so_what ? '<p class="hc-why big"><b>So what:</b> ' + esc(i.signal.so_what) + '</p>' : '') + srcLineHTML(i) : '') +
       (primaryName(i) ? '<div class="ps-line">' + primaryChipHTML(i) + '<span>Official document, summarized by Voxarc Lab</span></div>' : '') +
       '<div class="ameta"><span>Voxarc Lab</span><span>·</span><span>' + esc(fmtDate(i.published)) + '</span><span>·</span><span>' + readMins(i) + ' min read</span></div>' +
       '<div class="tagrow">' + (i.topics || []).map(function (t) { return '<span class="tag">' + esc(TOPIC_LABEL[t] || t) + '</span>'; }).join('') + '</div>' +
