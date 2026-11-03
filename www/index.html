@@ -12,7 +12,7 @@
 <div id="app">
   <header id="topbar">
     <div class="brand"><img src="img/mark.png" alt="" class="mark"><div><div class="brand-name">Voxarc Feed</div><div class="brand-sub" id="brandSub">Policy intelligence by Voxarc Lab</div></div></div>
-    <button class="icon-btn" id="btnSearch" aria-label="Search" aria-expanded="false"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+    <div class="top-acts"><button class="icon-btn" data-tab="settings" aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></svg></button><button class="icon-btn" id="btnSearch" aria-label="Search" aria-expanded="false"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button></div>
   </header>
   <div id="offlineBar" hidden>Offline. Showing briefings saved on this device.</div>
   <div id="content">
@@ -20,10 +20,11 @@
     <section id="reader" aria-label="Briefing" aria-hidden="true"></section>
   </div>
   <nav id="tabbar" aria-label="Main">
-    <button data-tab="feed" class="active" aria-current="page"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><span>Feed</span></button>
-    <button data-tab="brief"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg><span>Daily Brief</span></button>
-    <button data-tab="saved"><svg viewBox="0 0 24 24"><path d="M7 4h10v16l-5-3.5L7 20z"/></svg><span>Saved</span></button>
-    <button data-tab="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></svg><span>Settings</span></button>
+    <button data-tab="feed" class="active" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg><span>Home</span></button>
+    <button data-tab="signals"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l2-6 4 12 2-6h6"/></svg><span>Signals</span></button>
+    <button data-tab="brief"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16h16"/><path d="m7 15 4-4 3 3 5-6"/></svg><span>Dashboard</span></button>
+    <button data-tab="saved"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg><span>Watchlist</span></button>
+    <button data-tab="ask"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.6M12 17h.01"/></svg><span>Ask</span></button>
   </nav>
   <div id="toast" role="status" aria-live="polite"></div>
   <div id="onboard" hidden role="dialog" aria-modal="true" aria-label="Welcome to Voxarc Feed"></div>

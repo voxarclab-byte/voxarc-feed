@@ -5,7 +5,7 @@
 @font-face{font-family:Inter;src:url(../fonts/Inter-SemiBold.ttf);font-weight:600}
 /* Colors are unchanged from the shipped app (Voxarc Lab black and orange). Week 1 refines type, spacing, components and motion only. */
 :root{
-  --bg:#0A0A0A;--panel:#151515;--panel2:#1E1E1E;--line:#2A2A2A;--orange:#FF6B35;--orange2:#F86812;
+  --bg:#0A0A0A;--panel:#1A1A1A;--panel2:#1E1E1E;--line:#2A2A2A;--orange:#FF6B35;--orange2:#F86812;
   --text:#F8F8F7;--gray:#B0B0B0;--dim:#858481;
   --o08:rgba(255,107,53,.10);--o14:rgba(255,107,53,.14);--o28:rgba(255,107,53,.28);
   --sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);
@@ -459,3 +459,15 @@ input[type=search]::-webkit-search-cancel-button,input[type=search]::-webkit-sea
 .set-actions{margin:0 var(--gutter) 18px}
 .set-actions .btn{display:flex;width:100%}
 @media (prefers-reduced-motion:reduce){.deskhero.in{animation:none}}
+
+/* Batch 1 (Android redesign): brand black #0A0A0A + charcoal #1A1A1A cards, orange accents only; fixed 5-tab bar; trust row */
+.top-acts{display:flex;gap:4px}
+#tabbar{background:rgba(10,10,10,.98)}
+#tabbar button span{white-space:nowrap}
+.card{background:var(--panel)}
+.trust{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:8px 0 2px;font-size:var(--t-12);color:var(--gray)}
+.tr-src{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 9px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font-weight:600}
+.tr-ok{display:inline-flex;width:15px;height:15px;border-radius:50%;background:var(--orange);color:#0A0A0A;align-items:center;justify-content:center}
+.tr-ok svg{width:11px;height:11px;stroke-width:3}
+.tr-date{color:var(--dim)}
+.tr-link{color:var(--orange);font-weight:600;min-height:24px}

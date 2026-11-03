@@ -344,6 +344,24 @@
   }
   function primaryName(i) { var p = i.primarySource; return p && typeof p === 'object' && p.name ? String(p.name).slice(0, 60) : ''; }
   function primaryChipHTML(i) { var n = primaryName(i); return n ? '<span class="ps-chip">Primary source \u00B7 ' + esc(n) + '</span>' : ''; }
+  // Batch 1 trust row: source, publish date, original link, verified only for official government domains. Nothing is shown when data is missing.
+  var OFFICIAL_RE = /(^|\.)(gov|gc\.ca|canada\.ca|europa\.eu|gov\.cn|gov\.au|gov\.uk|gouv\.fr|bund\.de)$/i;
+  function hostOf(u) { var m = /^https:\/\/([^\/?#:]+)/i.exec(u || ''); return m ? m[1].toLowerCase() : ''; }
+  function isOfficialHost(h) { return !!h && (OFFICIAL_RE.test(h) || /\.gov$/.test(h) || /\.gov\.[a-z]{2}$/.test(h)); }
+  function trustOf(i) {
+    var src = (Array.isArray(i.sources) ? i.sources : []).filter(function (x) { return x && safeUrl(x.url); });
+    var s0 = src.filter(function (x) { return isOfficialHost(hostOf(x.url)); })[0] || src[0];
+    if (!s0) return null;
+    var name = primaryName(i) && isOfficialHost(hostOf(s0.url)) ? primaryName(i) : String(s0.publisher || '').slice(0, 60);
+    var date = /^\d{4}-\d{2}-\d{2}/.test(String(s0.date || '')) ? s0.date.slice(0, 10) : '';
+    return { name: name, date: date, url: safeUrl(s0.url), verified: isOfficialHost(hostOf(s0.url)) };
+  }
+  function trustHTML(i) {
+    var t = trustOf(i); if (!t || !t.name) return '';
+    return '<div class="trust">' + '<span class="tr-src">' + esc(t.name) + (t.verified ? '<span class="tr-ok" role="img" aria-label="Verified official source" title="Official government source">' + ICON.check + '</span>' : '') + '</span>' +
+      (t.date ? '<span class="tr-date">' + esc(dlDate(t.date)) + '</span>' : '') +
+      '<button class="tr-link" data-url="' + esc(t.url) + '" aria-label="Open original document from ' + esc(t.name) + '">Original \u2197</button></div>';
+  }
   function cardOf(i) {
     var c = i && i.dataCard; if (!c || typeof c !== 'object' || !c.title || !c.value || !c.source || !c.asOfLabel) return null;
     var ser = (Array.isArray(c.series) ? c.series : []).map(Number).filter(function (v) { return isFinite(v); }).slice(-40);
@@ -392,7 +410,7 @@
       '<button class="bm' + (isSaved(i.id) ? ' on' : '') + '" data-bm="' + esc(i.id) + '" aria-pressed="' + isSaved(i.id) + '" aria-label="' + (isSaved(i.id) ? 'Remove from saved' : 'Save') + '">' + ICON.bm + '</button></span></div>';
     var style = n != null && n < 12 && !S.rendered ? ' style="--i:' + n + '"' : '';
     var head = '<button class="open" data-open="' + esc(i.id) + '"' + (unread ? ' aria-describedby="unread-l"' : '') + '><span class="kicker">' + esc(kickerOf(i)) + '</span><h3>' + esc(i.title) + '</h3></button>';
-    var chips = (primaryChipHTML(i) || dlChipHTML(i)) ? '<div class="cchips">' + primaryChipHTML(i) + dlChipHTML(i) + '</div>' : '';
+    var chips = (dlChipHTML(i) ? '<div class="cchips">' + dlChipHTML(i) + '</div>' : '') + trustHTML(i);
     var extra = soWhatHTML(i, false) + dataCardHTML(i, false);
     if (hero) return '<div class="card hero' + sel + (S.rendered ? '' : ' in') + '" data-open="' + esc(i.id) + '"' + style + '>' + coverHTML(i, S.sigIds && S.sigIds.indexOf(i.id) >= 0) +
       head + chips + '<p>' + esc(i.summary) + '</p>' + extra + marketHTML(i, false) + meta + '</div>';
@@ -486,7 +504,7 @@
       list.sort(function (a, b) { return S.saved.indexOf(b.id) - S.saved.indexOf(a.id); });
     }
     var nLiked = S.items.filter(function (i) { return reactionOf(i.id) === 'like'; }).length;
-    var h = '<div class="section-h"><h2>' + (liked ? 'Liked' : 'Saved') + '</h2><span>' + list.length + ' on this device</span></div>';
+    var h = '<div class="section-h"><h2>Watchlist' + (liked ? ' \u00B7 Liked' : '') + '</h2><span>' + list.length + ' on this device</span></div>';
     h += '<div class="segbar" role="tablist"><button role="tab" data-savedview="saved" aria-selected="' + !liked + '" class="' + (liked ? '' : 'on') + '">Saved \u00B7 ' + S.saved.length + '</button>' +
       '<button role="tab" data-savedview="liked" aria-selected="' + liked + '" class="' + (liked ? 'on' : '') + '">\uD83D\uDC4D Liked \u00B7 ' + nLiked + '</button></div>';
     if (!list.length) return h + (liked
@@ -500,7 +518,7 @@
     var now = new Date(); var latest = S.items[0];
     var week = S.items.filter(function (i) { return now - d(i.published) < 7 * 86400000; }).length;
     var unread = S.items.filter(function (i) { return !S.read[i.id]; }).length;
-    var h = '<div class="brief-top"><div class="brief-date">' + esc(longDate(now)) + '</div><h2>Your daily brief</h2><p>The latest Voxarc Lab signal in each topic, with the number that matters.</p></div>';
+    var h = '<div class="brief-top"><div class="brief-date">' + esc(longDate(now)) + '</div><h2>Dashboard</h2><p>The latest Voxarc Lab signal in each topic, with the number that matters.</p></div>';
     h += '<div class="stats"><div class="stat"><b>' + week + '</b><span>new this week</span></div><div class="stat"><b>' + unread + '</b><span>unread</span></div><div class="stat"><b>' + S.saved.length + '</b><span>saved</span></div></div>';
     if (!S.prefs.notif) h += '<div class="remind">' + ICON.bell + '<div class="t"><b>Get the brief every morning</b>A local reminder at ' + fmtTime(S.prefs.hour, S.prefs.minute) + ' on this device.</div>' + switchHTML(false, 'Morning reminder') + '</div>';
     ['ai', 'arctic', 'minerals', 'geo'].filter(isFollowed).forEach(function (t) {
@@ -560,11 +578,34 @@
     h += '<div class="foot">Voxarc Feed by Voxarc Lab. Analysis summarizes public sources, which are linked in every briefing. Not legal or investment advice.</div></div>';
     return h;
   }
+  function renderSignals() {
+    if (S.booting) return skeletonHTML(4);
+    var q = S.query, tp = S.topic, so = S.searchOpen; S.query = ''; S.topic = 'all'; S.searchOpen = false;
+    var top = signalsHTML(); S.query = q; S.topic = tp; S.searchOpen = so;
+    var list = S.items.filter(inFollow);
+    var h = top + '<div class="section-h"><h2>All signals</h2><span>' + list.length + ' from topics you follow</span></div><span id="unread-l" hidden>Unread</span>';
+    return h + list.map(function (i) { return cardHTML(i, false); }).join('');
+  }
+  function renderDashboard() {
+    var h = renderBrief();
+    if (S.booting) return h;
+    DESK_ORDER.filter(isFollowed).forEach(function (t) { h += deskHeroHTML(t); });
+    return h;
+  }
+  function renderAsk() {
+    var h = '<div class="brief-top"><h2>Ask</h2><p>Search every briefing and its sources. Each result links to the original document.</p></div>' +
+      '<div class="searchwrap"><label class="search">' + ICON.search + '<input id="q" type="search" placeholder="Ask about a place, mineral or policy" aria-label="Ask Voxarc Feed" value="' + esc(S.query) + '" autocomplete="off" enterkeyhint="search">' + (S.query ? '<button class="clear" data-clear>Clear</button>' : '') + '</label></div>';
+    if (!S.query) return h + '<div class="sugg">' + ['Greenland', 'Rare earths', 'Export controls', 'Northern Sea Route'].map(function (w) { return '<button class="chip" data-suggest="' + esc(w) + '">' + esc(w) + '</button>'; }).join('') + '</div>';
+    var tp = S.topic; S.topic = 'all'; var list = filtered(S.items); S.topic = tp;
+    h += '<div class="section-h"><h2>Results</h2><span>' + list.length + ' briefing' + (list.length === 1 ? '' : 's') + '</span></div>';
+    if (!list.length) h += '<div class="empty">' + ICON.search + '<h3>No briefings found</h3><p>Nothing matches \u201C' + esc(S.query.trim()) + '\u201D.</p></div>';
+    return h + list.map(function (i) { return cardHTML(i, false); }).join('');
+  }
   function render() {
     document.body.classList.toggle('full', S.tab === 'settings');
     var m = $('#main'), y = m.scrollTop;
     var oc = $('#main .chips'), cx = oc ? oc.scrollLeft : 0;
-    m.innerHTML = S.tab === 'feed' ? renderFeed() : S.tab === 'saved' ? renderSaved() : S.tab === 'brief' ? renderBrief() : renderSettings();
+    m.innerHTML = S.tab === 'feed' ? renderFeed() : S.tab === 'signals' ? renderSignals() : S.tab === 'saved' ? renderSaved() : S.tab === 'brief' ? renderDashboard() : S.tab === 'ask' ? renderAsk() : renderSettings();
     m.scrollTop = y;
     chipsSync(cx);
     m.setAttribute('aria-busy', S.booting ? 'true' : 'false');
