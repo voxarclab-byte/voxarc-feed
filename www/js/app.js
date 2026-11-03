@@ -492,22 +492,35 @@
     var pts = ser.map(function (v, k) { return (k / (ser.length - 1) * W).toFixed(1) + ',' + (Hh - 2 - (v - mn) / r * (Hh - 4)).toFixed(1); });
     return '<svg class="spark" viewBox="0 0 ' + W + ' ' + Hh + '" preserveAspectRatio="none" aria-hidden="true"><path d="M0,' + Hh + ' L' + pts.join(' L') + ' L' + W + ',' + Hh + 'Z" fill="rgba(255,107,53,.15)"/><polyline points="' + pts.join(' ') + '" fill="none" stroke="#FF6B35" stroke-width="1.6"/></svg>';
   }
-  // Home data strip. Lithium and Arctic shipping are the latest published official figures (not live quotes); BIS comes from the feed's Federal Register card.
-  var HOME_DATA = [
-    { k: 'Lithium', v: '$9,000', u: '/t', ch: '-24% vs 2024', src: 'USGS MCS, Feb 2026', note: '2025 avg, battery-grade carbonate', ser: [11700, 63700, 39000, 11800, 9000], url: 'https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-lithium.pdf' },
-    { k: 'Export controls', card: 'bis-rules' },
-    { k: 'Arctic shipping', v: '104', u: ' transits', ch: '2025 total: 103', src: 'CHNL, Oct 9', note: 'NSR, Jan 1 to Sep 30, 2026', ser: [103, 104], url: 'https://chnl.no/news/overview-of-nsr-transit-voyages-as-of-september-30-2026/' }
-  ];
+  // Home data cards: built from the feed's dataCards (refreshed by the pipeline in the remote feed, bundled as fallback).
+  // Every point is a published official value; nothing is interpolated. Granularity is printed on each card.
+  function cardById(id) { return (S.cards || []).filter(function (x) { return x && x.id === id; })[0] || null; }
+  function shortDay(iso) { var p = String(iso || '').split('-'); return p.length === 3 ? MON[+p[1] - 1] + ' ' + (+p[2]) : String(iso || ''); }
+  function barsSVG(ser) {
+    var mx = Math.max.apply(0, ser.concat([1])), W = 100, Hh = 28, bw = W / ser.length;
+    return '<svg class="spark" viewBox="0 0 ' + W + ' ' + Hh + '" preserveAspectRatio="none" aria-hidden="true"><path d="M0,' + (Hh - .5) + 'H' + W + '" stroke="#333" stroke-width=".6"/>' + ser.map(function (v, k) { return v ? '<rect x="' + (k * bw + .2).toFixed(2) + '" y="' + (Hh - v / mx * (Hh - 2)).toFixed(2) + '" width="' + Math.max(.6, bw - .5).toFixed(2) + '" height="' + (v / mx * (Hh - 2)).toFixed(2) + '" fill="#FF6B35"/>' : ''; }).join('') + '</svg>';
+  }
+  function homeCards() {
+    var out = [], li = cardById('usgs-lithium'), bis = cardById('bis-rules'), ice = cardById('nsidc-ice');
+    var ls = li && li.series && li.series.length > 1 ? li.series : [11700, 63700, 39000, 11800, 9000];
+    var lc = Math.round((ls[ls.length - 1] / ls[ls.length - 2] - 1) * 100);
+    out.push({ k: 'Lithium', v: '$' + Math.round(ls[ls.length - 1]).toLocaleString('en-US'), u: '/t', ch: (lc > 0 ? '+' : '') + lc + '% vs prior year', g: 'Annual avg, 2021 to 2025', src: 'USGS MCS 2026', spark: sparkSVG(ls), url: 'https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-lithium.pdf' });
+    if (bis && bis.weekly && bis.weekly.length) {
+      var w4 = bis.weekly.slice(-4).reduce(function (a, b) { return a + b; }, 0), yr = bis.weekly.reduce(function (a, b) { return a + b; }, 0);
+      out.push({ k: 'Export controls', v: String(w4), u: ' new', ch: 'BIS rules, last 4 wks (' + yr + ' in 52)', g: 'Weekly, 52 weeks', src: 'Federal Register, ' + shortDay(bis.asOf), spark: barsSVG(bis.weekly), url: bis.url });
+    } else if (bis) out.push({ k: 'Export controls', v: String((bis.series || []).slice(-1)[0]), u: ' new', ch: 'BIS rules, last month', g: 'Monthly, 12 months', src: 'Federal Register, ' + shortDay(bis.asOf), spark: barsSVG(bis.series || []), url: bis.url });
+    out.push({ k: 'Arctic shipping', v: '104', u: ' transits', ch: 'NSR, Jan 1 to Sep 30, 2026', g: '2025 full year: 103', src: 'CHNL, Oct 9', spark: '<div class="nospark">No open time series</div>', url: 'https://chnl.no/news/overview-of-nsr-transit-voyages-as-of-september-30-2026/' });
+    if (ice) {
+      var d90 = (ice.daily90 || []).map(function (x) { return x[1]; }), sr = d90.length > 1 ? d90 : ice.series;
+      out.push({ k: 'Arctic sea ice', v: ice.value.replace(/ km\u00B2$/, ''), u: ' km\u00B2', ch: String(ice.change || '').replace(/ vs the 1981\u20132010 average for the date/, ' vs 1981 to 2010 avg'), g: d90.length > 1 ? 'Daily, last 90 days' : 'Daily, last 30 days', src: 'NSIDC, ' + shortDay(ice.asOf), spark: sparkSVG(sr), url: ice.url });
+    }
+    return out;
+  }
   function homeDataHTML() {
-    return '<div class="hdata">' + HOME_DATA.map(function (d) {
-      if (d.card) {
-        var c = (S.cards || []).filter(function (x) { return x.id === d.card; })[0]; if (!c) return '';
-        var last = (c.series || []).slice(-1)[0];
-        d = { k: d.k, v: String(last), u: ' new', ch: 'last month', src: 'BIS ' + String(c.asOfLabel || c.asOf).replace(/, \d{4}$/, ''), note: c.value + ' ' + c.unit, ser: c.series, url: c.url };
-      }
+    return '<div class="hdata">' + homeCards().map(function (d) {
       var neg = /^-/.test(d.ch);
-      return '<button class="hd" data-url="' + esc(d.url) + '" aria-label="' + esc(d.k + ': ' + d.v + d.u + ', ' + d.ch + '. Source ' + d.src) + '"><span class="hd-k">' + esc(d.k) + '</span><span class="hd-v">' + esc(d.v) + '<small>' + esc(d.u) + '</small></span>' +
-        '<span class="hd-c' + (neg ? ' neg' : '') + '">' + esc(d.ch) + '</span><span class="hd-s">' + esc(d.src) + '</span>' + sparkSVG(d.ser) + '</button>';
+      return '<button class="hd" data-url="' + esc(d.url) + '" aria-label="' + esc(d.k + ': ' + d.v + d.u + ', ' + d.ch + '. ' + d.g + '. Source ' + d.src) + '"><span class="hd-k">' + esc(d.k) + '</span><span class="hd-v">' + esc(d.v) + '<small>' + esc(d.u) + '</small></span>' +
+        '<span class="hd-c' + (neg ? ' neg' : '') + '">' + esc(d.ch) + '</span>' + d.spark + '<span class="hd-g">' + esc(d.g) + '</span><span class="hd-s">' + esc(d.src) + '</span></button>';
     }).join('') + '</div>';
   }
   function highStripHTML(list) {

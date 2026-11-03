@@ -539,8 +539,16 @@ def bis_card(results, today=None):
         k = (r.get('publication_date') or '')[:7]
         if k in counts: counts[k] += 1
     ytd = sum(v for k, v in counts.items() if k.startswith(str(today.year)))
+    # weekly buckets (7-day windows ending today), last 52 weeks; real counts, zeros are real zero weeks
+    wk = [0] * 52; el = [0] * 52
+    for r in results:
+        try: dd = (today - datetime.date.fromisoformat((r.get('publication_date') or '')[:10])).days
+        except ValueError: continue
+        if 0 <= dd < 364:
+            wk[51 - dd // 7] += 1
+            if 'entity list' in (r.get('title') or '').lower(): el[51 - dd // 7] += 1
     return {'id': 'bis-rules', 'kind': 'count', 'title': 'US export-control rules (BIS)', 'value': str(ytd), 'unit': 'final rules in %d so far' % today.year,
-            'change': '%d in the last 12 months' % sum(counts.values()), 'series': [counts[k] for k in months], 'seriesLabel': 'Final rules per month, last 12 months',
+            'change': '%d in the last 12 months' % sum(counts.values()), 'series': [counts[k] for k in months], 'seriesLabel': 'Final rules per month, last 12 months', 'weekly': wk, 'weeklyEntityList': el, 'weeklyLabel': 'Final rules per week, last 52 weeks',
             'asOf': today.isoformat(), 'asOfLabel': V.fmt_day(today.isoformat()), 'source': 'Federal Register API, Bureau of Industry and Security',
             'license': 'Public domain (US government work)', 'url': 'https://www.federalregister.gov/agencies/industry-and-security-bureau'}
 
@@ -556,9 +564,10 @@ def nsidc_card(csv_text):
     base = [v for d, v in rows if 1981 <= d.year <= 2010 and d.month == last_d.month and abs(d.day - last_d.day) <= 2]
     avg = sum(base) / len(base) if base else None
     ser = [v for _, v in rows[-30:]]
+    ser90 = [[d.isoformat(), round(v, 3)] for d, v in rows if (last_d - d).days < 90]
     return {'id': 'nsidc-ice', 'kind': 'level', 'title': 'Arctic sea-ice extent', 'value': '%.2fM km\u00B2' % last_v, 'unit': 'daily extent',
             'change': ('%+.2fM km\u00B2 vs the 1981\u20132010 average for the date' % (last_v - avg)) if avg else '', 'series': [round(v, 3) for v in ser],
-            'seriesLabel': 'Daily, last 30 days', 'asOf': last_d.isoformat(), 'asOfLabel': V.fmt_day(last_d.isoformat()),
+            'seriesLabel': 'Daily, last 30 days', 'daily90': ser90, 'daily90Label': 'Daily, last 90 days (gaps are missing NSIDC days, not filled)', 'asOf': last_d.isoformat(), 'asOfLabel': V.fmt_day(last_d.isoformat()),
             'source': 'NSIDC Sea Ice Index, Version 4 (NOAA@NSIDC)', 'license': 'Free to use with citation', 'url': NSIDC_PAGE}
 
 

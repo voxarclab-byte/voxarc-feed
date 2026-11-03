@@ -298,7 +298,7 @@ DESK_CARDS = {
     'ai': ['bis-rules'],                                   # BIS export-control final rules, Federal Register API
     'geo': ['bis-rules'],                                  # export controls are also the core trade-security tool
 }
-DESK_FIELDS = ('id', 'kind', 'title', 'value', 'unit', 'change', 'series', 'seriesLabel', 'asOf', 'asOfLabel', 'source', 'license', 'url')
+DESK_FIELDS = ('id', 'kind', 'title', 'value', 'unit', 'change', 'series', 'seriesLabel', 'asOf', 'asOfLabel', 'source', 'license', 'url', 'weekly', 'weeklyEntityList', 'weeklyLabel', 'daily90', 'daily90Label')
 
 
 def desk_cards(cards):

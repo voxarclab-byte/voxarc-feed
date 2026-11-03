@@ -580,3 +580,5 @@ input[type=search]::-webkit-search-cancel-button,input[type=search]::-webkit-sea
 .hs-dot{width:8px;height:8px;border-radius:50%;background:var(--orange)}
 #reader h1 + .smeta{margin:8px 0 4px}
 .card .srcl,.hc .srcl,.sgc .srcl{font-size:11px;color:#8A8A8A;margin:0}
+.hdata{grid-template-columns:1fr 1fr}.hd-g{font-size:10px;color:#9A9A9A;margin-top:4px;text-transform:uppercase;letter-spacing:.04em}.nospark{height:28px;margin-top:8px;font-size:10px;color:#666;display:flex;align-items:center}
+.hd .spark rect{fill:#FF6B35}
