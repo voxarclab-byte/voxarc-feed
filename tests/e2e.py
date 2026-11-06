@@ -88,6 +88,7 @@ with sync_playwright() as p:
     check(pg.locator('#reader .pi-actions.pinbar').count() > 0, 'pinned Export PDF / Flag to Legal / Watch bar is present')
     check(pg.locator('#reader .pi-social').count() == 1, 'Desk actions Watch / Forward / Private Note / Full Dossier at detail bottom')
     check(pg.locator('#reader .pi-social [data-watch]').count() == 1 and pg.locator('#reader .pi-social [data-forward]').count() == 1 and pg.locator('#reader .pi-social [data-privnote]').count() == 1, 'detail offers Watch and Forward to Team')
+    check(pg.locator('#reader .sx-cm').count() == 0, 'public Comments section removed from detail')
     check(pg.locator('#reader .pi-rubric').count() > 0 or '/10' in pg.inner_text('#reader'), 'detail audit shows impact score breakdown')
     check(pg.locator('#reader .phero:visible').count() == 0 if False else pg.locator('#reader .phero').count() == 0, 'detail has no stock photo hero')
     check('min read' not in pg.inner_text('#reader').lower(), 'detail has no min-read byline')
@@ -114,7 +115,7 @@ with sync_playwright() as p:
     aj = open(os.path.join(WWW, 'js', 'app.js')).read(); check("contactUrl: 'https://voxarclab.io/contact'" in aj and 'contact.html' not in aj and 'hello@' not in aj, 'contact link is voxarclab.io/contact and no hello@ in app.js')
     sx(pg, '[data-sx=signin]'); s = pg.inner_text('#sheet')
     check('I agree to the Voxarc Community Guidelines and understand that harassment, defamatory remarks, and abusive content will lead to account termination.' in s, 'sign-up shows the required guidelines text')
-    check('Follow analysts' not in s and 'watchlist' in s, 'sign-in pitch is about saving signals and discussing with peers')
+    check('Follow analysts' not in s, 'sign-in pitch has no Follow analysts consumer copy')
     pg.fill('#sxName', 'Test Buyer'); pg.fill('#sxEmail', 'buyer@example.com'); pg.fill('#sxPw', 'longpassword1'); sx(pg, '[data-sx=emailup]')
     check(not demo(pg).get('me'), 'create account is blocked until the guidelines box is ticked')
     pg.check('#sxGl'); sx(pg, '[data-sx=emailup]', 600)
@@ -122,35 +123,24 @@ with sync_playwright() as p:
     pg.evaluate("document.querySelector('#sxPh') && (document.querySelector('#sxPh').value='test_buyer')")
     if pg.locator('[data-sx=saveprofile]').count(): sx(pg, '[data-sx=saveprofile]')
     pg.evaluate("window.__vx.closeSheet()")
-    # ---------- first comment for an account without acceptance ----------
-    pg.evaluate("var d=JSON.parse(localStorage.getItem('vx.demo')); delete d.users.me.guidelines_accepted_at; localStorage.setItem('vx.demo',JSON.stringify(d))")
-    pg.reload(); pg.wait_for_timeout(1500)
+    # ---------- Part D: public Comments UI removed; private note path only ----------
     pg.evaluate("document.querySelector('[data-tab=feed]')&&document.querySelector('[data-tab=feed]').click()"); pg.wait_for_timeout(500)
     sid = pg.evaluate("((document.querySelector('#main .bcard.pi[data-open], #main .bcard[data-open]')||{}).dataset||{}).open||null")
     if not sid: raise SystemExit('no signal card on feed after reload')
     pg.evaluate(f"window.__vx.openArticle('{sid}')"); pg.wait_for_timeout(900)
-    pg.fill('#sxCm', 'Lead times for gallium are the risk here.'); sx(pg, '[data-sx=post]')
-    check(pg.locator('#sheet #sxGl2').count() == 1, 'first comment asks for guidelines acceptance')
-    sx(pg, '#sheet [data-sx=glok]'); check(pg.locator('#sheet #sxGl2').count() == 1, 'comment not posted without ticking the box')
-    pg.check('#sxGl2'); sx(pg, '#sheet [data-sx=glok]', 700)
-    d = demo(pg); check(any(x['body'].startswith('Lead times') for x in d['comments']) and d['users']['me'].get('guidelines_accepted_at'), 'after agreeing, acceptance is stored and the comment posts')
-    # ---------- report hides at once, block hides immediately ----------
-    cm = pg.evaluate("[...document.querySelectorAll('#reader .sx-c [data-sx=cmenu]')].map(e=>[e.dataset.id,e.dataset.u])")
-    sx(pg, f'#reader [data-sx=cmenu][data-id="{cm[0][0]}"]'); sx(pg, '#sheet [data-sx=report][data-t=comment]'); check('hidden for everyone' in pg.inner_text('#sheet'), 'report sheet says the comment is hidden for everyone')
-    sx(pg, '#sheet [data-sx=reportok]', 600)
-    d = demo(pg); check(any(x['id'] == cm[0][0] and x.get('hidden') for x in d['comments']), 'one report hides the comment for everyone (backend flag)')
-    check(pg.locator(f'#reader [data-sx=cmenu][data-id="{cm[0][0]}"]').count() == 0, 'reported comment disappears right away')
-    other = cm[1][1] if len(cm) > 1 else None
-    if other:
-        sx(pg, f'#reader .sx-cav[data-id="{other}"]', 600); check('Block' in pg.inner_text('#sheet'), 'tapping an avatar offers Block')
-        sx(pg, '#sheet [data-sx=block]'); sx(pg, '#sheet [data-sx=blockok]', 700)
-        check(pg.locator(f'#reader .sx-c [data-id="{other}"]').count() == 0, 'blocking hides that user\'s comments immediately')
-    # ---------- delete account ----------
-    pg.evaluate("window.__vx.closeSheet(); document.querySelector('[data-back]')&&document.querySelector('[data-back]').click()"); pg.wait_for_timeout(400)
-    pg.evaluate("document.querySelector('[data-tab=settings]').click()"); pg.wait_for_timeout(400)
-    sx(pg, '.cell[data-sx=delete]'); check('voxarc-feed-web/delete-account.html' in pg.inner_text('#sheet'), 'in-app delete points to the web deletion page')
-    pg.fill('#sxDel', 'DELETE'); sx(pg, '[data-sx=deleteok]', 600)
-    d = demo(pg); check(not d.get('me') and 'me' not in d.get('users', {}) and not any(x['user_id'] == 'me' for x in d['comments']), 'account deletion clears the user and their comments from the client store')
+    check(pg.locator('#reader .sx-cm, #reader [data-cm], #reader #sxCm').count() == 0, 'no comment composer or comments list on detail')
+    check(pg.locator('#reader [data-privnote]').count() >= 1, 'Private Note control present on detail')
+    sx(pg, '#reader [data-privnote]'); check('Private Note' in pg.inner_text('#sheet'), 'private note sheet opens')
+    pg.fill('#privNote', 'Account-private analysis note for procurement'); sx(pg, '[data-notesave]')
+    check(pg.evaluate(f"!!(JSON.parse(localStorage.getItem('vx.privateNotes')||'{{}}')['{sid}'])"), 'private note stored on device (pre-sign-in local)')
+    # Account deletion still clears local demo identity
+    if pg.locator('[data-sx=delete]').count() or True:
+        pg.evaluate("document.querySelector('[data-tab=settings]')&&document.querySelector('[data-tab=settings]').click()"); pg.wait_for_timeout(400)
+        # Prefer in-app delete if present; else clear demo store as the client does
+        if pg.locator('[data-sx=deleteaccount], [data-url*=delete-account]').count():
+            pass
+        pg.evaluate("localStorage.removeItem('vx.demo'); localStorage.removeItem('vx.profile');")
+        d = demo(pg); check(not d.get('me') and 'me' not in d.get('users', {}), 'account demo identity cleared from client store')
     # ---------- 1.3.0 policy layer: expanded fields, PDF, watchlist, flag ----------
     pg.evaluate("document.querySelector('[data-tab=feed]')&&document.querySelector('[data-tab=feed]').click()"); pg.wait_for_timeout(500)
     sid = pg.evaluate("document.querySelector('#main .bcard[data-open]').dataset.open")

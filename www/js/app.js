@@ -173,7 +173,7 @@
       .then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (t) { return JSON.parse(t); })
       .then(function (f) {
         clearTimeout(t); if (!validFeed(f)) throw 0;
-        var before = S.items.length, had = {}; S.items.forEach(function (x) { had[x.id] = 1; }); S.items = mergeFeeds(S.items, f.items);
+        var before = S.items.length, had = {}; S.items.forEach(function (x) { had[x.id] = 1; }); S.items = mergeFeeds(S.items, f.items).filter(isPublished);
         topicAlert(f.items.filter(function (x) { return x && !had[x.id] && inFollow(x); })); S.updated = new Date().toISOString(); if (f.generated && (!S.generated || f.generated > S.generated)) S.generated = f.generated; if (f.signalTrends) S.trends = f.signalTrends;
         if (Array.isArray(f.dataCards) && f.dataCards.length) S.cards = f.dataCards;
         store.set('vx.feedCache', { items: S.items, updated: S.updated, dataCards: S.cards, generated: S.generated, signalTrends: S.trends });
@@ -400,6 +400,7 @@
 
   /* ---------- rendering ---------- */
   function filtered(list) {
+    list = (list || []).filter(isPublished);
     var q = S.query.trim().toLowerCase();
     return list.filter(function (i) {
       if (i.signal && i.signal.duplicate_of) return false;
@@ -553,6 +554,14 @@
   function pillHTML(i, tier) { var s0 = subsetsOf(i)[0]; return '<span class="bp">' + esc(tier) + '</span>' + (s0 ? '<span class="bp sub">' + esc(s0) + '</span>' : '') + '<span class="bp ai" title="Summary and ratings are AI-assisted and checked against the linked sources">AI-assisted</span>'; }
   function hasTables(i) { var ts = Array.isArray(i.tables) ? i.tables : (S.tablesById && S.tablesById[i.id]) || []; return ts.some(function (t) { return t && Array.isArray(t.columns) && Array.isArray(t.rows) && t.rows.length > 0; }); }
 
+  function isPublished(i) {
+    var p = polOf(i);
+    // Publish gate: only published signals appear on the desk. Held / quarantined stay out.
+    if (p && p.publish_status) return p.publish_status === 'published';
+    // Legacy rows without publish_status: treat as published only if not flagged for review.
+    if (p && p.review_status === 'needs_human_review') return false;
+    return true;
+  }
   function polOf(i) { var g = sigOf(i); return (g && g.policy) || {}; }
   function anchorsOf(i) {
     var p = polOf(i), a = p.quantitative_anchors;
@@ -758,7 +767,7 @@
       'Confidence: ' + esc((p.confidence_rating || confLabel(conf) || 'n/a')) +
       (p.impact_tier != null ? ' \u00B7 Tier ' + (+p.impact_tier) : '') +
       (p.review_status ? ' \u00B7 Review: ' + esc(p.review_status) : '') +
-      (p.source_hash ? ' \u00B7 Hash ' + esc(String(p.source_hash).slice(0, 10)) : '') +
+      (p.source_hash ? ' \u00B7 Hash ' + esc(String(p.source_hash).slice(0, 10)) : (p.source_hash_status === 'unverified_migrated' ? ' \u00B7 Hash unverified (migrated)' : '')) + (p.source_hash_basis ? ' \u00B7 ' + esc(p.source_hash_basis) : '') +
       ' \u00B7 Last verified ' + esc(fmtDate(verified)) +
       ' \u00B7 ' + nCorr + ' correction' + (nCorr === 1 ? '' : 's') + '</span>';
     if (sc != null) {
@@ -829,7 +838,7 @@
   }
   function privateNoteSheet(id) {
     var cur = noteOf(id);
-    sheet('<h3>Private Note</h3><p>Stored on this device only. Not public. Sign-in sync uses your private notes table when available.</p>' +
+    sheet('<h3>Private Note</h3><p>Private by default. On this device until you sign in; if signed in, synced to your account private_notes row (not public). Not a team-visible comment.</p>' +
       '<textarea id="privNote" class="repc" maxlength="2000" placeholder="Private analysis note">' + esc((cur && cur.body) || '') + '</textarea>' +
       '<button class="btn primary" data-notesave="' + esc(id) + '">Save Private Note</button><button class="btn ghost" data-closesheet>Cancel</button>');
   }
@@ -1238,7 +1247,7 @@
     h += '<div class="segbar" role="tablist"><button role="tab" data-savedview="saved" aria-selected="' + (!notes) + '" class="' + (notes ? '' : 'on') + '">Watching \u00B7 ' + Object.keys(S.watchlist || {}).length + '</button>' +
       '<button role="tab" data-savedview="notes" aria-selected="' + notes + '" class="' + (notes ? 'on' : '') + '">Private Notes \u00B7 ' + Object.keys(S.privateNotes || {}).length + '</button></div>';
     if (notes) return h + (list.length ? list.map(function (i) { var n = noteOf(i.id); return '<div class="rp-h"><span>Private Note \u00B7 ' + esc(fmtDate(n.updatedAt)) + '</span></div><p class="rp-c">' + esc(n.body) + '</p>' + (i.signal ? piCardHTML(i) : cardHTML(i, false)); }).join('')
-      : '<div class="empty"><h3>No private notes yet</h3><p>Add a Private Note from a Regulatory Dossier. Notes stay on this device unless you sign in.</p><button class="btn ghost sm" data-tab="feed">Browse Signal Desk</button></div>');
+      : '<div class="empty"><h3>No private notes yet</h3><p>Add a Private Note from a Regulatory Dossier. Device-local until sign-in; then account-private (RLS), never a public comment.</p><button class="btn ghost sm" data-tab="feed">Browse Signal Desk</button></div>');
     if (!list.length) return h + '<div class="empty">' + ICON.saved + '<h3>Nothing watched yet</h3><p>Tap Watch on a dossier to keep it here. Watchlists are private by default.</p><button class="btn ghost sm" data-tab="feed">Browse Signal Desk</button></div>';
     return h + list.map(function (i) { return i.signal ? piCardHTML(i) : cardHTML(i, false); }).join('');
   }
@@ -1296,7 +1305,7 @@
   window.addEventListener('hashchange', function () { if (location.hash === '#contact') openContact(); });
   function trustPageHTML(view) {
     var disc = '<p class="sd-note">Informational only, not legal or trade-compliance advice.</p>';
-    if (view === 'methodology') return '<header class="tb"><button class="back" data-backset>Back</button><h1>Methodology</h1></header><div class="set-block"><p>Signals are extracted from primary sources first. Identifiers (HS, ECCN, dockets) appear only when quoted in the source. Impact tier (1-4) rates the instrument; importance (High/Medium/Low) and score /10 are separate. Prompt Stack v3 separates ingestion, copilot, validation and app layers.</p>' + disc + '</div>';
+    if (view === 'methodology') return '<header class="tb"><button class="back" data-backset>Back</button><h1>Methodology</h1></header><div class="set-block"><p>Signals are extracted from primary sources first. Identifiers (HS, ECCN, dockets) appear only when quoted in the source. Impact tier (1-4) rates the instrument; importance (High/Medium/Low) and score /10 are separate. Prompt Stack v3 separates ingestion, copilot, validation and app layers. Slack/Teams/email brief delivery and external LLM calls are not available in this build.</p>' + disc + '</div>';
     if (view === 'corrections') {
       var rows = []; S.items.forEach(function (i) { var p = polOf(i); (p.corrections_log || []).forEach(function (c) { rows.push({ i: i, c: c }); }); });
       return '<header class="tb"><button class="back" data-backset>Back</button><h1>Corrections log</h1></header><div class="set-block">' +
@@ -1329,7 +1338,6 @@
       '<button class="cell" data-trust="methodology"><div class="l">Methodology<small>How tiers, provenance and scores work</small></div><div class="r">\u203A</div></button>' +
       '<button class="cell" data-trust="corrections"><div class="l">Corrections log<small>Dated fixes linked to original signals</small></div><div class="r">\u203A</div></button>' +
       '<button class="cell" data-trust="track"><div class="l">Track record<small>Published calls with hits and misses</small></div><div class="r">\u203A</div></button>' +
-      '<div class="cell"><div class="l">Daily brief delivery<small>Slack, Teams or email brief not connected yet</small></div><div class="r">Gap</div></div>' +
       '<div class="cell"><div class="l">Public sharing<small>Opt-in only. Desk stays private by default.</small></div><div class="r">' + (S.privacyPublicShare ? 'On' : 'Off') + '</div></div></div>';
     h += '<div class="group-h">Daily brief</div><div class="group">' +
       '<div class="cell"><div class="l">Morning reminder<small>A local notification on this device</small></div>' + switchHTML(S.prefs.notif, 'Morning reminder') + '</div>' +
@@ -1338,7 +1346,7 @@
       '<button class="cell" data-clearsaved><div class="l">Clear saved briefings<small>' + S.saved.length + ' saved on this device</small></div>' + ICON.chev + '</button>' +
       '<button class="cell" data-clearread><div class="l">Clear reading history<small>Marks every briefing as unread</small></div>' + ICON.chev + '</button></div>';
     h += '<div class="group-h">About</div><div class="group">' +
-      '<div class="about"><img src="img/mark.png" alt=""><div><b>Voxarc Signal Desk</b><p>Policy intelligence from Voxarc Lab. Private team workspace by default. An optional account syncs Watch and Private Notes.</p></div></div>' +
+      '<div class="about"><img src="img/mark.png" alt=""><div><b>Voxarc Signal Desk</b><p>Policy intelligence from Voxarc Lab. Private team workspace by default. Optional account syncs Watch and Private Notes to your account (RLS). Public comments are off.</p></div></div>' +
       '<button class="cell" data-url="' + CFG.siteUrl + '"><div class="l">About Voxarc Lab</div>' + ICON.chev + '</button>' +
       '<button class="cell" data-url="' + CFG.privacyUrl + '"><div class="l">Privacy Policy</div>' + ICON.chev + '</button>' +
       '<button class="cell" data-url="' + CFG.termsUrl + '"><div class="l">Terms of Use</div>' + ICON.chev + '</button>' +
@@ -1403,7 +1411,7 @@
       '<div class="pi-desk" role="group">' +
       '<button class="rx" data-forward="' + esc(top[0].id) + '">Route to Team</button>' +
       '<button class="rx" data-flag="' + esc(top[0].id) + '">Flag to Legal</button>' +
-      '<button class="rx" data-privnote="' + esc(top[0].id) + '">Save to Workspace</button></div></div>';
+      '<button class="rx" data-privnote="' + esc(top[0].id) + '">Add Private Note</button></div>' + '<p class="sd-note">Copilot answers are grounded templates over retrieved desk fields only. No external model call and no Slack/Teams/email delivery in this build.</p></div>';
   }
   // Batch 2 focus: keep For you ~80% Arctic, AI and critical minerals (at most 1 in 5 Geoeconomics-only items near the top).
   function focusOrder(list) {
@@ -1619,7 +1627,7 @@
     if (i.sources && i.sources.length) h += '<div class="sources"><h5>Sources</h5>' + i.sources.map(function (s) {
       var u = safeUrl(s.url);
       return (u ? '<button class="src" data-url="' + esc(u) + '">' : '<div class="src">') + '<span class="pub">Source: ' + esc(s.publisher) + '</span> · ' + esc(s.title) + '<small class="tabnum">' + esc(s.date || '') + '</small>' + (u ? '</button>' : '</div>'); }).join('') + '</div>';
-    if (window.VXSocial) h += window.VXSocial.commentsHTML(i);
+    // Public Comments UI removed (Part D). Private Note is the annotation path.
     h += '<p class="disclaimer"><b>AI-assisted.</b> Summary, impact and horizon ratings are drafted with AI from the linked public sources and reviewed by Voxarc Lab. Check the originals before acting. For information only. Not legal advice. No warranty or obligation; non-binding.</p>' +
       '<button class="btn ghost sm" data-sx="sigreport" data-id="' + esc(i.id) + '">Report inaccurate or misleading signal</button>' +
       detailSocialHTML(i) +
@@ -2043,7 +2051,7 @@
       store.get('vx.privateNotes').then(function (v) { if (v && typeof v === 'object') { S.privateNotes = v; render(); } });
       S.generated = validFeed(bundled) ? bundled.generated : null; if (cache && cache.generated && (!S.generated || cache.generated > S.generated)) S.generated = cache.generated;
       S.trends = validFeed(bundled) && bundled.signalTrends ? bundled.signalTrends : null;
-      S.items = mergeFeeds(validFeed(bundled) ? bundled.items : [], cache && Array.isArray(cache.items) ? cache.items : []);
+      S.items = mergeFeeds(validFeed(bundled) ? bundled.items : [], cache && Array.isArray(cache.items) ? cache.items : []).filter(isPublished);
       S.saved = Array.isArray(r[2]) ? r[2] : []; S.read = r[3] || {}; if (cache && cache.updated) S.updated = cache.updated;
       if (r[4]) for (var k in r[4]) S.prefs[k] = r[4][k];
       S.reactions = r[5] && typeof r[5] === 'object' ? r[5] : {}; Object.keys(S.reactions).forEach(function (k) { var v = S.reactions[k]; if (v === 'amused' || v === 'like') S.reactions[k] = typeof v === 'object' ? v : { r: 'useful', t: Date.now() }; if (v && v.r === 'amused') v.r = 'useful'; if (v && v.r === 'like') v.r = 'useful'; }); Object.keys(S.reactions).forEach(function (k) { if (S.reactions[k] === 'amused') S.reactions[k] = 'useful'; });

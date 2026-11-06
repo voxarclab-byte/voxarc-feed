@@ -1,7 +1,7 @@
 {
   "version": "1.3.1",
   "publisher": "Voxarc Lab",
-  "generated": "2026-11-06T17:37:17Z",
+  "generated": "2026-11-06T17:47:23Z",
   "items": [
     {
       "id": "fr-2026-22094",
@@ -91,7 +91,7 @@
           "compliance_window": "This notice announces the publication and availability of the UFLPA Entity List updated as of October 29, 2026, included as an appendix to this notice.",
           "docket_url": "https://www.federalregister.gov/documents/2026/10/29/2026-22094/notice-regarding-the-uyghur-forced-labor-prevention-act-entity-list",
           "primary_source_type": "Federal Register",
-          "source_published_at": "2026-10-29T12:00:00Z",
+          "source_published_at": "2026-10-29",
           "quantitative_anchors": [],
           "history_table": null,
           "extraction_note": "Federal Register API document 2026-22094",
@@ -131,15 +131,26 @@
           "data_anchors": [],
           "prompt_version": "v3",
           "model_version": "rules-enrich-v130+v3",
-          "source_hash": "817353ec3e3b64beac118bd91a284fbcb03d099a0c17912204f91749f4c80490",
-          "ingested_at": "2026-11-06T17:37:17Z",
-          "review_status": "needs_human_review",
+          "source_hash": "c57f8bce1d4e771184e9b1a46120ec5c5e2963b85a5fbe97ff4a35c7c9ceba26",
+          "ingested_at": "2026-11-06T17:47:23Z",
+          "review_status": "approved",
           "_validation": {
             "ok": true,
             "errors": [],
-            "warnings": [],
+            "hard_errors": [],
+            "warnings": [
+              "effective_date_iso_not_literal_in_source",
+              "source_published_at_iso_not_literal_in_source"
+            ],
+            "attempts": 1,
             "needs_human_review": true
-          }
+          },
+          "source_hash_status": "verified",
+          "source_hash_basis": "source_body",
+          "publish_status": "published",
+          "review_note": "Owner release authorization 2026-11-06 (t978u): Federal Register UFLPA Entity List; OFFICIAL_GAZETTE_VERIFIED with document id; validation ok; human review gate recorded as approved for publish.",
+          "review_resolved_at": "2026-11-06T17:47:23Z",
+          "published_at": "2026-11-06T17:47:23Z"
         },
         "primary_source": {
           "name": "Federal Register",
@@ -233,7 +244,7 @@
           "compliance_window": null,
           "docket_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026D2457",
           "primary_source_type": "EU Official Journal",
-          "source_published_at": "2026-10-29T12:00:00Z",
+          "source_published_at": "2026-10-29",
           "quantitative_anchors": [],
           "history_table": null,
           "extraction_note": "Extracted from bundled official text only; empty fields are unknown, not estimated.",
@@ -258,7 +269,7 @@
           "provenance_status": "OFFICIAL_GAZETTE_VERIFIED",
           "document_identifier": "CELEX",
           "impact_tier": 1,
-          "tier_rationale": "Tier 1: non-binding study, strategy, funding notice or preliminary monitoring.",
+          "tier_rationale": "Tier 1: non-binding study, strategy, funding, meeting readout or preliminary monitoring.",
           "confidence_rating": "HIGH",
           "confidence_rationale": "Official primary text provided with key fields explicit and not translated.",
           "market_share_stated": null,
@@ -267,15 +278,23 @@
           "data_anchors": [],
           "prompt_version": "v3",
           "model_version": "rules-enrich-v130+v3",
-          "source_hash": "3ed9e11d52a9ee91b6f3690d3ec4f1eabe27c310a8f2fad8e7d14c287eafd161",
-          "ingested_at": "2026-11-06T17:37:17Z",
+          "source_hash": "e05b08a48a38382af7f4625e0d502324d7ea17f256ef23dfdfde2855dc4801d8",
+          "ingested_at": "2026-11-06T17:47:23Z",
           "review_status": "auto_ok",
           "_validation": {
             "ok": true,
             "errors": [],
-            "warnings": [],
+            "hard_errors": [],
+            "warnings": [
+              "source_published_at_iso_not_literal_in_source"
+            ],
+            "attempts": 1,
             "needs_human_review": false
-          }
+          },
+          "source_hash_status": "verified",
+          "source_hash_basis": "source_body",
+          "publish_status": "published",
+          "published_at": "2026-11-06T17:47:23Z"
         },
         "primary_source": {
           "name": "EU Official Journal",
@@ -397,7 +416,7 @@
           "compliance_window": null,
           "docket_url": "https://www.canada.ca/en/natural-resources-canada/news/2026/10/canada-invests-to-unlock-lithium-potential-and-improve-connectivity-and-industry-in-northern-quebec.html",
           "primary_source_type": "Government of Canada news release",
-          "source_published_at": "2026-10-28T12:00:00Z",
+          "source_published_at": "2026-10-28",
           "quantitative_anchors": [
             {
               "value": "$1.2 million",
@@ -513,7 +532,7 @@
           "provenance_status": "OFFICIAL_NON_GAZETTE",
           "document_identifier": null,
           "impact_tier": 1,
-          "tier_rationale": "Tier 1: non-binding study, strategy, funding notice or preliminary monitoring.",
+          "tier_rationale": "Tier 1: non-binding study, strategy, funding, meeting readout or preliminary monitoring.",
           "confidence_rating": "HIGH",
           "confidence_rationale": "Official primary text provided with key fields explicit and not translated.",
           "market_share_stated": null,
@@ -537,15 +556,23 @@
           ],
           "prompt_version": "v3",
           "model_version": "rules-enrich-v130+v3",
-          "source_hash": "06aeb23c6a70ed4f7a319e65545c78b67cebc1dd4b5d5d023aa28c498c42a425",
-          "ingested_at": "2026-11-06T17:37:17Z",
+          "source_hash": "ed580f4e03d340e1fd21d4e24be06b95f2754cb0a1c5c95514d743b8596c29bf",
+          "ingested_at": "2026-11-06T17:47:23Z",
           "review_status": "auto_ok",
           "_validation": {
             "ok": true,
             "errors": [],
-            "warnings": [],
+            "hard_errors": [],
+            "warnings": [
+              "source_published_at_iso_not_literal_in_source"
+            ],
+            "attempts": 1,
             "needs_human_review": false
-          }
+          },
+          "source_hash_status": "verified",
+          "source_hash_basis": "source_body",
+          "publish_status": "published",
+          "published_at": "2026-11-06T17:47:23Z"
         },
         "primary_source": {
           "name": "Government of Canada news release",
@@ -803,7 +830,7 @@
           "compliance_window": null,
           "docket_url": "https://www.europarl.europa.eu/news/en/press-room/20261018IPR48253/",
           "primary_source_type": "Official government",
-          "source_published_at": "2026-10-27T12:00:00Z",
+          "source_published_at": "2026-10-27",
           "quantitative_anchors": [
             {
               "value": "€2bn",
@@ -839,7 +866,7 @@
           "provenance_status": "OFFICIAL_NON_GAZETTE",
           "document_identifier": null,
           "impact_tier": 1,
-          "tier_rationale": "Tier 1: non-binding study, strategy, funding notice or preliminary monitoring.",
+          "tier_rationale": "Tier 1: non-binding study, strategy, funding, meeting readout or preliminary monitoring.",
           "confidence_rating": "HIGH",
           "confidence_rationale": "Official primary text provided with key fields explicit and not translated.",
           "market_share_stated": null,
@@ -856,15 +883,23 @@
           ],
           "prompt_version": "v3",
           "model_version": "rules-enrich-v130+v3",
-          "source_hash": "69e58ccfd1a388d57f8123adbea078b50f1b4b291bd12aefe7a79f67a912bfa6",
-          "ingested_at": "2026-11-06T17:37:17Z",
+          "source_hash": "3f9e1ee6ecf0d695b1dbb84a130fcfaf5b75fb835c077da2e15dd1a4bcbee0fc",
+          "ingested_at": "2026-11-06T17:47:23Z",
           "review_status": "auto_ok",
           "_validation": {
             "ok": true,
             "errors": [],
-            "warnings": [],
+            "hard_errors": [],
+            "warnings": [
+              "source_published_at_iso_not_literal_in_source"
+            ],
+            "attempts": 1,
             "needs_human_review": false
-          }
+          },
+          "source_hash_status": "verified",
+          "source_hash_basis": "source_body",
+          "publish_status": "published",
+          "published_at": "2026-11-06T17:47:23Z"
         },
         "primary_source": {
           "name": "Official government",
@@ -988,7 +1023,7 @@
           "compliance_window": null,
           "docket_url": "https://www.minister.industry.gov.au/king/media/critical-minerals-strategy-update-build-resilience-and-security",
           "primary_source_type": "Official government",
-          "source_published_at": "2026-10-27T12:00:00Z",
+          "source_published_at": "2026-10-27",
           "quantitative_anchors": [
             {
               "value": "A$1.2 billion",
@@ -1036,7 +1071,7 @@
           "provenance_status": "SECONDARY_REPORTING_PRIMARY_PENDING",
           "document_identifier": null,
           "impact_tier": 1,
-          "tier_rationale": "Tier 1: non-binding study, strategy, funding notice or preliminary monitoring.",
+          "tier_rationale": "Tier 1: non-binding study, strategy, funding, meeting readout or preliminary monitoring.",
           "confidence_rating": "HIGH",
           "confidence_rationale": "Official primary text provided with key fields explicit and not translated.",
           "market_share_stated": null,
@@ -1060,15 +1095,23 @@
           ],
           "prompt_version": "v3",
           "model_version": "rules-enrich-v130+v3",
-          "source_hash": "5f8016f0c93535e931a5d5c6d981d1d9cd07d94addff412ccd3fe8608ef48baa",
-          "ingested_at": "2026-11-06T17:37:17Z",
+          "source_hash": "c64ba706886f22b0b0ef2996b4a573f1180f6552a9fab2baae60dd80e277d50b",
+          "ingested_at": "2026-11-06T17:47:23Z",
           "review_status": "auto_ok",
           "_validation": {
             "ok": true,
             "errors": [],
-            "warnings": [],
+            "hard_errors": [],
+            "warnings": [
+              "source_published_at_iso_not_literal_in_source"
+            ],
+            "attempts": 1,
             "needs_human_review": false
-          }
+          },
+          "source_hash_status": "verified",
+          "source_hash_basis": "source_body",
+          "publish_status": "published",
+          "published_at": "2026-11-06T17:47:23Z"
         },
         "primary_source": {
           "name": "Official government",
@@ -1178,7 +1221,7 @@
           "compliance_window": null,
           "docket_url": "https://www.federalregister.gov/documents/2026/10/27/2026-21896/notice-of-publication-of-us-resources-management-industry-listing-and-opportunity-to-apply-for-the",
           "primary_source_type": "Federal Register",
-          "source_published_at": "2026-10-27T12:00:00Z",
+          "source_published_at": "2026-10-27",
           "quantitative_anchors": [],
           "history_table": null,
           "extraction_note": "Federal Register API document 2026-21896",
@@ -1208,7 +1251,7 @@
           "provenance_status": "OFFICIAL_GAZETTE_VERIFIED",
           "document_identifier": "2026-21896",
           "impact_tier": 1,
-          "tier_rationale": "Tier 1: non-binding study, strategy, funding notice or preliminary monitoring.",
+          "tier_rationale": "Tier 1: non-binding study, strategy, funding, meeting readout or preliminary monitoring.",
           "confidence_rating": "HIGH",
           "confidence_rationale": "Official primary text provided with key fields explicit and not translated.",
           "market_share_stated": null,
@@ -1217,15 +1260,23 @@
           "data_anchors": [],
           "prompt_version": "v3",
           "model_version": "rules-enrich-v130+v3",
-          "source_hash": "bbccb41d751dd55f366507686ff6c3a0e298d18915a31014cd6ecb1aa84377d9",
-          "ingested_at": "2026-11-06T17:37:17Z",
+          "source_hash": "7605378eac3ad6adff9e597eb6cbb8acdf2b03534518134484d013f0012fd6c0",
+          "ingested_at": "2026-11-06T17:47:23Z",
           "review_status": "auto_ok",
           "_validation": {
             "ok": true,
             "errors": [],
-            "warnings": [],
+            "hard_errors": [],
+            "warnings": [
+              "source_published_at_iso_not_literal_in_source"
+            ],
+            "attempts": 1,
             "needs_human_review": false
-          }
+          },
+          "source_hash_status": "verified",
+          "source_hash_basis": "source_body",
+          "publish_status": "published",
+          "published_at": "2026-11-06T17:47:23Z"
         },
         "primary_source": {
           "name": "Federal Register",
@@ -1322,7 +1373,7 @@
           "compliance_window": null,
           "docket_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026R2374",
           "primary_source_type": "EU Official Journal",
-          "source_published_at": "2026-10-27T12:00:00Z",
+          "source_published_at": "2026-10-27",
           "quantitative_anchors": [],
           "history_table": null,
           "extraction_note": "Extracted from bundled official text only; empty fields are unknown, not estimated.",
@@ -1351,7 +1402,7 @@
           "provenance_status": "OFFICIAL_GAZETTE_VERIFIED",
           "document_identifier": "CELEX",
           "impact_tier": 1,
-          "tier_rationale": "Tier 1: non-binding study, strategy, funding notice or preliminary monitoring.",
+          "tier_rationale": "Tier 1: non-binding study, strategy, funding, meeting readout or preliminary monitoring.",
           "confidence_rating": "HIGH",
           "confidence_rationale": "Official primary text provided with key fields explicit and not translated.",
           "market_share_stated": null,
@@ -1360,15 +1411,23 @@
           "data_anchors": [],
           "prompt_version": "v3",
           "model_version": "rules-enrich-v130+v3",
-          "source_hash": "d09948d58922ddfcea36fa84cada038a100afacf4049c0cf4e33e734daee0fd7",
-          "ingested_at": "2026-11-06T17:37:17Z",
+          "source_hash": "936885f48ffa94fe1f2f7e337d7d31e2075d5b02c4b53b616e74b412bc5f5efe",
+          "ingested_at": "2026-11-06T17:47:23Z",
           "review_status": "auto_ok",
           "_validation": {
             "ok": true,
             "errors": [],
-            "warnings": [],
+            "hard_errors": [],
+            "warnings": [
+              "source_published_at_iso_not_literal_in_source"
+            ],
+            "attempts": 1,
             "needs_human_review": false
-          }
+          },
+          "source_hash_status": "verified",
+          "source_hash_basis": "source_body",
+          "publish_status": "published",
+          "published_at": "2026-11-06T17:47:23Z"
         },
         "primary_source": {
           "name": "EU Official Journal",
@@ -1473,7 +1532,7 @@
           "compliance_window": null,
           "docket_url": "https://www.energy.gov/articles/energy-department-designates-helium-critical-material-strengthen-american-manufacturing",
           "primary_source_type": "Official government",
-          "source_published_at": "2026-10-26T12:00:00Z",
+          "source_published_at": "2026-10-26",
           "quantitative_anchors": [
             {
               "value": "85%",
@@ -1514,7 +1573,7 @@
           "provenance_status": "OFFICIAL_NON_GAZETTE",
           "document_identifier": null,
           "impact_tier": 1,
-          "tier_rationale": "Tier 1: non-binding study, strategy, funding notice or preliminary monitoring.",
+          "tier_rationale": "Tier 1: non-binding study, strategy, funding, meeting readout or preliminary monitoring.",
           "confidence_rating": "HIGH",
           "confidence_rationale": "Official primary text provided with key fields explicit and not translated.",
           "market_share_stated": null,
@@ -1531,15 +1590,23 @@
           ],
           "prompt_version": "v3",
           "model_version": "rules-enrich-v130+v3",
-          "source_hash": "63f6bbb69f54577285718fa3e72b7b69000bf7929b85048f0937556fcfcf4b4d",
-          "ingested_at": "2026-11-06T17:37:17Z",
+          "source_hash": "6d1100b02521e582602c43e85db2dc085dcc20c85b1b3d42ddd6c20606194dd3",
+          "ingested_at": "2026-11-06T17:47:23Z",
           "review_status": "auto_ok",
           "_validation": {
             "ok": true,
             "errors": [],
-            "warnings": [],
+            "hard_errors": [],
+            "warnings": [
+              "source_published_at_iso_not_literal_in_source"
+            ],
+            "attempts": 1,
             "needs_human_review": false
-          }
+          },
+          "source_hash_status": "verified",
+          "source_hash_basis": "source_body",
+          "publish_status": "published",
+          "published_at": "2026-11-06T17:47:23Z"
         },
         "primary_source": {
           "name": "Official government",
@@ -1674,7 +1741,7 @@
           "compliance_window": null,
           "docket_url": null,
           "primary_source_type": "Secondary (corroboration)",
-          "source_published_at": "2026-10-26T12:00:00Z",
+          "source_published_at": "2026-10-26",
           "quantitative_anchors": [
             {
               "value": "$14,759",
@@ -1767,7 +1834,7 @@
           "provenance_status": "SECONDARY_REPORTING_PRIMARY_PENDING",
           "document_identifier": null,
           "impact_tier": 1,
-          "tier_rationale": "Tier 1: non-binding study, strategy, funding notice or preliminary monitoring.",
+          "tier_rationale": "Tier 1: non-binding study, strategy, funding, meeting readout or preliminary monitoring.",
           "confidence_rating": "LOW",
           "confidence_rationale": "Secondary source only without official primary text.",
           "market_share_stated": null,
@@ -1784,15 +1851,22 @@
           ],
           "prompt_version": "v3",
           "model_version": "rules-enrich-v130+v3",
-          "source_hash": "83064fb5f7ef4395ef44d8bfa05e34e9108c0630698832d4f8a69d9e475e597a",
-          "ingested_at": "2026-11-06T17:37:17Z",
+          "source_hash": "9e2dfd3f3f45726382bb0007a599dc3b56daea6853c63ba2a17eeb38337645f5",
+          "ingested_at": "2026-11-06T17:47:23Z",
           "review_status": "needs_human_review",
           "_validation": {
             "ok": true,
             "errors": [],
-            "warnings": [],
+            "hard_errors": [],
+            "warnings": [
+              "source_published_at_iso_not_literal_in_source"
+            ],
+            "attempts": 1,
             "needs_human_review": true
-          }
+          },
+          "source_hash_status": "verified",
+          "source_hash_basis": "source_body",
+          "publish_status": "needs_review"
         },
         "key_number": {
           "value": "$14,759",
@@ -1966,7 +2040,7 @@
           "compliance_window": null,
           "docket_url": "https://www.gov.cn/zhengce/content/202610/content_7084107.htm",
           "primary_source_type": "Official government",
-          "source_published_at": "2026-10-26T12:00:00Z",
+          "source_published_at": "2026-10-26",
           "quantitative_anchors": [
             {
               "value": "18",
@@ -2003,7 +2077,7 @@
           "provenance_status": "SECONDARY_REPORTING_PRIMARY_PENDING",
           "document_identifier": null,
           "impact_tier": 1,
-          "tier_rationale": "Tier 1: non-binding study, strategy, funding notice or preliminary monitoring.",
+          "tier_rationale": "Tier 1: non-binding study, strategy, funding, meeting readout or preliminary monitoring.",
           "confidence_rating": "HIGH",
           "confidence_rationale": "Official primary text provided with key fields explicit and not translated.",
           "market_share_stated": null,
@@ -2020,15 +2094,23 @@
           ],
           "prompt_version": "v3",
           "model_version": "rules-enrich-v130+v3",
-          "source_hash": "978181834ea9711ef503f3eec79026748ecbe7bb32582393659474d8d8d38241",
-          "ingested_at": "2026-11-06T17:37:17Z",
+          "source_hash": "20a319be6caeadb1d70bff725b36982c0333b7335ca61ed7e7cce4d1bda0ba59",
+          "ingested_at": "2026-11-06T17:47:23Z",
           "review_status": "auto_ok",
           "_validation": {
             "ok": true,
             "errors": [],
-            "warnings": [],
+            "hard_errors": [],
+            "warnings": [
+              "source_published_at_iso_not_literal_in_source"
+            ],
+            "attempts": 1,
             "needs_human_review": false
-          }
+          },
+          "source_hash_status": "verified",
+          "source_hash_basis": "source_body",
+          "publish_status": "published",
+          "published_at": "2026-11-06T17:47:23Z"
         },
         "primary_source": {
           "name": "Official government",
@@ -2168,7 +2250,7 @@
           "compliance_window": "Written comments must be received by December 7, 2026.",
           "docket_url": "https://www.federalregister.gov/documents/2026/10/26/2026-21786/outbound-investment-security-program-regulations",
           "primary_source_type": "Federal Register",
-          "source_published_at": "2026-10-26T12:00:00Z",
+          "source_published_at": "2026-10-26",
           "quantitative_anchors": [],
           "history_table": null,
           "extraction_note": "Federal Register API document 2026-21786",
@@ -2210,15 +2292,23 @@
           "data_anchors": [],
           "prompt_version": "v3",
           "model_version": "rules-enrich-v130+v3",
-          "source_hash": "3f07b87192b9b305a6cd32ca31d87adac54ef38c885ca94bd43f659cae489612",
-          "ingested_at": "2026-11-06T17:37:17Z",
+          "source_hash": "0350963afc73466fb3d27846d5f97aac3c8d3c7b05fa902dda5c37f942c74a8b",
+          "ingested_at": "2026-11-06T17:47:23Z",
           "review_status": "auto_ok",
           "_validation": {
             "ok": true,
             "errors": [],
-            "warnings": [],
+            "hard_errors": [],
+            "warnings": [
+              "source_published_at_iso_not_literal_in_source"
+            ],
+            "attempts": 1,
             "needs_human_review": false
-          }
+          },
+          "source_hash_status": "verified",
+          "source_hash_basis": "source_body",
+          "publish_status": "published",
+          "published_at": "2026-11-06T17:47:23Z"
         },
         "primary_source": {
           "name": "Federal Register",
@@ -2316,7 +2406,7 @@
           "compliance_window": null,
           "docket_url": "https://www.ncsl.org/state-legislatures-news/details/as-congress-deliberates-states-lead-the-way-on-ai-regulation",
           "primary_source_type": "National Conference of State Legislatures",
-          "source_published_at": "2026-10-23T12:00:00Z",
+          "source_published_at": "2026-10-23",
           "quantitative_anchors": [
             {
               "value": "1,539 AI bills",
@@ -2352,7 +2442,7 @@
           "provenance_status": "SECONDARY_REPORTING_PRIMARY_PENDING",
           "document_identifier": null,
           "impact_tier": 1,
-          "tier_rationale": "Tier 1: non-binding study, strategy, funding notice or preliminary monitoring.",
+          "tier_rationale": "Tier 1: non-binding study, strategy, funding, meeting readout or preliminary monitoring.",
           "confidence_rating": "MEDIUM",
           "confidence_rationale": "Official text partial or translated, or key fields incomplete.",
           "market_share_stated": null,
@@ -2369,15 +2459,23 @@
           ],
           "prompt_version": "v3",
           "model_version": "rules-enrich-v130+v3",
-          "source_hash": "506ace7f531cda61ab71be574e067a716f43342a319ef6d11ef4ebce73145213",
-          "ingested_at": "2026-11-06T17:37:17Z",
+          "source_hash": "776240c919ef46e11ad0c24e692facc4b5e392d3c8c24cb33bdca0bcda3054fc",
+          "ingested_at": "2026-11-06T17:47:23Z",
           "review_status": "auto_ok",
           "_validation": {
             "ok": true,
             "errors": [],
-            "warnings": [],
+            "hard_errors": [],
+            "warnings": [
+              "source_published_at_iso_not_literal_in_source"
+            ],
+            "attempts": 1,
             "needs_human_review": false
-          }
+          },
+          "source_hash_status": "verified",
+          "source_hash_basis": "source_body",
+          "publish_status": "published",
+          "published_at": "2026-11-06T17:47:23Z"
         },
         "primary_source": {
           "name": "National Conference of State Legislatures",
@@ -2487,7 +2585,7 @@
           "compliance_window": null,
           "docket_url": "https://www.europarl.europa.eu/news/en/press-room/20261021IPR48321/methane-rules-parliament-backs-longer-delay-for-energy-importers-and-producers",
           "primary_source_type": "Official government",
-          "source_published_at": "2026-10-23T12:00:00Z",
+          "source_published_at": "2026-10-23",
           "quantitative_anchors": [
             {
               "value": "72% full, against a 90% target",
@@ -2529,8 +2627,8 @@
           "impact_score_confidence": "High",
           "provenance_status": "OFFICIAL_NON_GAZETTE",
           "document_identifier": null,
-          "impact_tier": 3,
-          "tier_rationale": "Tier 3: enacted or enforced restriction, list update, tariff, quota or license requirement.",
+          "impact_tier": 1,
+          "tier_rationale": "Tier 1: non-binding study, strategy, funding, meeting readout or preliminary monitoring.",
           "confidence_rating": "MEDIUM",
           "confidence_rationale": "Official text partial or translated, or key fields incomplete.",
           "market_share_stated": null,
@@ -2554,15 +2652,23 @@
           ],
           "prompt_version": "v3",
           "model_version": "rules-enrich-v130+v3",
-          "source_hash": "a055a32c99f157a4670db2e9185f62d954bca41b09edcbb2c253e2b533d56d37",
-          "ingested_at": "2026-11-06T17:37:17Z",
-          "review_status": "needs_human_review",
+          "source_hash": "127e11ff976eae319b956a706b21be5f79bb8d7a2ea79a7ea81ba75315b6a0f7",
+          "ingested_at": "2026-11-06T17:47:23Z",
+          "review_status": "auto_ok",
           "_validation": {
             "ok": true,
             "errors": [],
-            "warnings": [],
-            "needs_human_review": true
-          }
+            "hard_errors": [],
+            "warnings": [
+              "source_published_at_iso_not_literal_in_source"
+            ],
+            "attempts": 1,
+            "needs_human_review": false
+          },
+          "source_hash_status": "verified",
+          "source_hash_basis": "source_body",
+          "publish_status": "published",
+          "published_at": "2026-11-06T17:47:23Z"
         },
         "primary_source": {
           "name": "Official government",
@@ -2724,7 +2830,7 @@
           "compliance_window": null,
           "docket_url": null,
           "primary_source_type": "Secondary (corroboration)",
-          "source_published_at": "2026-10-23T12:00:00Z",
+          "source_published_at": "2026-10-23",
           "quantitative_anchors": [
             {
               "value": "4,000 kg",
@@ -2766,7 +2872,7 @@
           "provenance_status": "SECONDARY_REPORTING_PRIMARY_PENDING",
           "document_identifier": null,
           "impact_tier": 1,
-          "tier_rationale": "Tier 1: non-binding study, strategy, funding notice or preliminary monitoring.",
+          "tier_rationale": "Tier 1: non-binding study, strategy, funding, meeting readout or preliminary monitoring.",
           "confidence_rating": "LOW",
           "confidence_rationale": "Secondary source only without official primary text.",
           "market_share_stated": null,
@@ -2783,15 +2889,22 @@
           ],
           "prompt_version": "v3",
           "model_version": "rules-enrich-v130+v3",
-          "source_hash": "b586ee9bfc4e06675e6c9256ff5ac15aeb1a86a50df4d5ad7cafe8c27ecb3223",
-          "ingested_at": "2026-11-06T17:37:17Z",
+          "source_hash": "ddb0cb4a8418f99603319fab4012aee8f835ff0951d3ce5607fe2a83da9ea614",
+          "ingested_at": "2026-11-06T17:47:23Z",
           "review_status": "needs_human_review",
           "_validation": {
             "ok": true,
             "errors": [],
-            "warnings": [],
+            "hard_errors": [],
+            "warnings": [
+              "source_published_at_iso_not_literal_in_source"
+            ],
+            "attempts": 1,
             "needs_human_review": true
-          }
+          },
+          "source_hash_status": "verified",
+          "source_hash_basis": "source_body",
+          "publish_status": "needs_review"
         },
         "key_number": {
           "value": "4,000 kg",
@@ -2922,7 +3035,7 @@
           "compliance_window": null,
           "docket_url": "https://www.ofgem.gov.uk/sites/default/files/2026-07/Proposed-data-centre-connection-reforms-curate-consultation-document.pdf",
           "primary_source_type": "Official government",
-          "source_published_at": "2026-10-21T12:00:00Z",
+          "source_published_at": "2026-10-21",
           "quantitative_anchors": [
             {
               "value": "73 GW",
@@ -2976,15 +3089,23 @@
           ],
           "prompt_version": "v3",
           "model_version": "rules-enrich-v130+v3",
-          "source_hash": "b8e394b1a245a1850061be521d8ccf58d3a2784ad3d72df2be58056301cc9705",
-          "ingested_at": "2026-11-06T17:37:17Z",
+          "source_hash": "94029ca25176a75a48dcc727ef38fa9e12ab46277c7ce69fa41d9518011b7e91",
+          "ingested_at": "2026-11-06T17:47:23Z",
           "review_status": "auto_ok",
           "_validation": {
             "ok": true,
             "errors": [],
-            "warnings": [],
+            "hard_errors": [],
+            "warnings": [
+              "source_published_at_iso_not_literal_in_source"
+            ],
+            "attempts": 1,
             "needs_human_review": false
-          }
+          },
+          "source_hash_status": "verified",
+          "source_hash_basis": "source_body",
+          "publish_status": "published",
+          "published_at": "2026-11-06T17:47:23Z"
         },
         "primary_source": {
           "name": "Official government",
@@ -3145,7 +3266,7 @@
           "compliance_window": null,
           "docket_url": "https://digital-strategy.ec.europa.eu/en/news/eu-sets-out-new-strategy-arctic",
           "primary_source_type": "Official government",
-          "source_published_at": "2026-10-20T12:00:00Z",
+          "source_published_at": "2026-10-20",
           "quantitative_anchors": [
             {
               "value": "1 subsea cable system",
@@ -3186,7 +3307,7 @@
           "provenance_status": "OFFICIAL_NON_GAZETTE",
           "document_identifier": null,
           "impact_tier": 1,
-          "tier_rationale": "Tier 1: non-binding study, strategy, funding notice or preliminary monitoring.",
+          "tier_rationale": "Tier 1: non-binding study, strategy, funding, meeting readout or preliminary monitoring.",
           "confidence_rating": "HIGH",
           "confidence_rationale": "Official primary text provided with key fields explicit and not translated.",
           "market_share_stated": null,
@@ -3203,15 +3324,23 @@
           ],
           "prompt_version": "v3",
           "model_version": "rules-enrich-v130+v3",
-          "source_hash": "4ed82894dc6dc68b2b95cfec6c03fb8294145cb613bee0f5a01c5014f211ec81",
-          "ingested_at": "2026-11-06T17:37:17Z",
+          "source_hash": "06dd2023c6fe417837826b09ff502468805f3f7b1767ec5800214ac703018710",
+          "ingested_at": "2026-11-06T17:47:23Z",
           "review_status": "auto_ok",
           "_validation": {
             "ok": true,
             "errors": [],
-            "warnings": [],
+            "hard_errors": [],
+            "warnings": [
+              "source_published_at_iso_not_literal_in_source"
+            ],
+            "attempts": 1,
             "needs_human_review": false
-          }
+          },
+          "source_hash_status": "verified",
+          "source_hash_basis": "source_body",
+          "publish_status": "published",
+          "published_at": "2026-11-06T17:47:23Z"
         },
         "primary_source": {
           "name": "Official government",
@@ -3321,7 +3450,7 @@
           "compliance_window": null,
           "docket_url": "https://www.federalregister.gov/documents/2026/10/20/2026-21462/american-samoa-outer-continental-shelf-pacific-mineral-lease-sale-1",
           "primary_source_type": "Federal Register",
-          "source_published_at": "2026-10-20T12:00:00Z",
+          "source_published_at": "2026-10-20",
           "quantitative_anchors": [],
           "history_table": null,
           "extraction_note": "Federal Register API document 2026-21462",
@@ -3350,7 +3479,7 @@
           "provenance_status": "OFFICIAL_GAZETTE_VERIFIED",
           "document_identifier": "2026-21462",
           "impact_tier": 1,
-          "tier_rationale": "Tier 1: non-binding study, strategy, funding notice or preliminary monitoring.",
+          "tier_rationale": "Tier 1: non-binding study, strategy, funding, meeting readout or preliminary monitoring.",
           "confidence_rating": "HIGH",
           "confidence_rationale": "Official primary text provided with key fields explicit and not translated.",
           "market_share_stated": null,
@@ -3359,15 +3488,23 @@
           "data_anchors": [],
           "prompt_version": "v3",
           "model_version": "rules-enrich-v130+v3",
-          "source_hash": "80c6e629abcbece4e6edb968419a9fc69cbb120b9fad5a2faa1a380be80f8543",
-          "ingested_at": "2026-11-06T17:37:17Z",
+          "source_hash": "7688c72d5360115f9e930e8b3ae0a7b7463d0aa2f303a58cfe4c292a66041cac",
+          "ingested_at": "2026-11-06T17:47:23Z",
           "review_status": "auto_ok",
           "_validation": {
             "ok": true,
             "errors": [],
-            "warnings": [],
+            "hard_errors": [],
+            "warnings": [
+              "source_published_at_iso_not_literal_in_source"
+            ],
+            "attempts": 1,
             "needs_human_review": false
-          }
+          },
+          "source_hash_status": "verified",
+          "source_hash_basis": "source_body",
+          "publish_status": "published",
+          "published_at": "2026-11-06T17:47:23Z"
         },
         "primary_source": {
           "name": "Federal Register",
@@ -3492,7 +3629,7 @@
           "compliance_window": null,
           "docket_url": "https://www.boem.gov/newsroom/press-releases/mma-announces-final-leasing-notice-first-ever-offshore-mineral-lease-sale",
           "primary_source_type": "Official government",
-          "source_published_at": "2026-10-19T12:00:00Z",
+          "source_published_at": "2026-10-19",
           "quantitative_anchors": [
             {
               "value": "$3",
@@ -3603,15 +3740,23 @@
           ],
           "prompt_version": "v3",
           "model_version": "rules-enrich-v130+v3",
-          "source_hash": "40d37f70e9c2af1fdca71d36dae85fc0cb7e71997023f07fafaaee22dc7e19f5",
-          "ingested_at": "2026-11-06T17:37:17Z",
+          "source_hash": "fa53c187e0b2f0947eb800a15e4e4d6ca75c2b2dc8172d7d0af6ceba26c7f115",
+          "ingested_at": "2026-11-06T17:47:23Z",
           "review_status": "auto_ok",
           "_validation": {
             "ok": true,
             "errors": [],
-            "warnings": [],
+            "hard_errors": [],
+            "warnings": [
+              "source_published_at_iso_not_literal_in_source"
+            ],
+            "attempts": 1,
             "needs_human_review": false
-          }
+          },
+          "source_hash_status": "verified",
+          "source_hash_basis": "source_body",
+          "publish_status": "published",
+          "published_at": "2026-11-06T17:47:23Z"
         },
         "primary_source": {
           "name": "Official government",
@@ -3809,7 +3954,7 @@
           "compliance_window": null,
           "docket_url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-gallium.pdf",
           "primary_source_type": "USGS",
-          "source_published_at": "2026-10-19T12:00:00Z",
+          "source_published_at": "2026-10-19",
           "quantitative_anchors": [
             {
               "value": "99%",
@@ -3849,7 +3994,7 @@
           "provenance_status": "OFFICIAL_NON_GAZETTE",
           "document_identifier": null,
           "impact_tier": 1,
-          "tier_rationale": "Tier 1: non-binding study, strategy, funding notice or preliminary monitoring.",
+          "tier_rationale": "Tier 1: non-binding study, strategy, funding, meeting readout or preliminary monitoring.",
           "confidence_rating": "MEDIUM",
           "confidence_rationale": "Official text partial or translated, or key fields incomplete.",
           "market_share_stated": null,
@@ -3866,15 +4011,23 @@
           ],
           "prompt_version": "v3",
           "model_version": "rules-enrich-v130+v3",
-          "source_hash": "0e0e80a4426d253ddaf7e0c6525ff17aa9394815d3064353692675fd73ef3746",
-          "ingested_at": "2026-11-06T17:37:17Z",
+          "source_hash": "ee149f0d69699843576ebe22d7844fad74540a6391decdf80fec9ea02adc9268",
+          "ingested_at": "2026-11-06T17:47:23Z",
           "review_status": "auto_ok",
           "_validation": {
             "ok": true,
             "errors": [],
-            "warnings": [],
+            "hard_errors": [],
+            "warnings": [
+              "source_published_at_iso_not_literal_in_source"
+            ],
+            "attempts": 1,
             "needs_human_review": false
-          }
+          },
+          "source_hash_status": "verified",
+          "source_hash_basis": "source_body",
+          "publish_status": "published",
+          "published_at": "2026-11-06T17:47:23Z"
         },
         "primary_source": {
           "name": "USGS",
@@ -4040,7 +4193,7 @@
           "compliance_window": null,
           "docket_url": "https://www.mofcom.gov.cn/zcfb/blgg/gg/2026/art/2026/art_05e2643a8ca04eb9adf9dd0542991fe4.html",
           "primary_source_type": "MOFCOM",
-          "source_published_at": "2026-10-19T12:00:00Z",
+          "source_published_at": "2026-10-19",
           "quantitative_anchors": [
             {
               "value": "10²⁶",
@@ -4097,15 +4250,23 @@
           ],
           "prompt_version": "v3",
           "model_version": "rules-enrich-v130+v3",
-          "source_hash": "f937bc16f8f40c006940fe64ec30c14647349aaeb064bdc412c120e2636db65c",
-          "ingested_at": "2026-11-06T17:37:17Z",
+          "source_hash": "faa0ee53cf9b20c5b9e2cff3db6ce4753282bce860df1f4d48d56c9e380caf7c",
+          "ingested_at": "2026-11-06T17:47:23Z",
           "review_status": "auto_ok",
           "_validation": {
             "ok": true,
             "errors": [],
-            "warnings": [],
+            "hard_errors": [],
+            "warnings": [
+              "source_published_at_iso_not_literal_in_source"
+            ],
+            "attempts": 1,
             "needs_human_review": false
-          }
+          },
+          "source_hash_status": "verified",
+          "source_hash_basis": "source_body",
+          "publish_status": "published",
+          "published_at": "2026-11-06T17:47:23Z"
         },
         "primary_source": {
           "name": "MOFCOM",
@@ -4263,7 +4424,7 @@
           "compliance_window": "This rule is effective October 19, 2026 and remains effective through October 19, 2031.",
           "docket_url": "https://www.federalregister.gov/documents/2026/10/19/2026-21371/marine-mammals-incidental-take-of-polar-bears-and-pacific-walruses-in-the-beaufort-sea-and-north",
           "primary_source_type": "Federal Register",
-          "source_published_at": "2026-10-19T12:00:00Z",
+          "source_published_at": "2026-10-19",
           "quantitative_anchors": [],
           "history_table": null,
           "extraction_note": "Federal Register API document 2026-21371",
@@ -4292,7 +4453,7 @@
           "provenance_status": "OFFICIAL_GAZETTE_VERIFIED",
           "document_identifier": "2026-21371",
           "impact_tier": 1,
-          "tier_rationale": "Tier 1: non-binding study, strategy, funding notice or preliminary monitoring.",
+          "tier_rationale": "Tier 1: non-binding study, strategy, funding, meeting readout or preliminary monitoring.",
           "confidence_rating": "HIGH",
           "confidence_rationale": "Official primary text provided with key fields explicit and not translated.",
           "market_share_stated": null,
@@ -4301,15 +4462,24 @@
           "data_anchors": [],
           "prompt_version": "v3",
           "model_version": "rules-enrich-v130+v3",
-          "source_hash": "b96c733ba5b664c964c6276e3a7a4e606c88c136ba88975fabbf885873bf7b14",
-          "ingested_at": "2026-11-06T17:37:17Z",
+          "source_hash": "692f0713c82f2c638cc2d2ddb1d7088fe84bb2cf8c30b045a95159d5eb98b5a4",
+          "ingested_at": "2026-11-06T17:47:23Z",
           "review_status": "auto_ok",
           "_validation": {
             "ok": true,
             "errors": [],
-            "warnings": [],
+            "hard_errors": [],
+            "warnings": [
+              "effective_date_iso_not_literal_in_source",
+              "source_published_at_iso_not_literal_in_source"
+            ],
+            "attempts": 1,
             "needs_human_review": false
-          }
+          },
+          "source_hash_status": "verified",
+          "source_hash_basis": "source_body",
+          "publish_status": "published",
+          "published_at": "2026-11-06T17:47:23Z"
         },
         "primary_source": {
           "name": "Federal Register",
@@ -4413,7 +4583,7 @@
           "compliance_window": null,
           "docket_url": "https://gazette.gc.ca/rp-pr/p1/2026/2026-10-17/html/reg1-eng.html",
           "primary_source_type": "Canada Gazette",
-          "source_published_at": "2026-10-17T12:00:00Z",
+          "source_published_at": "2026-10-17",
           "quantitative_anchors": [],
           "history_table": null,
           "extraction_note": "Extracted from bundled official text only; empty fields are unknown, not estimated.",
@@ -4452,15 +4622,23 @@
           "data_anchors": [],
           "prompt_version": "v3",
           "model_version": "rules-enrich-v130+v3",
-          "source_hash": "7e069d838d5cd3a2a569d4c98cb77861799055e16cefd8ff4200ff7587db879f",
-          "ingested_at": "2026-11-06T17:37:17Z",
+          "source_hash": "10c8660ff95c544bfcd0b2f3bba8bcb16117d164d347f657349dd36e519cec81",
+          "ingested_at": "2026-11-06T17:47:23Z",
           "review_status": "auto_ok",
           "_validation": {
             "ok": true,
             "errors": [],
-            "warnings": [],
+            "hard_errors": [],
+            "warnings": [
+              "source_published_at_iso_not_literal_in_source"
+            ],
+            "attempts": 1,
             "needs_human_review": false
-          }
+          },
+          "source_hash_status": "verified",
+          "source_hash_basis": "source_body",
+          "publish_status": "published",
+          "published_at": "2026-11-06T17:47:23Z"
         },
         "primary_source": {
           "name": "Canada Gazette",
@@ -4604,7 +4782,7 @@
           "compliance_window": null,
           "docket_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/260708/dq260708d-eng.htm",
           "primary_source_type": "Official government",
-          "source_published_at": "2026-10-16T12:00:00Z",
+          "source_published_at": "2026-10-16",
           "quantitative_anchors": [
             {
               "value": "7,000",
@@ -4647,7 +4825,7 @@
           "provenance_status": "OFFICIAL_NON_GAZETTE",
           "document_identifier": null,
           "impact_tier": 1,
-          "tier_rationale": "Tier 1: non-binding study, strategy, funding notice or preliminary monitoring.",
+          "tier_rationale": "Tier 1: non-binding study, strategy, funding, meeting readout or preliminary monitoring.",
           "confidence_rating": "HIGH",
           "confidence_rationale": "Official primary text provided with key fields explicit and not translated.",
           "market_share_stated": null,
@@ -4671,15 +4849,23 @@
           ],
           "prompt_version": "v3",
           "model_version": "rules-enrich-v130+v3",
-          "source_hash": "40751ddd7bf6ac3980979761640d64c60a36a076a3346fa10dc932061ca2871d",
-          "ingested_at": "2026-11-06T17:37:17Z",
+          "source_hash": "50132f22dc0f006bf020c3de0ffdd54ed514260e08028036ff2210b82a7ed3ad",
+          "ingested_at": "2026-11-06T17:47:23Z",
           "review_status": "auto_ok",
           "_validation": {
             "ok": true,
             "errors": [],
-            "warnings": [],
+            "hard_errors": [],
+            "warnings": [
+              "source_published_at_iso_not_literal_in_source"
+            ],
+            "attempts": 1,
             "needs_human_review": false
-          }
+          },
+          "source_hash_status": "verified",
+          "source_hash_basis": "source_body",
+          "publish_status": "published",
+          "published_at": "2026-11-06T17:47:23Z"
         },
         "primary_source": {
           "name": "Official government",
@@ -4784,7 +4970,7 @@
           "compliance_window": null,
           "docket_url": null,
           "primary_source_type": "Secondary (corroboration)",
-          "source_published_at": "2026-10-16T12:00:00Z",
+          "source_published_at": "2026-10-16",
           "quantitative_anchors": [
             {
               "value": "$581 billion",
@@ -4829,7 +5015,7 @@
           "provenance_status": "SECONDARY_REPORTING_PRIMARY_PENDING",
           "document_identifier": null,
           "impact_tier": 1,
-          "tier_rationale": "Tier 1: non-binding study, strategy, funding notice or preliminary monitoring.",
+          "tier_rationale": "Tier 1: non-binding study, strategy, funding, meeting readout or preliminary monitoring.",
           "confidence_rating": "LOW",
           "confidence_rationale": "Secondary source only without official primary text.",
           "market_share_stated": null,
@@ -4853,15 +5039,22 @@
           ],
           "prompt_version": "v3",
           "model_version": "rules-enrich-v130+v3",
-          "source_hash": "499f4ee2f0c7bba73c411929860ad554a760645bef5a5b9bc673f336bc7dff7d",
-          "ingested_at": "2026-11-06T17:37:17Z",
+          "source_hash": "baa7f46711a97beeadf8ea8413af4049759b308426f25eec3748bd0c5e42aa52",
+          "ingested_at": "2026-11-06T17:47:23Z",
           "review_status": "needs_human_review",
           "_validation": {
             "ok": true,
             "errors": [],
-            "warnings": [],
+            "hard_errors": [],
+            "warnings": [
+              "source_published_at_iso_not_literal_in_source"
+            ],
+            "attempts": 1,
             "needs_human_review": true
-          }
+          },
+          "source_hash_status": "verified",
+          "source_hash_basis": "source_body",
+          "publish_status": "needs_review"
         },
         "key_number": {
           "value": "$581 billion",
@@ -4988,7 +5181,7 @@
           "compliance_window": null,
           "docket_url": "https://www.canada.ca/en/natural-resources-canada/news/2026/10/thompson-mine-complex-transaction-closes-helping-secure-a-stronger-future-for-canadian-nickel.html",
           "primary_source_type": "Government of Canada news release",
-          "source_published_at": "2026-10-16T12:00:00Z",
+          "source_published_at": "2026-10-16",
           "quantitative_anchors": [],
           "history_table": {
             "title": "Nickel price",
@@ -5072,7 +5265,7 @@
           "provenance_status": "OFFICIAL_NON_GAZETTE",
           "document_identifier": null,
           "impact_tier": 1,
-          "tier_rationale": "Tier 1: non-binding study, strategy, funding notice or preliminary monitoring.",
+          "tier_rationale": "Tier 1: non-binding study, strategy, funding, meeting readout or preliminary monitoring.",
           "confidence_rating": "HIGH",
           "confidence_rationale": "Official primary text provided with key fields explicit and not translated.",
           "market_share_stated": null,
@@ -5081,15 +5274,23 @@
           "data_anchors": [],
           "prompt_version": "v3",
           "model_version": "rules-enrich-v130+v3",
-          "source_hash": "514bdb140e7a5d4bd6cd42628869bfe6a4993b964fb239e56560e67acf8c043b",
-          "ingested_at": "2026-11-06T17:37:17Z",
+          "source_hash": "298a5b586b60d23f3e3acb318b6b05d91d93371d38447e390397533be3e9d03b",
+          "ingested_at": "2026-11-06T17:47:23Z",
           "review_status": "auto_ok",
           "_validation": {
             "ok": true,
             "errors": [],
-            "warnings": [],
+            "hard_errors": [],
+            "warnings": [
+              "source_published_at_iso_not_literal_in_source"
+            ],
+            "attempts": 1,
             "needs_human_review": false
-          }
+          },
+          "source_hash_status": "verified",
+          "source_hash_basis": "source_body",
+          "publish_status": "published",
+          "published_at": "2026-11-06T17:47:23Z"
         },
         "primary_source": {
           "name": "Government of Canada news release",
@@ -5282,7 +5483,7 @@
           "compliance_window": null,
           "docket_url": "https://www.canada.ca/en/natural-resources-canada/news/2026/05/canada-invests-in-arctic-infrastructure-to-bring-critical-minerals-to-market-and-strengthen-northern-communities.html",
           "primary_source_type": "Official government",
-          "source_published_at": "2026-10-16T12:00:00Z",
+          "source_published_at": "2026-10-16",
           "quantitative_anchors": [
             {
               "value": "8,612",
@@ -5373,7 +5574,7 @@
           "provenance_status": "OFFICIAL_NON_GAZETTE",
           "document_identifier": null,
           "impact_tier": 1,
-          "tier_rationale": "Tier 1: non-binding study, strategy, funding notice or preliminary monitoring.",
+          "tier_rationale": "Tier 1: non-binding study, strategy, funding, meeting readout or preliminary monitoring.",
           "confidence_rating": "HIGH",
           "confidence_rationale": "Official primary text provided with key fields explicit and not translated.",
           "market_share_stated": null,
@@ -5390,15 +5591,24 @@
           ],
           "prompt_version": "v3",
           "model_version": "rules-enrich-v130+v3",
-          "source_hash": "40b19a092038057185290dca47cbc712c9563cbce77c77766ba3aec5cbf3ca84",
-          "ingested_at": "2026-11-06T17:37:17Z",
+          "source_hash": "4395d1ab8c63685582242065d5e1701a4dad25d5b49a82c7086414a2684ad962",
+          "ingested_at": "2026-11-06T17:47:23Z",
           "review_status": "auto_ok",
           "_validation": {
             "ok": true,
             "errors": [],
-            "warnings": [],
+            "hard_errors": [],
+            "warnings": [
+              "effective_date_iso_not_literal_in_source",
+              "source_published_at_iso_not_literal_in_source"
+            ],
+            "attempts": 1,
             "needs_human_review": false
-          }
+          },
+          "source_hash_status": "verified",
+          "source_hash_basis": "source_body",
+          "publish_status": "published",
+          "published_at": "2026-11-06T17:47:23Z"
         },
         "primary_source": {
           "name": "Official government",
@@ -5567,7 +5777,7 @@
           "compliance_window": null,
           "docket_url": "https://www.canada.ca/en/housing-infrastructure-communities/news/2026/01/delivering-on-more-homes-for-nunavut.html",
           "primary_source_type": "Official government",
-          "source_published_at": "2026-10-15T12:00:00Z",
+          "source_published_at": "2026-10-15",
           "quantitative_anchors": [
             {
               "value": "750",
@@ -5609,7 +5819,7 @@
           "provenance_status": "OFFICIAL_NON_GAZETTE",
           "document_identifier": null,
           "impact_tier": 1,
-          "tier_rationale": "Tier 1: non-binding study, strategy, funding notice or preliminary monitoring.",
+          "tier_rationale": "Tier 1: non-binding study, strategy, funding, meeting readout or preliminary monitoring.",
           "confidence_rating": "MEDIUM",
           "confidence_rationale": "Official text partial or translated, or key fields incomplete.",
           "market_share_stated": null,
@@ -5633,15 +5843,23 @@
           ],
           "prompt_version": "v3",
           "model_version": "rules-enrich-v130+v3",
-          "source_hash": "41c0174071573d1afecc31e4bb37fbcfc36e6df88e8257add867763dedbeda3c",
-          "ingested_at": "2026-11-06T17:37:17Z",
+          "source_hash": "85cedd7d9d380f98a729592f143735ba32bdb1645a0145c03f29f79877893f5c",
+          "ingested_at": "2026-11-06T17:47:23Z",
           "review_status": "auto_ok",
           "_validation": {
             "ok": true,
             "errors": [],
-            "warnings": [],
+            "hard_errors": [],
+            "warnings": [
+              "source_published_at_iso_not_literal_in_source"
+            ],
+            "attempts": 1,
             "needs_human_review": false
-          }
+          },
+          "source_hash_status": "verified",
+          "source_hash_basis": "source_body",
+          "publish_status": "published",
+          "published_at": "2026-11-06T17:47:23Z"
         },
         "primary_source": {
           "name": "Official government",
@@ -5800,7 +6018,7 @@
           "compliance_window": null,
           "docket_url": "https://proof.utoronto.ca/2026/new-data-on-household-food-insecurity-in-2025/",
           "primary_source_type": "PROOF (University of Toronto)",
-          "source_published_at": "2026-10-15T12:00:00Z",
+          "source_published_at": "2026-10-15",
           "quantitative_anchors": [
             {
               "value": "56.4%",
@@ -5838,7 +6056,7 @@
           "provenance_status": "SECONDARY_REPORTING_PRIMARY_PENDING",
           "document_identifier": null,
           "impact_tier": 1,
-          "tier_rationale": "Tier 1: non-binding study, strategy, funding notice or preliminary monitoring.",
+          "tier_rationale": "Tier 1: non-binding study, strategy, funding, meeting readout or preliminary monitoring.",
           "confidence_rating": "MEDIUM",
           "confidence_rationale": "Official text partial or translated, or key fields incomplete.",
           "market_share_stated": null,
@@ -5855,15 +6073,23 @@
           ],
           "prompt_version": "v3",
           "model_version": "rules-enrich-v130+v3",
-          "source_hash": "eb45f0fe198789c63f706e258d81913fae41c9582d43fd79fe0c859b586aa06b",
-          "ingested_at": "2026-11-06T17:37:17Z",
+          "source_hash": "ea2707236293ac638914ef0d68479a91010f26987d70bca8f6a057654c100d16",
+          "ingested_at": "2026-11-06T17:47:23Z",
           "review_status": "auto_ok",
           "_validation": {
             "ok": true,
             "errors": [],
-            "warnings": [],
+            "hard_errors": [],
+            "warnings": [
+              "source_published_at_iso_not_literal_in_source"
+            ],
+            "attempts": 1,
             "needs_human_review": false
-          }
+          },
+          "source_hash_status": "verified",
+          "source_hash_basis": "source_body",
+          "publish_status": "published",
+          "published_at": "2026-11-06T17:47:23Z"
         },
         "primary_source": {
           "name": "PROOF (University of Toronto)",
@@ -5976,7 +6202,7 @@
           "compliance_window": null,
           "docket_url": "https://www.canada.ca/en/defence-investment-agency/news/2026/08/the-government-of-canada-awards-a-military-communications-contract-to-support-arctic-sovereignty-and-national-security0.html",
           "primary_source_type": "Official government",
-          "source_published_at": "2026-10-15T12:00:00Z",
+          "source_published_at": "2026-10-15",
           "quantitative_anchors": [
             {
               "value": "C$2.3 billion",
@@ -6022,7 +6248,7 @@
           "provenance_status": "OFFICIAL_NON_GAZETTE",
           "document_identifier": null,
           "impact_tier": 1,
-          "tier_rationale": "Tier 1: non-binding study, strategy, funding notice or preliminary monitoring.",
+          "tier_rationale": "Tier 1: non-binding study, strategy, funding, meeting readout or preliminary monitoring.",
           "confidence_rating": "MEDIUM",
           "confidence_rationale": "Official text partial or translated, or key fields incomplete.",
           "market_share_stated": null,
@@ -6046,15 +6272,23 @@
           ],
           "prompt_version": "v3",
           "model_version": "rules-enrich-v130+v3",
-          "source_hash": "cadffc284a63cbfc2072832186123e18d2e803c7aa725da53242836a875e8930",
-          "ingested_at": "2026-11-06T17:37:17Z",
+          "source_hash": "51f48a0c5bdf33299bc8b0b8bd3b85e607e87445f171891c94b087e9b15eee11",
+          "ingested_at": "2026-11-06T17:47:23Z",
           "review_status": "auto_ok",
           "_validation": {
             "ok": true,
             "errors": [],
-            "warnings": [],
+            "hard_errors": [],
+            "warnings": [
+              "source_published_at_iso_not_literal_in_source"
+            ],
+            "attempts": 1,
             "needs_human_review": false
-          }
+          },
+          "source_hash_status": "verified",
+          "source_hash_basis": "source_body",
+          "publish_status": "published",
+          "published_at": "2026-11-06T17:47:23Z"
         },
         "primary_source": {
           "name": "Official government",
@@ -6190,7 +6424,7 @@
           "compliance_window": null,
           "docket_url": "https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/10/20261015-3/",
           "primary_source_type": "Official government",
-          "source_published_at": "2026-10-15T12:00:00Z",
+          "source_published_at": "2026-10-15",
           "quantitative_anchors": [
             {
               "value": "60%",
@@ -6245,17 +6479,23 @@
           ],
           "prompt_version": "v3",
           "model_version": "rules-enrich-v130+v3",
-          "source_hash": "511a299e2d443e3579f58a3c3616d771a5b93854164456478c161b05ae7acbd0",
-          "ingested_at": "2026-11-06T17:37:17Z",
+          "source_hash": "34977cce788dcd0268a84ba1e75c94d82eb361679054fc08c88f2634727abaa6",
+          "ingested_at": "2026-11-06T17:47:23Z",
           "review_status": "auto_ok",
           "_validation": {
             "ok": true,
             "errors": [],
+            "hard_errors": [],
             "warnings": [
-              "anchor_dropped_ungrounded"
+              "source_published_at_iso_not_literal_in_source"
             ],
+            "attempts": 1,
             "needs_human_review": false
-          }
+          },
+          "source_hash_status": "verified",
+          "source_hash_basis": "source_body",
+          "publish_status": "published",
+          "published_at": "2026-11-06T17:47:23Z"
         },
         "primary_source": {
           "name": "Official government",
@@ -6274,7 +6514,7 @@
       "id": "6acf6f0f0708b0daf40ec136",
       "published": "2026-10-14T12:01:42.613Z",
       "kicker": "Arctic · Policy Signal",
-      "title": "Asia is building demand for Russia's Arctic route",
+      "title": "China MFA | Meeting readout | Polar Silk Road alignment with Russia NSR",
       "titleMarkup": "Asia is lining up behind Russia's [[Arctic route]]",
       "topics": [
         "arctic"
@@ -6397,9 +6637,9 @@
         "key": "arctic-icebreaker"
       },
       "signal": {
-        "so_what": "Shippers and LNG buyers gain a shorter route; sanctions risk rises with use.",
+        "so_what": "Asian carriers and LNG buyers watch NSR timing; sanctions exposure remains a separate compliance question.",
         "n_sources": 6,
-        "signal_title": "Asia is building demand for Russia's Arctic route",
+        "signal_title": "China MFA | Meeting readout | Polar Silk Road alignment with Russia NSR",
         "crux": "China, India and South Korea each moved closer to Russia's Northern Sea Route in one week.",
         "importance": "High",
         "impact_score": 73,
@@ -6429,11 +6669,11 @@
         "source_url": "https://www.fmprc.gov.cn/mfa_eng/wjbzhd/202610/t20261014_12040281.html",
         "published_date": "2026-10-14",
         "policy": {
-          "mechanism_headline": "Asia is building demand for Russia's Arctic route",
+          "mechanism_headline": "China MFA | Meeting readout | Polar Silk Road alignment with Russia NSR",
           "body": "China, India and South Korea each moved closer to Russia's Northern Sea Route in one week.",
-          "instrument_type": null,
+          "instrument_type": "STUDY_OR_STATEMENT",
           "policy_vector": "Arctic policy",
-          "procedural_stage": "enforcement",
+          "procedural_stage": null,
           "jurisdiction": "Russia",
           "hs_code": null,
           "eccn": null,
@@ -6441,7 +6681,7 @@
           "compliance_window": null,
           "docket_url": "https://www.fmprc.gov.cn/mfa_eng/wjbzhd/202610/t20261014_12040281.html",
           "primary_source_type": "Official government",
-          "source_published_at": "2026-10-14T12:00:00Z",
+          "source_published_at": "2026-10-14",
           "quantitative_anchors": [
             {
               "value": "20 days",
@@ -6455,7 +6695,7 @@
           "extraction_note": "Extracted from bundled official text only; empty fields are unknown, not estimated.",
           "confidence": 80,
           "corrections_log": [],
-          "impact_subline": "Shippers and LNG buyers gain a shorter route; sanctions risk rises with use.",
+          "impact_subline": "Asian carriers and LNG buyers watch NSR timing; sanctions exposure remains a separate compliance question.",
           "importance_tier": "High",
           "time_horizon": "Near term",
           "geo_impact": [
@@ -6482,11 +6722,11 @@
           "provenance_status": "OFFICIAL_NON_GAZETTE",
           "document_identifier": null,
           "impact_tier": 1,
-          "tier_rationale": "Tier 1: secondary/official reporting on shipping demand; no binding restriction stated.",
+          "tier_rationale": "Tier 1: diplomatic meeting readout; no binding restriction stated in source.",
           "confidence_rating": "MEDIUM",
           "confidence_rationale": "Official text partial or translated, or key fields incomplete.",
           "market_share_stated": null,
-          "operational_directive": "Shippers and LNG buyers gain a shorter route; sanctions risk rises with use.",
+          "operational_directive": "Asian carriers and LNG buyers watch NSR timing; sanctions exposure remains a separate compliance question.",
           "source_url": "https://www.fmprc.gov.cn/mfa_eng/wjbzhd/202610/t20261014_12040281.html",
           "data_anchors": [
             {
@@ -6499,15 +6739,23 @@
           ],
           "prompt_version": "v3",
           "model_version": "rules-enrich-v130+v3",
-          "source_hash": "a47d911f9a19cbd6719559e1d7de1c16bfe8f8c72c292fde00f8034cf23b47cc",
-          "ingested_at": "2026-11-06T17:37:17Z",
+          "source_hash": "568f4e397189eac796b96130d765abe9a1e95a900b635e5fd83d73d6c16eb729",
+          "ingested_at": "2026-11-06T17:47:23Z",
           "review_status": "auto_ok",
           "_validation": {
             "ok": true,
             "errors": [],
-            "warnings": [],
-            "needs_human_review": true
-          }
+            "hard_errors": [],
+            "warnings": [
+              "source_published_at_iso_not_literal_in_source"
+            ],
+            "attempts": 1,
+            "needs_human_review": false
+          },
+          "source_hash_status": "verified",
+          "source_hash_basis": "source_body",
+          "publish_status": "published",
+          "published_at": "2026-11-06T17:47:23Z"
         },
         "primary_source": {
           "name": "Official government",
@@ -6644,7 +6892,7 @@
           "compliance_window": null,
           "docket_url": "https://www.canada.ca/en/economic-development-southern-ontario/news/2026/10/government-of-canada-expands-support-to-adopt-and-commercialize-artificial-intelligence.html",
           "primary_source_type": "Official government",
-          "source_published_at": "2026-10-13T12:00:00Z",
+          "source_published_at": "2026-10-13",
           "quantitative_anchors": [
             {
               "value": "$500",
@@ -6679,7 +6927,7 @@
           "provenance_status": "OFFICIAL_NON_GAZETTE",
           "document_identifier": null,
           "impact_tier": 1,
-          "tier_rationale": "Tier 1: non-binding study, strategy, funding notice or preliminary monitoring.",
+          "tier_rationale": "Tier 1: non-binding study, strategy, funding, meeting readout or preliminary monitoring.",
           "confidence_rating": "HIGH",
           "confidence_rationale": "Official primary text provided with key fields explicit and not translated.",
           "market_share_stated": null,
@@ -6696,17 +6944,23 @@
           ],
           "prompt_version": "v3",
           "model_version": "rules-enrich-v130+v3",
-          "source_hash": "839afff8942f448f0d458594cee98e691d7a0738290d6874ad7f85a1f420e047",
-          "ingested_at": "2026-11-06T17:37:17Z",
+          "source_hash": "2362df6fab0673785b624649bc9802db70e9f7d1efbbea7c8c394f26d5a73d51",
+          "ingested_at": "2026-11-06T17:47:23Z",
           "review_status": "auto_ok",
           "_validation": {
             "ok": true,
             "errors": [],
+            "hard_errors": [],
             "warnings": [
-              "anchor_dropped_ungrounded"
+              "source_published_at_iso_not_literal_in_source"
             ],
+            "attempts": 1,
             "needs_human_review": false
-          }
+          },
+          "source_hash_status": "verified",
+          "source_hash_basis": "source_body",
+          "publish_status": "published",
+          "published_at": "2026-11-06T17:47:23Z"
         },
         "primary_source": {
           "name": "Official government",
@@ -6876,7 +7130,7 @@
           "compliance_window": null,
           "docket_url": "https://www.canada.ca/en/global-affairs/news/2026/10/pledge-on-maintaining-the-integrity-of-the-international-law-of-the-sea--no-fees--no-tolls.html",
           "primary_source_type": "Official government",
-          "source_published_at": "2026-10-13T12:00:00Z",
+          "source_published_at": "2026-10-13",
           "quantitative_anchors": [
             {
               "value": "104 vs 35",
@@ -6915,7 +7169,7 @@
           "provenance_status": "OFFICIAL_NON_GAZETTE",
           "document_identifier": null,
           "impact_tier": 1,
-          "tier_rationale": "Tier 1: non-binding study, strategy, funding notice or preliminary monitoring.",
+          "tier_rationale": "Tier 1: non-binding study, strategy, funding, meeting readout or preliminary monitoring.",
           "confidence_rating": "MEDIUM",
           "confidence_rationale": "Official text partial or translated, or key fields incomplete.",
           "market_share_stated": null,
@@ -6932,15 +7186,23 @@
           ],
           "prompt_version": "v3",
           "model_version": "rules-enrich-v130+v3",
-          "source_hash": "9d05f734923dd7588045f13305faaaf4d06b53152d469feef7fa5f5709b429b9",
-          "ingested_at": "2026-11-06T17:37:17Z",
+          "source_hash": "db87a3e18df395f30a9095e3f7dbfda673d40ee2fc2cf37a55d13ee9034e68a7",
+          "ingested_at": "2026-11-06T17:47:23Z",
           "review_status": "auto_ok",
           "_validation": {
             "ok": true,
             "errors": [],
-            "warnings": [],
+            "hard_errors": [],
+            "warnings": [
+              "source_published_at_iso_not_literal_in_source"
+            ],
+            "attempts": 1,
             "needs_human_review": false
-          }
+          },
+          "source_hash_status": "verified",
+          "source_hash_basis": "source_body",
+          "publish_status": "published",
+          "published_at": "2026-11-06T17:47:23Z"
         },
         "primary_source": {
           "name": "Official government",
@@ -7037,7 +7299,7 @@
           "compliance_window": null,
           "docket_url": "https://datacenters.atmeta.com/wp-content/uploads/2025/02/Metas-Odense-Data-Center.pdf",
           "primary_source_type": "Meta",
-          "source_published_at": "2026-10-13T12:00:00Z",
+          "source_published_at": "2026-10-13",
           "quantitative_anchors": [],
           "history_table": null,
           "extraction_note": "Extracted from bundled official text only; empty fields are unknown, not estimated.",
@@ -7068,7 +7330,7 @@
           "provenance_status": "SECONDARY_REPORTING_PRIMARY_PENDING",
           "document_identifier": null,
           "impact_tier": 1,
-          "tier_rationale": "Tier 1: non-binding study, strategy, funding notice or preliminary monitoring.",
+          "tier_rationale": "Tier 1: non-binding study, strategy, funding, meeting readout or preliminary monitoring.",
           "confidence_rating": "MEDIUM",
           "confidence_rationale": "Official text partial or translated, or key fields incomplete.",
           "market_share_stated": null,
@@ -7077,15 +7339,23 @@
           "data_anchors": [],
           "prompt_version": "v3",
           "model_version": "rules-enrich-v130+v3",
-          "source_hash": "aa15511d93ba31bfa3d64e853e1eff892a7571540b0aaae73ea48087a01330ac",
-          "ingested_at": "2026-11-06T17:37:17Z",
+          "source_hash": "f38396d447cc4df1eda1b0e19b9366f6d57bcdba0139326fde9bed9ac5568ecc",
+          "ingested_at": "2026-11-06T17:47:23Z",
           "review_status": "auto_ok",
           "_validation": {
             "ok": true,
             "errors": [],
-            "warnings": [],
+            "hard_errors": [],
+            "warnings": [
+              "source_published_at_iso_not_literal_in_source"
+            ],
+            "attempts": 1,
             "needs_human_review": false
-          }
+          },
+          "source_hash_status": "verified",
+          "source_hash_basis": "source_body",
+          "publish_status": "published",
+          "published_at": "2026-11-06T17:47:23Z"
         },
         "primary_source": {
           "name": "Meta",
@@ -7210,7 +7480,7 @@
           "compliance_window": null,
           "docket_url": "https://www.datacenterdynamics.com/en/news/indigenous-it-firm-eyes-data-center-campus-in-canadas-northwest-territories/",
           "primary_source_type": "DatacenterDynamics (DCD)",
-          "source_published_at": "2026-10-13T12:00:00Z",
+          "source_published_at": "2026-10-13",
           "quantitative_anchors": [
             {
               "value": "US$30–60",
@@ -7265,15 +7535,23 @@
           ],
           "prompt_version": "v3",
           "model_version": "rules-enrich-v130+v3",
-          "source_hash": "3593f1ad0ffc98e0f1d6fdb4adfc365796e65cbb755a9838d9d34076bc66b972",
-          "ingested_at": "2026-11-06T17:37:17Z",
+          "source_hash": "815c36830c8bc2425a424f804c80b969748005078d90109ca2305e6578cf76c7",
+          "ingested_at": "2026-11-06T17:47:23Z",
           "review_status": "auto_ok",
           "_validation": {
             "ok": true,
             "errors": [],
-            "warnings": [],
+            "hard_errors": [],
+            "warnings": [
+              "source_published_at_iso_not_literal_in_source"
+            ],
+            "attempts": 1,
             "needs_human_review": false
-          }
+          },
+          "source_hash_status": "verified",
+          "source_hash_basis": "source_body",
+          "publish_status": "published",
+          "published_at": "2026-11-06T17:47:23Z"
         },
         "primary_source": {
           "name": "DatacenterDynamics (DCD)",
@@ -7426,7 +7704,7 @@
           "compliance_window": null,
           "docket_url": "https://www.presidencia.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15506.htm",
           "primary_source_type": "Official government",
-          "source_published_at": "2026-10-13T12:00:00Z",
+          "source_published_at": "2026-10-13",
           "quantitative_anchors": [],
           "history_table": null,
           "extraction_note": "Extracted from bundled official text only; empty fields are unknown, not estimated.",
@@ -7459,7 +7737,7 @@
           "provenance_status": "SECONDARY_REPORTING_PRIMARY_PENDING",
           "document_identifier": null,
           "impact_tier": 1,
-          "tier_rationale": "Tier 1: non-binding study, strategy, funding notice or preliminary monitoring.",
+          "tier_rationale": "Tier 1: non-binding study, strategy, funding, meeting readout or preliminary monitoring.",
           "confidence_rating": "HIGH",
           "confidence_rationale": "Official primary text provided with key fields explicit and not translated.",
           "market_share_stated": null,
@@ -7468,17 +7746,23 @@
           "data_anchors": [],
           "prompt_version": "v3",
           "model_version": "rules-enrich-v130+v3",
-          "source_hash": "524983b85ab06f0c0d4ed613bfab8bc15d126575546956156ad41829dccd84ca",
-          "ingested_at": "2026-11-06T17:37:17Z",
+          "source_hash": "1138eaf4538a8c4a8069f09efa9264baa10cbe75d94ce164875e60255a2e1233",
+          "ingested_at": "2026-11-06T17:47:23Z",
           "review_status": "auto_ok",
           "_validation": {
             "ok": true,
             "errors": [],
+            "hard_errors": [],
             "warnings": [
-              "anchor_dropped_ungrounded"
+              "source_published_at_iso_not_literal_in_source"
             ],
+            "attempts": 1,
             "needs_human_review": false
-          }
+          },
+          "source_hash_status": "verified",
+          "source_hash_basis": "source_body",
+          "publish_status": "published",
+          "published_at": "2026-11-06T17:47:23Z"
         },
         "primary_source": {
           "name": "Official government",
@@ -7607,7 +7891,7 @@
           "compliance_window": null,
           "docket_url": "https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/19292-AI-Act-Implementing-Act-Articles-75c-75d_en",
           "primary_source_type": "Official government",
-          "source_published_at": "2026-10-12T12:00:00Z",
+          "source_published_at": "2026-10-12",
           "quantitative_anchors": [
             {
               "value": "10",
@@ -7661,15 +7945,23 @@
           ],
           "prompt_version": "v3",
           "model_version": "rules-enrich-v130+v3",
-          "source_hash": "9277eee9405e9892c3faed3e9056c8ed93c84a970a1ec2c585dd2607cccbe364",
-          "ingested_at": "2026-11-06T17:37:17Z",
+          "source_hash": "c6436632e7fd7dc5a96417441970e3b75a1d4c70a5a6cdd9cbf07cb9c2b0f43b",
+          "ingested_at": "2026-11-06T17:47:23Z",
           "review_status": "auto_ok",
           "_validation": {
             "ok": true,
             "errors": [],
-            "warnings": [],
+            "hard_errors": [],
+            "warnings": [
+              "source_published_at_iso_not_literal_in_source"
+            ],
+            "attempts": 1,
             "needs_human_review": false
-          }
+          },
+          "source_hash_status": "verified",
+          "source_hash_basis": "source_body",
+          "publish_status": "published",
+          "published_at": "2026-11-06T17:47:23Z"
         },
         "primary_source": {
           "name": "Official government",
@@ -7794,7 +8086,7 @@
           "compliance_window": null,
           "docket_url": "https://www.whitehouse.gov/briefings-statements/2026/09/agreement-between-the-government-of-the-united-states-of-america-and-the-government-of-the-kingdom-of-denmark-together-with-the-government-of-greenland-to-amend-and-supplement-the-agreement-of-27-apri/",
           "primary_source_type": "Official government",
-          "source_published_at": "2026-10-12T12:00:00Z",
+          "source_published_at": "2026-10-12",
           "quantitative_anchors": [
             {
               "value": "2",
@@ -7834,7 +8126,7 @@
           "provenance_status": "OFFICIAL_NON_GAZETTE",
           "document_identifier": null,
           "impact_tier": 1,
-          "tier_rationale": "Tier 1: non-binding study, strategy, funding notice or preliminary monitoring.",
+          "tier_rationale": "Tier 1: non-binding study, strategy, funding, meeting readout or preliminary monitoring.",
           "confidence_rating": "HIGH",
           "confidence_rationale": "Official primary text provided with key fields explicit and not translated.",
           "market_share_stated": null,
@@ -7851,15 +8143,23 @@
           ],
           "prompt_version": "v3",
           "model_version": "rules-enrich-v130+v3",
-          "source_hash": "f9178c8d5397b5c7bf0b5ee99d1528f844ac5b4acf924ddceb857451c8cb2527",
-          "ingested_at": "2026-11-06T17:37:17Z",
+          "source_hash": "09bab2e178ebcd5dd1ed0586df15e7652293e98a8dddc24c1dbfbb5cfa7e362c",
+          "ingested_at": "2026-11-06T17:47:23Z",
           "review_status": "auto_ok",
           "_validation": {
             "ok": true,
             "errors": [],
-            "warnings": [],
+            "hard_errors": [],
+            "warnings": [
+              "source_published_at_iso_not_literal_in_source"
+            ],
+            "attempts": 1,
             "needs_human_review": false
-          }
+          },
+          "source_hash_status": "verified",
+          "source_hash_basis": "source_body",
+          "publish_status": "published",
+          "published_at": "2026-11-06T17:47:23Z"
         },
         "primary_source": {
           "name": "Official government",
@@ -8002,7 +8302,7 @@
           "compliance_window": null,
           "docket_url": "https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2113",
           "primary_source_type": "Official government",
-          "source_published_at": "2026-10-12T12:00:00Z",
+          "source_published_at": "2026-10-12",
           "quantitative_anchors": [
             {
               "value": "46",
@@ -8096,7 +8396,7 @@
           "provenance_status": "OFFICIAL_NON_GAZETTE",
           "document_identifier": null,
           "impact_tier": 1,
-          "tier_rationale": "Tier 1: non-binding study, strategy, funding notice or preliminary monitoring.",
+          "tier_rationale": "Tier 1: non-binding study, strategy, funding, meeting readout or preliminary monitoring.",
           "confidence_rating": "HIGH",
           "confidence_rationale": "Official primary text provided with key fields explicit and not translated.",
           "market_share_stated": null,
@@ -8113,15 +8413,23 @@
           ],
           "prompt_version": "v3",
           "model_version": "rules-enrich-v130+v3",
-          "source_hash": "a1ba9c58019d1df21b0f7de0260eb0e3fd3e19eb7e92555f3710828cab86acd7",
-          "ingested_at": "2026-11-06T17:37:17Z",
+          "source_hash": "7308675b9e4e71f0b7294db4bc49ca2976bc957d7c2459615006e09ae0a79aba",
+          "ingested_at": "2026-11-06T17:47:23Z",
           "review_status": "auto_ok",
           "_validation": {
             "ok": true,
             "errors": [],
-            "warnings": [],
+            "hard_errors": [],
+            "warnings": [
+              "source_published_at_iso_not_literal_in_source"
+            ],
+            "attempts": 1,
             "needs_human_review": false
-          }
+          },
+          "source_hash_status": "verified",
+          "source_hash_basis": "source_body",
+          "publish_status": "published",
+          "published_at": "2026-11-06T17:47:23Z"
         },
         "primary_source": {
           "name": "Official government",
@@ -8331,7 +8639,7 @@
           "compliance_window": null,
           "docket_url": "https://www.mofcom.gov.cn/zfxxgk/gkml/art/2025/art_b1bff63a6bdd412a99c84203dd30fd39.html",
           "primary_source_type": "MOFCOM",
-          "source_published_at": "2026-10-09T12:00:00Z",
+          "source_published_at": "2026-10-09",
           "quantitative_anchors": [
             {
               "value": "Jan 10",
@@ -8388,15 +8696,23 @@
           ],
           "prompt_version": "v3",
           "model_version": "rules-enrich-v130+v3",
-          "source_hash": "7dd159233304031e7a2f19760f0e0b1a26d75e1daadc0e971e2f8941134c56c8",
-          "ingested_at": "2026-11-06T17:37:17Z",
+          "source_hash": "2889d54246fe9d0675e23f37c4539f7f133e9121360aac490b0515f8a6da42c9",
+          "ingested_at": "2026-11-06T17:47:23Z",
           "review_status": "auto_ok",
           "_validation": {
             "ok": true,
             "errors": [],
-            "warnings": [],
+            "hard_errors": [],
+            "warnings": [
+              "source_published_at_iso_not_literal_in_source"
+            ],
+            "attempts": 1,
             "needs_human_review": false
-          }
+          },
+          "source_hash_status": "verified",
+          "source_hash_basis": "source_body",
+          "publish_status": "published",
+          "published_at": "2026-11-06T17:47:23Z"
         },
         "primary_source": {
           "name": "MOFCOM",
@@ -8518,7 +8834,7 @@
           "compliance_window": null,
           "docket_url": "https://ico.org.uk/about-the-ico/media-centre/news-and-blogs/2026/10/ico-secures-changes-from-leading-ai-developers-as-scrutiny-extends-to-ai-agents/",
           "primary_source_type": "UK Information Commissioner's Office (ICO)",
-          "source_published_at": "2026-10-09T12:00:00Z",
+          "source_published_at": "2026-10-09",
           "quantitative_anchors": [],
           "history_table": null,
           "extraction_note": "Extracted from bundled official text only; empty fields are unknown, not estimated.",
@@ -8555,17 +8871,23 @@
           "data_anchors": [],
           "prompt_version": "v3",
           "model_version": "rules-enrich-v130+v3",
-          "source_hash": "9020aea39c00833358c6ab0fd1a8877a5dedd4f4583f9a6bd32ca9bea56b3089",
-          "ingested_at": "2026-11-06T17:37:17Z",
+          "source_hash": "78cab278dedf1f8a0cf1f5a80307253fced3ab924275e87fdfbb9fbfe5d009c9",
+          "ingested_at": "2026-11-06T17:47:23Z",
           "review_status": "auto_ok",
           "_validation": {
             "ok": true,
             "errors": [],
+            "hard_errors": [],
             "warnings": [
-              "anchor_dropped_ungrounded"
+              "source_published_at_iso_not_literal_in_source"
             ],
+            "attempts": 1,
             "needs_human_review": false
-          }
+          },
+          "source_hash_status": "verified",
+          "source_hash_basis": "source_body",
+          "publish_status": "published",
+          "published_at": "2026-11-06T17:47:23Z"
         },
         "primary_source": {
           "name": "UK Information Commissioner's Office (ICO)",
@@ -8681,7 +9003,7 @@
           "compliance_window": null,
           "docket_url": "https://www.canada.ca/en/global-affairs/news/2026/10/canada-iceland-joint-statement.html",
           "primary_source_type": "Official government",
-          "source_published_at": "2026-10-09T12:00:00Z",
+          "source_published_at": "2026-10-09",
           "quantitative_anchors": [
             {
               "value": "19",
@@ -8720,7 +9042,7 @@
           "provenance_status": "OFFICIAL_NON_GAZETTE",
           "document_identifier": null,
           "impact_tier": 1,
-          "tier_rationale": "Tier 1: non-binding study, strategy, funding notice or preliminary monitoring.",
+          "tier_rationale": "Tier 1: non-binding study, strategy, funding, meeting readout or preliminary monitoring.",
           "confidence_rating": "MEDIUM",
           "confidence_rationale": "Official text partial or translated, or key fields incomplete.",
           "market_share_stated": null,
@@ -8737,15 +9059,23 @@
           ],
           "prompt_version": "v3",
           "model_version": "rules-enrich-v130+v3",
-          "source_hash": "692bbafb82b8694c8b2e6d073baa40f46d94b1c7f1be3f634f639b3d5a58561e",
-          "ingested_at": "2026-11-06T17:37:17Z",
+          "source_hash": "7d906d4bb9b622d0617dfcbeffc3b0c62404c37382c58459327ae0804c28a49c",
+          "ingested_at": "2026-11-06T17:47:23Z",
           "review_status": "auto_ok",
           "_validation": {
             "ok": true,
             "errors": [],
-            "warnings": [],
+            "hard_errors": [],
+            "warnings": [
+              "source_published_at_iso_not_literal_in_source"
+            ],
+            "attempts": 1,
             "needs_human_review": false
-          }
+          },
+          "source_hash_status": "verified",
+          "source_hash_basis": "source_body",
+          "publish_status": "published",
+          "published_at": "2026-11-06T17:47:23Z"
         },
         "primary_source": {
           "name": "Official government",
@@ -8858,7 +9188,7 @@
           "compliance_window": null,
           "docket_url": "https://www.grants.gov/search-results-detail/363481",
           "primary_source_type": "US federal funding opportunity",
-          "source_published_at": "2026-08-06T12:00:00Z",
+          "source_published_at": "2026-08-06",
           "quantitative_anchors": [
             {
               "value": "$100,000,000",
@@ -8894,7 +9224,7 @@
           "provenance_status": "SECONDARY_REPORTING_PRIMARY_PENDING",
           "document_identifier": null,
           "impact_tier": 1,
-          "tier_rationale": "Tier 1: non-binding study, strategy, funding notice or preliminary monitoring.",
+          "tier_rationale": "Tier 1: non-binding study, strategy, funding, meeting readout or preliminary monitoring.",
           "confidence_rating": "HIGH",
           "confidence_rationale": "Official primary text provided with key fields explicit and not translated.",
           "market_share_stated": null,
@@ -8911,15 +9241,23 @@
           ],
           "prompt_version": "v3",
           "model_version": "rules-enrich-v130+v3",
-          "source_hash": "bd05cb8d4d98ea9af4244cffdee07a803bf4cb0ff2f60e7c6028f872fb4da096",
-          "ingested_at": "2026-11-06T17:37:17Z",
+          "source_hash": "3c8d8a88e4650cb49889f6adbc30a9ce5ea41b598560331a0f8f09830da8257d",
+          "ingested_at": "2026-11-06T17:47:23Z",
           "review_status": "auto_ok",
           "_validation": {
             "ok": true,
             "errors": [],
-            "warnings": [],
+            "hard_errors": [],
+            "warnings": [
+              "source_published_at_iso_not_literal_in_source"
+            ],
+            "attempts": 1,
             "needs_human_review": false
-          }
+          },
+          "source_hash_status": "verified",
+          "source_hash_basis": "source_body",
+          "publish_status": "published",
+          "published_at": "2026-11-06T17:47:23Z"
         },
         "primary_source": {
           "name": "US federal funding opportunity",
@@ -9734,5 +10072,16 @@
         }
       }
     }
+  },
+  "publish_meta": {
+    "prompt_version": "v3",
+    "published_count": 40,
+    "held_count": 3,
+    "held_ids": [
+      "6adfaa09c6ab4e86516a9cb3",
+      "6adbb54da4c20d730fe656c5",
+      "6ad66e84a07c63635f9885eb"
+    ],
+    "gate": "tier_3_4_or_LOW_requires_approval; hard_validation_retry_then_quarantine"
   }
 }
