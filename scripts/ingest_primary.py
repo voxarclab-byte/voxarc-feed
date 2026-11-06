@@ -52,7 +52,7 @@ _last = [0.0]
 # A primary-source document must name one of these to enter the feed (topic words like "security" or "energy" alone
 # pull in food-stamp and payments rules).
 RELEVANT = re.compile(r'(?i)critical[- ]mineral|critical material|rare earth|lithium|cobalt|nickel|graphite|gallium|germanium|antimony|helium|tungsten|uranium|'
-                      r'seabed|mineral (?:lease|resources|security)|resources management|mining|\barctic|alaska outer continental|beaufort|chukchi|icebreaker|northern sea route|'
+                      r'seabed|mineral (?:lease|resources|security)|resources management|\bmining\b|\barctic|alaska outer continental|beaufort|chukchi|icebreaker|northern sea route|'
                       r'artificial intelligence|\bAI\b|semiconductor|advanced computing|export administration|entity list|export control|outbound investment|'
                       r'countries of concern|sanction|tariff|section 232|supply chain')
 
@@ -258,7 +258,7 @@ def fetch_gazette(issues_n, limit):
 
 # ---------------------------------------------------------------- EUR-Lex (Official Journal, L series)
 EU_EXTRA = re.compile(r'(?i)raw material|restrictive measures|dual-use|\bArctic\b|artificial intelligence|semiconductor|\bchips?\b')
-EU_SKIP = re.compile(r'(?i)corrigendum|nomenclature|fishery|anti-dumping|countervailing|subject to registration|animal|veterinary|third countries, territories|plant protection|maximum residue|wine|spirit drink')
+EU_SKIP = re.compile(r'(?i)corrigendum|nomenclature|fishery|anti-dumping|countervailing|subject to registration|animal|veterinary|third countries, territories|plant protection|maximum residue|wine|spirit drink|winter-sanding|winter-salting|re-suspension of particulates')
 MONTHS = {m: i + 1 for i, m in enumerate(['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'])}
 
 

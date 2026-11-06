@@ -11,7 +11,7 @@ import datetime, re
 TOPIC_RX = {
     'arctic': r'\barctic|greenland|nunavut|iqaluit|northern sea route|northwest passage|nuuk|high north|svalbard|inuit|beaufort|chukchi|polar bear|walrus',
     'ai': r'\bai\b|artificial intelligence|data[- ]cent|compute|gpu|semiconductor|chip|quantum|frontier model|llm|agentic',
-    'minerals': r'critical[- ]mineral|critical material|raw material|rare earth|gallium|copper|lithium|helium|yttrium|nickel|cobalt|graphite|seabed|mineral lease|mineral resources|nodules|\bmine[sd]?\b|mining|refin',
+    'minerals': r'critical[- ]mineral|critical material|raw material|rare earth|gallium|copper|lithium|helium|yttrium|nickel|cobalt|graphite|seabed|mineral lease|mineral resources|nodules|\bmine[sd]?\b|\bmining\b|refin',
     'geo': r'tariff|export[- ]control|export licen|export administration|entity list|trade|sanction|chokepoint|strait|sovereign|geopolit|geoeconom|stockpil|offtake|supply chain|oil|\bgas\b|energy|wealth fund|investment|security|defen[cs]e',
 }
 ORDER = ['arctic', 'ai', 'minerals', 'geo']

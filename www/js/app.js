@@ -68,9 +68,8 @@
   var NOTIF_ID = 1001;
   // On-device reactions only: stored with Preferences/localStorage, never sent anywhere.
   var REACTIONS = [
-    { id: 'like', emoji: '\uD83D\uDC4D', label: 'Like' },
-    { id: 'dislike', emoji: '\uD83D\uDC4E', label: 'Dislike' },
-    { id: 'useful', emoji: '\uD83D\uDCA1', label: 'Useful' }
+    { id: 'useful', emoji: '\uD83D\uDCA1', label: 'Useful' },
+    { id: 'not_useful', emoji: '\uD83D\uDC4E', label: 'Not useful' }
   ];
 
   var Cap = window.Capacitor;
@@ -79,11 +78,11 @@
   function plugin(n) { return isNative && P[n] ? P[n] : null; }
 
   var S = {
-    items: [], reposts: {}, sigSort: 'latest', fImp: 'all', fHz: 'all', trends: null, tab: 'feed', topic: 'all', query: '', searchOpen: false,
-    saved: [], read: {}, reactions: {}, watchlist: {}, savedView: 'saved', current: null, online: true,
+    items: [], reposts: {}, sigSort: 'top', fImp: 'all', fHz: 'all', trends: null, tab: 'feed', topic: 'all', query: '', searchOpen: false,
+    saved: [], read: {}, reactions: {}, watchlist: {}, watchSeen: {}, savedView: 'saved', current: null, online: true, dense: false, fJuris: 'all', fMineral: 'all', fStage: 'all', fImpact: 'all', fScore: 'all', fHorizon: 'all', fGeo: 'all', fIndustry: 'all', namedViews: [],
     prefs: { fs: 17, notif: false, hour: 7, minute: 0 }, feedSource: 'bundled', updated: null,
     booting: true, loadError: false, onboarded: true, profile: null, ob: null, rendered: false,
-    follow: ['arctic', 'ai', 'minerals', 'geo'], cards: [], setView: null
+    follow: ['arctic', 'ai', 'minerals', 'geo'], cards: [], setView: null, tipDone: false
   };
 
   /* ---------- storage (Preferences on device, localStorage on web) ---------- */
@@ -319,7 +318,7 @@
   function soWhatHTML(i, full) {
     var w = soWhatOf(i); if (!w) return '';
     var rows = [['What changed', w.changed], ['Who it affects', w.who], ['What to watch', w.watch]];
-    return '<div class="sowhat' + (full ? ' full' : '') + '" role="group" aria-label="So what">' + (full ? '<h5>So what</h5>' : '<div class="sw-k">So what</div>') +
+    return '<div class="sowhat' + (full ? ' full' : '') + '" role="group" aria-label="So what">' + (full ? '<h5>Action</h5>' : '<div class="sw-k">Action</div>') +
       rows.map(function (r) { return '<div class="sw-row"><span class="sw-l">' + r[0] + '</span><span class="sw-t">' + esc(r[1]) + '</span></div>'; }).join('') + '</div>';
   }
   var DL_TYPES = { comment: 1, consultation: 1, funding: 1, deadline: 1 }; // event and effective dates are shown in the reader only
@@ -406,7 +405,30 @@
       if (i.signal && i.signal.duplicate_of) return false;
       var g = i.signal;
       if (S.fImp !== 'all' && (!g || g.importance !== S.fImp)) return false;
+      if (S.fImpact !== 'all' && (!g || g.importance !== S.fImpact)) return false;
       if (S.fHz !== 'all' && (!g || g.time_horizon !== S.fHz)) return false;
+      var pol = (g && g.policy) || {};
+      if (S.fJuris !== 'all' && pol.jurisdiction !== S.fJuris) return false;
+      if (S.fStage !== 'all' && pol.procedural_stage !== S.fStage) return false;
+      if (S.fMineral !== 'all') {
+        var hay2 = [i.title, i.summary, i.body, (g && g.signal_title) || '', (pol && pol.body) || ''].join(' ').toLowerCase();
+        if (hay2.indexOf(S.fMineral) < 0) return false;
+      }
+      var hz = (pol && pol.time_horizon) || (g && g.time_horizon) || '';
+      if (S.fHorizon !== 'all' && hz !== S.fHorizon) return false;
+      if (S.fHz !== 'all' && hz !== S.fHz) return false;
+      if (S.fScore !== 'all') {
+        var sc = (pol && pol.impact_score_10 != null) ? +pol.impact_score_10 : ((g && g.impact_score != null) ? +g.impact_score / 10 : null);
+        if (sc == null || sc < +S.fScore) return false;
+      }
+      if (S.fGeo !== 'all') {
+        var geos = (pol && pol.geo_impact) || (g && g.affected_regions) || [];
+        if (geos.indexOf(S.fGeo) < 0) return false;
+      }
+      if (S.fIndustry !== 'all') {
+        var inds = (pol && pol.industry_impact) || [];
+        if (inds.indexOf(S.fIndustry) < 0) return false;
+      }
       if (S.topic !== 'all' && (i.topics || []).indexOf(S.topic) < 0) return false;
       if (S.topic === 'all' && !q && !inFollow(i)) return false;
       if (!q) return true;
@@ -419,7 +441,7 @@
   function cardHTML(i, hero, n) {
     var sel = S.current === i.id && wide() ? ' sel' : '';
     var unread = !S.read[i.id];
-    var meta = '<div class="meta">' + (unread ? '<span class="dot" aria-hidden="true"></span>' : '') + '<span>' + esc(fmtDate(i.published)) + ' \u00B7 ' + readMins(i) + ' min read</span><span class="sp"></span>' +
+    var meta = '<div class="meta">' + (unread ? '<span class="dot" aria-hidden="true"></span>' : '') + '<span>' + esc(fmtDate(i.published)) + ' \u00B7 ' + readMins(i) + ' </span><span class="sp"></span>' +
       '<span class="acts">' +
       '<button class="bm' + (isSaved(i.id) || watchOf(i.id) ? ' on' : '') + '" data-watch="' + esc(i.id) + '" aria-pressed="' + !!(isSaved(i.id) || watchOf(i.id)) + '" aria-label="' + (watchOf(i.id) ? 'Remove from Watchlist' : 'Add to Watchlist') + '">' + ICON.bm + '</button></span></div>';
     var style = n != null && n < 12 && !S.rendered ? ' style="--i:' + n + '"' : '';
@@ -549,11 +571,91 @@
     if (!p || !p.procedural_stage) return '';
     return '<span class="pi-stage ' + esc(p.procedural_stage) + '">' + esc(p.procedural_stage) + '</span>';
   }
+  function anchorChange(x) {
+    var lab = String((x && (x.label || x.change)) || '');
+    var m = lab.match(/([+\-]?\d+(?:\.\d+)?)\s*%/);
+    if (m) { var n = parseFloat(m[1]); return { arrow: n < 0 ? '\u2193' : n > 0 ? '\u2191' : '\u2192', cls: n < 0 ? 'neg' : n > 0 ? 'pos' : '', text: m[0] }; }
+    if (/down|fell|decline|drop/i.test(lab)) return { arrow: '\u2193', cls: 'neg', text: '' };
+    if (/up|rose|rise|growth|increase/i.test(lab)) return { arrow: '\u2191', cls: 'pos', text: '' };
+    return null;
+  }
+  function seriesFor(i) {
+    var p = polOf(i), ht = p.history_table;
+    if (ht && Array.isArray(ht.rows) && ht.rows.length >= 2) {
+      return ht.rows.map(function (r) { var c = (r.cells || [])[1]; var n = parseFloat(String(c || '').replace(/[^0-9.\-]/g, '')); return isFinite(n) ? n : null; }).filter(function (n) { return n != null; });
+    }
+    var ts = Array.isArray(i.tables) ? i.tables : [];
+    for (var t = 0; t < ts.length; t++) {
+      var rows = ts[t].rows || []; if (rows.length < 2) continue;
+      var ser = rows.map(function (r) { var c = (r.cells || [])[1]; var n = parseFloat(String(c || '').replace(/[^0-9.\-]/g, '')); return isFinite(n) ? n : null; }).filter(function (n) { return n != null; });
+      if (ser.length >= 2) return ser;
+    }
+    return [];
+  }
   function anchorsHTML(i) {
     var a = anchorsOf(i); if (!a.length) return '';
-    return '<div class="pi-anch" aria-label="Key figures">' + a.map(function (x) {
-      return '<div class="pi-a"><b>' + esc(String(x.value || '') + (x.unit ? ' ' + x.unit : '')) + '</b><span>' + esc(x.label || '') + '</span></div>';
+    var ser = seriesFor(i);
+    return '<div class="pi-anch" aria-label="Key figures">' + a.slice(0, 2).map(function (x, idx) {
+      var ch = anchorChange(x);
+      var spark = (idx === 0 && ser.length >= 2) ? sparkSVG(ser) : '';
+      return '<div class="pi-a"><div class="pi-a-top"><b class="tabnum">' + esc(String(x.value || '') + (x.unit ? ' ' + x.unit : '')) + '</b>' +
+        (ch ? '<span class="pi-arr ' + ch.cls + '" aria-hidden="true">' + ch.arrow + '</span>' : '') + '</div>' +
+        (ch && ch.text ? '<span class="pi-ch ' + ch.cls + '">' + esc(ch.text) + '</span>' : (x.label ? '<span class="pi-ch">' + esc(String(x.label).slice(0, 48)) + '</span>' : '')) +
+        spark + '</div>';
     }).join('') + '</div>';
+  }
+  function jurisFlag(j) {
+    j = String(j || '');
+    var map = { 'United States': '\uD83C\uDDFA\uD83C\uDDF8', 'China': '\uD83C\uDDE8\uD83C\uDDF3', 'European Union': '\uD83C\uDDEA\uD83C\uDDFA', 'Canada': '\uD83C\uDDE8\uD83C\uDDE6', 'Japan': '\uD83C\uDDEF\uD83C\uDDF5', 'United Kingdom': '\uD83C\uDDEC\uD83C\uDDE7', 'Australia': '\uD83C\uDDE6\uD83C\uDDFA', 'India': '\uD83C\uDDEE\uD83C\uDDF3', 'Russia': '\uD83C\uDDF7\uD83C\uDDFA', 'Greenland': '\uD83C\uDDEC\uD83C\uDDF1', 'Hong Kong': '\uD83C\uDDED\uD83C\uDDF0' };
+    return map[j] || '\uD83C\uDF0D';
+  }
+  function sourceAgo(i) {
+    var p = polOf(i), iso = p.source_published_at || i.published;
+    var t = d(iso).getTime(); if (!isFinite(t)) return '';
+    var ms = Date.now() - t; if (ms < 0) ms = 0;
+    var h = Math.floor(ms / 3600000), day = Math.floor(ms / 86400000);
+    if (h < 1) return 'Source published just now';
+    if (h < 48) return 'Source published ' + h + 'h ago';
+    if (day < 14) return 'Source published ' + day + 'd ago';
+    return 'Source published ' + fmtDate(iso);
+  }
+  function impactBadge(i) {
+    var p = polOf(i), g = sigOf(i);
+    var tier = p.importance_tier || g.importance || '';
+    var sc = p.impact_score_10; if (sc == null && g.impact_score != null) sc = (+g.impact_score) / 10;
+    if (!tier && sc == null) return '';
+    var label = tier ? esc(tier) : '';
+    if (sc != null && isFinite(+sc)) label += (label ? ' ' : '') + (+sc).toFixed(1) + '/10';
+    return '<span class="pi-badge ' + esc((tier || '').toLowerCase()) + ' tabnum" title="Impact score">' + label + '</span>';
+  }
+  function horizonOf(i) {
+    var p = polOf(i), g = sigOf(i);
+    return p.time_horizon || g.time_horizon || '';
+  }
+  function scoreOf10(i) {
+    var p = polOf(i), g = sigOf(i);
+    if (p.impact_score_10 != null) return +p.impact_score_10;
+    if (g.impact_score != null) return +g.impact_score / 10;
+    return null;
+  }
+  function statusStripHTML(i) {
+    var p = polOf(i), bits = [];
+    if (p.jurisdiction) bits.push('<span class="pi-st-j" title="' + esc(p.jurisdiction) + '">' + jurisFlag(p.jurisdiction) + '</span>');
+    if (p.procedural_stage) bits.push(stageHTML(p));
+    var hz = horizonOf(i); if (hz) bits.push('<span class="pi-st-h">' + esc(hz) + '</span>');
+    if (p.effective_date) {
+      var ed = p.effective_date.length === 10 ? p.effective_date + 'T12:00:00Z' : p.effective_date;
+      bits.push('<span class="pi-st-e tabnum">Effective ' + esc(fmtDate(ed)) + '</span>');
+    }
+    var ago = sourceAgo(i); if (ago) bits.push('<span class="pi-st-a">' + esc(ago) + '</span>');
+    var official = p.primary_source_type && String(p.primary_source_type).indexOf('Secondary') < 0;
+    if (official) bits.push('<span class="vok" aria-label="Verified official source">\u2713</span>');
+    var srcN = p.primary_source_type || srcName(i);
+    if (srcN && String(srcN).indexOf('Secondary') < 0) bits.push('<span class="pi-st-src">' + esc(srcN) + '</span>');
+    return bits.length ? '<div class="pi-strip">' + bits.join('') + '</div>' : '';
+  }
+  function sublineOf(i) {
+    var p = polOf(i); return p.impact_subline || impactLine(i);
   }
   function primaryCueHTML(i) {
     var p = polOf(i), g = sigOf(i), ps = kf(i, 'primary_source') || g.primary_source || {};
@@ -574,48 +676,99 @@
   function saveWatch() { store.set('vx.watchlist', S.watchlist || {}); }
   function policyFieldsHTML(i) {
     var p = polOf(i); if (!p || !Object.keys(p).length) return '';
-    function row(l, v) { if (v == null || v === '') return ''; return '<div class="pi-row"><span class="pi-l">' + l + '</span><span class="pi-v">' + v + '</span></div>'; }
-    var docket = p.docket_url && safeUrl(p.docket_url) ? '<button class="link-btn" data-url="' + esc(p.docket_url) + '">Open docket</button>' : esc(p.docket_url || '');
-    var h = '<section class="sd pi-exp" aria-label="Policy detail"><div class="sd-h"><span>Policy detail</span>' + stageHTML(p) + '</div>' +
-      '<h2 class="sd-t">' + esc(mechTitle(i)) + '</h2>' + anchorsHTML(i) +
-      '<p class="sd-crux"><b>What changed</b>' + esc(p.body || impactLine(i)) + '</p>' +
+    function row(l, v) { if (v == null || v === '') return ''; return '<div class="pi-row"><span class="pi-l">' + l + '</span><span class="pi-v tabnum">' + v + '</span></div>'; }
+    var srcName = p.primary_source_type || '';
+    var docketLabel = 'View on ' + (srcName && srcName.indexOf('Secondary') < 0 ? srcName : 'source');
+    var docket = p.docket_url && safeUrl(p.docket_url) ? '<button class="link-btn docket" data-url="' + esc(p.docket_url) + '">' + esc(docketLabel) + '</button>' : '';
+    var h = '<section class="sd pi-exp" aria-label="Instrument summary"><div class="sd-h"><span>Instrument summary</span>' + stageHTML(p) + '</div>' +
+      '<h2 class="sd-t">' + esc(mechTitle(i)) + '</h2>' +
       '<div class="pi-grid">' +
+        row('Body', esc((srcName && srcName.indexOf('Secondary') < 0 ? srcName : '') || p.jurisdiction || '')) +
         row('Instrument', esc(p.instrument_type || '')) +
-        row('Policy vector', esc(p.policy_vector || '')) +
         row('Stage', esc(p.procedural_stage || '')) +
-        row('Jurisdiction', esc(p.jurisdiction || '')) +
-        row('HS code', esc(p.hs_code || '')) +
+        row('HS', esc(p.hs_code || '')) +
         row('ECCN', esc(p.eccn || '')) +
         row('Effective', esc(p.effective_date || '')) +
-        row('Compliance window', esc(p.compliance_window || '')) +
-        row('Docket', docket) +
-        row('Primary source', esc(p.primary_source_type || '')) +
-        row('Source published', esc(String(p.source_published_at || '').slice(0, 10))) +
-      '</div>';
-    if (p.history_table && (p.history_table.rows || []).length) {
-      // history rendered via tablesHTML when i.tables is set; note only
-      h += '<p class="sd-note">History table is in Full analysis below.</p>';
-    }
-    h += policyAuditHTML(i) + policyActionsHTML(i) + '</section>';
+      '</div>' + (docket ? '<div class="pi-docket">' + docket + '</div>' : '') +
+      stageTimelineHTML(i) +
+      (p.key_clause ? '<blockquote class="pi-clause">\u201C' + esc(p.key_clause) + '\u201D</blockquote>' : '') +
+      historyChartHTML(i) +
+      policyAuditHTML(i) + '</section>';
     return h;
+  }
+  function stageTimelineHTML(i) {
+    var p = polOf(i), stages = ['draft', 'consultation', 'enacted', 'enforcement'];
+    var cur = (p.procedural_stage || '').toLowerCase();
+    var idx = stages.indexOf(cur);
+    var eff = p.effective_date ? fmtDate(p.effective_date.length === 10 ? p.effective_date + 'T12:00:00Z' : p.effective_date) : '';
+    var pub = p.source_published_at ? fmtDate(p.source_published_at) : fmtDate(i.published);
+    return '<div class="pi-tl" role="list" aria-label="Stage timeline">' + stages.map(function (s, n) {
+      var on = n === idx, done = idx >= 0 && n < idx;
+      var date = '';
+      if (s === 'consultation' && on) date = pub;
+      if (s === 'enacted' && (on || done) && eff) date = eff;
+      if (s === cur && !date) date = pub;
+      return '<div class="pi-tl-s' + (on ? ' on' : '') + (done ? ' done' : '') + '" role="listitem"><span class="pi-tl-dot"></span><span class="pi-tl-l">' + esc(s) + '</span>' + (date ? '<span class="pi-tl-d tabnum">' + esc(date) + '</span>' : '') + '</div>';
+    }).join('') + '</div>';
+  }
+  function historyChartHTML(i) {
+    var ser = seriesFor(i); if (ser.length < 2) return '';
+    var p = polOf(i), title = (p.history_table && p.history_table.title) || 'History';
+    return '<div class="pi-hist"><h5>' + esc(title) + '</h5>' + sparkSVG(ser) + '</div>';
+  }
+  function confLabel(c) {
+    c = +c; if (!isFinite(c)) return '';
+    if (c >= 75) return 'High'; if (c >= 50) return 'Medium'; return 'Low';
   }
   function policyAuditHTML(i) {
     var p = polOf(i), g = sigOf(i);
-    function row(l, v) { return '<div class="au-r"><span>' + l + '</span><b>' + v + '</b></div>'; }
-    return '<div class="pi-audit" aria-label="Audit trail"><h5>Audit trail</h5>' +
-      row('Source', esc(p.primary_source_type || srcName(i) || 'n/a')) +
-      row('Extraction', esc(p.extraction_note || 'n/a')) +
-      row('Confidence', p.confidence != null ? esc(p.confidence) + ' of 100' : (g.confidence_score != null ? esc(g.confidence_score) + ' of 100' : 'n/a')) +
-      ((p.corrections_log || []).length ? row('Corrections', esc((p.corrections_log || []).map(function (c) { return c.note || c; }).join('; '))) : '') +
-      '<p class="sd-note">For information only. Not legal advice. No warranty or obligation; non-binding.</p></div>';
+    var conf = p.confidence != null ? p.confidence : g.confidence_score;
+    var verified = p.source_published_at || i.published;
+    var nCorr = (p.corrections_log || []).length;
+    var sc = p.impact_score_10, rubric = p.impact_rubric || {}, scConf = p.impact_score_confidence || confLabel(conf);
+    var h = '<div class="pi-audit" aria-label="Audit trail"><span class="pi-au-line">Confidence: ' + esc(confLabel(conf) || 'n/a') +
+      ' \u00B7 Last verified ' + esc(fmtDate(verified)) + ' \u00B7 ' + nCorr + ' correction' + (nCorr === 1 ? '' : 's') + '</span>';
+    if (sc != null) {
+      h += '<div class="pi-rubric"><div class="pi-rubric-h">Impact score <b class="tabnum">' + (+sc).toFixed(1) + '/10</b> <span class="pi-rubric-c">(' + esc(scConf) + ' confidence)</span></div><ul>';
+      var labels = { severity: 'Severity', geo_breadth: 'Countries affected', industry_breadth: 'Industries affected', proximity: 'Effective-date proximity', stage: 'Procedural stage' };
+      Object.keys(labels).forEach(function (k) {
+        var v = rubric[k];
+        h += '<li><span>' + labels[k] + '</span><b class="tabnum">' + (v == null ? 'n/a' : (+v).toFixed(2)) + '</b></li>';
+      });
+      h += '</ul><p class="sd-note">High 7 to 10 \u00B7 Medium 4 to 6.9 \u00B7 Low under 4. Missing inputs lower confidence.</p></div>';
+    }
+    h += '<p class="sd-note">For information only. Not legal advice. No warranty or obligation; non-binding.</p></div>';
+    return h;
   }
   function policyActionsHTML(i) {
     var on = !!watchOf(i.id);
-    return '<div class="pi-actions" role="group" aria-label="Enterprise actions">' +
+    return '<div class="pi-actions pinbar" role="group" aria-label="Enterprise actions">' +
       '<button class="btn orange" data-pdf="' + esc(i.id) + '">Export PDF</button>' +
-      '<button class="btn ghost" data-flag="' + esc(i.id) + '">Flag to Legal / Procurement</button>' +
-      '<button class="btn ghost' + (on ? ' wl-on' : '') + '" data-watch="' + esc(i.id) + '" aria-pressed="' + on + '">' + (on ? 'On Watchlist' : 'Add to Watchlist') + '</button></div>';
+      '<button class="btn ghost" data-flag="' + esc(i.id) + '">Flag to Legal</button>' +
+      '<button class="btn ghost' + (on ? ' wl-on' : '') + '" data-watch="' + esc(i.id) + '" aria-pressed="' + on + '">' + (on ? 'Watching' : 'Watch') + '</button></div>';
   }
+  function impactChipsHTML(i) {
+    var p = polOf(i), h = '';
+    var geos = p.geo_impact || [];
+    var inds = p.industry_impact || [];
+    if (geos.length) {
+      h += '<div class="pi-chips" aria-label="Geographic impact"><h5>Geographic impact</h5><div class="pi-chiprow">' +
+        geos.map(function (g) { return '<span class="pi-chip">' + jurisFlag(g) + ' ' + esc(g) + '</span>'; }).join('') + '</div></div>';
+    }
+    if (inds.length) {
+      h += '<div class="pi-chips" aria-label="Industry impact"><h5>Industry impact</h5><div class="pi-chiprow">' +
+        inds.map(function (g) { return '<span class="pi-chip">' + esc(g) + '</span>'; }).join('') + '</div></div>';
+    }
+    return h;
+  }
+  function detailSocialHTML(i) {
+    // Useful / Not useful / Comment / Share — detail page bottom only
+    return '<div class="pi-social" role="group" aria-label="Feedback">' +
+      reactHTML(i.id, true) +
+      (window.VXSocial ? '<button class="rx" data-cm="' + esc(i.id) + '" aria-label="Comment">Comment</button>' : '') +
+      '<button class="rx" data-share="' + esc(i.id) + '" aria-label="Share">Share</button></div>';
+  }
+
   function exportPdf(id) {
     var i = byId(id); if (!i) return;
     var p = polOf(i), g = sigOf(i);
@@ -691,35 +844,98 @@
       '<button class="bm' + (on ? ' on' : '') + '" data-watch="' + esc(i.id) + '" aria-pressed="' + on + '" aria-label="' + (on ? 'Remove from Watchlist' : 'Add to Watchlist') + '">' + ICON.bm + '</button>' +
       '<button class="act more" data-sx="sigmenu" data-id="' + esc(i.id) + '" aria-label="More options">\u22EF</button></div>';
   }
-  function critCardHTML(i) {
-    var g = sigOf(i), p = polOf(i), k = anchorsOf(i);
-    return '<article class="bcard crit" data-open="' + esc(i.id) + '"><div class="btop"><span class="btopic">' + esc(TOPIC_LABEL[category(i)] || 'Policy') + '</span><span class="bpills">' + pillHTML(i, 'Critical Shift') + '</span>' + stageHTML(p) + '</div>' +
-      anchorsHTML(i) +
-      '<button class="open" data-open="' + esc(i.id) + '"><h3 class="bwhat">' + esc(mechTitle(i)) + '</h3></button>' +
-      '<p class="bimp">' + esc(impactLine(i)) + '</p>' + primaryCueHTML(i) + briefRowHTML(i) + '</article>';
-  }
-  function intelCardHTML(i) {
+  function piCardHTML(i, tier) {
     var p = polOf(i);
-    return '<article class="bcard intel" data-open="' + esc(i.id) + '"><div class="btop"><span class="btopic">' + esc(TOPIC_LABEL[category(i)] || 'Policy') + '</span><span class="bpills">' + pillHTML(i, 'Intel Brief') + '</span>' + stageHTML(p) + '</div>' +
-      anchorsHTML(i) +
-      '<button class="open" data-open="' + esc(i.id) + '"><h3 class="bhead">' + esc(mechTitle(i)) + '</h3></button>' +
-      '<p class="bimp">' + esc(impactLine(i)) + '</p>' + primaryCueHTML(i) + briefRowHTML(i) + '</article>';
+    var action = sublineOf(i);
+    if (S.dense) {
+      return '<article class="bcard pi dense" data-open="' + esc(i.id) + '"><div class="pi-dense-row">' +
+        impactBadge(i) +
+        '<button class="open" data-open="' + esc(i.id) + '"><h3 class="bwhat">' + esc(mechTitle(i)) + '</h3></button>' +
+        '</div>' + statusStripHTML(i) + '</article>';
+    }
+    return '<article class="bcard pi" data-open="' + esc(i.id) + '">' +
+      '<div class="pi-card-top">' + impactBadge(i) + '<span class="bp ai" title="Summary and ratings are AI-assisted and checked against the linked sources">AI-assisted</span></div>' +
+      '<button class="open" data-open="' + esc(i.id) + '"><h3 class="bwhat">' + esc(mechTitle(i)) + '</h3></button>' +
+      (action ? '<p class="bimp"><b>Action:</b> ' + esc(String(action).slice(0, 160)) + '</p>' : '') +
+      anchorsHTML(i) + statusStripHTML(i) +
+      (hasPaidDetail(i) ? '<div class="bfoot"><button class="bunlock" data-unlock="' + esc(i.id) + '" aria-label="Unlock full analysis, free for a limited time"><span>Unlock full analysis</span><small>Free for a limited time</small></button></div>' : '') +
+      '</article>';
   }
-  function radarCardHTML(i) {
-    var g = sigOf(i), p = polOf(i), dl = deadlinesOf(i)[0];
-    return '<article class="bcard radar" data-open="' + esc(i.id) + '"><div class="btop"><span class="btopic">' + esc(TOPIC_LABEL[category(i)] || 'Policy') + '</span><span class="bpills">' + pillHTML(i, 'On the Radar') + '</span>' + stageHTML(p) + '</div>' +
-      '<button class="open" data-open="' + esc(i.id) + '"><div class="bnum sm' + (dl ? '' : ' fact') + '">' + esc(dl ? dlDate(dl.date) : (g.time_horizon || 'Watch')) + '</div><h3 class="bwhat">' + esc(mechTitle(i)) + '</h3></button>' +
-      '<p class="bimp">' + esc(dl ? dl.label + ', ' + inDays(dl.date) : (g.watch_next || impactLine(i))) + '</p>' + primaryCueHTML(i) + briefRowHTML(i) + '</article>';
+  function critCardHTML(i) { return piCardHTML(i, 'crit'); }
+  function intelCardHTML(i) { return piCardHTML(i, 'intel'); }
+  function radarCardHTML(i) { return piCardHTML(i, 'radar'); }
+  function filterBarHTML() {
+    function chip(key, val, label) {
+      var on = S[key] === val;
+      return '<button class="fchip' + (on ? ' on' : '') + '" data-ff="' + key + '" data-fv="' + esc(val) + '" aria-pressed="' + on + '">' + esc(label) + '</button>';
+    }
+    var juris = {}, geos = {}, inds = {};
+    S.items.forEach(function (i) {
+      var p = polOf(i);
+      if (p.jurisdiction) juris[p.jurisdiction] = 1;
+      (p.geo_impact || []).forEach(function (g) { geos[g] = 1; });
+      (p.industry_impact || []).forEach(function (g) { inds[g] = 1; });
+    });
+    var stages = {}; S.items.forEach(function (i) { var s = polOf(i).procedural_stage; if (s) stages[s] = 1; });
+    var minerals = ['lithium', 'rare earth', 'copper', 'gallium', 'nickel', 'helium', 'cobalt', 'graphite'];
+    var h = '<div class="ffilters" role="toolbar" aria-label="Filters">' +
+      '<div class="ff-row"><span class="ff-l">Importance</span>' + chip('fImpact', 'all', 'All') + chip('fImpact', 'High', 'High') + chip('fImpact', 'Medium', 'Medium') + chip('fImpact', 'Low', 'Low') + '</div>' +
+      '<div class="ff-row"><span class="ff-l">Horizon</span>' + chip('fHorizon', 'all', 'All') + chip('fHorizon', 'Near term', 'Near') + chip('fHorizon', 'Medium term', 'Medium') + chip('fHorizon', 'Long term', 'Long') + '</div>' +
+      '<div class="ff-row"><span class="ff-l">Score</span>' + chip('fScore', 'all', 'All') + chip('fScore', '7', '7+') + chip('fScore', '4', '4+') + '</div>' +
+      '<div class="ff-row"><span class="ff-l">Jurisdiction</span>' + chip('fJuris', 'all', 'All') + Object.keys(juris).sort().map(function (j) {
+        return chip('fJuris', j, j.replace('United States', 'US').replace('European Union', 'EU').replace('United Kingdom', 'UK'));
+      }).join('') + '</div>' +
+      '<div class="ff-row"><span class="ff-l">Geography</span>' + chip('fGeo', 'all', 'All') + Object.keys(geos).sort().map(function (j) {
+        return chip('fGeo', j, j.replace('United States', 'US').replace('European Union', 'EU').replace('United Kingdom', 'UK'));
+      }).join('') + '</div>' +
+      '<div class="ff-row"><span class="ff-l">Industry</span>' + chip('fIndustry', 'all', 'All') + Object.keys(inds).sort().map(function (j) { return chip('fIndustry', j, j); }).join('') + '</div>' +
+      '<div class="ff-row"><span class="ff-l">Mineral</span>' + chip('fMineral', 'all', 'All') + minerals.map(function (m) {
+        return chip('fMineral', m, m.charAt(0).toUpperCase() + m.slice(1));
+      }).join('') + '</div>' +
+      '<div class="ff-row"><span class="ff-l">Stage</span>' + chip('fStage', 'all', 'All') + ['draft', 'consultation', 'enacted', 'enforcement'].filter(function (s) { return stages[s]; }).map(function (s) { return chip('fStage', s, s); }).join('') +
+      '<span class="sp"></span><button class="fchip densetog' + (S.dense ? ' on' : '') + '" data-dense="1" aria-pressed="' + !!S.dense + '">' + (S.dense ? 'Comfortable' : 'Dense') + '</button>' +
+      '<button class="fchip" data-saveview="1">Save view</button></div>';
+    if ((S.namedViews || []).length) {
+      h += '<div class="ff-row"><span class="ff-l">Saved</span>' + S.namedViews.map(function (v, n) {
+        return '<button class="fchip" data-loadview="' + n + '">' + esc(v.name) + '</button>';
+      }).join('') + '</div>';
+    }
+    return h + '</div>';
+  }
+  function applyPiFilters(list) {
+    return list.filter(function (i) {
+      var p = polOf(i), g = sigOf(i);
+      if (S.fJuris !== 'all' && p.jurisdiction !== S.fJuris) return false;
+      if (S.fStage !== 'all' && p.procedural_stage !== S.fStage) return false;
+      if (S.fImpact !== 'all' && (p.importance_tier || g.importance) !== S.fImpact) return false;
+      if (S.fHorizon !== 'all' && (p.time_horizon || g.time_horizon) !== S.fHorizon) return false;
+      if (S.fScore !== 'all') {
+        var sc = scoreOf10(i); if (sc == null || sc < +S.fScore) return false;
+      }
+      if (S.fGeo !== 'all' && (p.geo_impact || []).indexOf(S.fGeo) < 0) return false;
+      if (S.fIndustry !== 'all' && (p.industry_impact || []).indexOf(S.fIndustry) < 0) return false;
+      if (S.fMineral !== 'all') {
+        var hay = [mechTitle(i), p.body, i.title, i.summary, i.body].join(' ').toLowerCase();
+        if (hay.indexOf(S.fMineral) < 0) return false;
+      }
+      return true;
+    });
   }
   function briefHTML(list) {
+    list = applyPiFilters(list);
     var T = briefTiers(list);
     function sec(id, title, sub, body) { return '<section class="btier" aria-labelledby="bt-' + id + '"><div class="bth"><h2 id="bt-' + id + '">' + title + '</h2><span>' + sub + '</span></div>' + body + '</section>'; }
-    return '<header class="tb brief-h"><div class="bk">Signal Brief</div><h1 id="sig-h" tabindex="-1">Today\u2019s Signal Brief</h1><p>' + esc(asOfText()) + '</p></header>' +
-      sec('crit', 'Critical Shifts', 'High impact, near term', T.crit.map(critCardHTML).join('') || '<p class="bempty">No critical shifts right now.</p>') +
-      sec('intel', 'Intel Brief', 'The story that matters most', T.intel ? intelCardHTML(T.intel) : '') +
-      sec('radar', 'On the Radar', 'Dated and early-stage', T.radar.map(radarCardHTML).join('')) +
-      '<button class="bmore" data-tab="signals">All signals</button>';
+    var cards = [].concat(T.crit || [], T.intel ? [T.intel] : [], T.radar || []);
+    // Deduplicate while preserving order
+    var seen = {}, flat = [];
+    cards.forEach(function (i) { if (i && !seen[i.id]) { seen[i.id] = 1; flat.push(i); } });
+    flat.sort(function (a, b) { var sb = scoreOf10(b), sa = scoreOf10(a); if (sb == null) sb = -1; if (sa == null) sa = -1; if (sb !== sa) return sb - sa; return d(b.published) - d(a.published); });
+    return '<header class="tb brief-h"><div class="bk">Signal Brief</div><h1 id="sig-h" tabindex="-1">Today\u2019s Signals</h1><p>' + esc(asOfText()) + '</p></header>' + filterBarHTML() +
+      '<section class="btier" aria-labelledby="bt-feed"><div class="bth"><h2 id="bt-feed">Signals</h2><span>' + flat.length + ' matching</span></div>' +
+      (flat.length ? flat.map(function (i) { return piCardHTML(i); }).join('') : '<p class="bempty">No signals match these filters.</p>') +
+      '</section><button class="bmore" data-tab="signals">All signals</button>';
   }
+
   // Detail: audit trail and social summary (one tap deeper than the home card)
   function auditHTML(i) { return policyAuditHTML(i); }
   function homeCardHTML(i, n) {
@@ -728,7 +944,7 @@
     return '<div class="card hc' + (S.rendered ? '' : ' in') + '" data-open="' + esc(i.id) + '"' + style + '><div class="hc-row">' + thumbHTML(i) + '<div class="hc-b">' +
       '<button class="open" data-open="' + esc(i.id) + '"><h3>' + esc(mechTitle(i)) + '</h3></button>' +
       (g.importance ? '<div class="smeta"><span class="hb ' + lvl(g.importance) + '">Impact: ' + esc(g.importance) + '</span><span class="sm-t">\u00B7 ' + esc(g.time_horizon) + ' \u00B7 Risk: ' + esc(g.risk_level) + '</span>' + INFO_BTN + '</div>' : '') +
-      '<p class="hc-why"><b>So what:</b> ' + esc(g.so_what || g.crux || i.summary) + '</p>' +
+      '<p class="hc-why"><b>Action:</b> ' + esc(g.so_what || g.crux || i.summary) + '</p>' +
       srcLineHTML(i, t) +
       (x ? '<span class="vchip xn">Expert note</span>' : '') + marketHTML(i, false) +
       '</div></div>' + indHTML(g) + actRowHTML(i) + '</div>';
@@ -787,7 +1003,7 @@
     return '<div class="card sgc' + (S.rendered ? '' : ' in') + '" data-open="' + esc(i.id) + '"' + style + '>' +
       '<div class="sg-top">' + sigBadge(g) + '<span class="sg-hz">Horizon: ' + esc(g.time_horizon) + '</span>' + INFO_BTN + '<span class="sp"></span><span class="sg-date">' + (unread ? '<span class="dot" aria-hidden="true"></span>' : '') + esc(fmtDate(i.published)) + '</span></div>' +
       '<button class="open" data-open="' + esc(i.id) + '"><span class="kicker">' + esc(kickerOf(i)) + '</span><h3>' + esc(mechTitle(i)) + '</h3></button>' +
-      '<p class="sg-crux">' + esc(g.crux) + '</p>' + (g.so_what ? '<p class="hc-why"><b>So what:</b> ' + esc(g.so_what) + '</p>' : '') + srcLineHTML(i) +
+      '<p class="sg-crux">' + esc(g.crux) + '</p>' + (g.so_what ? '<p class="hc-why"><b>Action:</b> ' + esc(g.so_what) + '</p>' : '') + srcLineHTML(i) +
       indHTML(g) +
       '<div class="sg-ro"><span class="sg-l">Risk:</span><span class="sg-lv ' + lvl(g.risk_level) + '">' + esc(g.risk_level) + '</span><span class="sg-l">Opportunity:</span><span class="sg-lv opp ' + lvl(g.opportunity_level) + '">' + esc(g.opportunity_level) + '</span></div>' + actRowHTML(i) + '</div>';
   }
@@ -805,9 +1021,10 @@
   }
   function sigControlsHTML() {
     function seg(key, val, label) { var on = S[key] === val; return '<button class="chip sm' + (on ? ' active' : '') + '" aria-pressed="' + on + '" data-sf="' + key + '" data-sv="' + esc(val) + '">' + esc(label) + '</button>'; }
-    return '<div class="sg-ctl"><div class="sg-ctl-r"><span class="sg-cl">Sort</span>' + seg('sigSort', 'latest', 'Latest') + seg('sigSort', 'top', 'Top Signals') + '</div>' +
-      '<div class="sg-ctl-r"><span class="sg-cl">Impact</span>' + ['all', 'High', 'Medium', 'Low'].map(function (v) { return seg('fImp', v, v === 'all' ? 'All' : v); }).join('') + '</div>' +
-      '<div class="sg-ctl-r"><span class="sg-cl">Horizon</span>' + [['all', 'All'], ['Near term', 'Near'], ['Medium term', 'Medium'], ['Long term', 'Long']].map(function (v) { return seg('fHz', v[0], v[1]); }).join('') + '</div></div>';
+    return '<div class="sg-ctl"><div class="sg-ctl-r"><span class="sg-cl">Sort</span>' + seg('sigSort', 'top', 'Importance') + seg('sigSort', 'latest', 'Freshness') + seg('sigSort', 'score', 'Score') + '</div>' +
+      '<div class="sg-ctl-r"><span class="sg-cl">Importance</span>' + ['all', 'High', 'Medium', 'Low'].map(function (v) { return seg('fImpact', v, v === 'all' ? 'All' : v); }).join('') + '</div>' +
+      '<div class="sg-ctl-r"><span class="sg-cl">Horizon</span>' + [['all', 'All'], ['Near term', 'Near'], ['Medium term', 'Medium'], ['Long term', 'Long']].map(function (v) { return seg('fHz', v[0], v[1]); }).join('') + '</div>' +
+      '<div class="sg-ctl-r"><span class="sg-cl">Score</span>' + [['all', 'All'], ['7', '7+'], ['4', '4+'], ['0', 'Any']].map(function (v) { return seg('fScore', v[0], v[1]); }).join('') + '</div></div>';
   }
   function signalDetailHTML(i) {
     var g = i.signal; if (!g) return '';
@@ -919,9 +1136,9 @@
       if (!S.query) h += '<div class="following"><span>Following ' + esc(followsAll() ? 'all ' + CATEGORIES.length + ' topics' : followLabel()) + '</span><button class="link-btn" data-managetopics>Edit topics</button></div>';
       h += '<span id="unread-l" hidden>Unread</span>';
     }
-    if (!list.length) h += '<div class="empty">' + ICON.search + '<h3>No briefings found</h3><p>' + (S.query ? 'Nothing matches \u201C' + esc(S.query.trim()) + '\u201D. Try a place, a mineral or a policy name.' : 'Try another topic, or follow more topics in Settings.') + '</p>' +
+    if (!list.length) h += '<div class="empty">' + ICON.search + '<h3>No signals found</h3><p>' + (S.query ? 'Nothing matches \u201C' + esc(S.query.trim()) + '\u201D. Try a place, a mineral or a policy name.' : 'Try another topic, or follow more topics in Settings.') + '</p>' +
       (S.query ? '<div class="sugg">' + ['Greenland', 'Rare earths', 'Export controls', 'Northern Sea Route'].map(function (w) { return '<button class="chip" data-suggest="' + esc(w) + '">' + esc(w) + '</button>'; }).join('') + '</div>' : '') + '</div>';
-    if (!desk && !S.query) list = S.sigSort === 'top' ? list.slice().sort(function (a, b) { return ((b.signal || {}).impact_score || 0) - ((a.signal || {}).impact_score || 0); }) : focusOrder(list);
+    if (!desk && !S.query) list = S.sigSort === 'top' ? list.slice().sort(function (a, b) { var sb = scoreOf10(b), sa = scoreOf10(a); if (sb == null) sb = -1; if (sa == null) sa = -1; if (sb !== sa) return sb - sa; return d(b.published) - d(a.published); }) : focusOrder(list);
     list.forEach(function (i, n) { h += i.signal ? sigCardHTML(i, n) : cardHTML(i, n === 0 && !S.query && !desk, n); });
     return h;
   }
@@ -931,21 +1148,21 @@
       list = S.items.filter(function (i) { return repostOf(i.id); });
       list.sort(function (a, b) { return repostOf(b.id).createdAt < repostOf(a.id).createdAt ? -1 : 1; });
     } else if (liked) {
-      list = S.items.filter(function (i) { return reactionOf(i.id) === 'like'; });
+      list = S.items.filter(function (i) { return reactionOf(i.id) === 'useful'; });
       list.sort(function (a, b) { return (S.reactions[b.id].t || 0) - (S.reactions[a.id].t || 0); });
     } else {
       list = S.items.filter(function (i) { return isSaved(i.id); });
       list.sort(function (a, b) { return S.saved.indexOf(b.id) - S.saved.indexOf(a.id); });
     }
-    var nLiked = S.items.filter(function (i) { return reactionOf(i.id) === 'like'; }).length;
+    var nLiked = S.items.filter(function (i) { return reactionOf(i.id) === 'useful'; }).length;
     var h = '<div class="section-h"><h2>Watchlist' + (liked ? ' \u00B7 Liked' : '') + '</h2><span>' + list.length + ' on this device</span></div>';
     h += '<div class="segbar" role="tablist"><button role="tab" data-savedview="saved" aria-selected="' + !liked + '" class="' + (liked ? '' : 'on') + '">Saved \u00B7 ' + S.saved.length + '</button>' +
-      '<button role="tab" data-savedview="liked" aria-selected="' + liked + '" class="' + (liked ? 'on' : '') + '">\uD83D\uDC4D Liked \u00B7 ' + nLiked + '</button><button role="tab" data-savedview="reposts" aria-selected="' + reps + '" class="' + (reps ? 'on' : '') + '">My Reposts \u00B7 ' + Object.keys(S.reposts).length + '</button></div>';
+      '<button role="tab" data-savedview="liked" aria-selected="' + liked + '" class="' + (liked ? 'on' : '') + '">\uD83D\uDC4D Useful \u00B7 ' + nLiked + '</button><button role="tab" data-savedview="reposts" aria-selected="' + reps + '" class="' + (reps ? 'on' : '') + '">My Reposts \u00B7 ' + Object.keys(S.reposts).length + '</button></div>';
     if (reps) return h + (list.length ? list.map(function (i) { var r = repostOf(i.id); return '<div class="rp-h">' + ICON.repost + '<span>You reposted \u00B7 ' + esc(fmtDate(r.createdAt)) + '</span></div>' + (r.comment ? '<p class="rp-c">' + esc(r.comment) + '</p>' : '') + (i.signal ? sigCardHTML(i) : cardHTML(i, false)); }).join('')
       : '<div class="empty"><h3>No reposts yet</h3><p>Tap Repost on any story and choose Repost in Voxarc. Sign in to keep them in sync across devices.</p></div>');
     if (!list.length) return h + (liked
-      ? '<div class="empty"><div class="em-big">\uD83D\uDC4D</div><h3>No liked briefings yet</h3><p>Tap Like on any briefing to find it here. Reactions are stored only on this device.</p><button class="btn ghost sm" data-tab="feed">Browse the feed</button></div>'
-      : '<div class="empty">' + ICON.saved + '<h3>Nothing saved yet</h3><p>Tap the bookmark on any briefing to keep it here. Saved briefings are stored on this device and work offline.</p><button class="btn ghost sm" data-tab="feed">Browse the feed</button></div>');
+      ? '<div class="empty"><div class="em-big">\uD83D\uDC4D</div><h3>No useful-marked briefings yet</h3><p>Tap Useful on a signal detail to find it here. Reactions are stored only on this device.</p><button class="btn ghost sm" data-tab="feed">Browse signals</button></div>'
+      : '<div class="empty">' + ICON.saved + '<h3>Nothing saved yet</h3><p>Tap the bookmark on any briefing to keep it here. Saved briefings are stored on this device and work offline.</p><button class="btn ghost sm" data-tab="feed">Browse signals</button></div>');
     return h + list.map(function (i) { return cardHTML(i, false); }).join('');
   }
   function switchHTML(on, label) { return '<button class="switch' + (on ? ' on' : '') + '" data-notif role="switch" aria-checked="' + on + '" aria-label="' + esc(label) + '"></button>'; }
@@ -1084,17 +1301,99 @@
     var q = S.query, tp = S.topic, so = S.searchOpen; S.query = ''; S.topic = 'all'; S.searchOpen = false;
     S.query = q; S.topic = tp; S.searchOpen = so;
     var q2 = S.query; S.query = ''; var list = filtered(S.items); S.query = q2;
-    if (S.sigSort === 'top') list = list.slice().sort(function (a, b) { return ((b.signal || {}).impact_score || 0) - ((a.signal || {}).impact_score || 0); });
+    if (S.sigSort === 'top') list = list.slice().sort(function (a, b) { var sb = scoreOf10(b), sa = scoreOf10(a); if (sb == null) sb = -1; if (sa == null) sa = -1; if (sb !== sa) return sb - sa; return d(b.published) - d(a.published); });
     var h = '<header class="tb"><h1>Signals</h1><p>' + list.length + ' signals \u00B7 ' + esc(asOfText()) + '</p></header>' + sigControlsHTML() + trendHTML() +
       '<div class="section-h"><h2>' + (S.sigSort === 'top' ? 'Top Signals' : 'Latest signals') + '</h2><span>' + list.length + ' shown</span></div><span id="unread-l" hidden>Unread</span>';
     return h + (list.length ? list.map(function (i, n) { return i.signal ? sigCardHTML(i, n) : cardHTML(i, false); }).join('') : '<div class="empty"><h3>No signals match</h3><p>Try another importance or horizon.</p></div>');
   }
   function renderDashboard() {
-    var h = renderBrief();
-    if (S.booting) return h;
-    h += trackersHTML() + expertSectionHTML();
-    return h;
+    if (S.booting) return '<div class="skel-wrap" aria-hidden="true"><div class="sk-card"><div class="sk sk-t"></div><div class="sk sk-t short"></div></div></div>';
+    var stages = ['draft', 'consultation', 'enacted', 'enforcement'];
+    var jurisOrder = ['China', 'United States', 'European Union', 'Canada', 'Japan'];
+    var counts = {}, max = 1;
+    var byImp = { High: 0, Medium: 0, Low: 0 }, byHz = { 'Near term': 0, 'Medium term': 0, 'Long term': 0 };
+    var byGeo = {}, byInd = {};
+    S.items.forEach(function (i) {
+      var p = polOf(i), g = sigOf(i);
+      if (p.jurisdiction && p.procedural_stage) {
+        var k = p.jurisdiction + '|' + p.procedural_stage;
+        counts[k] = (counts[k] || 0) + 1; if (counts[k] > max) max = counts[k];
+      }
+      var tier = p.importance_tier || g.importance; if (byImp[tier] != null) byImp[tier]++;
+      var hz = p.time_horizon || g.time_horizon; if (byHz[hz] != null) byHz[hz]++;
+      (p.geo_impact || []).forEach(function (c) { byGeo[c] = (byGeo[c] || 0) + 1; });
+      (p.industry_impact || []).forEach(function (c) { byInd[c] = (byInd[c] || 0) + 1; });
+    });
+    S.items.forEach(function (i) {
+      var j = polOf(i).jurisdiction;
+      if (j && jurisOrder.indexOf(j) < 0) jurisOrder.push(j);
+    });
+    jurisOrder = jurisOrder.filter(function (j) {
+      return stages.some(function (s) { return counts[j + '|' + s]; });
+    }).slice(0, 8);
+    var heat = '<div class="heat" role="table" aria-label="Jurisdiction by stage"><div class="heat-h"><span></span>' +
+      stages.map(function (s) { return '<span>' + esc(s) + '</span>'; }).join('') + '</div>';
+    jurisOrder.forEach(function (j) {
+      heat += '<div class="heat-r"><span class="heat-j">' + esc(j.replace('United States', 'US').replace('European Union', 'EU')) + '</span>';
+      stages.forEach(function (s) {
+        var n = counts[j + '|' + s] || 0;
+        var inten = n ? Math.max(0.15, n / max) : 0;
+        heat += '<button class="heat-c" data-heatj="' + esc(j) + '" data-heats="' + esc(s) + '" style="--i:' + inten.toFixed(2) + '" aria-label="' + esc(j + ', ' + s + ': ' + n) + '">' +
+          (n ? '<span class="tabnum">' + n + '</span>' : '') + '</button>';
+      });
+      heat += '</div>';
+    });
+    heat += '</div>';
+    function barBlock(title, obj, filterKey) {
+      var keys = Object.keys(obj).sort(function (a, b) { return obj[b] - obj[a]; });
+      if (!keys.length) return '<p class="bempty">No data yet.</p>';
+      var mx = obj[keys[0]] || 1;
+      return '<div class="dash-bars" aria-label="' + esc(title) + '">' + keys.slice(0, 10).map(function (k) {
+        return '<button class="dash-bar" data-ff="' + filterKey + '" data-fv="' + esc(k) + '"><span class="db-l">' + (filterKey === 'fGeo' ? jurisFlag(k) + ' ' : '') + esc(k) + '</span>' +
+          '<span class="db-t"><i style="width:' + Math.round(obj[k] / mx * 100) + '%"></i></span><span class="db-n tabnum">' + obj[k] + '</span></button>';
+      }).join('') + '</div>';
+    }
+    function countPills(obj, filterKey) {
+      return '<div class="dash-pills">' + Object.keys(obj).map(function (k) {
+        return '<button class="fchip" data-ff="' + filterKey + '" data-fv="' + esc(k) + '">' + esc(k) + ' <b class="tabnum">' + obj[k] + '</b></button>';
+      }).join('') + '</div>';
+    }
+    var upcoming = [];
+    S.items.forEach(function (i) {
+      var p = polOf(i); if (!p.effective_date) return;
+      upcoming.push({ i: i, d: p.effective_date });
+    });
+    upcoming.sort(function (a, b) { return a.d < b.d ? -1 : a.d > b.d ? 1 : 0; });
+    upcoming = upcoming.filter(function (x) { return x.d >= todayISO(); }).slice(0, 8);
+    var upHTML = upcoming.length ? '<ul class="up-list">' + upcoming.map(function (x) {
+      return '<li><button data-open="' + esc(x.i.id) + '"><span class="tabnum">' + esc(dlDate(x.d)) + '</span><span>' + esc(mechTitle(x.i)) + '</span></button></li>';
+    }).join('') + '</ul>' : '<p class="bempty">No upcoming effective dates in the current feed.</p>';
+    var wl = Object.keys(S.watchlist || {});
+    var wlHTML = '';
+    if (wl.length) {
+      wlHTML = '<ul class="wl-dash">' + wl.map(function (id) {
+        var i = byId(id), seen = (S.watchSeen || {})[id];
+        if (!i) return '';
+        var changed = !seen || (d(i.published).getTime() > (seen || 0));
+        return '<li class="' + (changed ? 'chg' : '') + '"><button data-open="' + esc(id) + '">' +
+          (changed ? '<span class="wl-dot"></span><span class="wl-chg">Changed since last visit</span>' : '') +
+          '<span class="wl-t">' + esc(mechTitle(i)) + '</span></button></li>';
+      }).join('') + '</ul>';
+      wl.forEach(function (id) { var i = byId(id); if (i) S.watchSeen[id] = Date.now(); });
+      store.set('vx.watchSeen', S.watchSeen);
+    } else {
+      wlHTML = '<p class="bempty">Watch signals from a detail page to track them here.</p>';
+    }
+    return '<div class="brief-top"><div class="brief-date">' + esc(longDate(new Date())) + '</div><h2>Dashboard</h2><p>Signal terminal overview from the live feed. Tap a cell or bar to filter Signals.</p></div>' +
+      '<section class="dash-sec"><h3>Importance</h3>' + countPills(byImp, 'fImpact') + '</section>' +
+      '<section class="dash-sec"><h3>Time horizon</h3>' + countPills(byHz, 'fHorizon') + '</section>' +
+      '<section class="dash-sec"><h3>Jurisdiction by stage</h3>' + heat + '</section>' +
+      '<section class="dash-sec"><h3>Impact by country</h3>' + barBlock('Impact by country', byGeo, 'fGeo') + '</section>' +
+      '<section class="dash-sec"><h3>Impact by industry</h3>' + barBlock('Impact by industry', byInd, 'fIndustry') + '</section>' +
+      '<section class="dash-sec"><h3>Upcoming effective dates</h3>' + upHTML + '</section>' +
+      '<section class="dash-sec"><h3>Watchlist</h3>' + wlHTML + '</section>';
   }
+
   function renderAsk() {
     var h = '<div class="brief-top"><h2>Ask</h2><p>Search every briefing and its sources. Each result links to the original document.</p></div>' +
       '<div class="searchwrap"><label class="search">' + ICON.search + '<input id="q" type="search" placeholder="Ask about a place, mineral or policy" aria-label="Ask Voxarc Feed" value="' + esc(S.query) + '" autocomplete="off" enterkeyhint="search">' + (S.query ? '<button class="clear" data-clear>Clear</button>' : '') + '</label></div>';
@@ -1102,7 +1401,7 @@
     if (!S.query) return h + '<div class="sugg">' + ['Greenland', 'Rare earths', 'Export controls', 'Northern Sea Route'].map(function (w) { return '<button class="chip" data-suggest="' + esc(w) + '">' + esc(w) + '</button>'; }).join('') + '</div>';
     var tp = S.topic; S.topic = 'all'; var list = filtered(S.items); S.topic = tp;
     h += '<div class="section-h"><h2>Results</h2><span>' + list.length + ' briefing' + (list.length === 1 ? '' : 's') + '</span></div>';
-    if (!list.length) h += '<div class="empty">' + ICON.search + '<h3>No briefings found</h3><p>Nothing matches \u201C' + esc(S.query.trim()) + '\u201D.</p></div>';
+    if (!list.length) h += '<div class="empty">' + ICON.search + '<h3>No signals found</h3><p>Nothing matches \u201C' + esc(S.query.trim()) + '\u201D.</p></div>';
     return h + list.map(function (i) { return cardHTML(i, false); }).join('');
   }
   function render() {
@@ -1157,24 +1456,34 @@
   function linkify(s) { return esc(s); }
 
   function articleHTML(i) {
+    var p = polOf(i), hasPol = i.signal && Object.keys(p).length;
     var h = '<div class="rbar"><button class="back" data-back>' + ICON.back + '<span>Back</span></button><span class="sp"></span>' +
       '<button class="icon-btn" data-textsize aria-label="Text size">' + ICON.aa + '</button>' +
-      '<button class="icon-btn' + (isSaved(i.id) ? ' on' : '') + '" data-bm="' + esc(i.id) + '" aria-label="Save">' + ICON.bm + '</button>' +
+      '<button class="icon-btn' + (isSaved(i.id) || watchOf(i.id) ? ' on' : '') + '" data-watch="' + esc(i.id) + '" aria-label="' + (watchOf(i.id) ? 'Remove from Watchlist' : 'Add to Watchlist') + '">' + ICON.bm + '</button>' +
       '<button class="icon-btn" data-share="' + esc(i.id) + '" aria-label="Share">' + ICON.share + '</button></div><div class="rprog" id="rprog"></div>';
-    h += '<div class="rscroll" id="rscroll"><article>' +
-      photoHeroHTML(i) + '<div class="kicker">' + esc(kickerOf(i)) + '</div><h1 tabindex="-1" id="rtitle">' + (i.signal ? esc(mechTitle(i)) : markup(i.titleMarkup || i.title)) + '</h1>' +
-      (i.signal ? '<div class="smeta"><span class="hb ' + lvl(i.signal.importance) + '">Impact: ' + esc(i.signal.importance) + '</span><span class="sm-t">\u00B7 ' + esc(i.signal.time_horizon) + ' \u00B7 Risk: ' + esc(i.signal.risk_level) + '</span>' + INFO_BTN + '</div>' +
-        (i.signal.so_what ? '<p class="hc-why big"><b>So what:</b> ' + esc(i.signal.so_what) + '</p>' : '') + srcLineHTML(i) : srcLineHTML(i)) +
-      (primaryName(i) ? '<div class="ps-line">' + primaryChipHTML(i) + '<span>Official document, summarized by Voxarc Lab</span></div>' : '') +
-      '<div class="ameta"><span>Voxarc Lab</span><span>·</span><span>' + esc(fmtDate(i.published)) + '</span><span>·</span><span>' + readMins(i) + ' min read</span></div>' +
-      '<div class="tagrow">' + (i.topics || []).map(function (t) { return '<span class="tag">' + esc(TOPIC_LABEL[t] || t) + '</span>'; }).join('') + '</div>' +
-      '<div class="ractions" role="group" aria-label="Share">' + '<button class="rx" data-share="' + esc(i.id) + '" aria-label="Share briefing">' + ICON.share + 'Share</button></div>' + (i.signal ? policyFieldsHTML(i) : '') + (i.signal && !polOf(i).instrument_type ? signalDetailHTML(i) : '') + tablesHTML(i) + (window.VXSocial ? window.VXSocial.commentsHTML(i) : '');
-    if (i.stat && i.stat.value) h += '<div class="statbox"><b>' + esc(i.stat.value) + '</b><span>' + esc(i.stat.label) + '</span></div>';
+    h += '<div class="rscroll" id="rscroll"><article>';
+    // Terminal: no hero image. Instrument summary leads for policy signals.
+    if (hasPol) {
+      h += '<div class="pi-detail-head">' + impactBadge(i) + '</div>';
+      h += policyFieldsHTML(i);
+      h += impactChipsHTML(i);
+    } else {
+      h += '<div class="kicker">' + esc(kickerOf(i)) + '</div><h1 tabindex="-1" id="rtitle">' + markup(i.titleMarkup || i.title) + '</h1>';
+    }
+    h += '<h1 class="visually-hidden" tabindex="-1" id="rtitle">' + esc(hasPol ? mechTitle(i) : (i.title || '')) + '</h1>';
+    // Source + freshness only (no byline, no )
+    h += '<div class="ameta signal-meta">' + primaryCueHTML(i) + '<span class="pi-st-a">' + esc(sourceAgo(i) || fmtDate(i.published)) + '</span><span class="bp ai">AI-assisted</span></div>';
+    if (i.signal && !p.instrument_type) h += signalDetailHTML(i);
+    h += tablesHTML(i);
+    if (i.stat && i.stat.value) h += '<div class="statbox"><b class="tabnum">' + esc(i.stat.value) + '</b><span>' + esc(i.stat.label) + '</span></div>';
+    // Action (was So what)
+    var act = (i.signal && i.signal.so_what) || (p && p.impact_subline) || '';
+    if (act) h += '<p class="hc-why big"><b>Action:</b> ' + esc(act) + '</p>';
     h += soWhatHTML(i, true);
     var dls = deadlinesOf(i, true);
     if (dls.length) h += '<div class="kdates"><h5>Key dates</h5>' + dls.map(function (x) {
       var past = x.date < todayISO(), dl = DL_TYPES[x.type] && !past;
-      return '<div class="kd' + (past ? ' past' : '') + '">' + (dl ? '<span class="dl-chip"><b>Deadline</b></span>' : '') + '<span class="kd-l">' + esc(x.label) + '</span><span class="kd-d">' + esc(dlDate(x.date)) + (past ? ' (passed)' : ' \u00B7 ' + inDays(x.date)) + '</span></div>';
+      return '<div class="kd' + (past ? ' past' : '') + '">' + (dl ? '<span class="dl-chip"><b>Deadline</b></span>' : '') + '<span class="kd-l">' + esc(x.label) + '</span><span class="kd-d tabnum">' + esc(dlDate(x.date)) + (past ? ' (passed)' : ' \u00B7 ' + inDays(x.date)) + '</span></div>';
     }).join('') + '</div>';
     h += dataCardHTML(i, true);
     h += marketHTML(i, true);
@@ -1182,12 +1491,16 @@
     h += '<div class="body">' + bodyHTML(i.body) + '</div>';
     if (i.sources && i.sources.length) h += '<div class="sources"><h5>Sources</h5>' + i.sources.map(function (s) {
       var u = safeUrl(s.url);
-      return (u ? '<button class="src" data-url="' + esc(u) + '">' : '<div class="src">') + '<span class="pub">Source: ' + esc(s.publisher) + '</span> · ' + esc(s.title) + '<small>' + esc(s.date || '') + '</small>' + (u ? '</button>' : '</div>'); }).join('') + '</div>';
-    h += '<div class="share-cta"><button class="btn primary" data-share="' + esc(i.id) + '">Share briefing</button><button class="btn ghost" data-bm="' + esc(i.id) + '">' + (isSaved(i.id) ? 'Saved' : 'Save for later') + '</button></div>';
+      return (u ? '<button class="src" data-url="' + esc(u) + '">' : '<div class="src">') + '<span class="pub">Source: ' + esc(s.publisher) + '</span> · ' + esc(s.title) + '<small class="tabnum">' + esc(s.date || '') + '</small>' + (u ? '</button>' : '</div>'); }).join('') + '</div>';
+    if (window.VXSocial) h += window.VXSocial.commentsHTML(i);
     h += '<p class="disclaimer"><b>AI-assisted.</b> Summary, impact and horizon ratings are drafted with AI from the linked public sources and reviewed by Voxarc Lab. Check the originals before acting. For information only. Not legal advice. No warranty or obligation; non-binding.</p>' +
-      '<button class="btn ghost sm" data-sx="sigreport" data-id="' + esc(i.id) + '">Report inaccurate or misleading signal</button></article></div>';
+      '<button class="btn ghost sm" data-sx="sigreport" data-id="' + esc(i.id) + '">Report inaccurate or misleading signal</button>' +
+      detailSocialHTML(i) +
+      '</article></div>';
+    if (hasPol) h += policyActionsHTML(i);
     return h;
   }
+
   function openArticle(id, silent) {
     var i = byId(id); if (!i) return;
     S.current = id; var r = $('#reader');
@@ -1350,7 +1663,7 @@
     var text = (comment ? comment + '\n\n' : '') + (i.signal && i.signal.crux ? String(i.signal.crux).replace(/\s*[\u2014\u2013]\s*/g, ', ') : i.title + '\n\n' + lead) + '\n\nVoxarc Lab policy signal, read more in Voxarc Feed.';
     haptic();
     var sh = plugin('Share');
-    if (sh) return sh.share({ title: i.title, text: text, url: linkOf(i), dialogTitle: 'Share briefing' }).catch(function () {});
+    if (sh) return sh.share({ title: i.title, text: text, url: linkOf(i), dialogTitle: 'Share signal' }).catch(function () {});
     if (navigator.share) return navigator.share({ title: i.title, text: text, url: linkOf(i) }).catch(function () {});
     if (navigator.clipboard) navigator.clipboard.writeText(text + '\n' + linkOf(i)).then(function () { toast('Copied to clipboard'); });
   }
@@ -1412,11 +1725,42 @@
       if (x.dataset.follow) { toggleFollow(x.dataset.follow); return; }
       if (x.hasAttribute('data-followall')) { setFollow(CATEGORIES); haptic(); render(); toast('Following all topics'); return; }
     }
-    var t = e.target.closest('[data-react],[data-savedview],[data-bm],[data-open],[data-topic],[data-tab],[data-share],[data-back],[data-url],[data-notif],[data-fs],[data-clearsaved],[data-clearsavedok],[data-closesheet],[data-mail],[data-refresh],[data-clearread],[data-clear],[data-textsize],[data-sf],[data-repost],[data-sinfo],[data-tipdone],[data-repin],[data-repundo],[data-repurl],[data-repshare],[data-unlock],[data-cm],[data-pdf],[data-flag],[data-flaggo],[data-watch],#btnSearch,#sheet');
+    var t = e.target.closest('[data-react],[data-savedview],[data-bm],[data-open],[data-topic],[data-tab],[data-share],[data-back],[data-url],[data-notif],[data-fs],[data-clearsaved],[data-clearsavedok],[data-closesheet],[data-mail],[data-refresh],[data-clearread],[data-clear],[data-textsize],[data-sf],[data-repost],[data-sinfo],[data-tipdone],[data-repin],[data-repundo],[data-repurl],[data-repshare],[data-unlock],[data-cm],[data-pdf],[data-flag],[data-flaggo],[data-watch],[data-ff],[data-dense],[data-saveview],[data-loadview],[data-heatj],#btnSearch,#sheet');
     if (!t) return;
     if (t.dataset.cm) { e.stopPropagation(); openArticle(t.dataset.cm); setTimeout(function () { var c = document.querySelector('#rscroll .sx-cm'); if (c) c.scrollIntoView({ block: 'start' }); }, 120); return; }
     if (t.dataset.unlock) { e.stopPropagation(); openArticle(t.dataset.unlock); setTimeout(function () { var fa = document.querySelector('#rscroll .fa') || document.querySelector('#rscroll .pi-exp') || document.querySelector('#rscroll .audit'); if (fa) fa.scrollIntoView({ block: 'start' }); }, 80); return; }
     if (t.dataset.pdf) { e.stopPropagation(); exportPdf(t.dataset.pdf); return; }
+    if (t.dataset.ff) {
+      e.stopPropagation();
+      S[t.dataset.ff] = t.dataset.fv;
+      if (S.tab === 'brief') S.tab = 'signals';
+      store.set('vx.filters', { fJuris: S.fJuris, fMineral: S.fMineral, fStage: S.fStage, fImpact: S.fImpact, fScore: S.fScore, fHorizon: S.fHorizon, fGeo: S.fGeo, fIndustry: S.fIndustry, dense: S.dense });
+      render(); return;
+    }
+    if (t.dataset.dense) { e.stopPropagation(); S.dense = !S.dense; store.set('vx.filters', { fJuris: S.fJuris, fMineral: S.fMineral, fStage: S.fStage, fImpact: S.fImpact, fScore: S.fScore, fHorizon: S.fHorizon, fGeo: S.fGeo, fIndustry: S.fIndustry, dense: S.dense }); render(); return; }
+    if (t.dataset.saveview) {
+      e.stopPropagation();
+      var name = 'View ' + ((S.namedViews || []).length + 1);
+      try { name = window.prompt('Name this view', name) || ''; } catch (err) { name = ''; }
+      name = String(name).replace(/\s*[\u2014\u2013]\s*/g, ', ').trim().slice(0, 40);
+      if (!name) return;
+      S.namedViews = S.namedViews || [];
+      S.namedViews.push({ name: name, fJuris: S.fJuris, fMineral: S.fMineral, fStage: S.fStage, fImpact: S.fImpact, fScore: S.fScore, fHorizon: S.fHorizon, fGeo: S.fGeo, fIndustry: S.fIndustry, dense: S.dense });
+      store.set('vx.namedViews', S.namedViews); toast('Saved view: ' + name); render(); return;
+    }
+    if (t.dataset.loadview != null && t.dataset.loadview !== '') {
+      e.stopPropagation();
+      var v = (S.namedViews || [])[+t.dataset.loadview]; if (!v) return;
+      S.fJuris = v.fJuris || 'all'; S.fMineral = v.fMineral || 'all'; S.fStage = v.fStage || 'all'; S.fImpact = v.fImpact || 'all'; S.fScore = v.fScore || 'all'; S.fHorizon = v.fHorizon || 'all'; S.fGeo = v.fGeo || 'all'; S.fIndustry = v.fIndustry || 'all'; S.dense = !!v.dense;
+      store.set('vx.filters', { fJuris: S.fJuris, fMineral: S.fMineral, fStage: S.fStage, fImpact: S.fImpact, fScore: S.fScore, fHorizon: S.fHorizon, fGeo: S.fGeo, fIndustry: S.fIndustry, dense: S.dense });
+      render(); return;
+    }
+    if (t.dataset.heatj) {
+      e.stopPropagation();
+      S.fJuris = t.dataset.heatj; S.fStage = t.dataset.heats || 'all'; S.tab = 'signals';
+      store.set('vx.filters', { fJuris: S.fJuris, fMineral: S.fMineral, fStage: S.fStage, fImpact: S.fImpact, fScore: S.fScore, fHorizon: S.fHorizon, fGeo: S.fGeo, fIndustry: S.fIndustry, dense: S.dense });
+      render(); return;
+    }
     if (t.dataset.flag) { e.stopPropagation(); flagLegal(t.dataset.flag); return; }
     if (t.dataset.flaggo) { e.stopPropagation(); flagGo(t.dataset.flaggo); return; }
     if (t.dataset.watch) { e.stopPropagation(); toggleWatch(t.dataset.watch); return; }
@@ -1558,7 +1902,7 @@
   }
   var booted = false;
   function loadAll() {
-    return Promise.all([loadBundled(), store.get('vx.feedCache'), store.get('vx.saved'), store.get('vx.read'), store.get('vx.prefs'), store.get('vx.reactions'), store.get('vx.onboarded'), store.get('vx.profile'), store.get('vx.follow'), store.get('vx.watchlist')]).then(function (r) {
+    return Promise.all([loadBundled(), store.get('vx.feedCache'), store.get('vx.saved'), store.get('vx.read'), store.get('vx.prefs'), store.get('vx.reactions'), store.get('vx.onboarded'), store.get('vx.profile'), store.get('vx.follow'), store.get('vx.watchlist'), store.get('vx.namedViews'), store.get('vx.watchSeen'), store.get('vx.filters')]).then(function (r) {
       var bundled = r[0], cache = r[1];
       var bc = validFeed(bundled) && Array.isArray(bundled.dataCards) ? bundled.dataCards : [], cc = cache && Array.isArray(cache.dataCards) ? cache.dataCards : [];
       S.cards = cc.length ? cc : bc;
@@ -1569,8 +1913,13 @@
       S.items = mergeFeeds(validFeed(bundled) ? bundled.items : [], cache && Array.isArray(cache.items) ? cache.items : []);
       S.saved = Array.isArray(r[2]) ? r[2] : []; S.read = r[3] || {}; if (cache && cache.updated) S.updated = cache.updated;
       if (r[4]) for (var k in r[4]) S.prefs[k] = r[4][k];
-      S.reactions = r[5] && typeof r[5] === 'object' ? r[5] : {}; Object.keys(S.reactions).forEach(function (k) { if (S.reactions[k] === 'amused') S.reactions[k] = 'useful'; });
+      S.reactions = r[5] && typeof r[5] === 'object' ? r[5] : {}; Object.keys(S.reactions).forEach(function (k) { var v = S.reactions[k]; if (v === 'amused' || v === 'like') S.reactions[k] = typeof v === 'object' ? v : { r: 'useful', t: Date.now() }; if (v && v.r === 'amused') v.r = 'useful'; if (v && v.r === 'like') v.r = 'useful'; }); Object.keys(S.reactions).forEach(function (k) { if (S.reactions[k] === 'amused') S.reactions[k] = 'useful'; });
       S.watchlist = r[9] && typeof r[9] === 'object' ? r[9] : {};
+      S.namedViews = Array.isArray(r[10]) ? r[10] : [];
+      S.watchSeen = r[11] && typeof r[11] === 'object' ? r[11] : {};
+      if (r[12] && typeof r[12] === 'object') {
+        S.fJuris = r[12].fJuris || 'all'; S.fMineral = r[12].fMineral || 'all'; S.fStage = r[12].fStage || 'all'; S.fImpact = r[12].fImpact || 'all'; S.fScore = r[12].fScore || 'all'; S.fHorizon = r[12].fHorizon || 'all'; S.fGeo = r[12].fGeo || 'all'; S.fIndustry = r[12].fIndustry || 'all'; S.dense = !!r[12].dense;
+      }
       S.onboarded = !!r[6];
       var pf = r[7], fw = r[8] && typeof r[8] === 'object' ? cleanFollow(r[8].topics) : [];
       // Followed topics: the saved choice, else the Week 1 interest topics, else all four.

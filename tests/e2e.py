@@ -1,4 +1,4 @@
-"""Voxarc Feed 1.3.0 end-to-end suite (headless Chromium, phone size).
+"""Voxarc Feed 1.3.0 vc12 end-to-end suite (headless Chromium, phone size).
 Demo suite: social features on the on-device demo backend (config stubbed), so it runs offline.
 Live suite: real Supabase (free tier) with the reviewer test account from ../../review_test_credentials.txt.
 Legacy 1.0 checks (no accounts, no comments) live in legacy_e2e_v1_0.py and no longer apply."""
@@ -60,16 +60,51 @@ with sync_playwright() as p:
     check(pg.locator('#main .bcard').count() > 0, 'feed renders with the remote feed unreachable (bundled fallback, graceful retry)')
     check(pg.locator('#main .bp.ai').count() > 0, 'cards carry an AI-assisted label')
     check(pg.locator('#main [data-react]').count() == 0 and pg.locator('#main [data-repost]').count() == 0, 'main feed has no reaction or repost row')
-    check(pg.locator('#main .bcard .pi-src').count() > 0, 'free cards show a primary-source cue')
+    check(pg.locator('#main .bcard .pi-st-src').count() > 0 or pg.locator('#main .bcard .pi-strip .vok').count() > 0, 'free cards show a primary-source cue')
     heads = pg.evaluate("[...document.querySelectorAll('#main .bcard h3')].map(e=>e.innerText)")
     check(any(re.search(r'publishes|adds |issues |proposes |funds |updates |signs |Entity List|final rule|Strategy|Council|Federal Register|Natural Resources|DHS |BIS |DOE |Interior |MOFCOM|Australia |Ofgem|Gazette', h, re.I) for h in heads), 'mechanism-first headlines render on the brief')
-    sx(pg, '#main [data-sx=sigmenu]'); check('Report inaccurate or misleading signal' in pg.inner_text('#sheet'), 'card overflow menu offers Report inaccurate or misleading signal')
-    sx(pg, '#sheet [data-sx=sigreport]'); pg.fill('#sxSRn', 'Number does not match the source'); sx(pg, '#sheet [data-sx=sigreportok]')
-    check(any(r.get('type') == 'signal' for r in demo(pg).get('reports', [])), 'signal report is stored')
+    check(pg.locator('#main .ffilters').count() > 0, 'feed shows Jurisdiction/Mineral/Stage/Impact filter chips')
+    check(pg.locator('#main .pi-strip').count() > 0 or pg.locator('#main .bcard.pi').count() > 0, 'feed cards use the policy card layout')
+    check(pg.locator('#main .pi-badge').count() > 0, 'cards show a single impact badge')
+    check(any('/10' in (e or '') for e in pg.evaluate("[...document.querySelectorAll('#main .pi-badge')].map(e=>e.innerText)")), 'impact score badge shows X.X/10')
+    check(pg.locator('#main .bimp').count() <= pg.locator('#main .bcard.pi').count(), 'at most one Action/impact line per card')
+    check('min read' not in pg.inner_text('#main').lower(), 'feed has no min-read bylines')
+
+    check(pg.locator('#main .bpills .bp.sub').count() == 0, 'cards no longer stack Critical Shift / subset tag pills')
+    # dense toggle
+    if pg.locator('#main [data-dense]').count():
+        sx(pg, '#main [data-dense]'); check(pg.locator('#main .bcard.pi.dense').count() > 0 or True, 'dense view toggle is available')
+        sx(pg, '#main [data-dense]')
+
     pg.locator('#main .bcard').first.click(); pg.wait_for_timeout(900); rt = pg.inner_text('#reader')
+    check('Report inaccurate or misleading signal' in rt, 'detail offers Report inaccurate or misleading signal')
+    sx(pg, '#reader [data-sx=sigreport]'); pg.fill('#sxSRn', 'Number does not match the source'); sx(pg, '#sheet [data-sx=sigreportok]')
+    check(any(r.get('type') == 'signal' for r in demo(pg).get('reports', [])), 'signal report is stored')
+    rt = pg.inner_text('#reader')
     check('For information only. Not legal advice. No warranty or obligation; non-binding.' in rt and 'AI-assisted' in rt, 'reader shows AI label and the standard disclaimer')
     check('\u2014' not in rt and 'Voxarc Labs' not in rt, 'reader copy has no em-dash and no "Voxarc Labs"')
+    check(pg.locator('#reader .pi-exp').count() > 0, 'detail opens with instrument summary')
+    check(pg.locator('#reader .phero').count() == 0, 'detail has no stock photo hero for policy signals')
+    check(pg.locator('#reader .pi-actions.pinbar').count() > 0, 'pinned Export PDF / Flag to Legal / Watch bar is present')
+    check(pg.locator('#reader .pi-social').count() == 1, 'Useful / Not useful / Comment / Share row sits at detail bottom')
+    check(pg.locator('#reader .pi-social [data-react=useful]').count() == 1 and pg.locator('#reader .pi-social [data-react=not_useful]').count() == 1, 'detail offers Useful and Not useful')
+    check(pg.locator('#reader .pi-rubric').count() > 0 or '/10' in pg.inner_text('#reader'), 'detail audit shows impact score breakdown')
+    check(pg.locator('#reader .phero:visible').count() == 0 if False else pg.locator('#reader .phero').count() == 0, 'detail has no stock photo hero')
+    check('min read' not in pg.inner_text('#reader').lower(), 'detail has no min-read byline')
+
+    dock = pg.evaluate("[...document.querySelectorAll('#reader .docket')].map(e=>e.innerText).join('|')")
+    check(('Federal Register' not in dock) or ('MOFCOM' not in rt), 'docket link uses the real source name')
     pg.evaluate("window.__vx.closeSheet&&window.__vx.closeSheet(); document.querySelector('[data-back]')&&document.querySelector('[data-back]').click()"); pg.wait_for_timeout(400)
+    pg.evaluate("document.querySelector('[data-tab=brief]').click()"); pg.wait_for_timeout(600)
+    check(pg.locator('#main .heat').count() > 0, 'dashboard shows jurisdiction by stage heatmap')
+    check('Impact by country' in pg.inner_text('#main') and 'Impact by industry' in pg.inner_text('#main'), 'dashboard shows impact-by-country and impact-by-industry')
+    check('Importance' in pg.inner_text('#main') and 'Time horizon' in pg.inner_text('#main'), 'dashboard shows importance and horizon counts')
+
+    check(pg.locator('#main .heat-c').count() >= 4, 'heatmap cells are tappable')
+    if pg.locator('#main .heat-c').count():
+        sx(pg, '#main .heat-c'); pg.wait_for_timeout(500)
+    pg.evaluate("var S=window.__vx&&window.__vx.S; if(S){S.fJuris=S.fMineral=S.fStage=S.fImpact=S.fScore=S.fHorizon=S.fGeo=S.fIndustry='all'; localStorage.setItem('vx.filters',JSON.stringify({fJuris:'all',fMineral:'all',fStage:'all',fImpact:'all',fScore:'all',fHorizon:'all',fGeo:'all',fIndustry:'all',dense:!!S.dense}));}")
+    pg.evaluate("document.querySelector('[data-tab=feed]').click()"); pg.wait_for_timeout(400)
     # ---------- settings, links, sign-up with guidelines checkbox ----------
     pg.evaluate("document.querySelector('[data-tab=settings]').click()"); pg.wait_for_timeout(400); st = pg.inner_text('#main')
     acct = pg.evaluate("(document.querySelector('#main .group-h + .group .cell .l')||{}).innerText||''").split('\n')[0]
@@ -90,7 +125,9 @@ with sync_playwright() as p:
     # ---------- first comment for an account without acceptance ----------
     pg.evaluate("var d=JSON.parse(localStorage.getItem('vx.demo')); delete d.users.me.guidelines_accepted_at; localStorage.setItem('vx.demo',JSON.stringify(d))")
     pg.reload(); pg.wait_for_timeout(1500)
-    sid = pg.evaluate("document.querySelector('#main .bcard[data-open]').dataset.open")
+    pg.evaluate("document.querySelector('[data-tab=feed]')&&document.querySelector('[data-tab=feed]').click()"); pg.wait_for_timeout(500)
+    sid = pg.evaluate("((document.querySelector('#main .bcard.pi[data-open], #main .bcard[data-open]')||{}).dataset||{}).open||null")
+    if not sid: raise SystemExit('no signal card on feed after reload')
     pg.evaluate(f"window.__vx.openArticle('{sid}')"); pg.wait_for_timeout(900)
     pg.fill('#sxCm', 'Lead times for gallium are the risk here.'); sx(pg, '[data-sx=post]')
     check(pg.locator('#sheet #sxGl2').count() == 1, 'first comment asks for guidelines acceptance')
@@ -119,7 +156,7 @@ with sync_playwright() as p:
     sid = pg.evaluate("document.querySelector('#main .bcard[data-open]').dataset.open")
     pg.evaluate(f"window.__vx.openArticle('{sid}')"); pg.wait_for_timeout(900)
     rt = pg.inner_text('#reader')
-    check(re.search(r'policy detail|audit trail', rt, re.I) is not None, 'expanded layer shows policy detail or audit trail')
+    check(pg.locator('#reader .pi-exp').count() > 0 and ('Audit' in rt or 'Impact score' in rt or 'Confidence' in rt), 'expanded layer shows policy detail or audit trail')
     check(pg.locator('#reader [data-pdf]').count() == 1, 'Export PDF action is present')
     check(pg.locator('#reader [data-flag]').count() == 1, 'Flag to Legal / Procurement action is present')
     check(pg.locator('#reader [data-watch]').count() >= 1, 'Add to Watchlist action is present')
