@@ -661,7 +661,6 @@
     if (official) bits.push('<span class="vok" aria-label="Verified official source">\u2713</span>');
     var srcN = p.primary_source_type || srcName(i);
     if (srcN && String(srcN).indexOf('Secondary') < 0) bits.push('<span class="pi-st-src">' + esc(srcN) + '</span>');
-    var prov = provenanceLabel(i); if (prov) bits.push('<span class="pi-st-prov">' + esc(prov) + '</span>');
     return bits.length ? '<div class="pi-strip">' + bits.join('') + '</div>' : '';
   }
   function sublineOf(i) {
