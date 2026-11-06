@@ -1,7 +1,7 @@
 {
-  "version": "1.3.0",
+  "version": "1.3.1",
   "publisher": "Voxarc Lab",
-  "generated": "2026-11-06T15:02:14Z",
+  "generated": "2026-11-06T17:37:17Z",
   "items": [
     {
       "id": "fr-2026-22094",
@@ -118,7 +118,28 @@
             "proximity": 1.5,
             "stage": 1.0
           },
-          "impact_score_confidence": "High"
+          "impact_score_confidence": "High",
+          "provenance_status": "OFFICIAL_GAZETTE_VERIFIED",
+          "document_identifier": "2026-22094",
+          "impact_tier": 3,
+          "tier_rationale": "Tier 3: enacted or enforced restriction, list update, tariff, quota or license requirement.",
+          "confidence_rating": "HIGH",
+          "confidence_rationale": "Official primary text provided with key fields explicit and not translated.",
+          "market_share_stated": null,
+          "operational_directive": "Importers in apparel, solar and batteries need to re-screen suppliers against the three new entities.",
+          "source_url": "https://www.federalregister.gov/documents/2026/10/29/2026-22094/notice-regarding-the-uyghur-forced-labor-prevention-act-entity-list",
+          "data_anchors": [],
+          "prompt_version": "v3",
+          "model_version": "rules-enrich-v130+v3",
+          "source_hash": "817353ec3e3b64beac118bd91a284fbcb03d099a0c17912204f91749f4c80490",
+          "ingested_at": "2026-11-06T17:37:17Z",
+          "review_status": "needs_human_review",
+          "_validation": {
+            "ok": true,
+            "errors": [],
+            "warnings": [],
+            "needs_human_review": true
+          }
         },
         "primary_source": {
           "name": "Federal Register",
@@ -233,7 +254,28 @@
             "proximity": null,
             "stage": 0.85
           },
-          "impact_score_confidence": "Medium"
+          "impact_score_confidence": "Medium",
+          "provenance_status": "OFFICIAL_GAZETTE_VERIFIED",
+          "document_identifier": "CELEX",
+          "impact_tier": 1,
+          "tier_rationale": "Tier 1: non-binding study, strategy, funding notice or preliminary monitoring.",
+          "confidence_rating": "HIGH",
+          "confidence_rationale": "Official primary text provided with key fields explicit and not translated.",
+          "market_share_stated": null,
+          "operational_directive": "Low direct market effect; check the act for which trade or partner it covers.",
+          "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026D2457",
+          "data_anchors": [],
+          "prompt_version": "v3",
+          "model_version": "rules-enrich-v130+v3",
+          "source_hash": "3ed9e11d52a9ee91b6f3690d3ec4f1eabe27c310a8f2fad8e7d14c287eafd161",
+          "ingested_at": "2026-11-06T17:37:17Z",
+          "review_status": "auto_ok",
+          "_validation": {
+            "ok": true,
+            "errors": [],
+            "warnings": [],
+            "needs_human_review": false
+          }
         },
         "primary_source": {
           "name": "EU Official Journal",
@@ -361,13 +403,15 @@
               "value": "$1.2 million",
               "unit": "",
               "label": "federal investment announced by Natural Resources Canada (Oct 28, 2026)",
-              "kind": "stat"
+              "kind": "stat",
+              "excerpt": "$1.2 million"
             },
             {
               "value": "$1.2",
               "unit": "",
               "label": "",
-              "kind": "money"
+              "kind": "money",
+              "excerpt": "$1.2"
             }
           ],
           "history_table": {
@@ -465,7 +509,43 @@
             "proximity": null,
             "stage": 0.85
           },
-          "impact_score_confidence": "High"
+          "impact_score_confidence": "High",
+          "provenance_status": "OFFICIAL_NON_GAZETTE",
+          "document_identifier": null,
+          "impact_tier": 1,
+          "tier_rationale": "Tier 1: non-binding study, strategy, funding notice or preliminary monitoring.",
+          "confidence_rating": "HIGH",
+          "confidence_rationale": "Official primary text provided with key fields explicit and not translated.",
+          "market_share_stated": null,
+          "operational_directive": "Small sum, but a signal Ottawa will fund access to northern battery-metal deposits.",
+          "source_url": "https://www.canada.ca/en/natural-resources-canada/news/2026/10/canada-invests-to-unlock-lithium-potential-and-improve-connectivity-and-industry-in-northern-quebec.html",
+          "data_anchors": [
+            {
+              "value": "$1.2 million",
+              "unit": "",
+              "label": "federal investment announced by Natural Resources Canada (Oct 28, 2026)",
+              "kind": "stat",
+              "excerpt": "$1.2 million"
+            },
+            {
+              "value": "$1.2",
+              "unit": "",
+              "label": "",
+              "kind": "money",
+              "excerpt": "$1.2"
+            }
+          ],
+          "prompt_version": "v3",
+          "model_version": "rules-enrich-v130+v3",
+          "source_hash": "06aeb23c6a70ed4f7a319e65545c78b67cebc1dd4b5d5d023aa28c498c42a425",
+          "ingested_at": "2026-11-06T17:37:17Z",
+          "review_status": "auto_ok",
+          "_validation": {
+            "ok": true,
+            "errors": [],
+            "warnings": [],
+            "needs_human_review": false
+          }
         },
         "primary_source": {
           "name": "Government of Canada news release",
@@ -729,7 +809,8 @@
               "value": "€2bn",
               "unit": "",
               "label": "proposed fund for a new EU Critical Raw Materials Centre (Parliament position, Oct 20, 2026)",
-              "kind": "stat"
+              "kind": "stat",
+              "excerpt": "€2bn"
             }
           ],
           "history_table": null,
@@ -754,7 +835,36 @@
             "proximity": null,
             "stage": 0.85
           },
-          "impact_score_confidence": "High"
+          "impact_score_confidence": "High",
+          "provenance_status": "OFFICIAL_NON_GAZETTE",
+          "document_identifier": null,
+          "impact_tier": 1,
+          "tier_rationale": "Tier 1: non-binding study, strategy, funding notice or preliminary monitoring.",
+          "confidence_rating": "HIGH",
+          "confidence_rationale": "Official primary text provided with key fields explicit and not translated.",
+          "market_share_stated": null,
+          "operational_directive": "Miners and recyclers could gain a state co-investor; magnet scrap exporters could lose access.",
+          "source_url": "https://www.europarl.europa.eu/news/en/press-room/20261018IPR48253/",
+          "data_anchors": [
+            {
+              "value": "€2bn",
+              "unit": "",
+              "label": "proposed fund for a new EU Critical Raw Materials Centre (Parliament position, Oct 20, 2026)",
+              "kind": "stat",
+              "excerpt": "€2bn"
+            }
+          ],
+          "prompt_version": "v3",
+          "model_version": "rules-enrich-v130+v3",
+          "source_hash": "69e58ccfd1a388d57f8123adbea078b50f1b4b291bd12aefe7a79f67a912bfa6",
+          "ingested_at": "2026-11-06T17:37:17Z",
+          "review_status": "auto_ok",
+          "_validation": {
+            "ok": true,
+            "errors": [],
+            "warnings": [],
+            "needs_human_review": false
+          }
         },
         "primary_source": {
           "name": "Official government",
@@ -884,13 +994,15 @@
               "value": "A$1.2 billion",
               "unit": "",
               "label": "",
-              "kind": "money"
+              "kind": "money",
+              "excerpt": "A$1.2 billion"
             },
             {
               "value": "10%",
               "unit": "",
               "label": "",
-              "kind": "percent"
+              "kind": "percent",
+              "excerpt": "10%"
             }
           ],
           "history_table": null,
@@ -920,7 +1032,43 @@
             "proximity": null,
             "stage": 0.85
           },
-          "impact_score_confidence": "High"
+          "impact_score_confidence": "High",
+          "provenance_status": "SECONDARY_REPORTING_PRIMARY_PENDING",
+          "document_identifier": null,
+          "impact_tier": 1,
+          "tier_rationale": "Tier 1: non-binding study, strategy, funding notice or preliminary monitoring.",
+          "confidence_rating": "HIGH",
+          "confidence_rationale": "Official primary text provided with key fields explicit and not translated.",
+          "market_share_stated": null,
+          "operational_directive": "Refiners gain a 10% tax offset from July 2027; pure-play miners gain less.",
+          "source_url": "https://www.minister.industry.gov.au/king/media/critical-minerals-strategy-update-build-resilience-and-security",
+          "data_anchors": [
+            {
+              "value": "A$1.2 billion",
+              "unit": "",
+              "label": "",
+              "kind": "money",
+              "excerpt": "A$1.2 billion"
+            },
+            {
+              "value": "10%",
+              "unit": "",
+              "label": "",
+              "kind": "percent",
+              "excerpt": "10%"
+            }
+          ],
+          "prompt_version": "v3",
+          "model_version": "rules-enrich-v130+v3",
+          "source_hash": "5f8016f0c93535e931a5d5c6d981d1d9cd07d94addff412ccd3fe8608ef48baa",
+          "ingested_at": "2026-11-06T17:37:17Z",
+          "review_status": "auto_ok",
+          "_validation": {
+            "ok": true,
+            "errors": [],
+            "warnings": [],
+            "needs_human_review": false
+          }
         },
         "primary_source": {
           "name": "Official government",
@@ -1056,7 +1204,28 @@
             "proximity": null,
             "stage": 0.85
           },
-          "impact_score_confidence": "High"
+          "impact_score_confidence": "High",
+          "provenance_status": "OFFICIAL_GAZETTE_VERIFIED",
+          "document_identifier": "2026-21896",
+          "impact_tier": 1,
+          "tier_rationale": "Tier 1: non-binding study, strategy, funding notice or preliminary monitoring.",
+          "confidence_rating": "HIGH",
+          "confidence_rationale": "Official primary text provided with key fields explicit and not translated.",
+          "market_share_stated": null,
+          "operational_directive": "US mining service firms can apply by Dec 11 for export promotion.",
+          "source_url": "https://www.federalregister.gov/documents/2026/10/27/2026-21896/notice-of-publication-of-us-resources-management-industry-listing-and-opportunity-to-apply-for-the",
+          "data_anchors": [],
+          "prompt_version": "v3",
+          "model_version": "rules-enrich-v130+v3",
+          "source_hash": "bbccb41d751dd55f366507686ff6c3a0e298d18915a31014cd6ecb1aa84377d9",
+          "ingested_at": "2026-11-06T17:37:17Z",
+          "review_status": "auto_ok",
+          "_validation": {
+            "ok": true,
+            "errors": [],
+            "warnings": [],
+            "needs_human_review": false
+          }
         },
         "primary_source": {
           "name": "Federal Register",
@@ -1178,7 +1347,28 @@
             "proximity": null,
             "stage": 0.85
           },
-          "impact_score_confidence": "High"
+          "impact_score_confidence": "High",
+          "provenance_status": "OFFICIAL_GAZETTE_VERIFIED",
+          "document_identifier": "CELEX",
+          "impact_tier": 1,
+          "tier_rationale": "Tier 1: non-binding study, strategy, funding notice or preliminary monitoring.",
+          "confidence_rating": "HIGH",
+          "confidence_rationale": "Official primary text provided with key fields explicit and not translated.",
+          "market_share_stated": null,
+          "operational_directive": "Mineral buyers with Congo exposure should recheck counterparties under the amended regime.",
+          "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026R2374",
+          "data_anchors": [],
+          "prompt_version": "v3",
+          "model_version": "rules-enrich-v130+v3",
+          "source_hash": "d09948d58922ddfcea36fa84cada038a100afacf4049c0cf4e33e734daee0fd7",
+          "ingested_at": "2026-11-06T17:37:17Z",
+          "review_status": "auto_ok",
+          "_validation": {
+            "ok": true,
+            "errors": [],
+            "warnings": [],
+            "needs_human_review": false
+          }
         },
         "primary_source": {
           "name": "EU Official Journal",
@@ -1289,7 +1479,8 @@
               "value": "85%",
               "unit": "",
               "label": "",
-              "kind": "percent"
+              "kind": "percent",
+              "excerpt": "85%"
             }
           ],
           "history_table": null,
@@ -1319,7 +1510,36 @@
             "proximity": null,
             "stage": 0.85
           },
-          "impact_score_confidence": "High"
+          "impact_score_confidence": "High",
+          "provenance_status": "OFFICIAL_NON_GAZETTE",
+          "document_identifier": null,
+          "impact_tier": 1,
+          "tier_rationale": "Tier 1: non-binding study, strategy, funding notice or preliminary monitoring.",
+          "confidence_rating": "HIGH",
+          "confidence_rationale": "Official primary text provided with key fields explicit and not translated.",
+          "market_share_stated": null,
+          "operational_directive": "Chip, medical imaging and space users may see processing support; the bottleneck is refining, not geology.",
+          "source_url": "https://www.energy.gov/articles/energy-department-designates-helium-critical-material-strengthen-american-manufacturing",
+          "data_anchors": [
+            {
+              "value": "85%",
+              "unit": "",
+              "label": "",
+              "kind": "percent",
+              "excerpt": "85%"
+            }
+          ],
+          "prompt_version": "v3",
+          "model_version": "rules-enrich-v130+v3",
+          "source_hash": "63f6bbb69f54577285718fa3e72b7b69000bf7929b85048f0937556fcfcf4b4d",
+          "ingested_at": "2026-11-06T17:37:17Z",
+          "review_status": "auto_ok",
+          "_validation": {
+            "ok": true,
+            "errors": [],
+            "warnings": [],
+            "needs_human_review": false
+          }
         },
         "primary_source": {
           "name": "Official government",
@@ -1460,7 +1680,8 @@
               "value": "$14,759",
               "unit": "",
               "label": "",
-              "kind": "money"
+              "kind": "money",
+              "excerpt": "$14,759"
             }
           ],
           "history_table": {
@@ -1542,7 +1763,36 @@
             "proximity": null,
             "stage": 0.85
           },
-          "impact_score_confidence": "High"
+          "impact_score_confidence": "High",
+          "provenance_status": "SECONDARY_REPORTING_PRIMARY_PENDING",
+          "document_identifier": null,
+          "impact_tier": 1,
+          "tier_rationale": "Tier 1: non-binding study, strategy, funding notice or preliminary monitoring.",
+          "confidence_rating": "LOW",
+          "confidence_rationale": "Secondary source only without official primary text.",
+          "market_share_stated": null,
+          "operational_directive": "Buyers outside the US face tighter supply and premiums; US holders gain leverage.",
+          "source_url": "https://www.woodmac.com/press-releases/wood-mackenzie-geopolitical-supply-shocks-and-ai-power-crunch-collide-across-global-base-metals/",
+          "data_anchors": [
+            {
+              "value": "$14,759",
+              "unit": "",
+              "label": "",
+              "kind": "money",
+              "excerpt": "$14,759"
+            }
+          ],
+          "prompt_version": "v3",
+          "model_version": "rules-enrich-v130+v3",
+          "source_hash": "83064fb5f7ef4395ef44d8bfa05e34e9108c0630698832d4f8a69d9e475e597a",
+          "ingested_at": "2026-11-06T17:37:17Z",
+          "review_status": "needs_human_review",
+          "_validation": {
+            "ok": true,
+            "errors": [],
+            "warnings": [],
+            "needs_human_review": true
+          }
         },
         "key_number": {
           "value": "$14,759",
@@ -1722,7 +1972,8 @@
               "value": "18",
               "unit": "",
               "label": "tasks in China's new State Council guideline on AI and employment (released Oct 23, 2026)",
-              "kind": "stat"
+              "kind": "stat",
+              "excerpt": "18"
             }
           ],
           "history_table": null,
@@ -1748,7 +1999,36 @@
             "proximity": null,
             "stage": 0.85
           },
-          "impact_score_confidence": "High"
+          "impact_score_confidence": "High",
+          "provenance_status": "SECONDARY_REPORTING_PRIMARY_PENDING",
+          "document_identifier": null,
+          "impact_tier": 1,
+          "tier_rationale": "Tier 1: non-binding study, strategy, funding notice or preliminary monitoring.",
+          "confidence_rating": "HIGH",
+          "confidence_rationale": "Official primary text provided with key fields explicit and not translated.",
+          "market_share_stated": null,
+          "operational_directive": "AI vendors in China face jobs checks; detail will come from ministries and provinces.",
+          "source_url": "https://www.gov.cn/zhengce/content/202610/content_7084107.htm",
+          "data_anchors": [
+            {
+              "value": "18",
+              "unit": "",
+              "label": "tasks in China's new State Council guideline on AI and employment (released Oct 23, 2026)",
+              "kind": "stat",
+              "excerpt": "18"
+            }
+          ],
+          "prompt_version": "v3",
+          "model_version": "rules-enrich-v130+v3",
+          "source_hash": "978181834ea9711ef503f3eec79026748ecbe7bb32582393659474d8d8d38241",
+          "ingested_at": "2026-11-06T17:37:17Z",
+          "review_status": "auto_ok",
+          "_validation": {
+            "ok": true,
+            "errors": [],
+            "warnings": [],
+            "needs_human_review": false
+          }
         },
         "primary_source": {
           "name": "Official government",
@@ -1917,7 +2197,28 @@
             "proximity": null,
             "stage": 0.55
           },
-          "impact_score_confidence": "High"
+          "impact_score_confidence": "High",
+          "provenance_status": "OFFICIAL_GAZETTE_VERIFIED",
+          "document_identifier": "2026-21786",
+          "impact_tier": 2,
+          "tier_rationale": "Tier 2: formal proposal, draft or consultation with comment path.",
+          "confidence_rating": "HIGH",
+          "confidence_rationale": "Official primary text provided with key fields explicit and not translated.",
+          "market_share_stated": null,
+          "operational_directive": "Funds investing in Chinese chips, AI or quantum should review deals before Dec 7 comments close.",
+          "source_url": "https://www.federalregister.gov/documents/2026/10/26/2026-21786/outbound-investment-security-program-regulations",
+          "data_anchors": [],
+          "prompt_version": "v3",
+          "model_version": "rules-enrich-v130+v3",
+          "source_hash": "3f07b87192b9b305a6cd32ca31d87adac54ef38c885ca94bd43f659cae489612",
+          "ingested_at": "2026-11-06T17:37:17Z",
+          "review_status": "auto_ok",
+          "_validation": {
+            "ok": true,
+            "errors": [],
+            "warnings": [],
+            "needs_human_review": false
+          }
         },
         "primary_source": {
           "name": "Federal Register",
@@ -2021,7 +2322,8 @@
               "value": "1,539 AI bills",
               "unit": "",
               "label": "280 became law",
-              "kind": "stat"
+              "kind": "stat",
+              "excerpt": "1,539 AI bills"
             }
           ],
           "history_table": null,
@@ -2046,7 +2348,36 @@
             "proximity": null,
             "stage": 0.85
           },
-          "impact_score_confidence": "High"
+          "impact_score_confidence": "High",
+          "provenance_status": "SECONDARY_REPORTING_PRIMARY_PENDING",
+          "document_identifier": null,
+          "impact_tier": 1,
+          "tier_rationale": "Tier 1: non-binding study, strategy, funding notice or preliminary monitoring.",
+          "confidence_rating": "MEDIUM",
+          "confidence_rationale": "Official text partial or translated, or key fields incomplete.",
+          "market_share_stated": null,
+          "operational_directive": "AI firms carry compliance cost across about 280 state laws until Congress acts.",
+          "source_url": "https://www.ncsl.org/state-legislatures-news/details/as-congress-deliberates-states-lead-the-way-on-ai-regulation",
+          "data_anchors": [
+            {
+              "value": "1,539 AI bills",
+              "unit": "",
+              "label": "280 became law",
+              "kind": "stat",
+              "excerpt": "1,539 AI bills"
+            }
+          ],
+          "prompt_version": "v3",
+          "model_version": "rules-enrich-v130+v3",
+          "source_hash": "506ace7f531cda61ab71be574e067a716f43342a319ef6d11ef4ebce73145213",
+          "ingested_at": "2026-11-06T17:37:17Z",
+          "review_status": "auto_ok",
+          "_validation": {
+            "ok": true,
+            "errors": [],
+            "warnings": [],
+            "needs_human_review": false
+          }
         },
         "primary_source": {
           "name": "National Conference of State Legislatures",
@@ -2162,13 +2493,15 @@
               "value": "72% full, against a 90% target",
               "unit": "",
               "label": "Where EU gas storage stood on 1 October, per the Winter Supply Outlook from ENTSOG",
-              "kind": "stat"
+              "kind": "stat",
+              "excerpt": "72% full, against a 90% target"
             },
             {
               "value": "72%",
               "unit": "",
               "label": "",
-              "kind": "percent"
+              "kind": "percent",
+              "excerpt": "72%"
             }
           ],
           "history_table": null,
@@ -2193,7 +2526,43 @@
             "proximity": null,
             "stage": 1.0
           },
-          "impact_score_confidence": "High"
+          "impact_score_confidence": "High",
+          "provenance_status": "OFFICIAL_NON_GAZETTE",
+          "document_identifier": null,
+          "impact_tier": 3,
+          "tier_rationale": "Tier 3: enacted or enforced restriction, list update, tariff, quota or license requirement.",
+          "confidence_rating": "MEDIUM",
+          "confidence_rationale": "Official text partial or translated, or key fields incomplete.",
+          "market_share_stated": null,
+          "operational_directive": "Utilities and chemical makers face price risk if winter is cold.",
+          "source_url": "https://www.europarl.europa.eu/news/en/press-room/20261021IPR48321/methane-rules-parliament-backs-longer-delay-for-energy-importers-and-producers",
+          "data_anchors": [
+            {
+              "value": "72% full, against a 90% target",
+              "unit": "",
+              "label": "Where EU gas storage stood on 1 October, per the Winter Supply Outlook from ENTSOG",
+              "kind": "stat",
+              "excerpt": "72% full, against a 90% target"
+            },
+            {
+              "value": "72%",
+              "unit": "",
+              "label": "",
+              "kind": "percent",
+              "excerpt": "72%"
+            }
+          ],
+          "prompt_version": "v3",
+          "model_version": "rules-enrich-v130+v3",
+          "source_hash": "a055a32c99f157a4670db2e9185f62d954bca41b09edcbb2c253e2b533d56d37",
+          "ingested_at": "2026-11-06T17:37:17Z",
+          "review_status": "needs_human_review",
+          "_validation": {
+            "ok": true,
+            "errors": [],
+            "warnings": [],
+            "needs_human_review": true
+          }
         },
         "primary_source": {
           "name": "Official government",
@@ -2361,7 +2730,8 @@
               "value": "4,000 kg",
               "unit": "",
               "label": "of yttrium oxide shipped from China to Japan in September, down from 51,000 kg a year earlier (Chinese customs data)",
-              "kind": "stat"
+              "kind": "stat",
+              "excerpt": "4,000 kg"
             }
           ],
           "history_table": null,
@@ -2392,7 +2762,36 @@
             "proximity": null,
             "stage": null
           },
-          "impact_score_confidence": "Medium"
+          "impact_score_confidence": "Medium",
+          "provenance_status": "SECONDARY_REPORTING_PRIMARY_PENDING",
+          "document_identifier": null,
+          "impact_tier": 1,
+          "tier_rationale": "Tier 1: non-binding study, strategy, funding notice or preliminary monitoring.",
+          "confidence_rating": "LOW",
+          "confidence_rationale": "Secondary source only without official primary text.",
+          "market_share_stated": null,
+          "operational_directive": "Aerospace and chip-tool makers lose supply until new Lynas output, not expected before early 2028.",
+          "source_url": "https://www.japantimes.co.jp/business/2026/10/22/rare-earth-supply-stall/",
+          "data_anchors": [
+            {
+              "value": "4,000 kg",
+              "unit": "",
+              "label": "of yttrium oxide shipped from China to Japan in September, down from 51,000 kg a year earlier (Chinese customs data)",
+              "kind": "stat",
+              "excerpt": "4,000 kg"
+            }
+          ],
+          "prompt_version": "v3",
+          "model_version": "rules-enrich-v130+v3",
+          "source_hash": "b586ee9bfc4e06675e6c9256ff5ac15aeb1a86a50df4d5ad7cafe8c27ecb3223",
+          "ingested_at": "2026-11-06T17:37:17Z",
+          "review_status": "needs_human_review",
+          "_validation": {
+            "ok": true,
+            "errors": [],
+            "warnings": [],
+            "needs_human_review": true
+          }
         },
         "key_number": {
           "value": "4,000 kg",
@@ -2529,7 +2928,8 @@
               "value": "73 GW",
               "unit": "",
               "label": "of data centres in Britain's grid queue (mid-2025) vs 45 GW peak demand, per Ofgem",
-              "kind": "stat"
+              "kind": "stat",
+              "excerpt": "73 GW"
             }
           ],
           "history_table": null,
@@ -2555,7 +2955,36 @@
             "proximity": null,
             "stage": 0.55
           },
-          "impact_score_confidence": "High"
+          "impact_score_confidence": "High",
+          "provenance_status": "OFFICIAL_NON_GAZETTE",
+          "document_identifier": null,
+          "impact_tier": 2,
+          "tier_rationale": "Tier 2: formal proposal, draft or consultation with comment path.",
+          "confidence_rating": "HIGH",
+          "confidence_rationale": "Official primary text provided with key fields explicit and not translated.",
+          "market_share_stated": null,
+          "operational_directive": "Sites with power in hand gain; projects in queues face 2030s connection dates.",
+          "source_url": "https://www.ofgem.gov.uk/sites/default/files/2026-07/Proposed-data-centre-connection-reforms-curate-consultation-document.pdf",
+          "data_anchors": [
+            {
+              "value": "73 GW",
+              "unit": "",
+              "label": "of data centres in Britain's grid queue (mid-2025) vs 45 GW peak demand, per Ofgem",
+              "kind": "stat",
+              "excerpt": "73 GW"
+            }
+          ],
+          "prompt_version": "v3",
+          "model_version": "rules-enrich-v130+v3",
+          "source_hash": "b8e394b1a245a1850061be521d8ccf58d3a2784ad3d72df2be58056301cc9705",
+          "ingested_at": "2026-11-06T17:37:17Z",
+          "review_status": "auto_ok",
+          "_validation": {
+            "ok": true,
+            "errors": [],
+            "warnings": [],
+            "needs_human_review": false
+          }
         },
         "primary_source": {
           "name": "Official government",
@@ -2722,7 +3151,8 @@
               "value": "1 subsea cable system",
               "unit": "",
               "label": "All that connects Greenland to Europe today",
-              "kind": "stat"
+              "kind": "stat",
+              "excerpt": "1 subsea cable system"
             }
           ],
           "history_table": null,
@@ -2752,7 +3182,36 @@
             "proximity": null,
             "stage": 0.85
           },
-          "impact_score_confidence": "High"
+          "impact_score_confidence": "High",
+          "provenance_status": "OFFICIAL_NON_GAZETTE",
+          "document_identifier": null,
+          "impact_tier": 1,
+          "tier_rationale": "Tier 1: non-binding study, strategy, funding notice or preliminary monitoring.",
+          "confidence_rating": "HIGH",
+          "confidence_rationale": "Official primary text provided with key fields explicit and not translated.",
+          "market_share_stated": null,
+          "operational_directive": "Telecom, shipping and icebreaker suppliers gain; the oil and gas ban call is gone.",
+          "source_url": "https://digital-strategy.ec.europa.eu/en/news/eu-sets-out-new-strategy-arctic",
+          "data_anchors": [
+            {
+              "value": "1 subsea cable system",
+              "unit": "",
+              "label": "All that connects Greenland to Europe today",
+              "kind": "stat",
+              "excerpt": "1 subsea cable system"
+            }
+          ],
+          "prompt_version": "v3",
+          "model_version": "rules-enrich-v130+v3",
+          "source_hash": "4ed82894dc6dc68b2b95cfec6c03fb8294145cb613bee0f5a01c5014f211ec81",
+          "ingested_at": "2026-11-06T17:37:17Z",
+          "review_status": "auto_ok",
+          "_validation": {
+            "ok": true,
+            "errors": [],
+            "warnings": [],
+            "needs_human_review": false
+          }
         },
         "primary_source": {
           "name": "Official government",
@@ -2887,7 +3346,28 @@
             "proximity": null,
             "stage": 0.85
           },
-          "impact_score_confidence": "High"
+          "impact_score_confidence": "High",
+          "provenance_status": "OFFICIAL_GAZETTE_VERIFIED",
+          "document_identifier": "2026-21462",
+          "impact_tier": 1,
+          "tier_rationale": "Tier 1: non-binding study, strategy, funding notice or preliminary monitoring.",
+          "confidence_rating": "HIGH",
+          "confidence_rationale": "Official primary text provided with key fields explicit and not translated.",
+          "market_share_stated": null,
+          "operational_directive": "Deep-sea miners can bid Nov 19 off American Samoa.",
+          "source_url": "https://www.federalregister.gov/documents/2026/10/20/2026-21462/american-samoa-outer-continental-shelf-pacific-mineral-lease-sale-1",
+          "data_anchors": [],
+          "prompt_version": "v3",
+          "model_version": "rules-enrich-v130+v3",
+          "source_hash": "80c6e629abcbece4e6edb968419a9fc69cbb120b9fad5a2faa1a380be80f8543",
+          "ingested_at": "2026-11-06T17:37:17Z",
+          "review_status": "auto_ok",
+          "_validation": {
+            "ok": true,
+            "errors": [],
+            "warnings": [],
+            "needs_human_review": false
+          }
         },
         "primary_source": {
           "name": "Federal Register",
@@ -3018,7 +3498,8 @@
               "value": "$3",
               "unit": "",
               "label": "",
-              "kind": "money"
+              "kind": "money",
+              "excerpt": "$3"
             }
           ],
           "history_table": {
@@ -3101,7 +3582,36 @@
             "proximity": null,
             "stage": 0.55
           },
-          "impact_score_confidence": "High"
+          "impact_score_confidence": "High",
+          "provenance_status": "OFFICIAL_NON_GAZETTE",
+          "document_identifier": null,
+          "impact_tier": 2,
+          "tier_rationale": "Tier 2: formal proposal, draft or consultation with comment path.",
+          "confidence_rating": "HIGH",
+          "confidence_rationale": "Official primary text provided with key fields explicit and not translated.",
+          "market_share_stated": null,
+          "operational_directive": "Deep-sea miners need $3M per area to bid; global seabed rules are still unsettled.",
+          "source_url": "https://www.boem.gov/newsroom/press-releases/mma-announces-final-leasing-notice-first-ever-offshore-mineral-lease-sale",
+          "data_anchors": [
+            {
+              "value": "$3",
+              "unit": "",
+              "label": "",
+              "kind": "money",
+              "excerpt": "$3"
+            }
+          ],
+          "prompt_version": "v3",
+          "model_version": "rules-enrich-v130+v3",
+          "source_hash": "40d37f70e9c2af1fdca71d36dae85fc0cb7e71997023f07fafaaee22dc7e19f5",
+          "ingested_at": "2026-11-06T17:37:17Z",
+          "review_status": "auto_ok",
+          "_validation": {
+            "ok": true,
+            "errors": [],
+            "warnings": [],
+            "needs_human_review": false
+          }
         },
         "primary_source": {
           "name": "Official government",
@@ -3305,7 +3815,8 @@
               "value": "99%",
               "unit": "",
               "label": "China's share of the world's primary gallium, the metal inside the GaN and GaAs chips used in defence, telecom and high-performance computing…",
-              "kind": "stat"
+              "kind": "stat",
+              "excerpt": "99%"
             }
           ],
           "history_table": null,
@@ -3334,7 +3845,36 @@
             "proximity": null,
             "stage": null
           },
-          "impact_score_confidence": "Medium"
+          "impact_score_confidence": "Medium",
+          "provenance_status": "OFFICIAL_NON_GAZETTE",
+          "document_identifier": null,
+          "impact_tier": 1,
+          "tier_rationale": "Tier 1: non-binding study, strategy, funding notice or preliminary monitoring.",
+          "confidence_rating": "MEDIUM",
+          "confidence_rationale": "Official text partial or translated, or key fields incomplete.",
+          "market_share_stated": null,
+          "operational_directive": "GaN and GaAs chip users face supply risk when China's export ban pause ends.",
+          "source_url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-gallium.pdf",
+          "data_anchors": [
+            {
+              "value": "99%",
+              "unit": "",
+              "label": "China's share of the world's primary gallium, the metal inside the GaN and GaAs chips used in defence, telecom and high-performance computing…",
+              "kind": "stat",
+              "excerpt": "99%"
+            }
+          ],
+          "prompt_version": "v3",
+          "model_version": "rules-enrich-v130+v3",
+          "source_hash": "0e0e80a4426d253ddaf7e0c6525ff17aa9394815d3064353692675fd73ef3746",
+          "ingested_at": "2026-11-06T17:37:17Z",
+          "review_status": "auto_ok",
+          "_validation": {
+            "ok": true,
+            "errors": [],
+            "warnings": [],
+            "needs_human_review": false
+          }
         },
         "primary_source": {
           "name": "USGS",
@@ -3506,7 +4046,8 @@
               "value": "10²⁶",
               "unit": "",
               "label": "FLOPs: proposed training-compute line for restricting frontier-model know-how exports",
-              "kind": "stat"
+              "kind": "stat",
+              "excerpt": "10²⁶"
             }
           ],
           "history_table": null,
@@ -3535,7 +4076,36 @@
             "proximity": null,
             "stage": 0.55
           },
-          "impact_score_confidence": "High"
+          "impact_score_confidence": "High",
+          "provenance_status": "OFFICIAL_NON_GAZETTE",
+          "document_identifier": null,
+          "impact_tier": 2,
+          "tier_rationale": "Tier 2: formal proposal, draft or consultation with comment path.",
+          "confidence_rating": "HIGH",
+          "confidence_rationale": "Official primary text provided with key fields explicit and not translated.",
+          "market_share_stated": null,
+          "operational_directive": "Firms licensing Chinese AI methods may need approvals; comments close Nov 15.",
+          "source_url": "https://www.mofcom.gov.cn/zcfb/blgg/gg/2026/art/2026/art_05e2643a8ca04eb9adf9dd0542991fe4.html",
+          "data_anchors": [
+            {
+              "value": "10²⁶",
+              "unit": "",
+              "label": "FLOPs: proposed training-compute line for restricting frontier-model know-how exports",
+              "kind": "stat",
+              "excerpt": "10²⁶"
+            }
+          ],
+          "prompt_version": "v3",
+          "model_version": "rules-enrich-v130+v3",
+          "source_hash": "f937bc16f8f40c006940fe64ec30c14647349aaeb064bdc412c120e2636db65c",
+          "ingested_at": "2026-11-06T17:37:17Z",
+          "review_status": "auto_ok",
+          "_validation": {
+            "ok": true,
+            "errors": [],
+            "warnings": [],
+            "needs_human_review": false
+          }
         },
         "primary_source": {
           "name": "MOFCOM",
@@ -3718,7 +4288,28 @@
             "proximity": 1.5,
             "stage": 0.85
           },
-          "impact_score_confidence": "High"
+          "impact_score_confidence": "High",
+          "provenance_status": "OFFICIAL_GAZETTE_VERIFIED",
+          "document_identifier": "2026-21371",
+          "impact_tier": 1,
+          "tier_rationale": "Tier 1: non-binding study, strategy, funding notice or preliminary monitoring.",
+          "confidence_rating": "HIGH",
+          "confidence_rationale": "Official primary text provided with key fields explicit and not translated.",
+          "market_share_stated": null,
+          "operational_directive": "Oil and gas work in the Beaufort Sea area gains regulatory certainty.",
+          "source_url": "https://www.federalregister.gov/documents/2026/10/19/2026-21371/marine-mammals-incidental-take-of-polar-bears-and-pacific-walruses-in-the-beaufort-sea-and-north",
+          "data_anchors": [],
+          "prompt_version": "v3",
+          "model_version": "rules-enrich-v130+v3",
+          "source_hash": "b96c733ba5b664c964c6276e3a7a4e606c88c136ba88975fabbf885873bf7b14",
+          "ingested_at": "2026-11-06T17:37:17Z",
+          "review_status": "auto_ok",
+          "_validation": {
+            "ok": true,
+            "errors": [],
+            "warnings": [],
+            "needs_human_review": false
+          }
         },
         "primary_source": {
           "name": "Federal Register",
@@ -3848,7 +4439,28 @@
             "proximity": null,
             "stage": 0.55
           },
-          "impact_score_confidence": "High"
+          "impact_score_confidence": "High",
+          "provenance_status": "OFFICIAL_GAZETTE_VERIFIED",
+          "document_identifier": "cg-2026-10-17-reg1",
+          "impact_tier": 2,
+          "tier_rationale": "Tier 2: formal proposal, draft or consultation with comment path.",
+          "confidence_rating": "HIGH",
+          "confidence_rationale": "Official primary text provided with key fields explicit and not translated.",
+          "market_share_stated": null,
+          "operational_directive": "Banks and fintechs should comment by Nov 16 on what activities are allowed.",
+          "source_url": "https://gazette.gc.ca/rp-pr/p1/2026/2026-10-17/html/reg1-eng.html",
+          "data_anchors": [],
+          "prompt_version": "v3",
+          "model_version": "rules-enrich-v130+v3",
+          "source_hash": "7e069d838d5cd3a2a569d4c98cb77861799055e16cefd8ff4200ff7587db879f",
+          "ingested_at": "2026-11-06T17:37:17Z",
+          "review_status": "auto_ok",
+          "_validation": {
+            "ok": true,
+            "errors": [],
+            "warnings": [],
+            "needs_human_review": false
+          }
         },
         "primary_source": {
           "name": "Canada Gazette",
@@ -3998,13 +4610,15 @@
               "value": "7,000",
               "unit": "",
               "label": "How many cruise-ship trips non-residents made to Nunavut in July–September 2025, up 25% year over year (Statistics Canada, released July 2026)",
-              "kind": "stat"
+              "kind": "stat",
+              "excerpt": "7,000"
             },
             {
               "value": "$859,200",
               "unit": "",
               "label": "",
-              "kind": "money"
+              "kind": "money",
+              "excerpt": "$859,200"
             }
           ],
           "history_table": null,
@@ -4029,7 +4643,43 @@
             "proximity": null,
             "stage": 0.85
           },
-          "impact_score_confidence": "High"
+          "impact_score_confidence": "High",
+          "provenance_status": "OFFICIAL_NON_GAZETTE",
+          "document_identifier": null,
+          "impact_tier": 1,
+          "tier_rationale": "Tier 1: non-binding study, strategy, funding notice or preliminary monitoring.",
+          "confidence_rating": "HIGH",
+          "confidence_rationale": "Official primary text provided with key fields explicit and not translated.",
+          "market_share_stated": null,
+          "operational_directive": "Local tourism operators capture little; policy focus shifts to workforce and infrastructure.",
+          "source_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/260708/dq260708d-eng.htm",
+          "data_anchors": [
+            {
+              "value": "7,000",
+              "unit": "",
+              "label": "How many cruise-ship trips non-residents made to Nunavut in July–September 2025, up 25% year over year (Statistics Canada, released July 2026)",
+              "kind": "stat",
+              "excerpt": "7,000"
+            },
+            {
+              "value": "$859,200",
+              "unit": "",
+              "label": "",
+              "kind": "money",
+              "excerpt": "$859,200"
+            }
+          ],
+          "prompt_version": "v3",
+          "model_version": "rules-enrich-v130+v3",
+          "source_hash": "40751ddd7bf6ac3980979761640d64c60a36a076a3346fa10dc932061ca2871d",
+          "ingested_at": "2026-11-06T17:37:17Z",
+          "review_status": "auto_ok",
+          "_validation": {
+            "ok": true,
+            "errors": [],
+            "warnings": [],
+            "needs_human_review": false
+          }
         },
         "primary_source": {
           "name": "Official government",
@@ -4140,13 +4790,15 @@
               "value": "$581 billion",
               "unit": "",
               "label": "Goldman Sachs Research's estimate of U.S",
-              "kind": "stat"
+              "kind": "stat",
+              "excerpt": "$581 billion"
             },
             {
               "value": "$581",
               "unit": "",
               "label": "",
-              "kind": "money"
+              "kind": "money",
+              "excerpt": "$581"
             }
           ],
           "history_table": null,
@@ -4173,7 +4825,43 @@
             "proximity": null,
             "stage": 0.85
           },
-          "impact_score_confidence": "High"
+          "impact_score_confidence": "High",
+          "provenance_status": "SECONDARY_REPORTING_PRIMARY_PENDING",
+          "document_identifier": null,
+          "impact_tier": 1,
+          "tier_rationale": "Tier 1: non-binding study, strategy, funding notice or preliminary monitoring.",
+          "confidence_rating": "LOW",
+          "confidence_rationale": "Secondary source only without official primary text.",
+          "market_share_stated": null,
+          "operational_directive": "Credit markets carry more AI risk; utilities and data-centre builders keep demand.",
+          "source_url": "https://www.goldmansachs.com/insights/articles/global-investment-is-forecast-to-exceed-1-trillion-in-2026",
+          "data_anchors": [
+            {
+              "value": "$581 billion",
+              "unit": "",
+              "label": "Goldman Sachs Research's estimate of U.S",
+              "kind": "stat",
+              "excerpt": "$581 billion"
+            },
+            {
+              "value": "$581",
+              "unit": "",
+              "label": "",
+              "kind": "money",
+              "excerpt": "$581"
+            }
+          ],
+          "prompt_version": "v3",
+          "model_version": "rules-enrich-v130+v3",
+          "source_hash": "499f4ee2f0c7bba73c411929860ad554a760645bef5a5b9bc673f336bc7dff7d",
+          "ingested_at": "2026-11-06T17:37:17Z",
+          "review_status": "needs_human_review",
+          "_validation": {
+            "ok": true,
+            "errors": [],
+            "warnings": [],
+            "needs_human_review": true
+          }
         },
         "key_number": {
           "value": "$581 billion",
@@ -4380,7 +5068,28 @@
             "proximity": null,
             "stage": 0.85
           },
-          "impact_score_confidence": "High"
+          "impact_score_confidence": "High",
+          "provenance_status": "OFFICIAL_NON_GAZETTE",
+          "document_identifier": null,
+          "impact_tier": 1,
+          "tier_rationale": "Tier 1: non-binding study, strategy, funding notice or preliminary monitoring.",
+          "confidence_rating": "HIGH",
+          "confidence_rationale": "Official primary text provided with key fields explicit and not translated.",
+          "market_share_stated": null,
+          "operational_directive": "Battery-metal supply chains gain a domestic nickel source if the complex restarts.",
+          "source_url": "https://www.canada.ca/en/natural-resources-canada/news/2026/10/thompson-mine-complex-transaction-closes-helping-secure-a-stronger-future-for-canadian-nickel.html",
+          "data_anchors": [],
+          "prompt_version": "v3",
+          "model_version": "rules-enrich-v130+v3",
+          "source_hash": "514bdb140e7a5d4bd6cd42628869bfe6a4993b964fb239e56560e67acf8c043b",
+          "ingested_at": "2026-11-06T17:37:17Z",
+          "review_status": "auto_ok",
+          "_validation": {
+            "ok": true,
+            "errors": [],
+            "warnings": [],
+            "needs_human_review": false
+          }
         },
         "primary_source": {
           "name": "Government of Canada news release",
@@ -4579,7 +5288,8 @@
               "value": "8,612",
               "unit": "",
               "label": "Iqaluit — Nunavut's largest community as of July 1, 2025",
-              "kind": "stat"
+              "kind": "stat",
+              "excerpt": "8,612"
             }
           ],
           "history_table": {
@@ -4659,7 +5369,36 @@
             "proximity": 0.5,
             "stage": 0.85
           },
-          "impact_score_confidence": "High"
+          "impact_score_confidence": "High",
+          "provenance_status": "OFFICIAL_NON_GAZETTE",
+          "document_identifier": null,
+          "impact_tier": 1,
+          "tier_rationale": "Tier 1: non-binding study, strategy, funding notice or preliminary monitoring.",
+          "confidence_rating": "HIGH",
+          "confidence_rationale": "Official primary text provided with key fields explicit and not translated.",
+          "market_share_stated": null,
+          "operational_directive": "Corridor projects face labour and housing gaps that roads alone will not fix.",
+          "source_url": "https://www.canada.ca/en/natural-resources-canada/news/2026/05/canada-invests-in-arctic-infrastructure-to-bring-critical-minerals-to-market-and-strengthen-northern-communities.html",
+          "data_anchors": [
+            {
+              "value": "8,612",
+              "unit": "",
+              "label": "Iqaluit — Nunavut's largest community as of July 1, 2025",
+              "kind": "stat",
+              "excerpt": "8,612"
+            }
+          ],
+          "prompt_version": "v3",
+          "model_version": "rules-enrich-v130+v3",
+          "source_hash": "40b19a092038057185290dca47cbc712c9563cbce77c77766ba3aec5cbf3ca84",
+          "ingested_at": "2026-11-06T17:37:17Z",
+          "review_status": "auto_ok",
+          "_validation": {
+            "ok": true,
+            "errors": [],
+            "warnings": [],
+            "needs_human_review": false
+          }
         },
         "primary_source": {
           "name": "Official government",
@@ -4834,13 +5573,15 @@
               "value": "750",
               "unit": "",
               "label": "How many public, affordable and supportive homes Ottawa, the Government of Nunavut and Nunavut Tunngavik Incorporated agreed in January to deliver…",
-              "kind": "stat"
+              "kind": "stat",
+              "excerpt": "750"
             },
             {
               "value": "30%",
               "unit": "",
               "label": "",
-              "kind": "percent"
+              "kind": "percent",
+              "excerpt": "30%"
             }
           ],
           "history_table": null,
@@ -4864,7 +5605,43 @@
             "proximity": null,
             "stage": null
           },
-          "impact_score_confidence": "Medium"
+          "impact_score_confidence": "Medium",
+          "provenance_status": "OFFICIAL_NON_GAZETTE",
+          "document_identifier": null,
+          "impact_tier": 1,
+          "tier_rationale": "Tier 1: non-binding study, strategy, funding notice or preliminary monitoring.",
+          "confidence_rating": "MEDIUM",
+          "confidence_rationale": "Official text partial or translated, or key fields incomplete.",
+          "market_share_stated": null,
+          "operational_directive": "Modular builders gain a 30% factory-built target across 750 homes.",
+          "source_url": "https://www.canada.ca/en/housing-infrastructure-communities/news/2026/01/delivering-on-more-homes-for-nunavut.html",
+          "data_anchors": [
+            {
+              "value": "750",
+              "unit": "",
+              "label": "How many public, affordable and supportive homes Ottawa, the Government of Nunavut and Nunavut Tunngavik Incorporated agreed in January to deliver…",
+              "kind": "stat",
+              "excerpt": "750"
+            },
+            {
+              "value": "30%",
+              "unit": "",
+              "label": "",
+              "kind": "percent",
+              "excerpt": "30%"
+            }
+          ],
+          "prompt_version": "v3",
+          "model_version": "rules-enrich-v130+v3",
+          "source_hash": "41c0174071573d1afecc31e4bb37fbcfc36e6df88e8257add867763dedbeda3c",
+          "ingested_at": "2026-11-06T17:37:17Z",
+          "review_status": "auto_ok",
+          "_validation": {
+            "ok": true,
+            "errors": [],
+            "warnings": [],
+            "needs_human_review": false
+          }
         },
         "primary_source": {
           "name": "Official government",
@@ -5029,7 +5806,8 @@
               "value": "56.4%",
               "unit": "",
               "label": "The share of people in Nunavut living in a food-insecure household in 2025, the highest in Canada, according to Statistics Canada data",
-              "kind": "stat"
+              "kind": "stat",
+              "excerpt": "56.4%"
             }
           ],
           "history_table": null,
@@ -5056,7 +5834,36 @@
             "proximity": null,
             "stage": null
           },
-          "impact_score_confidence": "Medium"
+          "impact_score_confidence": "Medium",
+          "provenance_status": "SECONDARY_REPORTING_PRIMARY_PENDING",
+          "document_identifier": null,
+          "impact_tier": 1,
+          "tier_rationale": "Tier 1: non-binding study, strategy, funding notice or preliminary monitoring.",
+          "confidence_rating": "MEDIUM",
+          "confidence_rationale": "Official text partial or translated, or key fields incomplete.",
+          "market_share_stated": null,
+          "operational_directive": "An idea to watch: a pilot greenhouse result will show if it pencils out.",
+          "source_url": "https://proof.utoronto.ca/2026/new-data-on-household-food-insecurity-in-2025/",
+          "data_anchors": [
+            {
+              "value": "56.4%",
+              "unit": "",
+              "label": "The share of people in Nunavut living in a food-insecure household in 2025, the highest in Canada, according to Statistics Canada data",
+              "kind": "stat",
+              "excerpt": "56.4%"
+            }
+          ],
+          "prompt_version": "v3",
+          "model_version": "rules-enrich-v130+v3",
+          "source_hash": "eb45f0fe198789c63f706e258d81913fae41c9582d43fd79fe0c859b586aa06b",
+          "ingested_at": "2026-11-06T17:37:17Z",
+          "review_status": "auto_ok",
+          "_validation": {
+            "ok": true,
+            "errors": [],
+            "warnings": [],
+            "needs_human_review": false
+          }
         },
         "primary_source": {
           "name": "PROOF (University of Toronto)",
@@ -5175,13 +5982,15 @@
               "value": "C$2.3 billion",
               "unit": "",
               "label": "The initial contract Ottawa signed with Telesat in August to deliver secure military satellite links across the Arctic, north of the 65th parallel",
-              "kind": "stat"
+              "kind": "stat",
+              "excerpt": "C$2.3 billion"
             },
             {
               "value": "C$2.3",
               "unit": "",
               "label": "",
-              "kind": "money"
+              "kind": "money",
+              "excerpt": "C$2.3"
             }
           ],
           "history_table": null,
@@ -5209,7 +6018,43 @@
             "proximity": null,
             "stage": 0.85
           },
-          "impact_score_confidence": "High"
+          "impact_score_confidence": "High",
+          "provenance_status": "OFFICIAL_NON_GAZETTE",
+          "document_identifier": null,
+          "impact_tier": 1,
+          "tier_rationale": "Tier 1: non-binding study, strategy, funding notice or preliminary monitoring.",
+          "confidence_rating": "MEDIUM",
+          "confidence_rationale": "Official text partial or translated, or key fields incomplete.",
+          "market_share_stated": null,
+          "operational_directive": "Space and telecom suppliers gain; Telesat holds a C$2.3B polar deal.",
+          "source_url": "https://www.canada.ca/en/defence-investment-agency/news/2026/08/the-government-of-canada-awards-a-military-communications-contract-to-support-arctic-sovereignty-and-national-security0.html",
+          "data_anchors": [
+            {
+              "value": "C$2.3 billion",
+              "unit": "",
+              "label": "The initial contract Ottawa signed with Telesat in August to deliver secure military satellite links across the Arctic, north of the 65th parallel",
+              "kind": "stat",
+              "excerpt": "C$2.3 billion"
+            },
+            {
+              "value": "C$2.3",
+              "unit": "",
+              "label": "",
+              "kind": "money",
+              "excerpt": "C$2.3"
+            }
+          ],
+          "prompt_version": "v3",
+          "model_version": "rules-enrich-v130+v3",
+          "source_hash": "cadffc284a63cbfc2072832186123e18d2e803c7aa725da53242836a875e8930",
+          "ingested_at": "2026-11-06T17:37:17Z",
+          "review_status": "auto_ok",
+          "_validation": {
+            "ok": true,
+            "errors": [],
+            "warnings": [],
+            "needs_human_review": false
+          }
         },
         "primary_source": {
           "name": "Official government",
@@ -5348,16 +6193,11 @@
           "source_published_at": "2026-10-15T12:00:00Z",
           "quantitative_anchors": [
             {
-              "value": "60%+",
-              "unit": "",
-              "label": "of HKMA GenAI sandbox use cases already explored agentic AI",
-              "kind": "stat"
-            },
-            {
               "value": "60%",
               "unit": "",
               "label": "",
-              "kind": "percent"
+              "kind": "percent",
+              "excerpt": "60%"
             }
           ],
           "history_table": null,
@@ -5384,7 +6224,38 @@
             "proximity": null,
             "stage": 0.55
           },
-          "impact_score_confidence": "High"
+          "impact_score_confidence": "High",
+          "provenance_status": "SECONDARY_REPORTING_PRIMARY_PENDING",
+          "document_identifier": null,
+          "impact_tier": 2,
+          "tier_rationale": "Tier 2: formal proposal, draft or consultation with comment path.",
+          "confidence_rating": "HIGH",
+          "confidence_rationale": "Official primary text provided with key fields explicit and not translated.",
+          "market_share_stated": null,
+          "operational_directive": "Banks using AI agents face new guidance; consultation closes Nov 20.",
+          "source_url": "https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/10/20261015-3/",
+          "data_anchors": [
+            {
+              "value": "60%",
+              "unit": "",
+              "label": "",
+              "kind": "percent",
+              "excerpt": "60%"
+            }
+          ],
+          "prompt_version": "v3",
+          "model_version": "rules-enrich-v130+v3",
+          "source_hash": "511a299e2d443e3579f58a3c3616d771a5b93854164456478c161b05ae7acbd0",
+          "ingested_at": "2026-11-06T17:37:17Z",
+          "review_status": "auto_ok",
+          "_validation": {
+            "ok": true,
+            "errors": [],
+            "warnings": [
+              "anchor_dropped_ungrounded"
+            ],
+            "needs_human_review": false
+          }
         },
         "primary_source": {
           "name": "Official government",
@@ -5403,7 +6274,7 @@
       "id": "6acf6f0f0708b0daf40ec136",
       "published": "2026-10-14T12:01:42.613Z",
       "kicker": "Arctic · Policy Signal",
-      "title": "Asia is lining up behind Russia's Arctic route",
+      "title": "Asia is building demand for Russia's Arctic route",
       "titleMarkup": "Asia is lining up behind Russia's [[Arctic route]]",
       "topics": [
         "arctic"
@@ -5528,7 +6399,7 @@
       "signal": {
         "so_what": "Shippers and LNG buyers gain a shorter route; sanctions risk rises with use.",
         "n_sources": 6,
-        "signal_title": "Ministry of Foreign Affairs of the reports 20 days · Busan to Europe via the Arctic, vs ~30 via Suez ",
+        "signal_title": "Asia is building demand for Russia's Arctic route",
         "crux": "China, India and South Korea each moved closer to Russia's Northern Sea Route in one week.",
         "importance": "High",
         "impact_score": 73,
@@ -5558,7 +6429,7 @@
         "source_url": "https://www.fmprc.gov.cn/mfa_eng/wjbzhd/202610/t20261014_12040281.html",
         "published_date": "2026-10-14",
         "policy": {
-          "mechanism_headline": "Ministry of Foreign Affairs of the reports 20 days · Busan to Europe via the Arctic, vs ~30 via Suez ",
+          "mechanism_headline": "Asia is building demand for Russia's Arctic route",
           "body": "China, India and South Korea each moved closer to Russia's Northern Sea Route in one week.",
           "instrument_type": null,
           "policy_vector": "Arctic policy",
@@ -5576,7 +6447,8 @@
               "value": "20 days",
               "unit": "",
               "label": "Busan to Europe via the Arctic, vs ~30 via Suez (per PanStar)",
-              "kind": "stat"
+              "kind": "stat",
+              "excerpt": "20 days"
             }
           ],
           "history_table": null,
@@ -5606,7 +6478,36 @@
             "proximity": null,
             "stage": 1.0
           },
-          "impact_score_confidence": "High"
+          "impact_score_confidence": "High",
+          "provenance_status": "OFFICIAL_NON_GAZETTE",
+          "document_identifier": null,
+          "impact_tier": 1,
+          "tier_rationale": "Tier 1: secondary/official reporting on shipping demand; no binding restriction stated.",
+          "confidence_rating": "MEDIUM",
+          "confidence_rationale": "Official text partial or translated, or key fields incomplete.",
+          "market_share_stated": null,
+          "operational_directive": "Shippers and LNG buyers gain a shorter route; sanctions risk rises with use.",
+          "source_url": "https://www.fmprc.gov.cn/mfa_eng/wjbzhd/202610/t20261014_12040281.html",
+          "data_anchors": [
+            {
+              "value": "20 days",
+              "unit": "",
+              "label": "Busan to Europe via the Arctic, vs ~30 via Suez (per PanStar)",
+              "kind": "stat",
+              "excerpt": "20 days"
+            }
+          ],
+          "prompt_version": "v3",
+          "model_version": "rules-enrich-v130+v3",
+          "source_hash": "a47d911f9a19cbd6719559e1d7de1c16bfe8f8c72c292fde00f8034cf23b47cc",
+          "ingested_at": "2026-11-06T17:37:17Z",
+          "review_status": "auto_ok",
+          "_validation": {
+            "ok": true,
+            "errors": [],
+            "warnings": [],
+            "needs_human_review": true
+          }
         },
         "primary_source": {
           "name": "Official government",
@@ -5746,16 +6647,11 @@
           "source_published_at": "2026-10-13T12:00:00Z",
           "quantitative_anchors": [
             {
-              "value": "12% to 60%",
-              "unit": "",
-              "label": "Canadian businesses using AI today vs Ottawa's 2034 target",
-              "kind": "stat"
-            },
-            {
               "value": "$500",
               "unit": "",
               "label": "",
-              "kind": "money"
+              "kind": "money",
+              "excerpt": "$500"
             }
           ],
           "history_table": null,
@@ -5779,7 +6675,38 @@
             "proximity": null,
             "stage": 0.85
           },
-          "impact_score_confidence": "High"
+          "impact_score_confidence": "High",
+          "provenance_status": "OFFICIAL_NON_GAZETTE",
+          "document_identifier": null,
+          "impact_tier": 1,
+          "tier_rationale": "Tier 1: non-binding study, strategy, funding notice or preliminary monitoring.",
+          "confidence_rating": "HIGH",
+          "confidence_rationale": "Official primary text provided with key fields explicit and not translated.",
+          "market_share_stated": null,
+          "operational_directive": "Canadian SMEs can tap a new $500M for AI adoption projects.",
+          "source_url": "https://www.canada.ca/en/economic-development-southern-ontario/news/2026/10/government-of-canada-expands-support-to-adopt-and-commercialize-artificial-intelligence.html",
+          "data_anchors": [
+            {
+              "value": "$500",
+              "unit": "",
+              "label": "",
+              "kind": "money",
+              "excerpt": "$500"
+            }
+          ],
+          "prompt_version": "v3",
+          "model_version": "rules-enrich-v130+v3",
+          "source_hash": "839afff8942f448f0d458594cee98e691d7a0738290d6874ad7f85a1f420e047",
+          "ingested_at": "2026-11-06T17:37:17Z",
+          "review_status": "auto_ok",
+          "_validation": {
+            "ok": true,
+            "errors": [],
+            "warnings": [
+              "anchor_dropped_ungrounded"
+            ],
+            "needs_human_review": false
+          }
         },
         "primary_source": {
           "name": "Official government",
@@ -5955,7 +6882,8 @@
               "value": "104 vs 35",
               "unit": "",
               "label": "NSR transits by Sept 30, 2026 vs full NWP transits in all of 2025",
-              "kind": "stat"
+              "kind": "stat",
+              "excerpt": "104 vs 35"
             }
           ],
           "history_table": null,
@@ -5983,7 +6911,36 @@
             "proximity": null,
             "stage": 0.85
           },
-          "impact_score_confidence": "High"
+          "impact_score_confidence": "High",
+          "provenance_status": "OFFICIAL_NON_GAZETTE",
+          "document_identifier": null,
+          "impact_tier": 1,
+          "tier_rationale": "Tier 1: non-binding study, strategy, funding notice or preliminary monitoring.",
+          "confidence_rating": "MEDIUM",
+          "confidence_rationale": "Official text partial or translated, or key fields incomplete.",
+          "market_share_stated": null,
+          "operational_directive": "Shippers face a Northwest Passage that stays quiet while the Russian route grows.",
+          "source_url": "https://www.canada.ca/en/global-affairs/news/2026/10/pledge-on-maintaining-the-integrity-of-the-international-law-of-the-sea--no-fees--no-tolls.html",
+          "data_anchors": [
+            {
+              "value": "104 vs 35",
+              "unit": "",
+              "label": "NSR transits by Sept 30, 2026 vs full NWP transits in all of 2025",
+              "kind": "stat",
+              "excerpt": "104 vs 35"
+            }
+          ],
+          "prompt_version": "v3",
+          "model_version": "rules-enrich-v130+v3",
+          "source_hash": "9d05f734923dd7588045f13305faaaf4d06b53152d469feef7fa5f5709b429b9",
+          "ingested_at": "2026-11-06T17:37:17Z",
+          "review_status": "auto_ok",
+          "_validation": {
+            "ok": true,
+            "errors": [],
+            "warnings": [],
+            "needs_human_review": false
+          }
         },
         "primary_source": {
           "name": "Official government",
@@ -6107,7 +7064,28 @@
             "proximity": null,
             "stage": null
           },
-          "impact_score_confidence": "Medium"
+          "impact_score_confidence": "Medium",
+          "provenance_status": "SECONDARY_REPORTING_PRIMARY_PENDING",
+          "document_identifier": null,
+          "impact_tier": 1,
+          "tier_rationale": "Tier 1: non-binding study, strategy, funding notice or preliminary monitoring.",
+          "confidence_rating": "MEDIUM",
+          "confidence_rationale": "Official text partial or translated, or key fields incomplete.",
+          "market_share_stated": null,
+          "operational_directive": "Watch whether northern approvals begin asking for heat-reuse plans.",
+          "source_url": "https://datacenters.atmeta.com/wp-content/uploads/2025/02/Metas-Odense-Data-Center.pdf",
+          "data_anchors": [],
+          "prompt_version": "v3",
+          "model_version": "rules-enrich-v130+v3",
+          "source_hash": "aa15511d93ba31bfa3d64e853e1eff892a7571540b0aaae73ea48087a01330ac",
+          "ingested_at": "2026-11-06T17:37:17Z",
+          "review_status": "auto_ok",
+          "_validation": {
+            "ok": true,
+            "errors": [],
+            "warnings": [],
+            "needs_human_review": false
+          }
         },
         "primary_source": {
           "name": "Meta",
@@ -6238,7 +7216,8 @@
               "value": "US$30–60",
               "unit": "",
               "label": "per MWh: modelled geothermal cost, 4 Canadian sites (Cascade)",
-              "kind": "stat"
+              "kind": "stat",
+              "excerpt": "US$30–60"
             }
           ],
           "history_table": null,
@@ -6265,7 +7244,36 @@
             "proximity": null,
             "stage": 0.35
           },
-          "impact_score_confidence": "High"
+          "impact_score_confidence": "High",
+          "provenance_status": "SECONDARY_REPORTING_PRIMARY_PENDING",
+          "document_identifier": null,
+          "impact_tier": 2,
+          "tier_rationale": "Tier 2: formal proposal, draft or consultation with comment path.",
+          "confidence_rating": "MEDIUM",
+          "confidence_rationale": "Official text partial or translated, or key fields incomplete.",
+          "market_share_stated": null,
+          "operational_directive": "Edge and telecom builders gain first; hyperscale in the Arctic is not near.",
+          "source_url": "https://www.datacenterdynamics.com/en/news/indigenous-it-firm-eyes-data-center-campus-in-canadas-northwest-territories/",
+          "data_anchors": [
+            {
+              "value": "US$30–60",
+              "unit": "",
+              "label": "per MWh: modelled geothermal cost, 4 Canadian sites (Cascade)",
+              "kind": "stat",
+              "excerpt": "US$30–60"
+            }
+          ],
+          "prompt_version": "v3",
+          "model_version": "rules-enrich-v130+v3",
+          "source_hash": "3593f1ad0ffc98e0f1d6fdb4adfc365796e65cbb755a9838d9d34076bc66b972",
+          "ingested_at": "2026-11-06T17:37:17Z",
+          "review_status": "auto_ok",
+          "_validation": {
+            "ok": true,
+            "errors": [],
+            "warnings": [],
+            "needs_human_review": false
+          }
         },
         "primary_source": {
           "name": "DatacenterDynamics (DCD)",
@@ -6419,14 +7427,7 @@
           "docket_url": "https://www.presidencia.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15506.htm",
           "primary_source_type": "Official government",
           "source_published_at": "2026-10-13T12:00:00Z",
-          "quantitative_anchors": [
-            {
-              "value": "6 mo",
-              "unit": "",
-              "label": "of demand an Indian minerals reserve could cover (under consideration)",
-              "kind": "stat"
-            }
-          ],
+          "quantitative_anchors": [],
           "history_table": null,
           "extraction_note": "Extracted from bundled official text only; empty fields are unknown, not estimated.",
           "confidence": 80,
@@ -6454,7 +7455,30 @@
             "proximity": null,
             "stage": 0.85
           },
-          "impact_score_confidence": "High"
+          "impact_score_confidence": "High",
+          "provenance_status": "SECONDARY_REPORTING_PRIMARY_PENDING",
+          "document_identifier": null,
+          "impact_tier": 1,
+          "tier_rationale": "Tier 1: non-binding study, strategy, funding notice or preliminary monitoring.",
+          "confidence_rating": "HIGH",
+          "confidence_rationale": "Official primary text provided with key fields explicit and not translated.",
+          "market_share_stated": null,
+          "operational_directive": "Refiners in India and Brazil gain policy support; most plans are not final.",
+          "source_url": "https://www.presidencia.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15506.htm",
+          "data_anchors": [],
+          "prompt_version": "v3",
+          "model_version": "rules-enrich-v130+v3",
+          "source_hash": "524983b85ab06f0c0d4ed613bfab8bc15d126575546956156ad41829dccd84ca",
+          "ingested_at": "2026-11-06T17:37:17Z",
+          "review_status": "auto_ok",
+          "_validation": {
+            "ok": true,
+            "errors": [],
+            "warnings": [
+              "anchor_dropped_ungrounded"
+            ],
+            "needs_human_review": false
+          }
         },
         "primary_source": {
           "name": "Official government",
@@ -6589,7 +7613,8 @@
               "value": "10",
               "unit": "",
               "label": "years: the outer cap on a 5-year fining clock that each investigative step restarts (draft)",
-              "kind": "stat"
+              "kind": "stat",
+              "excerpt": "10"
             }
           ],
           "history_table": null,
@@ -6615,7 +7640,36 @@
             "proximity": null,
             "stage": 0.55
           },
-          "impact_score_confidence": "High"
+          "impact_score_confidence": "High",
+          "provenance_status": "OFFICIAL_NON_GAZETTE",
+          "document_identifier": null,
+          "impact_tier": 2,
+          "tier_rationale": "Tier 2: formal proposal, draft or consultation with comment path.",
+          "confidence_rating": "HIGH",
+          "confidence_rationale": "Official primary text provided with key fields explicit and not translated.",
+          "market_share_stated": null,
+          "operational_directive": "Platforms face a longer fining window once the AI Office rules are adopted.",
+          "source_url": "https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/19292-AI-Act-Implementing-Act-Articles-75c-75d_en",
+          "data_anchors": [
+            {
+              "value": "10",
+              "unit": "",
+              "label": "years: the outer cap on a 5-year fining clock that each investigative step restarts (draft)",
+              "kind": "stat",
+              "excerpt": "10"
+            }
+          ],
+          "prompt_version": "v3",
+          "model_version": "rules-enrich-v130+v3",
+          "source_hash": "9277eee9405e9892c3faed3e9056c8ed93c84a970a1ec2c585dd2607cccbe364",
+          "ingested_at": "2026-11-06T17:37:17Z",
+          "review_status": "auto_ok",
+          "_validation": {
+            "ok": true,
+            "errors": [],
+            "warnings": [],
+            "needs_human_review": false
+          }
         },
         "primary_source": {
           "name": "Official government",
@@ -6746,7 +7800,8 @@
               "value": "2",
               "unit": "",
               "label": "named sites for new US defense areas: Narsarsuaq & Mestersvig (modalities still to be agreed)",
-              "kind": "stat"
+              "kind": "stat",
+              "excerpt": "2"
             }
           ],
           "history_table": null,
@@ -6775,7 +7830,36 @@
             "proximity": null,
             "stage": 0.85
           },
-          "impact_score_confidence": "High"
+          "impact_score_confidence": "High",
+          "provenance_status": "OFFICIAL_NON_GAZETTE",
+          "document_identifier": null,
+          "impact_tier": 1,
+          "tier_rationale": "Tier 1: non-binding study, strategy, funding notice or preliminary monitoring.",
+          "confidence_rating": "HIGH",
+          "confidence_rationale": "Official primary text provided with key fields explicit and not translated.",
+          "market_share_stated": null,
+          "operational_directive": "Allied investors gain access to sensitive sectors; others face screening.",
+          "source_url": "https://www.whitehouse.gov/briefings-statements/2026/09/agreement-between-the-government-of-the-united-states-of-america-and-the-government-of-the-kingdom-of-denmark-together-with-the-government-of-greenland-to-amend-and-supplement-the-agreement-of-27-apri/",
+          "data_anchors": [
+            {
+              "value": "2",
+              "unit": "",
+              "label": "named sites for new US defense areas: Narsarsuaq & Mestersvig (modalities still to be agreed)",
+              "kind": "stat",
+              "excerpt": "2"
+            }
+          ],
+          "prompt_version": "v3",
+          "model_version": "rules-enrich-v130+v3",
+          "source_hash": "f9178c8d5397b5c7bf0b5ee99d1528f844ac5b4acf924ddceb857451c8cb2527",
+          "ingested_at": "2026-11-06T17:37:17Z",
+          "review_status": "auto_ok",
+          "_validation": {
+            "ok": true,
+            "errors": [],
+            "warnings": [],
+            "needs_human_review": false
+          }
         },
         "primary_source": {
           "name": "Official government",
@@ -6924,7 +8008,8 @@
               "value": "46",
               "unit": "",
               "label": "new EU Strategic Projects under the Critical Raw Materials Act (Oct 9)",
-              "kind": "stat"
+              "kind": "stat",
+              "excerpt": "46"
             }
           ],
           "history_table": {
@@ -7007,7 +8092,36 @@
             "proximity": null,
             "stage": 0.85
           },
-          "impact_score_confidence": "High"
+          "impact_score_confidence": "High",
+          "provenance_status": "OFFICIAL_NON_GAZETTE",
+          "document_identifier": null,
+          "impact_tier": 1,
+          "tier_rationale": "Tier 1: non-binding study, strategy, funding notice or preliminary monitoring.",
+          "confidence_rating": "HIGH",
+          "confidence_rationale": "Official primary text provided with key fields explicit and not translated.",
+          "market_share_stated": null,
+          "operational_directive": "Project developers gain faster permits; only 17 first-wave projects hold construction permits.",
+          "source_url": "https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2113",
+          "data_anchors": [
+            {
+              "value": "46",
+              "unit": "",
+              "label": "new EU Strategic Projects under the Critical Raw Materials Act (Oct 9)",
+              "kind": "stat",
+              "excerpt": "46"
+            }
+          ],
+          "prompt_version": "v3",
+          "model_version": "rules-enrich-v130+v3",
+          "source_hash": "a1ba9c58019d1df21b0f7de0260eb0e3fd3e19eb7e92555f3710828cab86acd7",
+          "ingested_at": "2026-11-06T17:37:17Z",
+          "review_status": "auto_ok",
+          "_validation": {
+            "ok": true,
+            "errors": [],
+            "warnings": [],
+            "needs_human_review": false
+          }
         },
         "primary_source": {
           "name": "Official government",
@@ -7223,7 +8337,8 @@
               "value": "Jan 10",
               "unit": "",
               "label": "2027 date Bessent cited for the U.S.–China Busan truce extension on rare earths",
-              "kind": "stat"
+              "kind": "stat",
+              "excerpt": "Jan 10"
             }
           ],
           "history_table": null,
@@ -7252,7 +8367,36 @@
             "proximity": null,
             "stage": 0.55
           },
-          "impact_score_confidence": "High"
+          "impact_score_confidence": "High",
+          "provenance_status": "OFFICIAL_NON_GAZETTE",
+          "document_identifier": null,
+          "impact_tier": 2,
+          "tier_rationale": "Tier 2: formal proposal, draft or consultation with comment path.",
+          "confidence_rating": "HIGH",
+          "confidence_rationale": "Official primary text provided with key fields explicit and not translated.",
+          "market_share_stated": null,
+          "operational_directive": "Magnet and EV makers should plan around Jan 10, 2027 until China updates its rules.",
+          "source_url": "https://www.mofcom.gov.cn/zfxxgk/gkml/art/2025/art_b1bff63a6bdd412a99c84203dd30fd39.html",
+          "data_anchors": [
+            {
+              "value": "Jan 10",
+              "unit": "",
+              "label": "2027 date Bessent cited for the U.S.–China Busan truce extension on rare earths",
+              "kind": "stat",
+              "excerpt": "Jan 10"
+            }
+          ],
+          "prompt_version": "v3",
+          "model_version": "rules-enrich-v130+v3",
+          "source_hash": "7dd159233304031e7a2f19760f0e0b1a26d75e1daadc0e971e2f8941134c56c8",
+          "ingested_at": "2026-11-06T17:37:17Z",
+          "review_status": "auto_ok",
+          "_validation": {
+            "ok": true,
+            "errors": [],
+            "warnings": [],
+            "needs_human_review": false
+          }
         },
         "primary_source": {
           "name": "MOFCOM",
@@ -7375,14 +8519,7 @@
           "docket_url": "https://ico.org.uk/about-the-ico/media-centre/news-and-blogs/2026/10/ico-secures-changes-from-leading-ai-developers-as-scrutiny-extends-to-ai-agents/",
           "primary_source_type": "UK Information Commissioner's Office (ICO)",
           "source_published_at": "2026-10-09T12:00:00Z",
-          "quantitative_anchors": [
-            {
-              "value": "10",
-              "unit": "",
-              "label": "foundation model developers under UK ICO data-protection changes",
-              "kind": "stat"
-            }
-          ],
+          "quantitative_anchors": [],
           "history_table": null,
           "extraction_note": "Extracted from bundled official text only; empty fields are unknown, not estimated.",
           "confidence": 80,
@@ -7405,7 +8542,30 @@
             "proximity": null,
             "stage": 0.55
           },
-          "impact_score_confidence": "High"
+          "impact_score_confidence": "High",
+          "provenance_status": "SECONDARY_REPORTING_PRIMARY_PENDING",
+          "document_identifier": null,
+          "impact_tier": 2,
+          "tier_rationale": "Tier 2: formal proposal, draft or consultation with comment path.",
+          "confidence_rating": "MEDIUM",
+          "confidence_rationale": "Official text partial or translated, or key fields incomplete.",
+          "market_share_stated": null,
+          "operational_directive": "UK firms building AI agents can shape rules by Nov 20.",
+          "source_url": "https://ico.org.uk/about-the-ico/media-centre/news-and-blogs/2026/10/ico-secures-changes-from-leading-ai-developers-as-scrutiny-extends-to-ai-agents/",
+          "data_anchors": [],
+          "prompt_version": "v3",
+          "model_version": "rules-enrich-v130+v3",
+          "source_hash": "9020aea39c00833358c6ab0fd1a8877a5dedd4f4583f9a6bd32ca9bea56b3089",
+          "ingested_at": "2026-11-06T17:37:17Z",
+          "review_status": "auto_ok",
+          "_validation": {
+            "ok": true,
+            "errors": [],
+            "warnings": [
+              "anchor_dropped_ungrounded"
+            ],
+            "needs_human_review": false
+          }
         },
         "primary_source": {
           "name": "UK Information Commissioner's Office (ICO)",
@@ -7527,7 +8687,8 @@
               "value": "19",
               "unit": "",
               "label": "allied aircraft in Op ARCTIC VANGUARD 26 across Labrador and Greenland",
-              "kind": "stat"
+              "kind": "stat",
+              "excerpt": "19"
             }
           ],
           "history_table": null,
@@ -7555,7 +8716,36 @@
             "proximity": null,
             "stage": null
           },
-          "impact_score_confidence": "Medium"
+          "impact_score_confidence": "Medium",
+          "provenance_status": "OFFICIAL_NON_GAZETTE",
+          "document_identifier": null,
+          "impact_tier": 1,
+          "tier_rationale": "Tier 1: non-binding study, strategy, funding notice or preliminary monitoring.",
+          "confidence_rating": "MEDIUM",
+          "confidence_rationale": "Official text partial or translated, or key fields incomplete.",
+          "market_share_stated": null,
+          "operational_directive": "Defence suppliers gain from more allied Arctic exercises.",
+          "source_url": "https://www.canada.ca/en/global-affairs/news/2026/10/canada-iceland-joint-statement.html",
+          "data_anchors": [
+            {
+              "value": "19",
+              "unit": "",
+              "label": "allied aircraft in Op ARCTIC VANGUARD 26 across Labrador and Greenland",
+              "kind": "stat",
+              "excerpt": "19"
+            }
+          ],
+          "prompt_version": "v3",
+          "model_version": "rules-enrich-v130+v3",
+          "source_hash": "692bbafb82b8694c8b2e6d073baa40f46d94b1c7f1be3f634f639b3d5a58561e",
+          "ingested_at": "2026-11-06T17:37:17Z",
+          "review_status": "auto_ok",
+          "_validation": {
+            "ok": true,
+            "errors": [],
+            "warnings": [],
+            "needs_human_review": false
+          }
         },
         "primary_source": {
           "name": "Official government",
@@ -7674,7 +8864,8 @@
               "value": "$100,000,000",
               "unit": "",
               "label": "estimated total funding, applications due Nov 4, 2026",
-              "kind": "stat"
+              "kind": "stat",
+              "excerpt": "$100,000,000"
             }
           ],
           "history_table": null,
@@ -7699,7 +8890,36 @@
             "proximity": null,
             "stage": 0.85
           },
-          "impact_score_confidence": "High"
+          "impact_score_confidence": "High",
+          "provenance_status": "SECONDARY_REPORTING_PRIMARY_PENDING",
+          "document_identifier": null,
+          "impact_tier": 1,
+          "tier_rationale": "Tier 1: non-binding study, strategy, funding notice or preliminary monitoring.",
+          "confidence_rating": "HIGH",
+          "confidence_rationale": "Official primary text provided with key fields explicit and not translated.",
+          "market_share_stated": null,
+          "operational_directive": "Research groups and states can apply by Nov 4.",
+          "source_url": "https://www.grants.gov/search-results-detail/363481",
+          "data_anchors": [
+            {
+              "value": "$100,000,000",
+              "unit": "",
+              "label": "estimated total funding, applications due Nov 4, 2026",
+              "kind": "stat",
+              "excerpt": "$100,000,000"
+            }
+          ],
+          "prompt_version": "v3",
+          "model_version": "rules-enrich-v130+v3",
+          "source_hash": "bd05cb8d4d98ea9af4244cffdee07a803bf4cb0ff2f60e7c6028f872fb4da096",
+          "ingested_at": "2026-11-06T17:37:17Z",
+          "review_status": "auto_ok",
+          "_validation": {
+            "ok": true,
+            "errors": [],
+            "warnings": [],
+            "needs_human_review": false
+          }
         },
         "primary_source": {
           "name": "US federal funding opportunity",

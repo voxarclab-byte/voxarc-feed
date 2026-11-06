@@ -12,7 +12,7 @@
     maxAgeDays: 90, // Google Play News policy: show only content less than 3 months old
     siteUrl: 'https://voxarclab.io',
     feedbackEmail: 'support@voxarc.io',
-    version: '1.3.0', // replaced on device by the native version (build) from App.getInfo()
+    version: '1.3.1', // replaced on device by the native version (build) from App.getInfo()
     // Feature flags. marketOdds stays OFF until the Kalshi/Polymarket data-licence check, the Canadian legal review
     // and the App Store / Play age-rating re-check are done (first_run_spec.md, P1-9). Only a test or preview harness
     // can turn it on, through window.__VX_FLAGS set before this script runs; there is no user-facing switch.
@@ -79,7 +79,7 @@
 
   var S = {
     items: [], reposts: {}, sigSort: 'top', fImp: 'all', fHz: 'all', trends: null, tab: 'feed', topic: 'all', query: '', searchOpen: false,
-    saved: [], read: {}, reactions: {}, watchlist: {}, watchSeen: {}, savedView: 'saved', current: null, online: true, dense: false, fJuris: 'all', fMineral: 'all', fStage: 'all', fImpact: 'all', fScore: 'all', fHorizon: 'all', fGeo: 'all', fIndustry: 'all', namedViews: [],
+    saved: [], read: {}, reactions: {}, watchlist: {}, watchSeen: {}, privateNotes: {}, privacyPublicShare: false, savedView: 'saved', current: null, online: true, dense: false, fJuris: 'all', fMineral: 'all', fStage: 'all', fImpact: 'all', fScore: 'all', fHorizon: 'all', fGeo: 'all', fIndustry: 'all', namedViews: [],
     prefs: { fs: 17, notif: false, hour: 7, minute: 0 }, feedSource: 'bundled', updated: null,
     booting: true, loadError: false, onboarded: true, profile: null, ob: null, rendered: false,
     follow: ['arctic', 'ai', 'minerals', 'geo'], cards: [], setView: null, tipDone: false
@@ -621,12 +621,12 @@
   }
   function impactBadge(i) {
     var p = polOf(i), g = sigOf(i);
-    var tier = p.importance_tier || g.importance || '';
+    var imp = p.importance_tier || g.importance || '';
     var sc = p.impact_score_10; if (sc == null && g.impact_score != null) sc = (+g.impact_score) / 10;
-    if (!tier && sc == null) return '';
-    var label = tier ? esc(tier) : '';
+    if (!imp && sc == null) return '';
+    var label = imp ? esc(imp) : '';
     if (sc != null && isFinite(+sc)) label += (label ? ' ' : '') + (+sc).toFixed(1) + '/10';
-    return '<span class="pi-badge ' + esc((tier || '').toLowerCase()) + ' tabnum" title="Impact score">' + label + '</span>';
+    return '<span class="pi-badge ' + esc((imp || '').toLowerCase()) + ' tabnum" title="Importance band and impact score /10 (separate from instrument tier 1-4)">' + label + '</span>';
   }
   function horizonOf(i) {
     var p = polOf(i), g = sigOf(i);
@@ -652,6 +652,7 @@
     if (official) bits.push('<span class="vok" aria-label="Verified official source">\u2713</span>');
     var srcN = p.primary_source_type || srcName(i);
     if (srcN && String(srcN).indexOf('Secondary') < 0) bits.push('<span class="pi-st-src">' + esc(srcN) + '</span>');
+    var prov = provenanceLabel(i); if (prov) bits.push('<span class="pi-st-prov">' + esc(prov) + '</span>');
     return bits.length ? '<div class="pi-strip">' + bits.join('') + '</div>' : '';
   }
   function sublineOf(i) {
@@ -674,6 +675,31 @@
   }
   function watchOf(id) { return (S.watchlist || {})[id] || null; }
   function saveWatch() { store.set('vx.watchlist', S.watchlist || {}); }
+  function noteOf(id) { return (S.privateNotes || {})[id] || null; }
+  function saveNotes() { store.set('vx.privateNotes', S.privateNotes || {}); }
+  function provenanceLabel(i) {
+    var p = polOf(i), st = p.provenance_status || '';
+    if (st === 'OFFICIAL_GAZETTE_VERIFIED') return 'Official gazette verified';
+    if (st === 'OFFICIAL_NON_GAZETTE') return 'Official source';
+    if (st === 'SECONDARY_REPORTING_PRIMARY_PENDING' || (p.primary_source_type && String(p.primary_source_type).indexOf('Secondary') >= 0)) return 'Secondary reporting, primary pending';
+    return '';
+  }
+  function confBadge(i) {
+    var p = polOf(i), c = (p.confidence_rating || confLabel(p.confidence) || '').toUpperCase();
+    if (!c) return '';
+    return '<span class="pi-conf ' + esc(c.toLowerCase()) + '">' + esc(c.charAt(0) + c.slice(1).toLowerCase()) + ' confidence</span>';
+  }
+  function tierBadge(i) {
+    var p = polOf(i), t = p.impact_tier;
+    if (t == null) return '';
+    var names = {1:'Monitoring',2:'Proposal',3:'Direct restriction',4:'Systemic disruption'};
+    return '<span class="pi-tier t' + (+t) + '" title="' + esc(p.tier_rationale || '') + '">Tier ' + (+t) + ' · ' + esc(names[t] || '') + '</span>';
+  }
+  function hsCue(i) {
+    var p = polOf(i);
+    if (p.hs_code) return '<span class="pi-hs">HS ' + esc(p.hs_code) + '</span>';
+    return '<span class="pi-hs unver">HS Unverified</span>';
+  }
   function policyFieldsHTML(i) {
     var p = polOf(i); if (!p || !Object.keys(p).length) return '';
     function row(l, v) { if (v == null || v === '') return ''; return '<div class="pi-row"><span class="pi-l">' + l + '</span><span class="pi-v tabnum">' + v + '</span></div>'; }
@@ -726,8 +752,15 @@
     var verified = p.source_published_at || i.published;
     var nCorr = (p.corrections_log || []).length;
     var sc = p.impact_score_10, rubric = p.impact_rubric || {}, scConf = p.impact_score_confidence || confLabel(conf);
-    var h = '<div class="pi-audit" aria-label="Audit trail"><span class="pi-au-line">Confidence: ' + esc(confLabel(conf) || 'n/a') +
-      ' \u00B7 Last verified ' + esc(fmtDate(verified)) + ' \u00B7 ' + nCorr + ' correction' + (nCorr === 1 ? '' : 's') + '</span>';
+    var prov = provenanceLabel(i);
+    var h = '<div class="pi-audit" aria-label="Audit trail"><span class="pi-au-line">' +
+      (prov ? esc(prov) + ' \u00B7 ' : '') +
+      'Confidence: ' + esc((p.confidence_rating || confLabel(conf) || 'n/a')) +
+      (p.impact_tier != null ? ' \u00B7 Tier ' + (+p.impact_tier) : '') +
+      (p.review_status ? ' \u00B7 Review: ' + esc(p.review_status) : '') +
+      (p.source_hash ? ' \u00B7 Hash ' + esc(String(p.source_hash).slice(0, 10)) : '') +
+      ' \u00B7 Last verified ' + esc(fmtDate(verified)) +
+      ' \u00B7 ' + nCorr + ' correction' + (nCorr === 1 ? '' : 's') + '</span>';
     if (sc != null) {
       h += '<div class="pi-rubric"><div class="pi-rubric-h">Impact score <b class="tabnum">' + (+sc).toFixed(1) + '/10</b> <span class="pi-rubric-c">(' + esc(scConf) + ' confidence)</span></div><ul>';
       var labels = { severity: 'Severity', geo_breadth: 'Countries affected', industry_breadth: 'Industries affected', proximity: 'Effective-date proximity', stage: 'Procedural stage' };
@@ -742,10 +775,12 @@
   }
   function policyActionsHTML(i) {
     var on = !!watchOf(i.id);
-    return '<div class="pi-actions pinbar" role="group" aria-label="Enterprise actions">' +
+    return '<div class="pi-actions pinbar" role="group" aria-label="Desk actions">' +
       '<button class="btn orange" data-pdf="' + esc(i.id) + '">Export PDF</button>' +
       '<button class="btn ghost" data-flag="' + esc(i.id) + '">Flag to Legal</button>' +
-      '<button class="btn ghost' + (on ? ' wl-on' : '') + '" data-watch="' + esc(i.id) + '" aria-pressed="' + on + '">' + (on ? 'Watching' : 'Watch') + '</button></div>';
+      '<button class="btn ghost' + (on ? ' wl-on' : '') + '" data-watch="' + esc(i.id) + '" aria-pressed="' + on + '">' + (on ? 'Watching' : 'Watch') + '</button>' +
+      '<button class="btn ghost" data-forward="' + esc(i.id) + '">Forward to Team</button>' +
+      '<button class="btn ghost" data-privnote="' + esc(i.id) + '">Private Note</button></div>';
   }
   function impactChipsHTML(i) {
     var p = polOf(i), h = '';
@@ -762,11 +797,48 @@
     return h;
   }
   function detailSocialHTML(i) {
-    // Useful / Not useful / Comment / Share — detail page bottom only
-    return '<div class="pi-social" role="group" aria-label="Feedback">' +
-      reactHTML(i.id, true) +
-      (window.VXSocial ? '<button class="rx" data-cm="' + esc(i.id) + '" aria-label="Comment">Comment</button>' : '') +
-      '<button class="rx" data-share="' + esc(i.id) + '" aria-label="Share">Share</button></div>';
+    // Institutional desk actions only. No consumer likes/reposts. Private by default.
+    var on = !!watchOf(i.id), hasNote = !!noteOf(i.id);
+    return '<div class="pi-social pi-desk" role="group" aria-label="Desk actions">' +
+      '<button class="rx" data-watch="' + esc(i.id) + '" aria-pressed="' + on + '">' + (on ? 'Watching' : 'Watch') + '</button>' +
+      '<button class="rx" data-forward="' + esc(i.id) + '">Forward to Team</button>' +
+      '<button class="rx" data-privnote="' + esc(i.id) + '">' + (hasNote ? 'Edit Private Note' : 'Add Private Note') + '</button>' +
+      '<button class="rx" data-dossier="' + esc(i.id) + '">Full Dossier</button></div>';
+  }
+
+
+  function forwardTeam(id) {
+    var i = byId(id); if (!i) return;
+    var p = polOf(i);
+    var text = 'Forward to Team (private)\n\n' + mechTitle(i) + '\n' +
+      (p.operational_directive || impactLine(i) || '') + '\n' +
+      (p.docket_url ? 'Docket: ' + p.docket_url + '\n' : '') +
+      (p.provenance_status ? 'Provenance: ' + provenanceLabel(i) + '\n' : '') +
+      '\nInformational only. Not legal or trade-compliance advice.\n— Voxarc Lab Signal Desk';
+    if (!(S.privacyPublicShare)) {
+      // private default: share sheet / mail only, never auto-post
+    }
+    if (window.Capacitor && Capacitor.Plugins && Capacitor.Plugins.Share) {
+      Capacitor.Plugins.Share.share({ title: 'Voxarc Lab: ' + mechTitle(i), text: text, dialogTitle: 'Forward to Team' });
+    } else if (navigator.share) {
+      navigator.share({ title: 'Voxarc Lab', text: text }).catch(function () {});
+    } else {
+      window.open('mailto:?subject=' + encodeURIComponent('Voxarc Lab: ' + mechTitle(i)) + '&body=' + encodeURIComponent(text));
+    }
+    toast('Forward ready (private share sheet)');
+  }
+  function privateNoteSheet(id) {
+    var cur = noteOf(id);
+    sheet('<h3>Private Note</h3><p>Stored on this device only. Not public. Sign-in sync uses your private notes table when available.</p>' +
+      '<textarea id="privNote" class="repc" maxlength="2000" placeholder="Private analysis note">' + esc((cur && cur.body) || '') + '</textarea>' +
+      '<button class="btn primary" data-notesave="' + esc(id) + '">Save Private Note</button><button class="btn ghost" data-closesheet>Cancel</button>');
+  }
+  function savePrivateNote(id) {
+    var body = (($('#privNote') || {}).value || '').replace(/\s*[\u2014\u2013]\s*/g, ', ').trim().slice(0, 2000);
+    S.privateNotes = S.privateNotes || {};
+    if (!body) { delete S.privateNotes[id]; saveNotes(); closeSheet(); toast('Private note cleared'); render(); if (S.current === id) refreshReader(); return; }
+    S.privateNotes[id] = { body: body, updatedAt: new Date().toISOString() };
+    saveNotes(); closeSheet(); toast('Private note saved'); haptic(); render(); if (S.current === id) refreshReader();
   }
 
   function exportPdf(id) {
@@ -839,26 +911,32 @@
   function hashCode(str) { var h = 0; for (var i = 0; i < str.length; i++) h = ((h << 5) - h) + str.charCodeAt(i) | 0; return h; }
   function briefRowHTML(i) {
     var on = !!watchOf(i.id);
-    return '<div class="bfoot"><span class="bfresh">' + esc(fresh(i)) + '</span>' + (hasPaidDetail(i) ? '<button class="bunlock" data-unlock="' + esc(i.id) + '" aria-label="Unlock full analysis, free for a limited time"><span>Unlock full analysis</span><small>Free for a limited time</small></button>' : '') + '</div>' +
+    return '<div class="bfoot"><span class="bfresh">' + esc(fresh(i)) + '</span>' + (hasPaidDetail(i) ? '<button class="bunlock" data-dossier="' + esc(i.id) + '" aria-label="Open Full Dossier"><span>Full Dossier</span><small>Regulatory Dossier</small></button>' : '') + '</div>' +
       '<div class="arow" role="group" aria-label="Actions">' +
       '<button class="bm' + (on ? ' on' : '') + '" data-watch="' + esc(i.id) + '" aria-pressed="' + on + '" aria-label="' + (on ? 'Remove from Watchlist' : 'Add to Watchlist') + '">' + ICON.bm + '</button>' +
       '<button class="act more" data-sx="sigmenu" data-id="' + esc(i.id) + '" aria-label="More options">\u22EF</button></div>';
   }
   function piCardHTML(i, tier) {
     var p = polOf(i);
-    var action = sublineOf(i);
+    var action = p.operational_directive || sublineOf(i);
+    var impact = sublineOf(i);
+    var prov = provenanceLabel(i);
+    var same = impact && action && String(impact).slice(0,120) === String(action).slice(0,120);
     if (S.dense) {
       return '<article class="bcard pi dense" data-open="' + esc(i.id) + '"><div class="pi-dense-row">' +
-        impactBadge(i) +
+        impactBadge(i) + tierBadge(i) +
         '<button class="open" data-open="' + esc(i.id) + '"><h3 class="bwhat">' + esc(mechTitle(i)) + '</h3></button>' +
         '</div>' + statusStripHTML(i) + '</article>';
     }
     return '<article class="bcard pi" data-open="' + esc(i.id) + '">' +
-      '<div class="pi-card-top">' + impactBadge(i) + '<span class="bp ai" title="Summary and ratings are AI-assisted and checked against the linked sources">AI-assisted</span></div>' +
+      '<div class="pi-card-top">' + impactBadge(i) + tierBadge(i) + confBadge(i) + '<span class="bp ai" title="Extraction is checked against linked sources; missing fields stay empty">Checked extraction</span></div>' +
       '<button class="open" data-open="' + esc(i.id) + '"><h3 class="bwhat">' + esc(mechTitle(i)) + '</h3></button>' +
-      (action ? '<p class="bimp"><b>Action:</b> ' + esc(String(action).slice(0, 160)) + '</p>' : '') +
-      anchorsHTML(i) + statusStripHTML(i) +
-      (hasPaidDetail(i) ? '<div class="bfoot"><button class="bunlock" data-unlock="' + esc(i.id) + '" aria-label="Unlock full analysis, free for a limited time"><span>Unlock full analysis</span><small>Free for a limited time</small></button></div>' : '') +
+      (impact ? '<p class="pi-impact">' + esc(String(impact).slice(0, 160)) + '</p>' : '') +
+      ((!same && action) ? '<p class="bimp"><b>Directive:</b> ' + esc(String(action).slice(0, 160)) + '</p>' : '') +
+      anchorsHTML(i) +
+      '<div class="pi-cues">' + hsCue(i) + (prov ? '<span class="pi-prov">' + esc(prov) + '</span>' : '') + primaryCueHTML(i) + '</div>' +
+      statusStripHTML(i) +
+      (hasPaidDetail(i) ? '<div class="bfoot"><button class="bunlock" data-dossier="' + esc(i.id) + '" aria-label="Open Full Dossier"><span>Full Dossier</span><small>Regulatory Dossier</small></button></div>' : '') +
       '</article>';
   }
   function critCardHTML(i) { return piCardHTML(i, 'crit'); }
@@ -930,7 +1008,7 @@
     var seen = {}, flat = [];
     cards.forEach(function (i) { if (i && !seen[i.id]) { seen[i.id] = 1; flat.push(i); } });
     flat.sort(function (a, b) { var sb = scoreOf10(b), sa = scoreOf10(a); if (sb == null) sb = -1; if (sa == null) sa = -1; if (sb !== sa) return sb - sa; return d(b.published) - d(a.published); });
-    return '<header class="tb brief-h"><div class="bk">Signal Brief</div><h1 id="sig-h" tabindex="-1">Today\u2019s Signals</h1><p>' + esc(asOfText()) + '</p></header>' + filterBarHTML() +
+    return '<header class="tb brief-h"><div class="bk">Signal Desk</div><h1 id="sig-h" tabindex="-1">Official Dockets</h1><p>' + esc(asOfText()) + '</p></header>' + filterBarHTML() +
       '<section class="btier" aria-labelledby="bt-feed"><div class="bth"><h2 id="bt-feed">Signals</h2><span>' + flat.length + ' matching</span></div>' +
       (flat.length ? flat.map(function (i) { return piCardHTML(i); }).join('') : '<p class="bempty">No signals match these filters.</p>') +
       '</section><button class="bmore" data-tab="signals">All signals</button>';
@@ -1049,7 +1127,7 @@
     ts = ts.filter(function (t) { return t && Array.isArray(t.columns) && Array.isArray(t.rows) && t.rows.length; });
     if (!ts.length) return '';
     function na(v) { v = v == null || v === '' ? 'n/a' : String(v).replace(/\s*[\u2014\u2013]\s*/g, ', '); return v === '\u2014' ? 'n/a' : v; }
-    return '<section class="fa" aria-label="Full analysis"><div class="fa-h"><h5>Full analysis</h5><span class="fa-pill">Free for a limited time</span></div><p class="fa-note">Full analysis is free for a limited time during early access.</p>' + ts.map(function (t) {
+    return '<section class="fa" aria-label="Full analysis"><div class="fa-h"><h5>Full analysis</h5><span class="fa-pill">Regulatory Dossier</span></div><p class="fa-note">Full analysis is free for a limited time during early access.</p>' + ts.map(function (t) {
       var n = t.columns.length - 1, k = t.keyCol;
       return '<div class="fa-t"><div class="fa-tt">' + esc(t.title) + (t.subset ? '<span class="fa-sub">' + esc(t.subset) + '</span>' : '') + '</div>' +
         '<div class="fa-scroll" tabindex="0" role="region" aria-label="' + esc(t.title) + ', scroll sideways"><table><thead><tr>' + t.columns.map(function (c) { return '<th scope="col">' + esc(c) + '</th>'; }).join('') + '</tr></thead><tbody>' +
@@ -1143,27 +1221,26 @@
     return h;
   }
   function renderSaved() {
-    var liked = S.savedView === 'liked', reps = S.savedView === 'reposts', list;
-    if (reps) {
-      list = S.items.filter(function (i) { return repostOf(i.id); });
-      list.sort(function (a, b) { return repostOf(b.id).createdAt < repostOf(a.id).createdAt ? -1 : 1; });
-    } else if (liked) {
-      list = S.items.filter(function (i) { return reactionOf(i.id) === 'useful'; });
-      list.sort(function (a, b) { return (S.reactions[b.id].t || 0) - (S.reactions[a.id].t || 0); });
+    var notes = S.savedView === 'notes', list;
+    if (notes) {
+      list = S.items.filter(function (i) { return noteOf(i.id); });
+      list.sort(function (a, b) { return ((noteOf(b.id) || {}).updatedAt || '') < ((noteOf(a.id) || {}).updatedAt || '') ? -1 : 1; });
     } else {
-      list = S.items.filter(function (i) { return isSaved(i.id); });
-      list.sort(function (a, b) { return S.saved.indexOf(b.id) - S.saved.indexOf(a.id); });
+      list = S.items.filter(function (i) { return isSaved(i.id) || watchOf(i.id); });
+      list.sort(function (a, b) {
+        var wa = watchOf(a.id), wb = watchOf(b.id);
+        if (wa && wb) return (wb.createdAt || '') < (wa.createdAt || '') ? -1 : 1;
+        if (wa) return -1; if (wb) return 1;
+        return S.saved.indexOf(b.id) - S.saved.indexOf(a.id);
+      });
     }
-    var nLiked = S.items.filter(function (i) { return reactionOf(i.id) === 'useful'; }).length;
-    var h = '<div class="section-h"><h2>Watchlist' + (liked ? ' \u00B7 Liked' : '') + '</h2><span>' + list.length + ' on this device</span></div>';
-    h += '<div class="segbar" role="tablist"><button role="tab" data-savedview="saved" aria-selected="' + !liked + '" class="' + (liked ? '' : 'on') + '">Saved \u00B7 ' + S.saved.length + '</button>' +
-      '<button role="tab" data-savedview="liked" aria-selected="' + liked + '" class="' + (liked ? 'on' : '') + '">\uD83D\uDC4D Useful \u00B7 ' + nLiked + '</button><button role="tab" data-savedview="reposts" aria-selected="' + reps + '" class="' + (reps ? 'on' : '') + '">My Reposts \u00B7 ' + Object.keys(S.reposts).length + '</button></div>';
-    if (reps) return h + (list.length ? list.map(function (i) { var r = repostOf(i.id); return '<div class="rp-h">' + ICON.repost + '<span>You reposted \u00B7 ' + esc(fmtDate(r.createdAt)) + '</span></div>' + (r.comment ? '<p class="rp-c">' + esc(r.comment) + '</p>' : '') + (i.signal ? sigCardHTML(i) : cardHTML(i, false)); }).join('')
-      : '<div class="empty"><h3>No reposts yet</h3><p>Tap Repost on any story and choose Repost in Voxarc. Sign in to keep them in sync across devices.</p></div>');
-    if (!list.length) return h + (liked
-      ? '<div class="empty"><div class="em-big">\uD83D\uDC4D</div><h3>No useful-marked briefings yet</h3><p>Tap Useful on a signal detail to find it here. Reactions are stored only on this device.</p><button class="btn ghost sm" data-tab="feed">Browse signals</button></div>'
-      : '<div class="empty">' + ICON.saved + '<h3>Nothing saved yet</h3><p>Tap the bookmark on any briefing to keep it here. Saved briefings are stored on this device and work offline.</p><button class="btn ghost sm" data-tab="feed">Browse signals</button></div>');
-    return h + list.map(function (i) { return cardHTML(i, false); }).join('');
+    var h = '<div class="section-h"><h2>Watchlist' + (notes ? ' \u00B7 Private Notes' : '') + '</h2><span>' + list.length + ' on this device \u00B7 private by default</span></div>';
+    h += '<div class="segbar" role="tablist"><button role="tab" data-savedview="saved" aria-selected="' + (!notes) + '" class="' + (notes ? '' : 'on') + '">Watching \u00B7 ' + Object.keys(S.watchlist || {}).length + '</button>' +
+      '<button role="tab" data-savedview="notes" aria-selected="' + notes + '" class="' + (notes ? 'on' : '') + '">Private Notes \u00B7 ' + Object.keys(S.privateNotes || {}).length + '</button></div>';
+    if (notes) return h + (list.length ? list.map(function (i) { var n = noteOf(i.id); return '<div class="rp-h"><span>Private Note \u00B7 ' + esc(fmtDate(n.updatedAt)) + '</span></div><p class="rp-c">' + esc(n.body) + '</p>' + (i.signal ? piCardHTML(i) : cardHTML(i, false)); }).join('')
+      : '<div class="empty"><h3>No private notes yet</h3><p>Add a Private Note from a Regulatory Dossier. Notes stay on this device unless you sign in.</p><button class="btn ghost sm" data-tab="feed">Browse Signal Desk</button></div>');
+    if (!list.length) return h + '<div class="empty">' + ICON.saved + '<h3>Nothing watched yet</h3><p>Tap Watch on a dossier to keep it here. Watchlists are private by default.</p><button class="btn ghost sm" data-tab="feed">Browse Signal Desk</button></div>';
+    return h + list.map(function (i) { return i.signal ? piCardHTML(i) : cardHTML(i, false); }).join('');
   }
   function switchHTML(on, label) { return '<button class="switch' + (on ? ' on' : '') + '" data-notif role="switch" aria-checked="' + on + '" aria-label="' + esc(label) + '"></button>'; }
   function renderBrief() {
@@ -1217,19 +1294,43 @@
   }
   function openContact() { if (!wide() && S.current) closeArticle(); S.tab = 'settings'; S.setView = 'contact'; render(); $('#main').scrollTop = 0; var ch = $('#ct-h'); if (ch) try { ch.focus({ preventScroll: true }); } catch (er) {} }
   window.addEventListener('hashchange', function () { if (location.hash === '#contact') openContact(); });
+  function trustPageHTML(view) {
+    var disc = '<p class="sd-note">Informational only, not legal or trade-compliance advice.</p>';
+    if (view === 'methodology') return '<header class="tb"><button class="back" data-backset>Back</button><h1>Methodology</h1></header><div class="set-block"><p>Signals are extracted from primary sources first. Identifiers (HS, ECCN, dockets) appear only when quoted in the source. Impact tier (1-4) rates the instrument; importance (High/Medium/Low) and score /10 are separate. Prompt Stack v3 separates ingestion, copilot, validation and app layers.</p>' + disc + '</div>';
+    if (view === 'corrections') {
+      var rows = []; S.items.forEach(function (i) { var p = polOf(i); (p.corrections_log || []).forEach(function (c) { rows.push({ i: i, c: c }); }); });
+      return '<header class="tb"><button class="back" data-backset>Back</button><h1>Corrections log</h1></header><div class="set-block">' +
+        (rows.length ? '<ul>' + rows.map(function (r) { return '<li><button data-open="' + esc(r.i.id) + '">' + esc(mechTitle(r.i)) + '</button> \u00B7 ' + esc(JSON.stringify(r.c)) + '</li>'; }).join('') + '</ul>'
+          : '<p>No corrections published yet. Any fix creates a dated entry linked to the original signal.</p>') + disc + '</div>';
+    }
+    if (view === 'track') {
+      var calls = S.items.filter(function (i) { return polOf(i).impact_tier >= 3; }).slice(0, 12);
+      return '<header class="tb"><button class="back" data-backset>Back</button><h1>Track record</h1></header><div class="set-block"><p>Timestamped published calls. Outcomes are appended as separate records; published calls are never edited.</p><ul>' +
+        (calls.length ? calls.map(function (i) { var p = polOf(i); return '<li><span class="tabnum">' + esc(fmtDate(p.ingested_at || i.published)) + '</span> Tier ' + esc(String(p.impact_tier)) + ' \u00B7 ' + esc(mechTitle(i)) + ' \u00B7 ' + esc(p.confidence_rating || '') + '</li>'; }).join('')
+          : '<li>No tier 3+ calls in the current desk.</li>') + '</ul>' + disc + '</div>';
+    }
+    return '';
+  }
   function renderSettings() {
     var times = []; for (var hh = 5; hh <= 21; hh++) times.push(hh);
     if (S.setView === 'topics') return renderSettingsTopics();
+    if (S.setView === 'methodology' || S.setView === 'corrections' || S.setView === 'track') return trustPageHTML(S.setView);
     if (S.setView === 'contact') return renderContact();
     var h = '<div class="settings-inner"><div class="section-h"><h2>Settings</h2></div>' + (window.VXSocial ? window.VXSocial.settingsHTML() : '');
     h += '<div class="group-h">Help</div><div class="group"><button class="cell" data-contact><div class="l">Contact us<small>Voxarc Lab support: ' + esc(CFG.supportEmail) + '</small></div>' + ICON.chev + '</button></div>';
-    h += '<div class="group-h">Your feed</div><div class="group">' +
+    h += '<div class="group-h">Your desk</div><div class="group">' +
       '<button class="cell" data-settopics><div class="l">Topics you follow<small>' + esc(followLabel()) + '</small></div><div class="r">' + S.follow.length + ' of ' + CATEGORIES.length + '</div>' + ICON.chev + '</button>' +
       '<button class="cell" data-editprofile><div class="l">Regions and role<small>' + esc(profileSummary()) + '</small></div>' + ICON.chev + '</button></div>';
     h += '<div class="group-h">Reading</div><div class="group">' +
       '<div class="cell"><div class="l" id="fs-l">Text size</div><div class="seg" role="group" aria-labelledby="fs-l">' + [15, 17, 19, 21].map(function (f, n) { return '<button data-fs="' + f + '" aria-pressed="' + (S.prefs.fs === f) + '" aria-label="' + ['Small', 'Medium', 'Large', 'Extra large'][n] + '" class="' + (S.prefs.fs === f ? 'on' : '') + '">' + ['S', 'M', 'L', 'XL'][n] + '</button>'; }).join('') + '</div></div>' +
       '<div class="cell"><div class="l">Offline library<small>' + S.items.length + ' briefings stored on this device' + (S.updated ? ', checked ' + (fmtDate(S.updated) === 'Today' ? 'today' : fmtDate(S.updated) === 'Yesterday' ? 'yesterday' : fmtDate(S.updated)) : '') + '</small></div><div class="r">' + (S.online ? 'Ready' : 'Offline') + '</div></div>' +
       '<button class="cell" data-refresh><div class="l">Check for new briefings</div>' + ICON.chev + '</button></div>';
+    h += '<div class="group-h">Trust</div><div class="group">' +
+      '<button class="cell" data-trust="methodology"><div class="l">Methodology<small>How tiers, provenance and scores work</small></div><div class="r">\u203A</div></button>' +
+      '<button class="cell" data-trust="corrections"><div class="l">Corrections log<small>Dated fixes linked to original signals</small></div><div class="r">\u203A</div></button>' +
+      '<button class="cell" data-trust="track"><div class="l">Track record<small>Published calls with hits and misses</small></div><div class="r">\u203A</div></button>' +
+      '<div class="cell"><div class="l">Daily brief delivery<small>Slack, Teams or email brief not connected yet</small></div><div class="r">Gap</div></div>' +
+      '<div class="cell"><div class="l">Public sharing<small>Opt-in only. Desk stays private by default.</small></div><div class="r">' + (S.privacyPublicShare ? 'On' : 'Off') + '</div></div></div>';
     h += '<div class="group-h">Daily brief</div><div class="group">' +
       '<div class="cell"><div class="l">Morning reminder<small>A local notification on this device</small></div>' + switchHTML(S.prefs.notif, 'Morning reminder') + '</div>' +
       '<div class="cell"><label class="l" for="notifTime">Time</label><select id="notifTime">' + times.map(function (t) { return '<option value="' + t + '"' + (S.prefs.hour === t ? ' selected' : '') + '>' + fmtTime(t, 0) + '</option>'; }).join('') + '</select></div></div>';
@@ -1237,14 +1338,14 @@
       '<button class="cell" data-clearsaved><div class="l">Clear saved briefings<small>' + S.saved.length + ' saved on this device</small></div>' + ICON.chev + '</button>' +
       '<button class="cell" data-clearread><div class="l">Clear reading history<small>Marks every briefing as unread</small></div>' + ICON.chev + '</button></div>';
     h += '<div class="group-h">About</div><div class="group">' +
-      '<div class="about"><img src="img/mark.png" alt=""><div><b>Voxarc Feed</b><p>Policy intelligence from Voxarc Lab. Free to read. An optional account saves your watchlist across devices and lets you discuss signals with peers.</p></div></div>' +
+      '<div class="about"><img src="img/mark.png" alt=""><div><b>Voxarc Signal Desk</b><p>Policy intelligence from Voxarc Lab. Private team workspace by default. An optional account syncs Watch and Private Notes.</p></div></div>' +
       '<button class="cell" data-url="' + CFG.siteUrl + '"><div class="l">About Voxarc Lab</div>' + ICON.chev + '</button>' +
       '<button class="cell" data-url="' + CFG.privacyUrl + '"><div class="l">Privacy Policy</div>' + ICON.chev + '</button>' +
       '<button class="cell" data-url="' + CFG.termsUrl + '"><div class="l">Terms of Use</div>' + ICON.chev + '</button>' +
       '<button class="cell" data-url="' + CFG.guidelinesUrl + '"><div class="l">Community Guidelines</div>' + ICON.chev + '</button>' +
       '<button class="cell" data-mail="Voxarc Feed feedback"><div class="l">Send feedback</div><div class="r">' + esc(CFG.feedbackEmail) + '</div></button>' +
       '<div class="cell"><div class="l">Version</div><div class="r" id="appVersion">' + esc(CFG.version) + '</div></div></div>';
-    h += '<div class="foot">Voxarc Feed by Voxarc Lab. Signals are AI-assisted summaries of public sources, linked in every briefing. For information only. Not legal advice. No warranty or obligation; non-binding.</div></div>';
+    h += '<div class="foot">Voxarc Signal Desk by Voxarc Lab. Checked extraction from public sources, linked in every dossier. Informational only. Not legal or trade-compliance advice.</div></div>';
     return h;
   }
   // Batch 2: Dashboard data cards (official free sources only, each with source, as-of date and link)
@@ -1268,15 +1369,41 @@
   }
   // Batch 2: Ask answers only from bundled briefings, with numbered citations and an as-of date; refuses when nothing matches.
   function askAnswerHTML(list) {
-    if (!list.length) return '<div class="ask-ans refuse" role="status"><b>I can\u2019t answer that from Voxarc sources yet.</b><p>No sourced briefing covers \u201C' + esc(S.query.trim()) + '\u201D. Nothing is guessed.</p></div>';
-    var top = list.slice(0, 3), cites = [], asOf = '';
-    var lines = top.map(function (i, k) {
-      var t = trustOf(i); if (t) cites.push(t); var dt = t && t.date ? t.date : String(i.published || '').slice(0, 10); if (dt > asOf) asOf = dt;
-      var sent = String(i.summary || '').split(/(?<=[.!?])\s/)[0].replace(/\u2026$/, '');
-      return '<li>' + esc(sent) + ' <sup>[' + (k + 1) + ']</sup></li>';
+    // Part B grounded Copilot: answer only from retrieved signal fields. No outside knowledge. No LLM claim.
+    if (!list.length) return '<div class="ask-ans refuse" role="status"><b>Not in provided sources.</b><p>No sourced signal covers \u201C' + esc(S.query.trim()) + '\u201D. A primary gazette, register or docket filing on this topic would answer it. Nothing is guessed.</p></div>';
+    var top = list.slice(0, 3), asOf = '';
+    var action = [], material = [], mitigate = [], sources = [];
+    top.forEach(function (i, k) {
+      var p = polOf(i), g = sigOf(i), tag = 'S' + (k + 1);
+      var t = trustOf(i); var dt = (t && t.date) || String(p.source_published_at || i.published || '').slice(0, 10); if (dt > asOf) asOf = dt;
+      var dir = p.operational_directive || g.so_what || '';
+      if (dir) action.push('<li>' + esc(dir) + ' <sup>[' + tag + ']</sup>' + (dt ? ' <span class="ask-d">' + esc(dlDate(dt)) + '</span>' : '') + '</li>');
+      var anchors = anchorsOf(i);
+      if (anchors.length) anchors.forEach(function (a) {
+        material.push('<li>' + esc(String(a.value || '') + (a.unit ? ' ' + a.unit : '')) + (a.label ? ' \u00B7 ' + esc(a.label) : '') + ' <sup>[' + tag + ']</sup></li>');
+      });
+      if (p.hs_code || p.eccn) mitigate.push('<li>Cited codes in source: ' + esc([p.hs_code && ('HS ' + p.hs_code), p.eccn && ('ECCN ' + p.eccn)].filter(Boolean).join(', ')) + ' <sup>[' + tag + ']</sup></li>');
+      sources.push('<li>[' + tag + '] ' + esc(provenanceLabel(i) || p.primary_source_type || srcName(i) || 'Source') +
+        (p.document_identifier ? ' \u00B7 ' + esc(p.document_identifier) : '') +
+        (dt ? ' \u00B7 ' + esc(dlDate(dt)) : '') +
+        (t && t.url ? ' <button class="tr-link" data-url="' + esc(t.url) + '">Open \u2197</button>' : '') + '</li>');
     });
-    return '<div class="ask-ans" role="status"><div class="xn-k">Answer from ' + top.length + ' sourced briefing' + (top.length > 1 ? 's' : '') + (asOf ? ' \u00B7 as of ' + esc(dlDate(asOf)) : '') + '</div><ul>' + lines.join('') + '</ul><ol class="ask-cites">' +
-      top.map(function (i, k) { var t = trustOf(i); return '<li>[' + (k + 1) + '] ' + (t ? '<button class="tr-link" data-url="' + esc(t.url) + '">' + esc(t.name) + (t.date ? ', ' + esc(dlDate(t.date)) : '') + ' \u2197</button>' : esc(i.title)) + '</li>'; }).join('') + '</ol></div>';
+    if (!material.length) material.push('<li>Not in provided sources.</li>');
+    if (!mitigate.length) mitigate.push('<li>No supported pathway in provided sources.</li>');
+    if (!action.length) action.push('<li>Not in provided sources.</li>');
+    var stale = asOf && ((Date.now() - d(asOf + 'T12:00:00Z').getTime()) > 30 * 86400000);
+    return '<div class="ask-ans copilot" role="status">' +
+      '<div class="xn-k">Policy Intelligence Copilot \u00B7 grounded in ' + top.length + ' retrieved source' + (top.length > 1 ? 's' : '') + (asOf ? ' \u00B7 as of ' + esc(dlDate(asOf)) : '') + '</div>' +
+      (stale ? '<p class="ask-stale">Flag: one or more sources are older than 30 days.</p>' : '') +
+      '<h4>ACTION DIRECTIVE</h4><ul>' + action.join('') + '</ul>' +
+      '<h4>MATERIAL AND VOLUME DELTA</h4><ul>' + material.join('') + '</ul>' +
+      '<h4>MITIGATION PATHWAYS</h4><ul>' + mitigate.join('') + '</ul>' +
+      '<h4>SOURCES</h4><ol class="ask-cites">' + sources.join('') + '</ol>' +
+      '<p class="sd-note">Informational only. Not legal or trade-compliance advice.</p>' +
+      '<div class="pi-desk" role="group">' +
+      '<button class="rx" data-forward="' + esc(top[0].id) + '">Route to Team</button>' +
+      '<button class="rx" data-flag="' + esc(top[0].id) + '">Flag to Legal</button>' +
+      '<button class="rx" data-privnote="' + esc(top[0].id) + '">Save to Workspace</button></div></div>';
   }
   // Batch 2 focus: keep For you ~80% Arctic, AI and critical minerals (at most 1 in 5 Geoeconomics-only items near the top).
   function focusOrder(list) {
@@ -1395,8 +1522,8 @@
   }
 
   function renderAsk() {
-    var h = '<div class="brief-top"><h2>Ask</h2><p>Search every briefing and its sources. Each result links to the original document.</p></div>' +
-      '<div class="searchwrap"><label class="search">' + ICON.search + '<input id="q" type="search" placeholder="Ask about a place, mineral or policy" aria-label="Ask Voxarc Feed" value="' + esc(S.query) + '" autocomplete="off" enterkeyhint="search">' + (S.query ? '<button class="clear" data-clear>Clear</button>' : '') + '</label></div>';
+    var h = '<div class="brief-top"><h2>Ask</h2><p>Grounded answers from Official Dockets and retrieved signals only. Outside knowledge is never used. Private by default.</p></div>' +
+      '<div class="searchwrap"><label class="search">' + ICON.search + '<input id="q" type="search" placeholder="Ask about a docket, mineral, HS code or filing" aria-label="Ask Signal Desk" value="' + esc(S.query) + '" autocomplete="off" enterkeyhint="search">' + (S.query ? '<button class="clear" data-clear>Clear</button>' : '') + '</label></div>';
     if (S.query) { var tq = S.topic; S.topic = 'all'; h += askAnswerHTML(filtered(S.items)); S.topic = tq; }
     if (!S.query) return h + '<div class="sugg">' + ['Greenland', 'Rare earths', 'Export controls', 'Northern Sea Route'].map(function (w) { return '<button class="chip" data-suggest="' + esc(w) + '">' + esc(w) + '</button>'; }).join('') + '</div>';
     var tp = S.topic; S.topic = 'all'; var list = filtered(S.items); S.topic = tp;
@@ -1725,10 +1852,10 @@
       if (x.dataset.follow) { toggleFollow(x.dataset.follow); return; }
       if (x.hasAttribute('data-followall')) { setFollow(CATEGORIES); haptic(); render(); toast('Following all topics'); return; }
     }
-    var t = e.target.closest('[data-react],[data-savedview],[data-bm],[data-open],[data-topic],[data-tab],[data-share],[data-back],[data-url],[data-notif],[data-fs],[data-clearsaved],[data-clearsavedok],[data-closesheet],[data-mail],[data-refresh],[data-clearread],[data-clear],[data-textsize],[data-sf],[data-repost],[data-sinfo],[data-tipdone],[data-repin],[data-repundo],[data-repurl],[data-repshare],[data-unlock],[data-cm],[data-pdf],[data-flag],[data-flaggo],[data-watch],[data-ff],[data-dense],[data-saveview],[data-loadview],[data-heatj],#btnSearch,#sheet');
+    var t = e.target.closest('[data-react],[data-savedview],[data-bm],[data-open],[data-topic],[data-tab],[data-share],[data-back],[data-url],[data-notif],[data-fs],[data-clearsaved],[data-clearsavedok],[data-closesheet],[data-mail],[data-refresh],[data-clearread],[data-clear],[data-textsize],[data-sf],[data-repost],[data-sinfo],[data-tipdone],[data-repin],[data-repundo],[data-repurl],[data-repshare],[data-dossier],[data-forward],[data-privnote],[data-notesave],[data-cm],[data-pdf],[data-flag],[data-flaggo],[data-watch],[data-ff],[data-trust],[data-backset],[data-dense],[data-saveview],[data-loadview],[data-heatj],#btnSearch,#sheet');
     if (!t) return;
     if (t.dataset.cm) { e.stopPropagation(); openArticle(t.dataset.cm); setTimeout(function () { var c = document.querySelector('#rscroll .sx-cm'); if (c) c.scrollIntoView({ block: 'start' }); }, 120); return; }
-    if (t.dataset.unlock) { e.stopPropagation(); openArticle(t.dataset.unlock); setTimeout(function () { var fa = document.querySelector('#rscroll .fa') || document.querySelector('#rscroll .pi-exp') || document.querySelector('#rscroll .audit'); if (fa) fa.scrollIntoView({ block: 'start' }); }, 80); return; }
+    if (t.dataset.dossier) { e.stopPropagation(); openArticle(t.dataset.dossier); setTimeout(function () { var fa = document.querySelector('#rscroll .fa') || document.querySelector('#rscroll .pi-exp') || document.querySelector('#rscroll .audit') || document.querySelector('#rscroll .pi-audit'); if (fa) fa.scrollIntoView({ block: 'start' }); }, 80); return; }
     if (t.dataset.pdf) { e.stopPropagation(); exportPdf(t.dataset.pdf); return; }
     if (t.dataset.ff) {
       e.stopPropagation();
@@ -1763,6 +1890,11 @@
     }
     if (t.dataset.flag) { e.stopPropagation(); flagLegal(t.dataset.flag); return; }
     if (t.dataset.flaggo) { e.stopPropagation(); flagGo(t.dataset.flaggo); return; }
+    if (t.dataset.forward) { e.stopPropagation(); forwardTeam(t.dataset.forward); return; }
+    if (t.dataset.privnote) { e.stopPropagation(); privateNoteSheet(t.dataset.privnote); return; }
+    if (t.dataset.notesave) { e.stopPropagation(); savePrivateNote(t.dataset.notesave); return; }
+    if (t.dataset.trust) { e.stopPropagation(); S.setView = t.dataset.trust; S.tab = 'settings'; render(); return; }
+    if (t.hasAttribute('data-backset')) { e.stopPropagation(); S.setView = null; render(); return; }
     if (t.dataset.watch) { e.stopPropagation(); toggleWatch(t.dataset.watch); return; }
     if (t.dataset.sinfo) { e.stopPropagation(); infoSheet(); return; }
     if (t.hasAttribute('data-tipdone')) { e.stopPropagation(); S.tipDone = true; store.set('vx.tipSignals', 1); render(); return; }
@@ -1908,6 +2040,7 @@
       S.cards = cc.length ? cc : bc;
       store.get('vx.tipSignals').then(function (v) { if (v) { S.tipDone = true; render(); } });
       store.get('vx.reposts').then(function (v) { if (v && typeof v === 'object') { S.reposts = v; render(); } });
+      store.get('vx.privateNotes').then(function (v) { if (v && typeof v === 'object') { S.privateNotes = v; render(); } });
       S.generated = validFeed(bundled) ? bundled.generated : null; if (cache && cache.generated && (!S.generated || cache.generated > S.generated)) S.generated = cache.generated;
       S.trends = validFeed(bundled) && bundled.signalTrends ? bundled.signalTrends : null;
       S.items = mergeFeeds(validFeed(bundled) ? bundled.items : [], cache && Array.isArray(cache.items) ? cache.items : []);
