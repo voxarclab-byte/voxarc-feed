@@ -1,0 +1,148 @@
+"""Voxarc Feed 1.2.1 end-to-end suite (headless Chromium, phone size).
+Demo suite: social features on the on-device demo backend (config stubbed), so it runs offline.
+Live suite: real Supabase (free tier) with the reviewer test account from ../../review_test_credentials.txt.
+Legacy 1.0 checks (no accounts, no comments) live in legacy_e2e_v1_0.py and no longer apply."""
+import json, os, re, sys, mimetypes, urllib.request as U
+from playwright.sync_api import sync_playwright
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); WWW = os.path.join(ROOT, 'www')
+CHROME = '/workspace/pw/browsers/chromium-1248/chrome-linux64/chrome'
+ORIGIN = 'https://app.local/'
+fails, notes = [], []
+G = 'https://voxarclab-byte.github.io/voxarc-feed-web'
+def check(cond, msg): (notes if cond else fails).append(('PASS ' if cond else 'FAIL ') + msg)
+DEMO_CFG = "window.VX_SUPABASE={url:'YOUR-URL',anonKey:'YOUR-KEY',googleEnabled:false,deleteUrl:'%s/delete-account.html',guidelinesUrl:'%s/community-guidelines.html'};" % (G, G)
+FAKE_LN = """window.__perm=0; window.Capacitor={isNativePlatform:function(){return true},getPlatform:function(){return 'android'},Plugins:{LocalNotifications:{
+ requestPermissions:function(){window.__perm++;return Promise.resolve({display:'granted'})},schedule:function(){return Promise.resolve()},cancel:function(){return Promise.resolve()},addListener:function(){return Promise.resolve({remove:function(){}})}}}};"""
+def serve(route, live, native, feed_fail):
+    url = route.request.url
+    if url.startswith(ORIGIN):
+        path = url[len(ORIGIN):].split('?')[0] or 'index.html'
+        if path == 'js/social-config.js' and not live: return route.fulfill(status=200, body=DEMO_CFG, content_type='application/javascript')
+        if native and path.startswith('js/vendor/'): return route.fulfill(status=200, body=FAKE_LN if path.endswith('capacitor.js') else '', content_type='application/javascript')
+        fp = os.path.join(WWW, path)
+        if os.path.isfile(fp): return route.fulfill(status=200, body=open(fp, 'rb').read(), content_type=mimetypes.guess_type(fp)[0] or 'application/octet-stream')
+        return route.fulfill(status=404, body='')
+    if live and '.supabase.co' in url: return route.continue_()
+    if 'raw.githubusercontent.com' in url and feed_fail: return route.abort('connectionrefused')
+    return route.abort('failed')
+def page(b, live=False, native=False, feed_fail=False):
+    c = b.new_context(viewport={'width': 412, 'height': 915}, is_mobile=True, has_touch=True)
+    errs = []; c.route('**/*', lambda r: serve(r, live, native, feed_fail)); pg = c.new_page()
+    pg.on('pageerror', lambda e: errs.append(str(e)))
+    pg.add_init_script("localStorage.setItem('vx.onboarded',JSON.stringify({t:1,v:1}));localStorage.setItem('vx.tipSignals','1');window.__opened=[];window.open=function(u){window.__opened.push(u);return null};")
+    pg.goto(ORIGIN + 'index.html'); pg.wait_for_timeout(1500); return c, pg, errs
+def sx(pg, sel, wait=350): pg.locator(sel).first.click(); pg.wait_for_timeout(wait)
+def demo(pg): return pg.evaluate("JSON.parse(localStorage.getItem('vx.demo')||'{}')")
+
+FEED = json.load(open(os.path.join(WWW, 'data', 'feed.json'))); TABLES = json.load(open(os.path.join(WWW, 'data', 'tables_sample.json'))).get('items', {})
+def has_tables(i):
+    ts = i.get('tables') if isinstance(i.get('tables'), list) else TABLES.get(i['id'], [])
+    return any(t and isinstance(t.get('columns'), list) and isinstance(t.get('rows'), list) and t['rows'] for t in ts)
+WITH_T = {i['id'] for i in FEED['items'] if has_tables(i)}
+
+with sync_playwright() as p:
+    b = p.chromium.launch(executable_path=CHROME, args=['--no-sandbox'])
+    # ---------- feed, unlock-conditional, AI label, signal report ----------
+    c, pg, errs = page(b, feed_fail=True)
+    ids = pg.evaluate("[...document.querySelectorAll('[data-unlock]')].map(e=>e.dataset.unlock)")
+    check(all(i in WITH_T for i in ids), f'Unlock full analysis only on signals with populated tables ({len(ids)} shown, {len(WITH_T)} of {len(FEED["items"])} have tables)')
+    shown = set(ids)
+    for tab in ['signals', 'feed']:
+        pg.evaluate(f"document.querySelector('[data-tab={tab}]').click()"); pg.wait_for_timeout(500)
+        shown |= set(pg.evaluate("[...document.querySelectorAll('[data-unlock]')].map(e=>e.dataset.unlock)"))
+    check(shown <= WITH_T and len(pg.evaluate("[...document.querySelectorAll('#main [data-open]')]")) > 0, f'Unlock never shows on a signal without tables (seen on: {sorted(shown) or "none in this view"})')
+    check(pg.locator('#main .bcard').count() > 0, 'feed renders with the remote feed unreachable (bundled fallback, graceful retry)')
+    check(pg.locator('#main .bp.ai').count() > 0, 'cards carry an AI-assisted label')
+    check(pg.locator('#main [data-react="useful"]').count() > 0 and pg.locator('[data-react="amused"]').count() == 0, 'Useful reaction replaces Amused')
+    sx(pg, '#main [data-sx=sigmenu]'); check('Report inaccurate or misleading signal' in pg.inner_text('#sheet'), 'card overflow menu offers Report inaccurate or misleading signal')
+    sx(pg, '#sheet [data-sx=sigreport]'); pg.fill('#sxSRn', 'Number does not match the source'); sx(pg, '#sheet [data-sx=sigreportok]')
+    check(any(r.get('type') == 'signal' for r in demo(pg).get('reports', [])), 'signal report is stored')
+    pg.locator('#main .bcard').first.click(); pg.wait_for_timeout(900); rt = pg.inner_text('#reader')
+    check('For information only. Not legal advice. No warranty or obligation; non-binding.' in rt and 'AI-assisted' in rt, 'reader shows AI label and the standard disclaimer')
+    check('\u2014' not in rt and 'Voxarc Labs' not in rt, 'reader copy has no em-dash and no "Voxarc Labs"')
+    pg.evaluate("window.__vx.closeSheet&&window.__vx.closeSheet(); document.querySelector('[data-back]')&&document.querySelector('[data-back]').click()"); pg.wait_for_timeout(400)
+    # ---------- settings, links, sign-up with guidelines checkbox ----------
+    pg.evaluate("document.querySelector('[data-tab=settings]').click()"); pg.wait_for_timeout(400); st = pg.inner_text('#main')
+    acct = pg.evaluate("(document.querySelector('#main .group-h + .group .cell .l')||{}).innerText||''").split('\n')[0]
+    check('Discover people' not in st and acct.startswith('Sign in'), f'Settings does not lead with Discover people (first account row: "{acct}")')
+    urls = pg.evaluate("[...document.querySelectorAll('[data-url]')].map(e=>e.dataset.url)")
+    check(all(u.startswith('https://voxarclab.io') or u.startswith(G) for u in urls) and {G+'/privacy.html', 'https://voxarclab.io/terms', G+'/community-guidelines.html'} <= set(urls), f'settings links use the chosen URLs ({urls})')
+    aj = open(os.path.join(WWW, 'js', 'app.js')).read(); check("contactUrl: 'https://voxarclab.io/contact'" in aj and 'contact.html' not in aj and 'hello@' not in aj, 'contact link is voxarclab.io/contact and no hello@ in app.js')
+    sx(pg, '[data-sx=signin]'); s = pg.inner_text('#sheet')
+    check('I agree to the Voxarc Community Guidelines and understand that harassment, defamatory remarks, and abusive content will lead to account termination.' in s, 'sign-up shows the required guidelines text')
+    check('Follow analysts' not in s and 'watchlist' in s, 'sign-in pitch is about saving signals and discussing with peers')
+    pg.fill('#sxName', 'Test Buyer'); pg.fill('#sxEmail', 'buyer@example.com'); pg.fill('#sxPw', 'longpassword1'); sx(pg, '[data-sx=emailup]')
+    check(not demo(pg).get('me'), 'create account is blocked until the guidelines box is ticked')
+    pg.check('#sxGl'); sx(pg, '[data-sx=emailup]', 600)
+    d = demo(pg); check(d.get('me') == 'me' and d['users']['me'].get('guidelines_accepted_at'), 'account created and guidelines acceptance stored')
+    pg.evaluate("document.querySelector('#sxPh') && (document.querySelector('#sxPh').value='test_buyer')")
+    if pg.locator('[data-sx=saveprofile]').count(): sx(pg, '[data-sx=saveprofile]')
+    pg.evaluate("window.__vx.closeSheet()")
+    # ---------- first comment for an account without acceptance ----------
+    pg.evaluate("var d=JSON.parse(localStorage.getItem('vx.demo')); delete d.users.me.guidelines_accepted_at; localStorage.setItem('vx.demo',JSON.stringify(d))")
+    pg.reload(); pg.wait_for_timeout(1500)
+    sid = pg.evaluate("document.querySelector('#main .bcard[data-open]').dataset.open")
+    pg.evaluate(f"window.__vx.openArticle('{sid}')"); pg.wait_for_timeout(900)
+    pg.fill('#sxCm', 'Lead times for gallium are the risk here.'); sx(pg, '[data-sx=post]')
+    check(pg.locator('#sheet #sxGl2').count() == 1, 'first comment asks for guidelines acceptance')
+    sx(pg, '#sheet [data-sx=glok]'); check(pg.locator('#sheet #sxGl2').count() == 1, 'comment not posted without ticking the box')
+    pg.check('#sxGl2'); sx(pg, '#sheet [data-sx=glok]', 700)
+    d = demo(pg); check(any(x['body'].startswith('Lead times') for x in d['comments']) and d['users']['me'].get('guidelines_accepted_at'), 'after agreeing, acceptance is stored and the comment posts')
+    # ---------- report hides at once, block hides immediately ----------
+    cm = pg.evaluate("[...document.querySelectorAll('#reader .sx-c [data-sx=cmenu]')].map(e=>[e.dataset.id,e.dataset.u])")
+    sx(pg, f'#reader [data-sx=cmenu][data-id="{cm[0][0]}"]'); sx(pg, '#sheet [data-sx=report][data-t=comment]'); check('hidden for everyone' in pg.inner_text('#sheet'), 'report sheet says the comment is hidden for everyone')
+    sx(pg, '#sheet [data-sx=reportok]', 600)
+    d = demo(pg); check(any(x['id'] == cm[0][0] and x.get('hidden') for x in d['comments']), 'one report hides the comment for everyone (backend flag)')
+    check(pg.locator(f'#reader [data-sx=cmenu][data-id="{cm[0][0]}"]').count() == 0, 'reported comment disappears right away')
+    other = cm[1][1] if len(cm) > 1 else None
+    if other:
+        sx(pg, f'#reader .sx-cav[data-id="{other}"]', 600); check('Block' in pg.inner_text('#sheet'), 'tapping an avatar offers Block')
+        sx(pg, '#sheet [data-sx=block]'); sx(pg, '#sheet [data-sx=blockok]', 700)
+        check(pg.locator(f'#reader .sx-c [data-id="{other}"]').count() == 0, 'blocking hides that user\'s comments immediately')
+    # ---------- delete account ----------
+    pg.evaluate("window.__vx.closeSheet(); document.querySelector('[data-back]')&&document.querySelector('[data-back]').click()"); pg.wait_for_timeout(400)
+    pg.evaluate("document.querySelector('[data-tab=settings]').click()"); pg.wait_for_timeout(400)
+    sx(pg, '.cell[data-sx=delete]'); check('voxarc-feed-web/delete-account.html' in pg.inner_text('#sheet'), 'in-app delete points to the web deletion page')
+    pg.fill('#sxDel', 'DELETE'); sx(pg, '[data-sx=deleteok]', 600)
+    d = demo(pg); check(not d.get('me') and 'me' not in d.get('users', {}) and not any(x['user_id'] == 'me' for x in d['comments']), 'account deletion clears the user and their comments from the client store')
+    check(not errs, 'demo suite: no JS errors ' + '; '.join(errs[:3])); c.close()
+    # ---------- onboarding role ----------
+    c, pg, errs = page(b); pg.evaluate("localStorage.removeItem('vx.onboarded')"); pg.reload(); pg.wait_for_timeout(1200)
+    check('Procurement or supply chain' in open(os.path.join(WWW, 'js', 'app.js')).read(), 'onboarding offers a Procurement or supply chain role'); c.close()
+    # ---------- notifications: permission only when reminders are turned on ----------
+    c, pg, errs = page(b, native=True)
+    check(pg.evaluate('window.__perm') == 0, 'no notification prompt at launch')
+    pg.evaluate("document.querySelector('[data-tab=settings]').click()"); pg.wait_for_timeout(300)
+    pg.locator('[data-notif]').first.click(); pg.wait_for_timeout(400)
+    check(pg.evaluate('window.__perm') == 1, 'turning on Daily Brief reminders requests notification permission'); c.close()
+    man = open(os.path.join(ROOT, 'android/app/src/main/AndroidManifest.xml')).read()
+    check('android.permission.POST_NOTIFICATIONS' in man, 'manifest declares POST_NOTIFICATIONS')
+    comps = re.findall(r'<(activity|service|receiver|provider)\b[^>]*>', man)
+    check(all('android:exported=' in x for x in re.findall(r'<(?:activity|service|receiver|provider)\b[^>]*>', man)), f'every manifest component declares android:exported ({len(comps)})')
+    # ---------- live backend (Supabase free tier) ----------
+    cred = os.path.join(ROOT, '..', 'review_test_credentials.txt')
+    if os.path.isfile(cred):
+        pw = re.search(r'Password: (\S+)', open(cred).read()).group(1)
+        cfg = open(os.path.join(WWW, 'js', 'social-config.js')).read(); B_ = re.search(r"url: '([^']+)'", cfg).group(1); K = re.search(r"anonKey: '([^']+)'", cfg).group(1)
+        def rq(path, body=None, tok=None, m=None):
+            r = U.Request(B_ + path, data=json.dumps(body).encode() if body is not None else None, method=m or ('POST' if body is not None else 'GET'),
+                          headers=dict({'apikey': K, 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + (tok or K)}, **({'Prefer': 'return=representation'} if '/comments' in path else {})))
+            try:
+                with U.urlopen(r) as x: t = x.read().decode(); return x.status, (json.loads(t) if t else None)
+            except U.HTTPError as e: return e.code, e.read().decode()
+        s, j = rq('/auth/v1/token?grant_type=password', {'email': 'review-test@voxarc.io', 'password': pw}); check(s == 200, 'live: reviewer account signs in')
+        s, j2 = rq('/auth/v1/token?grant_type=refresh_token', {'refresh_token': j['refresh_token']}); check(s == 200 and j2.get('access_token'), 'live: token refresh works'); tok = j2['access_token']; me = j2['user']['id']
+        rq('/rest/v1/profiles?id=eq.' + me, {'guidelines_accepted_at': None}, tok, 'PATCH')
+        s, _ = rq('/rest/v1/comments', {'story_id': 'e2e-test', 'user_id': me, 'body': 'e2e'}, tok); check(s in (401, 403), f'live: comment refused before guidelines acceptance ({s})')
+        s, _ = rq('/rest/v1/rpc/accept_guidelines', {}, tok); check(s in (200, 204), 'live: guidelines acceptance stored')
+        s, cm = rq('/rest/v1/comments', {'story_id': 'e2e-test', 'user_id': me, 'body': 'e2e test comment'}, tok); check(s == 201, f'live: comment posts after acceptance ({s})')
+        cid = cm[0]['id'] if s == 201 else 0
+        s, _ = rq('/rest/v1/reports', {'reporter': me, 'target_type': 'comment', 'target_id': str(cid), 'reason': 'E2E test, ignore'}, tok); check(s == 201, 'live: report filed')
+        s, vis = rq('/rest/v1/comments?id=eq.%s&select=id' % cid); check(s == 200 and vis == [], 'live: one report hides the comment for everyone')
+        rq('/rest/v1/comments?id=eq.%s' % cid, None, tok, 'DELETE')
+        s, _ = rq('/rest/v1/reports', {'target_type': 'signal', 'target_id': 'e2e-test', 'reason': 'E2E test, ignore'}); check(s == 201, 'live: signed-out signal accuracy report accepted')
+        s, _ = rq('/rest/v1/reports', {'target_type': 'comment', 'target_id': '1', 'reason': 'x'}); check(s in (401, 403), 'live: signed-out users cannot report comments')
+        s, _ = rq('/rest/v1/rpc/delete_my_account', {}); check(s in (401, 403, 404), f'live: delete_my_account refuses anonymous callers ({s})')
+    else: notes.append('SKIP live suite: no credentials file')
+    b.close()
+print('\n'.join(notes + fails)); print(f'\n{len(notes)} passed, {len(fails)} failed'); sys.exit(1 if fails else 0)

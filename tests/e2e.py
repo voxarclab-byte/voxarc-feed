@@ -1,4 +1,4 @@
-"""Voxarc Feed 1.2.1 end-to-end suite (headless Chromium, phone size).
+"""Voxarc Feed 1.3.0 end-to-end suite (headless Chromium, phone size).
 Demo suite: social features on the on-device demo backend (config stubbed), so it runs offline.
 Live suite: real Supabase (free tier) with the reviewer test account from ../../review_test_credentials.txt.
 Legacy 1.0 checks (no accounts, no comments) live in legacy_e2e_v1_0.py and no longer apply."""
@@ -38,22 +38,31 @@ FEED = json.load(open(os.path.join(WWW, 'data', 'feed.json'))); TABLES = json.lo
 def has_tables(i):
     ts = i.get('tables') if isinstance(i.get('tables'), list) else TABLES.get(i['id'], [])
     return any(t and isinstance(t.get('columns'), list) and isinstance(t.get('rows'), list) and t['rows'] for t in ts)
-WITH_T = {i['id'] for i in FEED['items'] if has_tables(i)}
+def has_paid(i):
+    if has_tables(i): return True
+    p=(i.get('signal') or {}).get('policy') or {}
+    if p.get('history_table') and (p['history_table'].get('rows') or []): return True
+    rich=[p.get(k) for k in ('instrument_type','procedural_stage','hs_code','eccn','effective_date','compliance_window','docket_url')]
+    return sum(1 for x in rich if x) >= 2
+WITH_T = {i['id'] for i in FEED['items'] if has_paid(i)}
 
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path=CHROME, args=['--no-sandbox'])
     # ---------- feed, unlock-conditional, AI label, signal report ----------
     c, pg, errs = page(b, feed_fail=True)
     ids = pg.evaluate("[...document.querySelectorAll('[data-unlock]')].map(e=>e.dataset.unlock)")
-    check(all(i in WITH_T for i in ids), f'Unlock full analysis only on signals with populated tables ({len(ids)} shown, {len(WITH_T)} of {len(FEED["items"])} have tables)')
+    check(all(i in WITH_T for i in ids), f'Unlock full analysis only when paid detail exists ({len(ids)} shown, {len(WITH_T)} of {len(FEED["items"])} have detail)')
     shown = set(ids)
     for tab in ['signals', 'feed']:
         pg.evaluate(f"document.querySelector('[data-tab={tab}]').click()"); pg.wait_for_timeout(500)
         shown |= set(pg.evaluate("[...document.querySelectorAll('[data-unlock]')].map(e=>e.dataset.unlock)"))
-    check(shown <= WITH_T and len(pg.evaluate("[...document.querySelectorAll('#main [data-open]')]")) > 0, f'Unlock never shows on a signal without tables (seen on: {sorted(shown) or "none in this view"})')
+    check(shown <= WITH_T and len(pg.evaluate("[...document.querySelectorAll('#main [data-open]')]")) > 0, f'Unlock never shows without paid detail (seen on: {sorted(shown) or "none in this view"})')
     check(pg.locator('#main .bcard').count() > 0, 'feed renders with the remote feed unreachable (bundled fallback, graceful retry)')
     check(pg.locator('#main .bp.ai').count() > 0, 'cards carry an AI-assisted label')
-    check(pg.locator('#main [data-react="useful"]').count() > 0 and pg.locator('[data-react="amused"]').count() == 0, 'Useful reaction replaces Amused')
+    check(pg.locator('#main [data-react]').count() == 0 and pg.locator('#main [data-repost]').count() == 0, 'main feed has no reaction or repost row')
+    check(pg.locator('#main .bcard .pi-src').count() > 0, 'free cards show a primary-source cue')
+    heads = pg.evaluate("[...document.querySelectorAll('#main .bcard h3')].map(e=>e.innerText)")
+    check(any(re.search(r'publishes|adds |issues |proposes |funds |updates |signs |Entity List|final rule|Strategy|Council|Federal Register|Natural Resources|DHS |BIS |DOE |Interior |MOFCOM|Australia |Ofgem|Gazette', h, re.I) for h in heads), 'mechanism-first headlines render on the brief')
     sx(pg, '#main [data-sx=sigmenu]'); check('Report inaccurate or misleading signal' in pg.inner_text('#sheet'), 'card overflow menu offers Report inaccurate or misleading signal')
     sx(pg, '#sheet [data-sx=sigreport]'); pg.fill('#sxSRn', 'Number does not match the source'); sx(pg, '#sheet [data-sx=sigreportok]')
     check(any(r.get('type') == 'signal' for r in demo(pg).get('reports', [])), 'signal report is stored')
@@ -105,9 +114,25 @@ with sync_playwright() as p:
     sx(pg, '.cell[data-sx=delete]'); check('voxarc-feed-web/delete-account.html' in pg.inner_text('#sheet'), 'in-app delete points to the web deletion page')
     pg.fill('#sxDel', 'DELETE'); sx(pg, '[data-sx=deleteok]', 600)
     d = demo(pg); check(not d.get('me') and 'me' not in d.get('users', {}) and not any(x['user_id'] == 'me' for x in d['comments']), 'account deletion clears the user and their comments from the client store')
+    # ---------- 1.3.0 policy layer: expanded fields, PDF, watchlist, flag ----------
+    pg.evaluate("document.querySelector('[data-tab=feed]')&&document.querySelector('[data-tab=feed]').click()"); pg.wait_for_timeout(500)
+    sid = pg.evaluate("document.querySelector('#main .bcard[data-open]').dataset.open")
+    pg.evaluate(f"window.__vx.openArticle('{sid}')"); pg.wait_for_timeout(900)
+    rt = pg.inner_text('#reader')
+    check(re.search(r'policy detail|audit trail', rt, re.I) is not None, 'expanded layer shows policy detail or audit trail')
+    check(pg.locator('#reader [data-pdf]').count() == 1, 'Export PDF action is present')
+    check(pg.locator('#reader [data-flag]').count() == 1, 'Flag to Legal / Procurement action is present')
+    check(pg.locator('#reader [data-watch]').count() >= 1, 'Add to Watchlist action is present')
+    sx(pg, '#reader [data-watch]'); pg.wait_for_timeout(400)
+    check(pg.evaluate(f"!!(JSON.parse(localStorage.getItem('vx.watchlist')||'{{}}')['{sid}'])"), 'watchlist entry stored on device')
+    sx(pg, '#reader [data-flag]'); check('Flag to Legal' in pg.inner_text('#sheet'), 'flag sheet opens')
+    pg.evaluate("window.__vx.closeSheet&&window.__vx.closeSheet()"); pg.wait_for_timeout(200)
+    pg.evaluate("document.querySelector('[data-back]')&&document.querySelector('[data-back]').click()"); pg.wait_for_timeout(400)
+
     check(not errs, 'demo suite: no JS errors ' + '; '.join(errs[:3])); c.close()
     # ---------- onboarding role ----------
     c, pg, errs = page(b); pg.evaluate("localStorage.removeItem('vx.onboarded')"); pg.reload(); pg.wait_for_timeout(1200)
+
     check('Procurement or supply chain' in open(os.path.join(WWW, 'js', 'app.js')).read(), 'onboarding offers a Procurement or supply chain role'); c.close()
     # ---------- notifications: permission only when reminders are turned on ----------
     c, pg, errs = page(b, native=True)
