@@ -8,8 +8,9 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE);
 CHROME = '/workspace/pw/browsers/chromium-1248/chrome-linux64/chrome'
 ORIGIN = 'https://app.local/'
 fails, notes = [], []
+G = 'https://voxarclab-byte.github.io/voxarc-feed-web'
 def check(cond, msg): (notes if cond else fails).append(('PASS ' if cond else 'FAIL ') + msg)
-DEMO_CFG = "window.VX_SUPABASE={url:'YOUR-URL',anonKey:'YOUR-KEY',googleEnabled:false,deleteUrl:'https://voxarclab.io/delete-account',guidelinesUrl:'https://voxarclab.io/community-guidelines'};"
+DEMO_CFG = "window.VX_SUPABASE={url:'YOUR-URL',anonKey:'YOUR-KEY',googleEnabled:false,deleteUrl:'%s/delete-account.html',guidelinesUrl:'%s/community-guidelines.html'};" % (G, G)
 FAKE_LN = """window.__perm=0; window.Capacitor={isNativePlatform:function(){return true},getPlatform:function(){return 'android'},Plugins:{LocalNotifications:{
  requestPermissions:function(){window.__perm++;return Promise.resolve({display:'granted'})},schedule:function(){return Promise.resolve()},cancel:function(){return Promise.resolve()},addListener:function(){return Promise.resolve({remove:function(){}})}}}};"""
 def serve(route, live, native, feed_fail):
@@ -65,8 +66,8 @@ with sync_playwright() as p:
     acct = pg.evaluate("(document.querySelector('#main .group-h + .group .cell .l')||{}).innerText||''").split('\n')[0]
     check('Discover people' not in st and acct.startswith('Sign in'), f'Settings does not lead with Discover people (first account row: "{acct}")')
     urls = pg.evaluate("[...document.querySelectorAll('[data-url]')].map(e=>e.dataset.url)")
-    check(all(u.startswith('https://voxarclab.io') for u in urls) and {'https://voxarclab.io/privacy', 'https://voxarclab.io/terms', 'https://voxarclab.io/community-guidelines'} <= set(urls), f'settings links are voxarclab.io ({urls})')
-    check('github.io' not in open(os.path.join(WWW, 'js', 'app.js')).read() and 'hello@' not in open(os.path.join(WWW, 'js', 'app.js')).read(), 'no GitHub Pages contact link or hello@ in app.js')
+    check(all(u.startswith('https://voxarclab.io') or u.startswith(G) for u in urls) and {G+'/privacy.html', 'https://voxarclab.io/terms', G+'/community-guidelines.html'} <= set(urls), f'settings links use the chosen URLs ({urls})')
+    aj = open(os.path.join(WWW, 'js', 'app.js')).read(); check("contactUrl: 'https://voxarclab.io/contact'" in aj and 'contact.html' not in aj and 'hello@' not in aj, 'contact link is voxarclab.io/contact and no hello@ in app.js')
     sx(pg, '[data-sx=signin]'); s = pg.inner_text('#sheet')
     check('I agree to the Voxarc Community Guidelines and understand that harassment, defamatory remarks, and abusive content will lead to account termination.' in s, 'sign-up shows the required guidelines text')
     check('Follow analysts' not in s and 'watchlist' in s, 'sign-in pitch is about saving signals and discussing with peers')
@@ -101,7 +102,7 @@ with sync_playwright() as p:
     # ---------- delete account ----------
     pg.evaluate("window.__vx.closeSheet(); document.querySelector('[data-back]')&&document.querySelector('[data-back]').click()"); pg.wait_for_timeout(400)
     pg.evaluate("document.querySelector('[data-tab=settings]').click()"); pg.wait_for_timeout(400)
-    sx(pg, '.cell[data-sx=delete]'); check('voxarclab.io/delete-account' in pg.inner_text('#sheet'), 'in-app delete points to the web deletion page')
+    sx(pg, '.cell[data-sx=delete]'); check('voxarc-feed-web/delete-account.html' in pg.inner_text('#sheet'), 'in-app delete points to the web deletion page')
     pg.fill('#sxDel', 'DELETE'); sx(pg, '[data-sx=deleteok]', 600)
     d = demo(pg); check(not d.get('me') and 'me' not in d.get('users', {}) and not any(x['user_id'] == 'me' for x in d['comments']), 'account deletion clears the user and their comments from the client store')
     check(not errs, 'demo suite: no JS errors ' + '; '.join(errs[:3])); c.close()
