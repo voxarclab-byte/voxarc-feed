@@ -1245,7 +1245,7 @@
       "signal": {
         "so_what": "Buyers outside the US face tighter supply and premiums; US holders gain leverage.",
         "n_sources": 2,
-        "signal_title": "Wood Mackenzie announces funding for a critical-minerals project",
+        "signal_title": "The US holds 170+ days of copper. The world holds 48",
         "crux": "Tariff fears pulled copper into US warehouses: 170+ days of use versus about 48 globally.",
         "importance": "High",
         "impact_score": 70,
@@ -1274,7 +1274,7 @@
         "source_url": "https://www.woodmac.com/press-releases/wood-mackenzie-geopolitical-supply-shocks-and-ai-power-crunch-collide-across-global-base-metals/",
         "published_date": "2026-10-26",
         "policy": {
-          "mechanism_headline": "Wood Mackenzie announces funding for a critical-minerals project",
+          "mechanism_headline": "The US holds 170+ days of copper. The world holds 48",
           "body": "Tariff fears pulled copper into US warehouses: 170+ days of use versus about 48 globally.",
           "instrument_type": "Funding announcement",
           "policy_vector": "Critical minerals",
@@ -3605,7 +3605,7 @@
       "signal": {
         "so_what": "Credit markets carry more AI risk; utilities and data-centre builders keep demand.",
         "n_sources": 2,
-        "signal_title": "Goldman Sachs Research announces funding for a critical-minerals project",
+        "signal_title": "US AI investment hits $581 billion, and debt is paying for it",
         "crux": "Goldman puts 2026 US AI investment at $581B, about 1.8% of GDP, increasingly bond-financed.",
         "importance": "High",
         "impact_score": 80,
@@ -3632,7 +3632,7 @@
         "source_url": "https://www.goldmansachs.com/insights/articles/global-investment-is-forecast-to-exceed-1-trillion-in-2026",
         "published_date": "2026-10-16",
         "policy": {
-          "mechanism_headline": "Goldman Sachs Research announces funding for a critical-minerals project",
+          "mechanism_headline": "US AI investment hits $581 billion, and debt is paying for it",
           "body": "Goldman puts 2026 US AI investment at $581B, about 1.8% of GDP, increasingly bond-financed.",
           "instrument_type": "Funding announcement",
           "policy_vector": "AI and compute controls",
