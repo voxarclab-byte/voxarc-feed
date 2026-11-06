@@ -23,23 +23,41 @@ with sync_playwright() as p:
     pg.evaluate("var a=document.querySelector('#main .bcard.pi'); a&&a.scrollIntoView({block:'start'})")
     shot(pg, '02_card_tier_score_status.png')
     sid = pg.evaluate("""(() => {
+      const prefer='fr-2026-22094';
+      if (window.__vx && window.__vx.byId && window.__vx.byId(prefer)) return prefer;
       const unlocks=[...document.querySelectorAll('#main [data-dossier]')].map(e=>e.dataset.dossier);
       if (unlocks.length) return unlocks[0];
       const c=document.querySelector('#main .bcard.pi[data-open], #main .bcard[data-open]');
       return c && c.dataset.open;
     })()""")
-    pg.evaluate(f"window.__vx.openArticle('{sid}')"); pg.wait_for_timeout(900)
-    shot(pg, '03_detail_instrument_no_hero.png')
-    pg.evaluate("document.querySelector('#reader .pi-chips')&&document.querySelector('#reader .pi-chips').scrollIntoView({block:'center'})")
-    shot(pg, '04_geo_industry_chips.png')
-    pg.evaluate("document.querySelector('#reader .pi-tl')&&document.querySelector('#reader .pi-tl').scrollIntoView({block:'center'})")
-    shot(pg, '05_stage_timeline.png')
-    pg.evaluate("document.querySelector('#reader .pi-rubric')&&document.querySelector('#reader .pi-rubric').scrollIntoView({block:'center'})")
-    shot(pg, '06_impact_score_rubric.png')
-    pg.evaluate("document.querySelector('#reader .pi-actions')&&document.querySelector('#reader .pi-actions').scrollIntoView({block:'end'})")
-    shot(pg, '07_pinned_actions.png')
-    pg.evaluate("document.querySelector('#reader .pi-social')&&document.querySelector('#reader .pi-social').scrollIntoView({block:'center'})")
-    shot(pg, '08_desk_actions.png')
+    pg.evaluate(f"window.__vx.openArticle('{sid}')"); pg.wait_for_timeout(1100)
+    # dump presence for diagnostics
+    print('detail sections', pg.evaluate("""(() => {
+      const q=s=>!!document.querySelector('#reader '+s);
+      const sc=document.querySelector('#rscroll');
+      return {tl:q('.pi-tl'),rubric:q('.pi-rubric'),actions:q('.pi-actions'),chips:q('.pi-chips'),social:q('.pi-social'),audit:q('.pi-audit'),scrollH:sc&&sc.scrollHeight,clientH:sc&&sc.clientHeight};
+    })()"""))
+    def scroll_shot(name, sel=None, y=None):
+      if sel:
+        pg.evaluate(f"""(() => {{
+          const el=document.querySelector('#reader {sel}');
+          const sc=document.querySelector('#rscroll');
+          if (el && sc) {{
+            const top = el.getBoundingClientRect().top - sc.getBoundingClientRect().top + sc.scrollTop - 40;
+            sc.scrollTop = Math.max(0, top);
+          }} else if (sc && {('null' if y is None else y)} !== null) {{
+            sc.scrollTop = {0 if y is None else y};
+          }}
+        }})()""")
+      elif y is not None:
+        pg.evaluate(f"var sc=document.querySelector('#rscroll'); if(sc) sc.scrollTop={y};")
+      shot(pg, name)
+    scroll_shot('03_detail_instrument_no_hero.png', y=0)
+    scroll_shot('04_geo_industry_chips.png', sel='.pi-chips', y=400)
+    scroll_shot('05_stage_timeline.png', sel='.pi-tl', y=700)
+    scroll_shot('06_impact_score_rubric.png', sel='.pi-rubric', y=1100)
+    scroll_shot('07_pinned_actions.png', sel='.pi-actions', y=1400)
+    scroll_shot('08_desk_actions.png', sel='.pi-social', y=1800)
     pg.evaluate("document.querySelector('[data-back]')&&document.querySelector('[data-back]').click()"); pg.wait_for_timeout(400)
     pg.evaluate("document.querySelector('[data-tab=brief]').click()"); pg.wait_for_timeout(700)
     shot(pg, '09_dashboard_importance_horizon.png')
