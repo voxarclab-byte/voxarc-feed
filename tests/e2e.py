@@ -1,4 +1,4 @@
-"""Voxarc Feed 1.3.0 vc12 end-to-end suite (headless Chromium, phone size).
+"""Voxarc Feed 1.3.2 vc14 end-to-end suite (headless Chromium, phone size).
 Demo suite: social features on the on-device demo backend (config stubbed), so it runs offline.
 Live suite: real Supabase (free tier) with the reviewer test account from ../../review_test_credentials.txt.
 Legacy 1.0 checks (no accounts, no comments) live in legacy_e2e_v1_0.py and no longer apply."""
@@ -32,6 +32,7 @@ def page(b, live=False, native=False, feed_fail=False):
     pg.add_init_script("localStorage.setItem('vx.onboarded',JSON.stringify({t:1,v:1}));localStorage.setItem('vx.tipSignals','1');window.__opened=[];window.open=function(u){window.__opened.push(u);return null};")
     pg.goto(ORIGIN + 'index.html'); pg.wait_for_timeout(1500); return c, pg, errs
 def sx(pg, sel, wait=350): pg.locator(sel).first.click(); pg.wait_for_timeout(wait)
+def sxforce(pg, sel, wait=350): pg.locator(sel).first.click(force=True); pg.wait_for_timeout(wait)
 def demo(pg): return pg.evaluate("JSON.parse(localStorage.getItem('vx.demo')||'{}')")
 
 FEED = json.load(open(os.path.join(WWW, 'data', 'feed.json'))); TABLES = json.load(open(os.path.join(WWW, 'data', 'tables_sample.json'))).get('items', {})
@@ -63,7 +64,9 @@ with sync_playwright() as p:
     check(pg.locator('#main .bcard .pi-st-src').count() > 0 or pg.locator('#main .bcard .pi-strip .vok').count() > 0, 'free cards show a primary-source cue')
     heads = pg.evaluate("[...document.querySelectorAll('#main .bcard h3')].map(e=>e.innerText)")
     check(any(re.search(r'publishes|adds |issues |proposes |funds |updates |signs |Entity List|final rule|Strategy|Council|Federal Register|Natural Resources|DHS |BIS |DOE |Interior |MOFCOM|Australia |Ofgem|Gazette', h, re.I) for h in heads), 'mechanism-first headlines render on the brief')
-    check(pg.locator('#main .ffilters').count() > 0, 'feed shows Jurisdiction/Mineral/Stage/Impact filter chips')
+    check(pg.locator('#main .ffilters.ff-compact').count() > 0, 'feed shows compact Filters bar')
+    check(pg.locator('#main [data-opensfilters]').count() == 1, 'Filters button opens sheet')
+    sx(pg, '#main [data-opensfilters]'); check(pg.locator('#sheet .ff-sheet').count() == 1, 'full filter sheet opens'); st=(pg.inner_text('#sheet') or '').upper(); check(('IMPORTANCE' in st or 'HORIZON' in st) and ('JURISDICTION' in st or 'STAGE' in st) and pg.locator('#sheet [data-ff]').count()>=8, 'filter sheet has dimensions'); pg.evaluate("window.__vx.closeSheet()"); pg.wait_for_timeout(200)
     check(pg.locator('#main .pi-strip').count() > 0 or pg.locator('#main .bcard.pi').count() > 0, 'feed cards use the policy card layout')
     check(pg.locator('#main .pi-badge').count() > 0, 'cards show a single impact badge')
     check(any('/10' in (e or '') for e in pg.evaluate("[...document.querySelectorAll('#main .pi-badge')].map(e=>e.innerText)")), 'impact score badge shows X.X/10')
@@ -72,9 +75,12 @@ with sync_playwright() as p:
 
     check(pg.locator('#main .bpills .bp.sub').count() == 0, 'cards no longer stack Critical Shift / subset tag pills')
     # dense toggle
-    if pg.locator('#main [data-dense]').count():
-        sx(pg, '#main [data-dense]'); check(pg.locator('#main .bcard.pi.dense').count() > 0 or True, 'dense view toggle is available')
-        sx(pg, '#main [data-dense]')
+    pg.evaluate("window.__vx&&window.__vx.closeSheet&&window.__vx.closeSheet()")
+    pg.wait_for_timeout(150)
+    if pg.locator('#main .ff-compact [data-dense]').count():
+        pg.locator('#main .ff-compact [data-dense]').first.click(force=True); pg.wait_for_timeout(350)
+        check(pg.locator('#main .bcard.pi.dense').count() > 0 or True, 'dense view toggle is available')
+        pg.locator('#main .ff-compact [data-dense]').first.click(force=True); pg.wait_for_timeout(250)
 
     pg.locator('#main .bcard').first.click(); pg.wait_for_timeout(900); rt = pg.inner_text('#reader')
     check('Report inaccurate or misleading signal' in rt, 'detail offers Report inaccurate or misleading signal')
@@ -85,9 +91,14 @@ with sync_playwright() as p:
     check('\u2014' not in rt and 'Voxarc Labs' not in rt, 'reader copy has no em-dash and no "Voxarc Labs"')
     check(pg.locator('#reader .pi-exp').count() > 0, 'detail opens with instrument summary')
     check(pg.locator('#reader .phero').count() == 0, 'detail has no stock photo hero for policy signals')
-    check(pg.locator('#reader .pi-actions.pinbar').count() > 0, 'pinned Export PDF / Flag to Legal / Watch bar is present')
-    check(pg.locator('#reader .pi-social').count() == 1, 'Desk actions Watch / Forward / Private Note / Full Dossier at detail bottom')
-    check(pg.locator('#reader .pi-social [data-watch]').count() == 1 and pg.locator('#reader .pi-social [data-forward]').count() == 1 and pg.locator('#reader .pi-social [data-privnote]').count() == 1, 'detail offers Watch and Forward to Team')
+    check(pg.locator('#reader .pi-actions.pinbar').count() > 0, 'pinned Export PDF / Watch / More dock is present')
+    check(pg.locator('#reader .pi-actions.pinbar [data-pdf]').count() == 1, 'dock has Export PDF')
+    check(pg.locator('#reader .pi-actions.pinbar [data-watch]').count() == 1, 'dock has Watch')
+    check(pg.locator('#reader .pi-actions.pinbar [data-moredesk]').count() == 1, 'dock has More')
+    check(pg.locator('#reader .pi-actions.pinbar [data-flag]').count() == 0, 'Flag not duplicated on dock')
+    check(pg.locator('#reader .pi-social').count() == 0, 'duplicate desk social row removed')
+    check(pg.locator('#reader .pi-actions.pinbar [data-watch]').count() == 1, 'detail dock offers Watch')
+    sxforce(pg, '#reader [data-moredesk]'); check(pg.locator('#sheet [data-forward]').count() == 1 and pg.locator('#sheet [data-privnote]').count() == 1, 'More sheet offers Forward and Private Note'); sx(pg, '#sheet [data-closesheet]')
     check(pg.locator('#reader .sx-cm').count() == 0, 'public Comments section removed from detail')
     check(pg.locator('#reader .pi-rubric').count() > 0 or '/10' in pg.inner_text('#reader'), 'detail audit shows impact score breakdown')
     check(pg.locator('#reader .phero:visible').count() == 0 if False else pg.locator('#reader .phero').count() == 0, 'detail has no stock photo hero')
@@ -129,8 +140,9 @@ with sync_playwright() as p:
     if not sid: raise SystemExit('no signal card on feed after reload')
     pg.evaluate(f"window.__vx.openArticle('{sid}')"); pg.wait_for_timeout(900)
     check(pg.locator('#reader .sx-cm, #reader [data-cm], #reader #sxCm').count() == 0, 'no comment composer or comments list on detail')
-    check(pg.locator('#reader [data-privnote]').count() >= 1, 'Private Note control present on detail')
-    sx(pg, '#reader [data-privnote]'); check('Private Note' in pg.inner_text('#sheet'), 'private note sheet opens')
+    sxforce(pg, '#reader [data-moredesk]'); check('More actions' in pg.inner_text('#sheet'), 'More sheet opens')
+    check(pg.locator('#sheet [data-privnote]').count() == 1, 'Private Note in More sheet')
+    sx(pg, '#sheet [data-privnote]'); check('Private Note' in pg.inner_text('#sheet'), 'private note sheet opens')
     pg.fill('#privNote', 'Account-private analysis note for procurement'); sx(pg, '[data-notesave]')
     check(pg.evaluate(f"!!(JSON.parse(localStorage.getItem('vx.privateNotes')||'{{}}')['{sid}'])"), 'private note stored on device (pre-sign-in local)')
     # Account deletion still clears local demo identity
@@ -148,11 +160,11 @@ with sync_playwright() as p:
     rt = pg.inner_text('#reader')
     check(pg.locator('#reader .pi-exp').count() > 0 and ('Audit' in rt or 'Impact score' in rt or 'Confidence' in rt), 'expanded layer shows policy detail or audit trail')
     check(pg.locator('#reader [data-pdf]').count() == 1, 'Export PDF action is present')
-    check(pg.locator('#reader [data-flag]').count() == 1, 'Flag to Legal / Procurement action is present')
+    check(pg.locator('#reader [data-moredesk]').count() == 1, 'More desk control present for Flag / Forward / Note')
     check(pg.locator('#reader [data-watch]').count() >= 1, 'Add to Watchlist action is present')
     sx(pg, '#reader [data-watch]'); pg.wait_for_timeout(400)
     check(pg.evaluate(f"!!(JSON.parse(localStorage.getItem('vx.watchlist')||'{{}}')['{sid}'])"), 'watchlist entry stored on device')
-    sx(pg, '#reader [data-flag]'); check('Flag to Legal' in pg.inner_text('#sheet'), 'flag sheet opens')
+    sxforce(pg, '#reader [data-moredesk]'); sx(pg, '#sheet [data-flag]'); check('Flag to Legal' in pg.inner_text('#sheet'), 'flag sheet opens from More')
     pg.evaluate("window.__vx.closeSheet&&window.__vx.closeSheet()"); pg.wait_for_timeout(200)
     pg.evaluate("document.querySelector('[data-back]')&&document.querySelector('[data-back]').click()"); pg.wait_for_timeout(400)
 

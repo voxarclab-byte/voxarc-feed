@@ -12,7 +12,7 @@
     maxAgeDays: 90, // Google Play News policy: show only content less than 3 months old
     siteUrl: 'https://voxarclab.io',
     feedbackEmail: 'support@voxarc.io',
-    version: '1.3.1', // replaced on device by the native version (build) from App.getInfo()
+    version: '1.3.2', // replaced on device by the native version (build) from App.getInfo()
     // Feature flags. marketOdds stays OFF until the Kalshi/Polymarket data-licence check, the Canadian legal review
     // and the App Store / Play age-rating re-check are done (first_run_spec.md, P1-9). Only a test or preview harness
     // can turn it on, through window.__VX_FLAGS set before this script runs; there is no user-facing switch.
@@ -695,7 +695,7 @@
   function confBadge(i) {
     var p = polOf(i), c = (p.confidence_rating || confLabel(p.confidence) || '').toUpperCase();
     if (!c) return '';
-    return '<span class="pi-conf ' + esc(c.toLowerCase()) + '">' + esc(c.charAt(0) + c.slice(1).toLowerCase()) + ' confidence</span>';
+    return '<span class="pi-conf ' + esc(c.toLowerCase()) + '" title="' + esc(c.charAt(0) + c.slice(1).toLowerCase()) + ' confidence">' + esc(c.charAt(0) + c.slice(1).toLowerCase()) + ' conf.</span>';
   }
   function tierBadge(i) {
     var p = polOf(i), t = p.impact_tier;
@@ -783,12 +783,19 @@
   }
   function policyActionsHTML(i) {
     var on = !!watchOf(i.id);
-    return '<div class="pi-actions pinbar" role="group" aria-label="Desk actions">' +
-      '<button class="btn orange" data-pdf="' + esc(i.id) + '">Export PDF</button>' +
-      '<button class="btn ghost" data-flag="' + esc(i.id) + '">Flag to Legal</button>' +
-      '<button class="btn ghost' + (on ? ' wl-on' : '') + '" data-watch="' + esc(i.id) + '" aria-pressed="' + on + '">' + (on ? 'Watching' : 'Watch') + '</button>' +
-      '<button class="btn ghost" data-forward="' + esc(i.id) + '">Forward to Team</button>' +
-      '<button class="btn ghost" data-privnote="' + esc(i.id) + '">Private Note</button></div>';
+    return '<div class="pi-actions pinbar" role="toolbar" aria-label="Desk actions">' +
+      '<button type="button" class="btn orange" data-pdf="' + esc(i.id) + '">Export PDF</button>' +
+      '<button type="button" class="btn ghost' + (on ? ' wl-on' : '') + '" data-watch="' + esc(i.id) + '" aria-pressed="' + on + '">' + (on ? 'Watching' : 'Watch') + '</button>' +
+      '<button type="button" class="btn ghost" data-moredesk="' + esc(i.id) + '" aria-haspopup="dialog">More</button></div>';
+  }
+  function moreDeskSheet(id) {
+    var i = byId(id); if (!i) return;
+    var hasNote = !!noteOf(id);
+    sheet('<h3>More actions</h3><p class="sd-note">Desk tools for this signal. Private by default.</p>' +
+      '<button type="button" class="btn ghost block" data-flag="' + esc(id) + '">Flag to Legal / Procurement</button>' +
+      '<button type="button" class="btn ghost block" data-forward="' + esc(id) + '">Forward to Team</button>' +
+      '<button type="button" class="btn ghost block" data-privnote="' + esc(id) + '">' + (hasNote ? 'Edit Private Note' : 'Private Note') + '</button>' +
+      '<button type="button" class="btn ghost" data-closesheet>Cancel</button>');
   }
   function impactChipsHTML(i) {
     var p = polOf(i), h = '';
@@ -805,13 +812,8 @@
     return h;
   }
   function detailSocialHTML(i) {
-    // Institutional desk actions only. No consumer likes/reposts. Private by default.
-    var on = !!watchOf(i.id), hasNote = !!noteOf(i.id);
-    return '<div class="pi-social pi-desk" role="group" aria-label="Desk actions">' +
-      '<button class="rx" data-watch="' + esc(i.id) + '" aria-pressed="' + on + '">' + (on ? 'Watching' : 'Watch') + '</button>' +
-      '<button class="rx" data-forward="' + esc(i.id) + '">Forward to Team</button>' +
-      '<button class="rx" data-privnote="' + esc(i.id) + '">' + (hasNote ? 'Edit Private Note' : 'Add Private Note') + '</button>' +
-      '<button class="rx" data-dossier="' + esc(i.id) + '">Full Dossier</button></div>';
+    // 1.3.2: duplicate desk row removed; Export PDF / Watch / More live in the fixed dock.
+    return '';
   }
 
 
@@ -937,7 +939,7 @@
         '</div>' + statusStripHTML(i) + '</article>';
     }
     return '<article class="bcard pi" data-open="' + esc(i.id) + '">' +
-      '<div class="pi-card-top">' + impactBadge(i) + tierBadge(i) + confBadge(i) + '<span class="bp ai" title="Extraction is checked against linked sources; missing fields stay empty">Checked extraction</span></div>' +
+      '<div class="pi-card-top" role="group" aria-label="Signal badges"><div class="pi-badges">' + impactBadge(i) + tierBadge(i) + confBadge(i) + '<span class="bp ai pi-checked" title="Extraction is checked against linked sources; missing fields stay empty">Checked</span></div></div>' +
       '<button class="open" data-open="' + esc(i.id) + '"><h3 class="bwhat">' + esc(mechTitle(i)) + '</h3></button>' +
       (impact ? '<p class="pi-impact">' + esc(String(impact).slice(0, 160)) + '</p>' : '') +
       ((!same && action) ? '<p class="bimp"><b>Directive:</b> ' + esc(String(action).slice(0, 160)) + '</p>' : '') +
@@ -950,40 +952,84 @@
   function critCardHTML(i) { return piCardHTML(i, 'crit'); }
   function intelCardHTML(i) { return piCardHTML(i, 'intel'); }
   function radarCardHTML(i) { return piCardHTML(i, 'radar'); }
-  function filterBarHTML() {
-    function chip(key, val, label) {
-      var on = S[key] === val;
-      return '<button class="fchip' + (on ? ' on' : '') + '" data-ff="' + key + '" data-fv="' + esc(val) + '" aria-pressed="' + on + '">' + esc(label) + '</button>';
-    }
-    var juris = {}, geos = {}, inds = {};
+  function filterDefs() {
+    return [
+      { k: 'fImpact', label: 'Importance' },
+      { k: 'fHorizon', label: 'Horizon' },
+      { k: 'fScore', label: 'Score' },
+      { k: 'fJuris', label: 'Jurisdiction' },
+      { k: 'fGeo', label: 'Geography' },
+      { k: 'fIndustry', label: 'Industry' },
+      { k: 'fMineral', label: 'Mineral' },
+      { k: 'fStage', label: 'Stage' }
+    ];
+  }
+  function activeFilterCount() {
+    return filterDefs().filter(function (d) { return S[d.k] && S[d.k] !== 'all'; }).length;
+  }
+  function filterValLabel(key, val) {
+    if (key === 'fScore') return val + '+';
+    if (key === 'fHorizon') return ({ 'Near term': 'Near', 'Medium term': 'Medium', 'Long term': 'Long' })[val] || val;
+    if (key === 'fJuris' || key === 'fGeo') return String(val).replace('United States', 'US').replace('European Union', 'EU').replace('United Kingdom', 'UK');
+    if (key === 'fMineral') return val.charAt(0).toUpperCase() + val.slice(1);
+    return val;
+  }
+  function persistFilters() {
+    store.set('vx.filters', { fJuris: S.fJuris, fMineral: S.fMineral, fStage: S.fStage, fImpact: S.fImpact, fScore: S.fScore, fHorizon: S.fHorizon, fGeo: S.fGeo, fIndustry: S.fIndustry, dense: S.dense });
+  }
+  function resetAllFilters() {
+    filterDefs().forEach(function (d) { S[d.k] = 'all'; });
+    persistFilters();
+  }
+  function filterChip(key, val, label) {
+    var on = S[key] === val;
+    return '<button type="button" class="fchip' + (on ? ' on' : '') + '" data-ff="' + key + '" data-fv="' + esc(val) + '" aria-pressed="' + on + '">' + esc(label) + '</button>';
+  }
+  function filterOptionsHTML() {
+    var juris = {}, geos = {}, inds = {}, stages = {};
     S.items.forEach(function (i) {
       var p = polOf(i);
       if (p.jurisdiction) juris[p.jurisdiction] = 1;
       (p.geo_impact || []).forEach(function (g) { geos[g] = 1; });
       (p.industry_impact || []).forEach(function (g) { inds[g] = 1; });
+      if (p.procedural_stage) stages[p.procedural_stage] = 1;
     });
-    var stages = {}; S.items.forEach(function (i) { var s = polOf(i).procedural_stage; if (s) stages[s] = 1; });
     var minerals = ['lithium', 'rare earth', 'copper', 'gallium', 'nickel', 'helium', 'cobalt', 'graphite'];
-    var h = '<div class="ffilters" role="toolbar" aria-label="Filters">' +
-      '<div class="ff-row"><span class="ff-l">Importance</span>' + chip('fImpact', 'all', 'All') + chip('fImpact', 'High', 'High') + chip('fImpact', 'Medium', 'Medium') + chip('fImpact', 'Low', 'Low') + '</div>' +
-      '<div class="ff-row"><span class="ff-l">Horizon</span>' + chip('fHorizon', 'all', 'All') + chip('fHorizon', 'Near term', 'Near') + chip('fHorizon', 'Medium term', 'Medium') + chip('fHorizon', 'Long term', 'Long') + '</div>' +
-      '<div class="ff-row"><span class="ff-l">Score</span>' + chip('fScore', 'all', 'All') + chip('fScore', '7', '7+') + chip('fScore', '4', '4+') + '</div>' +
-      '<div class="ff-row"><span class="ff-l">Jurisdiction</span>' + chip('fJuris', 'all', 'All') + Object.keys(juris).sort().map(function (j) {
-        return chip('fJuris', j, j.replace('United States', 'US').replace('European Union', 'EU').replace('United Kingdom', 'UK'));
-      }).join('') + '</div>' +
-      '<div class="ff-row"><span class="ff-l">Geography</span>' + chip('fGeo', 'all', 'All') + Object.keys(geos).sort().map(function (j) {
-        return chip('fGeo', j, j.replace('United States', 'US').replace('European Union', 'EU').replace('United Kingdom', 'UK'));
-      }).join('') + '</div>' +
-      '<div class="ff-row"><span class="ff-l">Industry</span>' + chip('fIndustry', 'all', 'All') + Object.keys(inds).sort().map(function (j) { return chip('fIndustry', j, j); }).join('') + '</div>' +
-      '<div class="ff-row"><span class="ff-l">Mineral</span>' + chip('fMineral', 'all', 'All') + minerals.map(function (m) {
-        return chip('fMineral', m, m.charAt(0).toUpperCase() + m.slice(1));
-      }).join('') + '</div>' +
-      '<div class="ff-row"><span class="ff-l">Stage</span>' + chip('fStage', 'all', 'All') + ['draft', 'consultation', 'enacted', 'enforcement'].filter(function (s) { return stages[s]; }).map(function (s) { return chip('fStage', s, s); }).join('') +
-      '<span class="sp"></span><button class="fchip densetog' + (S.dense ? ' on' : '') + '" data-dense="1" aria-pressed="' + !!S.dense + '">' + (S.dense ? 'Comfortable' : 'Dense') + '</button>' +
-      '<button class="fchip" data-saveview="1">Save view</button></div>';
+    function row(label, body) { return '<div class="ff-row"><span class="ff-l">' + label + '</span>' + body + '</div>'; }
+    return row('Importance', filterChip('fImpact', 'all', 'All') + filterChip('fImpact', 'High', 'High') + filterChip('fImpact', 'Medium', 'Medium') + filterChip('fImpact', 'Low', 'Low')) +
+      row('Horizon', filterChip('fHorizon', 'all', 'All') + filterChip('fHorizon', 'Near term', 'Near') + filterChip('fHorizon', 'Medium term', 'Medium') + filterChip('fHorizon', 'Long term', 'Long')) +
+      row('Score', filterChip('fScore', 'all', 'All') + filterChip('fScore', '7', '7+') + filterChip('fScore', '4', '4+')) +
+      row('Jurisdiction', filterChip('fJuris', 'all', 'All') + Object.keys(juris).sort().map(function (j) { return filterChip('fJuris', j, filterValLabel('fJuris', j)); }).join('')) +
+      row('Geography', filterChip('fGeo', 'all', 'All') + Object.keys(geos).sort().map(function (j) { return filterChip('fGeo', j, filterValLabel('fGeo', j)); }).join('')) +
+      row('Industry', filterChip('fIndustry', 'all', 'All') + Object.keys(inds).sort().map(function (j) { return filterChip('fIndustry', j, j); }).join('')) +
+      row('Mineral', filterChip('fMineral', 'all', 'All') + minerals.map(function (m) { return filterChip('fMineral', m, filterValLabel('fMineral', m)); }).join('')) +
+      row('Stage', filterChip('fStage', 'all', 'All') + ['draft', 'consultation', 'enacted', 'enforcement'].filter(function (s) { return stages[s]; }).map(function (s) { return filterChip('fStage', s, s); }).join(''));
+  }
+  function openFiltersSheet() {
+    var n = activeFilterCount();
+    sheet('<div class="ff-sheet"><h3 id="ff-sheet-title">Filters' + (n ? ' · ' + n + ' active' : '') + '</h3>' +
+      '<div class="ff-sheet-body" role="group" aria-labelledby="ff-sheet-title">' + filterOptionsHTML() + '</div>' +
+      '<div class="ff-sheet-actions">' +
+      '<button type="button" class="btn ghost" data-ffreset="1"' + (n ? '' : ' disabled') + '>Reset</button>' +
+      '<button type="button" class="btn primary" data-closesheet>Done</button>' +
+      '<button type="button" class="btn ghost" data-dense="1" aria-pressed="' + !!S.dense + '">' + (S.dense ? 'Comfortable density' : 'Dense list') + '</button>' +
+      '<button type="button" class="btn ghost" data-saveview="1">Save view</button></div></div>');
+    var card = document.querySelector('#sheet .sheet-card'); if (card) try { card.focus({ preventScroll: true }); } catch (e) {}
+  }
+  function filterBarHTML() {
+    var n = activeFilterCount();
+    var active = filterDefs().filter(function (d) { return S[d.k] && S[d.k] !== 'all'; });
+    var chips = active.map(function (d) {
+      return '<button type="button" class="fchip on ff-active" data-ff="' + d.k + '" data-fv="all" aria-label="Clear ' + esc(d.label) + ' filter">' + esc(d.label) + ': ' + esc(filterValLabel(d.k, S[d.k])) + ' ×</button>';
+    }).join('');
+    var h = '<div class="ffilters ff-compact" role="toolbar" aria-label="Filters">' +
+      '<div class="ff-compact-row">' + chips +
+      '<button type="button" class="fchip ff-open' + (n ? ' on' : '') + '" data-opensfilters="1" aria-haspopup="dialog" aria-expanded="false">Filters' + (n ? ' (' + n + ')' : '') + '</button>' +
+      '<button type="button" class="fchip densetog' + (S.dense ? ' on' : '') + '" data-dense="1" aria-pressed="' + !!S.dense + '">' + (S.dense ? 'Comfortable' : 'Dense') + '</button>' +
+      '<button type="button" class="fchip" data-saveview="1">Save view</button></div>';
     if ((S.namedViews || []).length) {
-      h += '<div class="ff-row"><span class="ff-l">Saved</span>' + S.namedViews.map(function (v, n) {
-        return '<button class="fchip" data-loadview="' + n + '">' + esc(v.name) + '</button>';
+      h += '<div class="ff-compact-row ff-saved"><span class="ff-l">Saved</span>' + S.namedViews.map(function (v, idx) {
+        return '<button type="button" class="fchip" data-loadview="' + idx + '">' + esc(v.name) + '</button>';
       }).join('') + '</div>';
     }
     return h + '</div>';
@@ -1643,6 +1689,7 @@
     sc.addEventListener('scroll', function () { var p = sc.scrollTop / Math.max(1, sc.scrollHeight - sc.clientHeight); $('#rprog').style.width = Math.min(100, p * 100) + '%'; }, { passive: true });
     if (!silent) { S.read[id] = Date.now(); store.set('vx.read', S.read); }
     if (wide()) { var cards = document.querySelectorAll('.card'); for (var k = 0; k < cards.length; k++) cards[k].classList.toggle('sel', cards[k].dataset.open === id); }
+    document.body.classList.add('reading');
     if (!silent && !wide()) {
       history.pushState({ a: id }, '');
       S.returnFocus = document.activeElement && document.activeElement.closest ? document.activeElement.closest('[data-open]') : null;
@@ -1652,6 +1699,7 @@
   }
   function closeArticle() {
     var r = $('#reader'); r.classList.remove('open'); r.setAttribute('aria-hidden', 'true'); S.current = null;
+    document.body.classList.remove('reading');
     $('#main').removeAttribute('aria-hidden'); $('#tabbar').removeAttribute('aria-hidden');
     if (!wide()) setTimeout(function () { if (!S.current) r.innerHTML = ''; }, 300);
     var back = S.returnFocus && S.returnFocus.dataset ? S.returnFocus.dataset.open : null;
@@ -1825,8 +1873,8 @@
         schedule: { on: { hour: S.prefs.hour, minute: S.prefs.minute }, allowWhileIdle: true }, extra: { tab: 'brief' } }] });
     }).catch(function () {});
   }
-  function sheet(html) { var s = $('#sheet'); $('.sheet-card', s).innerHTML = html; s.hidden = false; }
-  function closeSheet() { $('#sheet').hidden = true; }
+  function sheet(html) { var s = $('#sheet'); $('.sheet-card', s).innerHTML = html; s.hidden = false; s.removeAttribute('hidden'); s.style.display = 'flex'; }
+  function closeSheet() { var s = $('#sheet'); if (!s) return; s.hidden = true; s.setAttribute('hidden', ''); s.style.display = 'none'; }
   function confirmClearSaved() {
     if (!S.saved.length) { toast('No saved briefings to clear'); return; }
     sheet('<h3>Clear saved briefings?</h3><p>This removes all ' + S.saved.length + ' saved briefing' + (S.saved.length === 1 ? '' : 's') + ' from this device. The briefings stay in the feed.</p>' +
@@ -1856,19 +1904,24 @@
       if (x.dataset.follow) { toggleFollow(x.dataset.follow); return; }
       if (x.hasAttribute('data-followall')) { setFollow(CATEGORIES); haptic(); render(); toast('Following all topics'); return; }
     }
-    var t = e.target.closest('[data-react],[data-savedview],[data-bm],[data-open],[data-topic],[data-tab],[data-share],[data-back],[data-url],[data-notif],[data-fs],[data-clearsaved],[data-clearsavedok],[data-closesheet],[data-mail],[data-refresh],[data-clearread],[data-clear],[data-textsize],[data-sf],[data-repost],[data-sinfo],[data-tipdone],[data-repin],[data-repundo],[data-repurl],[data-repshare],[data-dossier],[data-forward],[data-privnote],[data-notesave],[data-cm],[data-pdf],[data-flag],[data-flaggo],[data-watch],[data-ff],[data-trust],[data-backset],[data-dense],[data-saveview],[data-loadview],[data-heatj],#btnSearch,#sheet');
+    var t = e.target.closest('[data-react],[data-savedview],[data-bm],[data-open],[data-topic],[data-tab],[data-share],[data-back],[data-url],[data-notif],[data-fs],[data-clearsaved],[data-clearsavedok],[data-closesheet],[data-mail],[data-refresh],[data-clearread],[data-clear],[data-textsize],[data-sf],[data-repost],[data-sinfo],[data-tipdone],[data-repin],[data-repundo],[data-repurl],[data-repshare],[data-dossier],[data-forward],[data-privnote],[data-notesave],[data-cm],[data-pdf],[data-flag],[data-flaggo],[data-watch],[data-ff],[data-opensfilters],[data-ffreset],[data-moredesk],[data-trust],[data-backset],[data-dense],[data-saveview],[data-loadview],[data-heatj],#btnSearch,#sheet');
     if (!t) return;
     if (t.dataset.cm) { e.stopPropagation(); openArticle(t.dataset.cm); setTimeout(function () { var c = document.querySelector('#rscroll .sx-cm'); if (c) c.scrollIntoView({ block: 'start' }); }, 120); return; }
     if (t.dataset.dossier) { e.stopPropagation(); openArticle(t.dataset.dossier); setTimeout(function () { var fa = document.querySelector('#rscroll .fa') || document.querySelector('#rscroll .pi-exp') || document.querySelector('#rscroll .audit') || document.querySelector('#rscroll .pi-audit'); if (fa) fa.scrollIntoView({ block: 'start' }); }, 80); return; }
     if (t.dataset.pdf) { e.stopPropagation(); exportPdf(t.dataset.pdf); return; }
+    if (t.dataset.opensfilters) { e.stopPropagation(); openFiltersSheet(); return; }
+    if (t.dataset.ffreset) { e.stopPropagation(); resetAllFilters(); openFiltersSheet(); render(); return; }
+    if (t.dataset.moredesk) { e.stopPropagation(); moreDeskSheet(t.dataset.moredesk); return; }
     if (t.dataset.ff) {
       e.stopPropagation();
       S[t.dataset.ff] = t.dataset.fv;
       if (S.tab === 'brief') S.tab = 'signals';
-      store.set('vx.filters', { fJuris: S.fJuris, fMineral: S.fMineral, fStage: S.fStage, fImpact: S.fImpact, fScore: S.fScore, fHorizon: S.fHorizon, fGeo: S.fGeo, fIndustry: S.fIndustry, dense: S.dense });
+      persistFilters();
+      // Keep filter sheet open when choosing options inside it
+      if (document.querySelector('#sheet .ff-sheet')) { openFiltersSheet(); render(); return; }
       render(); return;
     }
-    if (t.dataset.dense) { e.stopPropagation(); S.dense = !S.dense; store.set('vx.filters', { fJuris: S.fJuris, fMineral: S.fMineral, fStage: S.fStage, fImpact: S.fImpact, fScore: S.fScore, fHorizon: S.fHorizon, fGeo: S.fGeo, fIndustry: S.fIndustry, dense: S.dense }); render(); return; }
+    if (t.dataset.dense) { e.stopPropagation(); S.dense = !S.dense; persistFilters(); if (document.querySelector('#sheet .ff-sheet')) openFiltersSheet(); render(); return; }
     if (t.dataset.saveview) {
       e.stopPropagation();
       var name = 'View ' + ((S.namedViews || []).length + 1);
@@ -1883,13 +1936,13 @@
       e.stopPropagation();
       var v = (S.namedViews || [])[+t.dataset.loadview]; if (!v) return;
       S.fJuris = v.fJuris || 'all'; S.fMineral = v.fMineral || 'all'; S.fStage = v.fStage || 'all'; S.fImpact = v.fImpact || 'all'; S.fScore = v.fScore || 'all'; S.fHorizon = v.fHorizon || 'all'; S.fGeo = v.fGeo || 'all'; S.fIndustry = v.fIndustry || 'all'; S.dense = !!v.dense;
-      store.set('vx.filters', { fJuris: S.fJuris, fMineral: S.fMineral, fStage: S.fStage, fImpact: S.fImpact, fScore: S.fScore, fHorizon: S.fHorizon, fGeo: S.fGeo, fIndustry: S.fIndustry, dense: S.dense });
+      persistFilters();
       render(); return;
     }
     if (t.dataset.heatj) {
       e.stopPropagation();
       S.fJuris = t.dataset.heatj; S.fStage = t.dataset.heats || 'all'; S.tab = 'signals';
-      store.set('vx.filters', { fJuris: S.fJuris, fMineral: S.fMineral, fStage: S.fStage, fImpact: S.fImpact, fScore: S.fScore, fHorizon: S.fHorizon, fGeo: S.fGeo, fIndustry: S.fIndustry, dense: S.dense });
+      persistFilters();
       render(); return;
     }
     if (t.dataset.flag) { e.stopPropagation(); flagLegal(t.dataset.flag); return; }
