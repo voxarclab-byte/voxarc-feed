@@ -1779,16 +1779,13 @@
   }
   function linkOf(i) { return safeUrl(i.signal && i.signal.source_url) || (trustOf(i) || {}).url || CFG.siteUrl; }
   function repostSheet(id) {
+    // Part D: public in-app repost/comment removed. Offer private desk actions + OS share only.
     var i = byId(id); if (!i) return;
-    var u = linkOf(i), crux = (i.signal ? i.signal.crux : i.title).replace(/\s*[\u2014\u2013]\s*/g, ', ');
-    var li = 'https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(u);
-    var x = 'https://x.com/intent/post?text=' + encodeURIComponent(crux + ' via @Voxarc ' + u);
-    var mine = repostOf(id);
-    sheet('<h3>Repost</h3>' + (mine ? '<p>You reposted this in Voxarc' + (mine.comment ? ': \u201C' + esc(mine.comment) + '\u201D' : '') + '</p><button class="btn ghost" data-repundo="' + esc(id) + '">Undo repost in Voxarc</button>'
-        : '<textarea id="repc" class="repc" maxlength="280" placeholder="Add a comment (optional)" aria-label="Comment"></textarea><button class="btn primary" data-repin="' + esc(id) + '">Repost in Voxarc</button>') +
-      '<p class="rep-n">LinkedIn and X open outside the app. You post it yourself on your own page.</p>' +
-      '<button class="btn primary" data-repurl="' + esc(li) + '">Repost to LinkedIn</button><button class="btn primary" data-repurl="' + esc(x) + '">Repost to X</button>' +
-      '<button class="btn ghost" data-repshare="' + esc(id) + '">Other apps</button><button class="btn ghost" data-closesheet>Cancel</button>');
+    sheet('<h3>Share signal</h3><p>Public in-app comments and reposts are off. Use Forward to Team (private share sheet), a Private Note (device-local until sign-in; then account-private via RLS), or the OS share sheet.</p>' +
+      '<button class="btn primary" data-forward="' + esc(id) + '">Forward to Team</button>' +
+      '<button class="btn ghost" data-privnote="' + esc(id) + '">Private Note</button>' +
+      '<button class="btn ghost" data-share="' + esc(id) + '">OS share sheet</button>' +
+      '<button class="btn ghost" data-closesheet>Cancel</button>');
   }
   function shareItem(id, comment) {
     var i = byId(id); if (!i) return;

@@ -193,8 +193,9 @@
       '<button class="btn primary" data-sx="saveprofile">Save</button><button class="btn ghost" data-sx="profile" data-id="' + esc(me.id) + '">Cancel</button>');
   }
   function glSheet(sid) {
-    sheet('<h3>Before your first comment</h3><p>Comments are visible to other Voxarc members. Keep them factual and professional.</p>' + glBox('sxGl2') +
-      '<button class="btn primary" data-sx="glok" data-id="' + esc(sid) + '">Agree and post</button><button class="btn ghost" data-closesheet>Cancel</button>');
+    // Part D: public comments off. Guidelines sheet retained for account flows that still reference acceptance.
+    sheet('<h3>Community Guidelines</h3><p>Public comments are off in this build. Private Note is the annotation path (device-local until sign-in; then account-private via RLS).</p>' + glBox('sxGl2') +
+      '<button class="btn primary" data-sx="glok" data-id="' + esc(sid) + '">Agree</button><button class="btn ghost" data-closesheet>Cancel</button>');
   }
   function sigReportSheet(id) {
     sheet('<h3>Report inaccurate or misleading signal</h3><p>Signals are AI-assisted summaries of public sources. Tell Voxarc Lab what looks wrong and we will check it against the source within 24 hours.</p>' +
@@ -312,8 +313,7 @@
     if (a === 'signout') return B.signOut().then(function () { me = null; closeSheet(); rerender(); toast('Signed out'); });
     if (a === 'delete') return need(deleteSheet);
     if (a === 'deleteok') { if (v('sxDel').toUpperCase() !== 'DELETE') return toast('Type DELETE to confirm'); return B.deleteAccount().then(function () { me = null; var x = X(); Object.keys(x.S.reposts).forEach(function (k) { x.S.reposts[k].synced = false; }); x.saveReposts(); closeSheet(); rerender(); toast('Your account was deleted'); }).catch(function (er) { toast(er.message); }); }
-    if (a === 'post') { pendingCm = noDash(v('sxCm')).slice(0, 500); if (!pendingCm) return; if (!me.guidelines_accepted_at) return glSheet(id); return postComment(id); }
-    if (a === 'postx') { var b = noDash(v('sxCm')).slice(0, 500); if (!b) return; return B.addComment(id, b).then(function () { delete cache[id]; ccount[id] = (ccount[id] || 0) + 1; rerender(); toast('Comment posted'); }).catch(function (er) { toast(er.message); }); }
+    if (a === 'post' || a === 'postx') { toast('Public comments are off. Use Private Note.'); return; }
     if (a === 'delcomment') return B.deleteComment(id).then(function () { cache = {}; X().refreshReader(); toast('Comment deleted'); });
   }, true);
 
