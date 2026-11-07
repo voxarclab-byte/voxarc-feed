@@ -16,7 +16,9 @@
     // Feature flags. marketOdds stays OFF until the Kalshi/Polymarket data-licence check, the Canadian legal review
     // and the App Store / Play age-rating re-check are done (first_run_spec.md, P1-9). Only a test or preview harness
     // can turn it on, through window.__VX_FLAGS set before this script runs; there is no user-facing switch.
-    flags: { marketOdds: false, marketLinkOut: false }
+    flags: { marketOdds: false, marketLinkOut: false, publicSocial: false },
+    // Part D/E: DEFAULT_VISIBILITY=STEALTH. Public comment/cite/follow gated until server checks ship.
+    defaultVisibility: 'STEALTH'
   };
   (function () { var o = window.__VX_FLAGS; if (o && typeof o === 'object') for (var k in CFG.flags) if (typeof o[k] === 'boolean') CFG.flags[k] = o[k]; })();
   // First-run personalization choices. Stored on this device only (vx.profile); nothing is sent anywhere.
@@ -79,7 +81,7 @@
 
   var S = {
     items: [], reposts: {}, sigSort: 'top', fImp: 'all', fHz: 'all', trends: null, tab: 'feed', topic: 'all', query: '', searchOpen: false,
-    saved: [], read: {}, reactions: {}, watchlist: {}, watchSeen: {}, privateNotes: {}, privacyPublicShare: false, savedView: 'saved', current: null, online: true, dense: false, fJuris: 'all', fMineral: 'all', fStage: 'all', fImpact: 'all', fScore: 'all', fHorizon: 'all', fGeo: 'all', fIndustry: 'all', namedViews: [],
+    saved: [], read: {}, reactions: {}, signalFeedback: {}, watchlist: {}, watchSeen: {}, privateNotes: {}, privacyPublicShare: false, visibilityMode: 'STEALTH', savedView: 'saved', current: null, online: true, dense: false, fJuris: 'all', fMineral: 'all', fStage: 'all', fImpact: 'all', fScore: 'all', fHorizon: 'all', fGeo: 'all', fIndustry: 'all', namedViews: [],
     prefs: { fs: 17, notif: false, hour: 7, minute: 0 }, feedSource: 'bundled', updated: null,
     booting: true, loadError: false, onboarded: true, profile: null, ob: null, rendered: false,
     follow: ['arctic', 'ai', 'minerals', 'geo'], cards: [], setView: null, tipDone: false
@@ -791,11 +793,35 @@
   function moreDeskSheet(id) {
     var i = byId(id); if (!i) return;
     var hasNote = !!noteOf(id);
-    sheet('<h3>More actions</h3><p class="sd-note">Desk tools for this signal. Private by default.</p>' +
+    var fb = (S.signalFeedback || {})[id] || {};
+    var publicSocial = !!(CFG.flags && CFG.flags.publicSocial);
+    var h = '<h3>More actions</h3><p class="sd-note">Private desk tools. Watchlists, notes, forwards and Helpful/Not Relevant stay private in every mode.</p>' +
       '<button type="button" class="btn ghost block" data-flag="' + esc(id) + '">Flag to Legal / Procurement</button>' +
       '<button type="button" class="btn ghost block" data-forward="' + esc(id) + '">Forward to Team</button>' +
       '<button type="button" class="btn ghost block" data-privnote="' + esc(id) + '">' + (hasNote ? 'Edit Private Note' : 'Private Note') + '</button>' +
-      '<button type="button" class="btn ghost" data-closesheet>Cancel</button>');
+      '<button type="button" class="btn ghost block' + (fb.v === 'helpful' ? ' on' : '') + '" data-sigfb="helpful" data-id="' + esc(id) + '" aria-pressed="' + (fb.v === 'helpful') + '">Helpful Signal' + (fb.v === 'helpful' ? ' · saved privately' : '') + '</button>' +
+      '<button type="button" class="btn ghost block' + (fb.v === 'not_relevant' ? ' on' : '') + '" data-sigfb="not_relevant" data-id="' + esc(id) + '" aria-pressed="' + (fb.v === 'not_relevant') + '">Not Relevant' + (fb.v === 'not_relevant' ? ' · saved privately' : '') + '</button>';
+    if (publicSocial) {
+      h += '<button type="button" class="btn ghost block" data-citepub="' + esc(id) + '">Cite &amp; Annotate</button>';
+    } else {
+      h += '<button type="button" class="btn ghost block" data-citepriv="' + esc(id) + '">Cite &amp; Annotate (Save to Team)</button>' +
+        '<p class="sd-note">Public Comment &amp; Annotate, public citations and Track Analyst stay off until server visibility checks ship (Part E order).</p>';
+    }
+    h += '<button type="button" class="btn ghost" data-closesheet>Cancel</button>';
+    sheet(h);
+  }
+  function setSignalFeedback(id, val) {
+    if (!S.signalFeedback) S.signalFeedback = {};
+    if (S.signalFeedback[id] && S.signalFeedback[id].v === val) delete S.signalFeedback[id];
+    else S.signalFeedback[id] = { v: val, at: Date.now(), private: true };
+    store.set('vx.signalFeedback', S.signalFeedback);
+    toast(val === 'helpful' ? 'Marked Helpful Signal (private)' : 'Marked Not Relevant (private)');
+    closeSheet();
+  }
+  function citePrivate(id) {
+    // Private citation path: opens Private Note prefilled — never publishes
+    S._citePrefill = true;
+    privateNoteSheet(id);
   }
   function impactChipsHTML(i) {
     var p = polOf(i), h = '';
@@ -1379,11 +1405,17 @@
       '<div class="cell"><div class="l" id="fs-l">Text size</div><div class="seg" role="group" aria-labelledby="fs-l">' + [15, 17, 19, 21].map(function (f, n) { return '<button data-fs="' + f + '" aria-pressed="' + (S.prefs.fs === f) + '" aria-label="' + ['Small', 'Medium', 'Large', 'Extra large'][n] + '" class="' + (S.prefs.fs === f ? 'on' : '') + '">' + ['S', 'M', 'L', 'XL'][n] + '</button>'; }).join('') + '</div></div>' +
       '<div class="cell"><div class="l">Offline library<small>' + S.items.length + ' briefings stored on this device' + (S.updated ? ', checked ' + (fmtDate(S.updated) === 'Today' ? 'today' : fmtDate(S.updated) === 'Yesterday' ? 'yesterday' : fmtDate(S.updated)) : '') + '</small></div><div class="r">' + (S.online ? 'Ready' : 'Offline') + '</div></div>' +
       '<button class="cell" data-refresh><div class="l">Check for new briefings</div>' + ICON.chev + '</button></div>';
+    h += '<div class="group-h">Visibility</div><div class="group">' +
+      '<div class="cell"><div class="l">Stealth Corporate Mode<small>DEFAULT_VISIBILITY = STEALTH. Public participation is opt-in per capability.</small></div><div class="r">On</div></div>' +
+      '<div class="cell"><div class="l">Comment &amp; Annotate<small>Private Note / Save to Team only in this build</small></div><div class="r">Private</div></div>' +
+      '<div class="cell"><div class="l">Cite &amp; Annotate<small>Private Save to Team. Public citation not offered yet</small></div><div class="r">Private</div></div>' +
+      '<div class="cell"><div class="l">Tracked by<small>Public analyst profile off until server checks ship</small></div><div class="r">Off</div></div>' +
+      '<div class="cell"><div class="l">Helpful Signal / Not Relevant<small>Always private telemetry on this device</small></div><div class="r">Private</div></div>' +
+      '<p class="set-sub" style="padding:8px 16px 12px">Never public: Watchlists, Private Notes, Forward to Team, Helpful/Not Relevant, Ask history, and whom you track.</p></div>';
     h += '<div class="group-h">Trust</div><div class="group">' +
       '<button class="cell" data-trust="methodology"><div class="l">Methodology<small>How tiers, provenance and scores work</small></div><div class="r">\u203A</div></button>' +
       '<button class="cell" data-trust="corrections"><div class="l">Corrections log<small>Dated fixes linked to original signals</small></div><div class="r">\u203A</div></button>' +
-      '<button class="cell" data-trust="track"><div class="l">Track record<small>Published calls with hits and misses</small></div><div class="r">\u203A</div></button>' +
-      '<div class="cell"><div class="l">Public sharing<small>Opt-in only. Desk stays private by default.</small></div><div class="r">' + (S.privacyPublicShare ? 'On' : 'Off') + '</div></div></div>';
+      '<button class="cell" data-trust="track"><div class="l">Track record<small>Published calls with hits and misses</small></div><div class="r">\u203A</div></button></div>';
     h += '<div class="group-h">Daily brief</div><div class="group">' +
       '<div class="cell"><div class="l">Morning reminder<small>A local notification on this device</small></div>' + switchHTML(S.prefs.notif, 'Morning reminder') + '</div>' +
       '<div class="cell"><label class="l" for="notifTime">Time</label><select id="notifTime">' + times.map(function (t) { return '<option value="' + t + '"' + (S.prefs.hour === t ? ' selected' : '') + '>' + fmtTime(t, 0) + '</option>'; }).join('') + '</select></div></div>';
@@ -1454,9 +1486,11 @@
       '<h4>SOURCES</h4><ol class="ask-cites">' + sources.join('') + '</ol>' +
       '<p class="sd-note">Informational only. Not legal or trade-compliance advice.</p>' +
       '<div class="pi-desk" role="group">' +
+      '<button class="rx" data-privnote="' + esc(top[0].id) + '">Save to Workspace</button>' +
       '<button class="rx" data-forward="' + esc(top[0].id) + '">Route to Team</button>' +
       '<button class="rx" data-flag="' + esc(top[0].id) + '">Flag to Legal</button>' +
-      '<button class="rx" data-privnote="' + esc(top[0].id) + '">Add Private Note</button></div>' + '<p class="sd-note">Copilot answers are grounded templates over retrieved desk fields only. No external model call and no Slack/Teams/email delivery in this build.</p></div>';
+      '<button class="rx" data-citepriv="' + esc(top[0].id) + '">Cite &amp; Annotate</button></div>' +
+      '<p class="sd-note">Copilot answers are grounded templates over retrieved desk fields only. Cite &amp; Annotate saves privately unless public mode ships with server checks. No external model call and no Slack/Teams/email delivery in this build.</p></div>';
   }
   // Batch 2 focus: keep For you ~80% Arctic, AI and critical minerals (at most 1 in 5 Geoeconomics-only items near the top).
   function focusOrder(list) {
@@ -1904,7 +1938,7 @@
       if (x.dataset.follow) { toggleFollow(x.dataset.follow); return; }
       if (x.hasAttribute('data-followall')) { setFollow(CATEGORIES); haptic(); render(); toast('Following all topics'); return; }
     }
-    var t = e.target.closest('[data-react],[data-savedview],[data-bm],[data-open],[data-topic],[data-tab],[data-share],[data-back],[data-url],[data-notif],[data-fs],[data-clearsaved],[data-clearsavedok],[data-closesheet],[data-mail],[data-refresh],[data-clearread],[data-clear],[data-textsize],[data-sf],[data-repost],[data-sinfo],[data-tipdone],[data-repin],[data-repundo],[data-repurl],[data-repshare],[data-dossier],[data-forward],[data-privnote],[data-notesave],[data-cm],[data-pdf],[data-flag],[data-flaggo],[data-watch],[data-ff],[data-opensfilters],[data-ffreset],[data-moredesk],[data-trust],[data-backset],[data-dense],[data-saveview],[data-loadview],[data-heatj],#btnSearch,#sheet');
+    var t = e.target.closest('[data-react],[data-savedview],[data-bm],[data-open],[data-topic],[data-tab],[data-share],[data-back],[data-url],[data-notif],[data-fs],[data-clearsaved],[data-clearsavedok],[data-closesheet],[data-mail],[data-refresh],[data-clearread],[data-clear],[data-textsize],[data-sf],[data-repost],[data-sinfo],[data-tipdone],[data-repin],[data-repundo],[data-repurl],[data-repshare],[data-dossier],[data-forward],[data-privnote],[data-notesave],[data-cm],[data-pdf],[data-flag],[data-flaggo],[data-watch],[data-ff],[data-opensfilters],[data-ffreset],[data-moredesk],[data-trust],[data-backset],[data-dense],[data-saveview],[data-loadview],[data-heatj],[data-sigfb],[data-citepriv],[data-citepub],#btnSearch,#sheet');
     if (!t) return;
     if (t.dataset.cm) { e.stopPropagation(); openArticle(t.dataset.cm); setTimeout(function () { var c = document.querySelector('#rscroll .sx-cm'); if (c) c.scrollIntoView({ block: 'start' }); }, 120); return; }
     if (t.dataset.dossier) { e.stopPropagation(); openArticle(t.dataset.dossier); setTimeout(function () { var fa = document.querySelector('#rscroll .fa') || document.querySelector('#rscroll .pi-exp') || document.querySelector('#rscroll .audit') || document.querySelector('#rscroll .pi-audit'); if (fa) fa.scrollIntoView({ block: 'start' }); }, 80); return; }
@@ -1912,6 +1946,9 @@
     if (t.dataset.opensfilters) { e.stopPropagation(); openFiltersSheet(); return; }
     if (t.dataset.ffreset) { e.stopPropagation(); resetAllFilters(); openFiltersSheet(); render(); return; }
     if (t.dataset.moredesk) { e.stopPropagation(); moreDeskSheet(t.dataset.moredesk); return; }
+    if (t.dataset.sigfb) { e.stopPropagation(); setSignalFeedback(t.dataset.id, t.dataset.sigfb); return; }
+    if (t.dataset.citepriv) { e.stopPropagation(); citePrivate(t.dataset.citepriv); return; }
+    if (t.dataset.citepub) { e.stopPropagation(); toast('Public citation requires verified email and capability switch — not enabled in this build'); return; }
     if (t.dataset.ff) {
       e.stopPropagation();
       S[t.dataset.ff] = t.dataset.fv;
@@ -2091,7 +2128,7 @@
   }
   var booted = false;
   function loadAll() {
-    return Promise.all([loadBundled(), store.get('vx.feedCache'), store.get('vx.saved'), store.get('vx.read'), store.get('vx.prefs'), store.get('vx.reactions'), store.get('vx.onboarded'), store.get('vx.profile'), store.get('vx.follow'), store.get('vx.watchlist'), store.get('vx.namedViews'), store.get('vx.watchSeen'), store.get('vx.filters')]).then(function (r) {
+    return Promise.all([loadBundled(), store.get('vx.feedCache'), store.get('vx.saved'), store.get('vx.read'), store.get('vx.prefs'), store.get('vx.reactions'), store.get('vx.onboarded'), store.get('vx.profile'), store.get('vx.follow'), store.get('vx.watchlist'), store.get('vx.namedViews'), store.get('vx.watchSeen'), store.get('vx.filters'), store.get('vx.signalFeedback')]).then(function (r) {
       var bundled = r[0], cache = r[1];
       var bc = validFeed(bundled) && Array.isArray(bundled.dataCards) ? bundled.dataCards : [], cc = cache && Array.isArray(cache.dataCards) ? cache.dataCards : [];
       S.cards = cc.length ? cc : bc;
@@ -2110,6 +2147,7 @@
       if (r[12] && typeof r[12] === 'object') {
         S.fJuris = r[12].fJuris || 'all'; S.fMineral = r[12].fMineral || 'all'; S.fStage = r[12].fStage || 'all'; S.fImpact = r[12].fImpact || 'all'; S.fScore = r[12].fScore || 'all'; S.fHorizon = r[12].fHorizon || 'all'; S.fGeo = r[12].fGeo || 'all'; S.fIndustry = r[12].fIndustry || 'all'; S.dense = !!r[12].dense;
       }
+      S.signalFeedback = r[13] && typeof r[13] === 'object' ? r[13] : {};
       S.onboarded = !!r[6];
       var pf = r[7], fw = r[8] && typeof r[8] === 'object' ? cleanFollow(r[8].topics) : [];
       // Followed topics: the saved choice, else the Week 1 interest topics, else all four.
@@ -2131,6 +2169,6 @@
       refreshRemote(false); scheduleNotif();
     });
   }
-  window.__vx = { openArticle: function (id) { closeSheet(); if (S.tab === 'settings') { S.tab = 'feed'; render(); } openArticle(id); }, byId: byId, S: S, render: render, refreshReader: refreshReader, toast: toast, sheet: sheet, closeSheet: closeSheet, saveReposts: saveReposts, openUrl: openUrl, mail: mail };
+  window.__vx = { openArticle: function (id) { closeSheet(); if (S.tab === 'settings') { S.tab = 'feed'; render(); } openArticle(id); }, byId: byId, S: S, CFG: CFG, render: render, refreshReader: refreshReader, toast: toast, sheet: sheet, closeSheet: closeSheet, saveReposts: saveReposts, openUrl: openUrl, mail: mail };
   loadAll();
 })();

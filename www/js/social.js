@@ -155,7 +155,7 @@
 
   /* ---------- screens ---------- */
   function signInSheet(why) {
-    sheet('<h3>Sign in to Voxarc</h3><p>' + esc(why || 'Save signals to your watchlist across devices and discuss them with procurement and supply-chain peers.') + '</p>' +
+    sheet('<h3>Sign in to Voxarc</h3><p>' + esc(why || 'Reading, local Watch and Private Notes work without an account. Sign in to sync Watch/Notes across devices and (when enabled) join optional public analyst features.') + '</p>' +
       (GOOGLE ? '<button class="btn primary sx-g" data-sx="google"><span class="sx-gl" aria-hidden="true">G</span>Continue with Google</button><div class="sx-or"><span>or use email</span></div>' : '') +
       '<input id="sxName" class="sx-in" placeholder="Name (new accounts)" autocomplete="name" maxlength="60">' +
       '<input id="sxEmail" class="sx-in" type="email" placeholder="Email" autocomplete="email">' +
@@ -244,12 +244,14 @@
 
   /* ---------- hooks used by app.js ---------- */
   function settingsHTML() {
-    var peers = '<button class="cell" data-sx="people"><div class="l">Find peers<small>Analysts and buyers who discuss signals</small></div><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>';
+    // Part E ship order: public follow/people stay off until CFG.flags.publicSocial
+    var pub = !!(window.__vx && window.__vx.CFG && window.__vx.CFG.flags && window.__vx.CFG.flags.publicSocial);
+    var peers = pub ? '<button class="cell" data-sx="people"><div class="l">Find peers<small>Analysts and buyers who discuss signals</small></div><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>' : '';
+    var ffeed = pub ? '<button class="cell" data-sx="ffeed"><div class="l">Following feed<small>Reposts from people you follow</small></div><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>' : '';
     return '<div class="group-h">Account</div><div class="group">' + (me
-      ? '<button class="cell" data-sx="profile" data-id="' + esc(me.id) + '">' + avatar(me) + '<div class="l">' + esc(me.name) + '<small>@' + esc(me.handle) + ' \u00B7 Profile, followers, blocked accounts</small></div><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>' +
-        '<button class="cell" data-sx="ffeed"><div class="l">Following feed<small>Reposts from people you follow</small></div><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>' +
-        peers + '<button class="cell" data-sx="delete"><div class="l sx-danger">Delete account<small>Removes your account and all of its data</small></div></button>'
-      : '<button class="cell" data-sx="signin"><div class="l">Sign in or create account<small>' + (GOOGLE ? 'Google or email' : 'Email') + '. Reading stays free without an account.</small></div><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>' + peers) + '</div>';
+      ? '<button class="cell" data-sx="profile" data-id="' + esc(me.id) + '">' + avatar(me) + '<div class="l">' + esc(me.name) + '<small>@' + esc(me.handle) + ' \u00B7 Profile and blocked accounts</small></div><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>' +
+        ffeed + peers + '<button class="cell" data-sx="delete"><div class="l sx-danger">Delete account<small>Removes your account and all of its data</small></div></button>'
+      : '<button class="cell" data-sx="signin"><div class="l">Sign in or create account<small>' + (GOOGLE ? 'Google or email' : 'Email') + '. Reading, local Watch and Private Notes stay free without an account.</small></div><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>') + '</div>';
   }
   function commentsHTML(i) {
     // Part D override: public comments disabled. Private Note replaces annotation.
