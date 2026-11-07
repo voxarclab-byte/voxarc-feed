@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
-"""Part C: code-layer validation for Voxarc Prompt Stack v3.
+"""Part C: code-layer validation for Voxarc Prompt Stack v4 (Part A gates).
 Prompts cannot guarantee audit-grade output; this module does.
+Part A v4 body is text-identical to v3; version stamp is v4 for stack tracking.
 """
 from __future__ import annotations
 import hashlib, json, re, datetime as dt
 from typing import Any
 from urllib.parse import urlparse
 
-PROMPT_VERSION = 'v3'
-MODEL_VERSION = 'rules-enrich-v130+v3'
+PROMPT_VERSION = 'v4'
+MODEL_VERSION = 'rules-enrich-v130+v4'
 GAZETTE_SOURCE_TYPES = {
     'Federal Register', 'Canada Gazette', 'EU Official Journal', 'Official Journal',
 }
@@ -139,6 +140,39 @@ def validate_signal(signal: dict, source_text: str, *, hash_basis: str | None = 
         s['tier_rationale'] = 'Tier reduced: draft/consultation cannot be tier 3 or 4.'
         warnings.append('tier_reduced_for_stage')
 
+    # Part A: identifier without supporting excerpt must be null (before provenance)
+    doc_id = s.get('document_identifier')
+    if doc_id and not s.get('identifier_excerpt'):
+        if _norm(str(doc_id)) not in _norm(src):
+            errors.append('document_identifier_without_excerpt_or_source')
+            s['document_identifier'] = None
+            warnings.append('document_identifier_cleared')
+        else:
+            warnings.append('document_identifier_missing_excerpt')
+    elif doc_id and s.get('identifier_excerpt'):
+        ex = s.get('identifier_excerpt')
+        if _norm(str(doc_id)) not in _norm(ex) or _norm(ex)[:40] not in _norm(src):
+            errors.append('identifier_excerpt_not_in_source')
+            s['document_identifier'] = None
+            s['identifier_excerpt'] = None
+            warnings.append('document_identifier_cleared')
+
+    # Part A: market_share_stated requires excerpt; drop incomplete / ungrounded
+    ms = s.get('market_share_stated')
+    if isinstance(ms, dict):
+        if not (ms.get('value') and ms.get('excerpt')):
+            s['market_share_stated'] = None
+            warnings.append('market_share_incomplete_cleared')
+            ms = None
+        elif _norm(str(ms.get('excerpt')))[:40] not in _norm(src) and _norm(str(ms.get('value'))) not in _norm(src):
+            s['market_share_stated'] = None
+            warnings.append('market_share_ungrounded_cleared')
+            ms = None
+    if s.get('impact_tier') == 4 and not (isinstance(s.get('market_share_stated'), dict) and s['market_share_stated'].get('value') and s['market_share_stated'].get('excerpt')):
+        s['impact_tier'] = 3
+        s['tier_rationale'] = 'Tier 4 rejected: market_share_stated not grounded in source; capped at 3.'
+        warnings.append('tier_capped_to_3')
+
     # Recompute provenance honestly (never gazette from hostname alone)
     url = s.get('source_url') or s.get('docket_url')
     recomputed = provenance_of(s.get('primary_source_type'), url, s.get('document_identifier'))
@@ -221,6 +255,12 @@ def validate_signal(signal: dict, source_text: str, *, hash_basis: str | None = 
     s['model_version'] = MODEL_VERSION
     s['ingested_at'] = dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat().replace('+00:00', 'Z')
 
+    # Part A LANGUAGE: translated => confidence_rating capped at MEDIUM
+    if bool(s.get('translated')) and (s.get('confidence_rating') or '').upper() == 'HIGH':
+        s['confidence_rating'] = 'MEDIUM'
+        s['confidence_rationale'] = ((s.get('confidence_rationale') or '') + ' Cap: translated text cannot be HIGH.').strip()
+        warnings.append('confidence_capped_for_translation')
+
     conf = (s.get('confidence_rating') or '').upper()
     needs_review = (s.get('impact_tier') in (3, 4)) or conf == 'LOW'
     # publish_status is set by publish pipeline; validation only flags review need
@@ -230,8 +270,8 @@ def validate_signal(signal: dict, source_text: str, *, hash_basis: str | None = 
     hard = [e for e in errors if e in (
         'empty_source_text', 'hs_code_not_in_source', 'eccn_not_in_source',
         'hs_code_excerpt_not_in_source', 'eccn_excerpt_not_in_source',
-        'artificial_gazette_label',
     )]
+    # artificial_gazette_label is a soft downgrade once provenance is recomputed
     ok = len(hard) == 0
     return {
         'ok': ok,
