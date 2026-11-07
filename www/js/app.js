@@ -17,7 +17,7 @@
     // and the App Store / Play age-rating re-check are done (first_run_spec.md, P1-9). Only a test or preview harness
     // can turn it on, through window.__VX_FLAGS set before this script runs; there is no user-facing switch.
     flags: { marketOdds: false, marketLinkOut: false, publicSocial: false },
-    // Part D/E: DEFAULT_VISIBILITY=STEALTH. Public comment/cite/follow gated until server checks ship.
+    // Part D/E: stealth is the default visibility. Public comment/cite/follow gated until server checks ship.
     defaultVisibility: 'STEALTH'
   };
   (function () { var o = window.__VX_FLAGS; if (o && typeof o === 'object') for (var k in CFG.flags) if (typeof o[k] === 'boolean') CFG.flags[k] = o[k]; })();
@@ -854,7 +854,7 @@
     if (publicSocial) {
       h += '<button type="button" class="btn ghost block" data-citepub="' + esc(id) + '">Cite &amp; Annotate</button>';
     } else {
-      h += '<button type="button" class="btn ghost block" data-citepriv="' + esc(id) + '">Cite &amp; Annotate (Save to Team)</button>' +
+      h += '<button type="button" class="btn ghost block" data-citepriv="' + esc(id) + '">Cite &amp; Annotate (Private Desk)</button>' +
         '<p class="sd-note">Public Comment &amp; Annotate, public citations and Track Analyst stay off until server visibility checks ship (Part E order).</p>';
     }
     h += '<button type="button" class="btn ghost" data-closesheet>Cancel</button>';
@@ -869,7 +869,7 @@
     closeSheet();
   }
   function citePrivate(id) {
-    // Private citation path: opens Private Note prefilled — never publishes
+    // Private Desk path only: opens Private Note — never publishes, never team delivery
     S._citePrefill = true;
     privateNoteSheet(id);
   }
@@ -911,20 +911,25 @@
     } else {
       window.open('mailto:?subject=' + encodeURIComponent('Voxarc Lab: ' + mechTitle(i)) + '&body=' + encodeURIComponent(text));
     }
-    toast('Forward ready (private share sheet)');
+    toast('Share sheet opened — choose a recipient. Nothing was auto-sent.');
   }
   function privateNoteSheet(id) {
     var cur = noteOf(id);
-    sheet('<h3>Private Note</h3><p>Private by default. On this device until you sign in; if signed in, synced to your account private_notes row (not public). Not a team-visible comment.</p>' +
+    var cite = !!S._citePrefill; S._citePrefill = false;
+    var title = cite ? 'Cite &amp; Annotate (Private Desk)' : 'Private Note';
+    var blurb = cite
+      ? 'Saves a citation note to your Private Desk on this device (or your account when signed in). Not sent to a team and not published.'
+      : 'Private by default. On this device until you sign in; if signed in, synced to your account private_notes row (not public). Not a team-visible comment.';
+    sheet('<h3>' + title + '</h3><p>' + blurb + '</p>' +
       '<textarea id="privNote" class="repc" maxlength="2000" placeholder="Private analysis note">' + esc((cur && cur.body) || '') + '</textarea>' +
-      '<button class="btn primary" data-notesave="' + esc(id) + '">Save Private Note</button><button class="btn ghost" data-closesheet>Cancel</button>');
+      '<button class="btn primary" data-notesave="' + esc(id) + '">' + (cite ? 'Save to Private Desk' : 'Save Private Note') + '</button><button class="btn ghost" data-closesheet>Cancel</button>');
   }
   function savePrivateNote(id) {
     var body = (($('#privNote') || {}).value || '').replace(/\s*[\u2014\u2013]\s*/g, ', ').trim().slice(0, 2000);
     S.privateNotes = S.privateNotes || {};
     if (!body) { delete S.privateNotes[id]; saveNotes(); closeSheet(); toast('Private note cleared'); render(); if (S.current === id) refreshReader(); return; }
     S.privateNotes[id] = { body: body, updatedAt: new Date().toISOString() };
-    saveNotes(); closeSheet(); toast('Private note saved'); haptic(); render(); if (S.current === id) refreshReader();
+    saveNotes(); closeSheet(); toast('Saved to Private Desk on this device — not sent to a team'); haptic(); render(); if (S.current === id) refreshReader();
   }
 
   function exportPdf(id) {
@@ -1457,9 +1462,9 @@
       '<div class="cell"><div class="l">Offline library<small>' + S.items.length + ' briefings stored on this device' + (S.updated ? ', checked ' + (fmtDate(S.updated) === 'Today' ? 'today' : fmtDate(S.updated) === 'Yesterday' ? 'yesterday' : fmtDate(S.updated)) : '') + '</small></div><div class="r">' + (S.online ? 'Ready' : 'Offline') + '</div></div>' +
       '<button class="cell" data-refresh><div class="l">Check for new briefings</div>' + ICON.chev + '</button></div>';
     h += '<div class="group-h">Visibility</div><div class="group">' +
-      '<div class="cell"><div class="l">Stealth Corporate Mode<small>DEFAULT_VISIBILITY = STEALTH. Public participation is opt-in per capability.</small></div><div class="r">On</div></div>' +
-      '<div class="cell"><div class="l">Comment &amp; Annotate<small>Private Note / Save to Team only in this build</small></div><div class="r">Private</div></div>' +
-      '<div class="cell"><div class="l">Cite &amp; Annotate<small>Private Save to Team. Public citation not offered yet</small></div><div class="r">Private</div></div>' +
+      '<div class="cell"><div class="l">Stealth Corporate Mode<small>Stealth is on by default. Public posting stays off unless you opt in later (not offered in this build).</small></div><div class="r">On</div></div>' +
+      '<div class="cell"><div class="l">Comment &amp; Annotate<small>Private Note on this device (or your account when signed in). Not team chat.</small></div><div class="r">Private</div></div>' +
+      '<div class="cell"><div class="l">Cite &amp; Annotate<small>Saves to your Private Desk on this device. Not sent to a team.</small></div><div class="r">Private</div></div>' +
       '<div class="cell"><div class="l">Tracked by<small>Public analyst profile off until server checks ship</small></div><div class="r">Off</div></div>' +
       '<div class="cell"><div class="l">Helpful Signal / Not Relevant<small>Always private telemetry on this device</small></div><div class="r">Private</div></div>' +
       '<p class="set-sub" style="padding:8px 16px 12px">Never public: Watchlists, Private Notes, Forward to Team, Helpful/Not Relevant, Ask history, and whom you track.</p></div>';
@@ -1525,17 +1530,30 @@
       var stage = p.procedural_stage || p.stage || '';
       if (stage) action.push(claimLine('Procedural stage: ' + stage, tag, dt));
       if (p.effective_date) action.push(claimLine('Effective date: ' + p.effective_date, tag, dt));
-      var anchors = anchorsOf(i);
-      if (anchors.length) anchors.forEach(function (a) {
+      // MATERIAL AND VOLUME DELTA: only quantified price/volume/tariff/lead-time changes — never geo/industry tags
+      function isQuantifiedDelta(a) {
+        if (!a) return false;
+        var blob = [a.value, a.unit, a.label, a.kind, a.excerpt].map(function (x) { return String(x || ''); }).join(' ');
+        var cat = /\b(price|prices|volume|volumes|tariff|tariffs|duty|duties|lead[\-\s]?time|quota|tonnage|throughput)\b/i.test(blob);
+        var chg = /(%|\bpercent\b|[+\-]\d|\bincrease\b|\bdecrease\b|\bup\b|\bdown\b|\brise\b|\bfell\b|\bdrop\b|\bgrew\b|\byear over year\b|\byoy\b|\bvs\.?\s*prior)/i.test(blob);
+        return cat && chg;
+      }
+      (Array.isArray(p.quantitative_anchors) ? p.quantitative_anchors : anchorsOf(i)).forEach(function (a) {
+        if (!isQuantifiedDelta(a)) return;
         material.push(claimLine(String(a.value || '') + (a.unit ? ' ' + a.unit : '') + (a.label ? ' \u00B7 ' + a.label : ''), tag, dt));
       });
-      var geos = p.geo_impact || [];
-      if (geos.length) material.push(claimLine('Geographic impact: ' + geos.join(', '), tag, dt));
-      var inds = p.industry_impact || [];
-      if (inds.length) material.push(claimLine('Industry impact: ' + inds.join(', '), tag, dt));
-      if (p.hs_code) mitigate.push(claimLine('HS code cited in source: ' + p.hs_code, tag, dt));
-      if (p.eccn) mitigate.push(claimLine('ECCN cited in source: ' + p.eccn, tag, dt));
-      if (p.compliance_window) mitigate.push(claimLine('Compliance window: ' + p.compliance_window, tag, dt));
+      ['volume_delta', 'price_delta', 'tariff_delta', 'lead_time_delta', 'lead_time'].forEach(function (k) {
+        if (p[k]) material.push(claimLine(k.replace(/_/g, ' ') + ': ' + p[k], tag, dt));
+      });
+      // MITIGATION PATHWAYS: only supported alternatives/exemptions — never compliance windows, HS/ECCN, or notice quotes
+      function pushPath(txt) { if (txt) mitigate.push(claimLine(String(txt), tag, dt)); }
+      (Array.isArray(p.mitigation_pathways) ? p.mitigation_pathways : []).forEach(pushPath);
+      (Array.isArray(p.exemptions) ? p.exemptions : []).forEach(pushPath);
+      (Array.isArray(p.alternatives) ? p.alternatives : []).forEach(pushPath);
+      (Array.isArray(p.license_exceptions) ? p.license_exceptions : []).forEach(pushPath);
+      if (p.supported_pathway) pushPath(p.supported_pathway);
+      if (p.exemption) pushPath(p.exemption);
+      if (p.alternative) pushPath(p.alternative);
       sources.push('<li>[' + tag + '] ' + esc(provenanceLabel(i) || p.primary_source_type || srcName(i) || 'Source') +
         (p.document_identifier ? ' \u00B7 ' + esc(p.document_identifier) : '') +
         (dt ? ' \u00B7 ' + esc(dlDate(dt)) : ' \u00B7 date not in source') +
@@ -1573,11 +1591,11 @@
       '<h4>SOURCES</h4><ol class="ask-cites">' + sources.join('') + '</ol>' +
       '<p class="sd-note">Informational only. Not legal or trade-compliance advice. Every factual line above carries a source tag and date from retrieved desk fields only.</p>' +
       '<div class="pi-desk" role="group">' +
-      '<button class="rx" data-privnote="' + esc(top[0].id) + '">Save to Workspace</button>' +
+      '<button class="rx" data-privnote="' + esc(top[0].id) + '">Save to Private Desk</button>' +
       '<button class="rx" data-forward="' + esc(top[0].id) + '">Route to Team</button>' +
       '<button class="rx" data-flag="' + esc(top[0].id) + '">Flag to Legal</button>' +
       '<button class="rx" data-citepriv="' + esc(top[0].id) + '">Cite &amp; Annotate</button></div>' +
-      '<p class="sd-note">Copilot answers are grounded templates over retrieved desk fields only. Cite &amp; Annotate saves privately unless public mode ships with server checks. No external model call and no Slack/Teams/email delivery in this build.</p></div>';
+      '<p class="sd-note">Save to Private Desk and Cite open a Private Note on this device (account-private if signed in). They do not send to teammates. Route to Team opens your device share sheet — you choose the recipient; nothing is auto-sent. No external model call and no Slack/Teams/email delivery in this build.</p></div>';
   }
   // Batch 2 focus: keep For you ~80% Arctic, AI and critical minerals (at most 1 in 5 Geoeconomics-only items near the top).
   function focusOrder(list) {
@@ -1877,7 +1895,7 @@
         '<div class="ob-cta"><button class="btn primary" data-obnext>Continue</button></div>';
     } else if (step === 'stealth') {
       var vis = o.visibility || 'STEALTH';
-      h = '<div class="ob-body"><div class="ob-k">Visibility</div><h1 id="ob-h" tabindex="-1">Stealth Corporate Mode</h1><p class="ob-sub">DEFAULT_VISIBILITY = STEALTH. Public Comment, Cite and Tracked by stay off until you opt in per capability (not offered in this build). Watchlists, Private Notes, Forward and Helpful/Not Relevant are never public.</p><div class="ob-chips">' +
+      h = '<div class="ob-body"><div class="ob-k">Visibility</div><h1 id="ob-h" tabindex="-1">Stealth Corporate Mode</h1><p class="ob-sub">Stealth is on by default. Public Comment, Cite and Tracked by stay off until you opt in later (not offered in this build). Watchlists, Private Notes, Forward and Helpful/Not Relevant are never public.</p><div class="ob-chips">' +
         '<button class="ob-opt' + (vis === 'STEALTH' ? ' on' : '') + '" data-ob="visibility" data-v="STEALTH" aria-pressed="' + (vis === 'STEALTH') + '">Stealth (recommended)<span class="ob-tick" aria-hidden="true">' + ICON.check + '</span></button>' +
         '<button class="ob-opt' + (vis === 'PUBLIC' ? ' on' : '') + '" data-ob="visibility" data-v="PUBLIC" aria-pressed="' + (vis === 'PUBLIC') + '" disabled title="Public mode ships after server visibility checks">Public (not available yet)<span class="ob-tick" aria-hidden="true">' + ICON.check + '</span></button>' +
         '</div><p class="ob-sub">If you later use a company email, your employer policy may restrict public activity.</p></div>' +

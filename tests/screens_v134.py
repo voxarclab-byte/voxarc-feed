@@ -44,7 +44,7 @@ with sync_playwright() as p:
     pg.evaluate("window.__vx.S.query='Entity List'; window.__vx.S.tab='ask'; window.__vx.render()"); pg.wait_for_timeout(900)
     # scroll answer into view if needed
     pg.evaluate("const a=document.querySelector('#main .ask-ans'); if(a) a.scrollIntoView({block:'start'})"); pg.wait_for_timeout(300)
-    shot(pg,'06_ask_grounded.png','Ask completed answer with [Sn] citations, dates, Save/Route/Flag/Cite actions')
+    shot(pg,'06_ask_grounded.png','Ask completed answer: material/mitigation literals or true deltas; Save to Private Desk; [Sn]+dates')
     pg.evaluate("document.querySelector('[data-tab=saved]').click()"); pg.wait_for_timeout(700)
     shot(pg,'07_watchlist.png','Watchlist Watching + private Watch rules (HS/material/country)')
     # Settings: open then scroll until Visibility heading is near top
@@ -56,7 +56,7 @@ with sync_playwright() as p:
       if(vis){ const top=vis.getBoundingClientRect().top - main.getBoundingClientRect().top + main.scrollTop - 8; main.scrollTop=top; }
       else { main.scrollTop=main.scrollHeight*0.45; }
     }"""); pg.wait_for_timeout(450)
-    shot(pg,'08_settings_visibility_stealth.png','Settings Visibility section: Stealth on; Comment/Cite/Tracked-by private/off; Email-only account row (no Google)')
+    shot(pg,'08_settings_visibility_stealth.png','Settings Visibility: Stealth is on by default (no DEFAULT_VISIBILITY flag); Cite=Private Desk local')
     # Extra: onboarding stealth/roles proof via edit profile
     pg.evaluate("document.querySelector('[data-editprofile]')&&document.querySelector('[data-editprofile]').click()"); pg.wait_for_timeout(700)
     # advance to role if on regions
@@ -65,7 +65,7 @@ with sync_playwright() as p:
     shot(pg,'09_onboarding_role_picker.png','Onboarding/edit role picker (procurement, supply chain, analyst, legal, other, …)')
     if pg.locator('#onboard [data-obnext]').count():
         pg.locator('#onboard [data-obnext]').first.click(); pg.wait_for_timeout(500)
-    shot(pg,'10_onboarding_stealth_choice.png','Onboarding Stealth Corporate Mode choice; Public disabled')
+    shot(pg,'10_onboarding_stealth_choice.png','Onboarding Stealth is on by default; Public disabled')
     b.close()
 meta={'version':'1.3.4','suite':'screens_v134.py','publicSocial':False,'defaultVisibility':'STEALTH','googleEnabled':False,
       'spec_sha256':'c8bb7b2ebf9a0f13294c950a29560a498d3a3d20575a4b2f6357a949c7e1c1e1','screens':prov}

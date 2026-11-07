@@ -98,7 +98,7 @@ with sync_playwright() as p:
     check(pg.locator('#reader .pi-actions.pinbar [data-flag]').count() == 0, 'Flag not duplicated on dock')
     check(pg.locator('#reader .pi-social').count() == 0, 'duplicate desk social row removed')
     check(pg.locator('#reader .pi-actions.pinbar [data-watch]').count() == 1, 'detail dock offers Watch')
-    sxforce(pg, '#reader [data-moredesk]'); check(pg.locator('#sheet [data-forward]').count() == 1 and pg.locator('#sheet [data-privnote]').count() == 1, 'More sheet offers Forward and Private Note'); check(pg.locator('#sheet [data-sigfb]').count() == 2, 'More sheet offers Helpful Signal and Not Relevant'); check(pg.locator('#sheet [data-citepriv]').count() == 1 and pg.locator('#sheet [data-citepub]').count() == 0, 'More sheet offers private Cite & Annotate only (public gated)'); sx(pg, '#sheet [data-closesheet]')
+    sxforce(pg, '#reader [data-moredesk]'); check(pg.locator('#sheet [data-forward]').count() == 1 and pg.locator('#sheet [data-privnote]').count() == 1, 'More sheet offers Forward and Private Note'); check(pg.locator('#sheet [data-sigfb]').count() == 2, 'More sheet offers Helpful Signal and Not Relevant'); check(pg.locator('#sheet [data-citepriv]').count() == 1 and pg.locator('#sheet [data-citepub]').count() == 0, 'More sheet offers private Cite & Annotate only (public gated)'); check('Private Desk' in pg.inner_text('#sheet') and 'Save to Team' not in pg.inner_text('#sheet'), 'More Cite label is Private Desk not Save to Team'); sx(pg, '#sheet [data-closesheet]')
     check(pg.locator('#reader .sx-cm').count() == 0, 'public Comments section removed from detail')
     check(pg.locator('#reader .pi-rubric').count() > 0 or '/10' in pg.inner_text('#reader'), 'detail audit shows impact score breakdown')
     check(pg.locator('#reader .phero:visible').count() == 0 if False else pg.locator('#reader .phero').count() == 0, 'detail has no stock photo hero')
@@ -109,7 +109,7 @@ with sync_playwright() as p:
     pg.evaluate("window.__vx.closeSheet&&window.__vx.closeSheet(); document.querySelector('[data-back]')&&document.querySelector('[data-back]').click()"); pg.wait_for_timeout(400)
     pg.evaluate("document.querySelector('[data-tab=brief]').click()"); pg.wait_for_timeout(600)
     check(pg.locator('#main .heat').count() > 0, 'dashboard shows jurisdiction by stage heatmap')
-    ajsrc = open(os.path.join(WWW, 'js', 'app.js')).read(); check('Save to Workspace' in ajsrc and 'Cite &amp; Annotate' in ajsrc, 'Ask answer actions include Save to Workspace and Cite & Annotate')
+    ajsrc = open(os.path.join(WWW, 'js', 'app.js')).read(); check('Save to Private Desk' in ajsrc and 'Cite &amp; Annotate' in ajsrc, 'Ask answer actions include Save to Private Desk and Cite & Annotate')
     check('Impact by country' in pg.inner_text('#main') and 'Impact by industry' in pg.inner_text('#main'), 'dashboard shows impact-by-country and impact-by-industry')
     check('Importance' in pg.inner_text('#main') and 'Time horizon' in pg.inner_text('#main'), 'dashboard shows importance and horizon counts')
 
@@ -123,7 +123,7 @@ with sync_playwright() as p:
     acct = pg.evaluate("(document.querySelector('#main .group-h + .group .cell .l')||{}).innerText||''").split('\n')[0]
     check('Discover people' not in st and acct.startswith('Sign in'), f'Settings does not lead with Discover people (first account row: "{acct}")')
     check('Find peers' not in st and 'Following feed' not in st, 'signed-out Settings hides Find peers / Following feed while publicSocial is off')
-    check('Stealth Corporate Mode' in st and 'Helpful Signal / Not Relevant' in st, 'Settings Visibility shows Stealth default and private telemetry')
+    check('Stealth Corporate Mode' in st and 'Stealth is on by default' in st and 'Helpful Signal / Not Relevant' in st, 'Settings Visibility shows natural Stealth default copy')
     check('Google or email' not in st and 'Continue with Google' not in st, 'Settings does not promise Google while OAuth disabled')
     urls = pg.evaluate("[...document.querySelectorAll('[data-url]')].map(e=>e.dataset.url)")
     check(all(u.startswith('https://voxarclab.io') or u.startswith(G) for u in urls) and {G+'/privacy.html', 'https://voxarclab.io/terms', G+'/community-guidelines.html'} <= set(urls), f'settings links use the chosen URLs ({urls})')
