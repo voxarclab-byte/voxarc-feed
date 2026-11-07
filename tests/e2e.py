@@ -193,20 +193,29 @@ with sync_playwright() as p:
                           headers=dict({'apikey': K, 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + (tok or K)}, **({'Prefer': 'return=representation'} if '/comments' in path else {})))
             try:
                 with U.urlopen(r) as x: t = x.read().decode(); return x.status, (json.loads(t) if t else None)
-            except U.HTTPError as e: return e.code, e.read().decode()
-        s, j = rq('/auth/v1/token?grant_type=password', {'email': 'review-test@voxarc.io', 'password': pw}); check(s == 200, 'live: reviewer account signs in')
-        s, j2 = rq('/auth/v1/token?grant_type=refresh_token', {'refresh_token': j['refresh_token']}); check(s == 200 and j2.get('access_token'), 'live: token refresh works'); tok = j2['access_token']; me = j2['user']['id']
-        rq('/rest/v1/profiles?id=eq.' + me, {'guidelines_accepted_at': None}, tok, 'PATCH')
-        s, _ = rq('/rest/v1/comments', {'story_id': 'e2e-test', 'user_id': me, 'body': 'e2e'}, tok); check(s in (401, 403), f'live: comment refused before guidelines acceptance ({s})')
-        s, _ = rq('/rest/v1/rpc/accept_guidelines', {}, tok); check(s in (200, 204), 'live: guidelines acceptance stored')
-        s, cm = rq('/rest/v1/comments', {'story_id': 'e2e-test', 'user_id': me, 'body': 'e2e test comment'}, tok); check(s == 201, f'live: comment posts after acceptance ({s})')
-        cid = cm[0]['id'] if s == 201 else 0
-        s, _ = rq('/rest/v1/reports', {'reporter': me, 'target_type': 'comment', 'target_id': str(cid), 'reason': 'E2E test, ignore'}, tok); check(s == 201, 'live: report filed')
-        s, vis = rq('/rest/v1/comments?id=eq.%s&select=id' % cid); check(s == 200 and vis == [], 'live: one report hides the comment for everyone')
-        rq('/rest/v1/comments?id=eq.%s' % cid, None, tok, 'DELETE')
-        s, _ = rq('/rest/v1/reports', {'target_type': 'signal', 'target_id': 'e2e-test', 'reason': 'E2E test, ignore'}); check(s == 201, 'live: signed-out signal accuracy report accepted')
-        s, _ = rq('/rest/v1/reports', {'target_type': 'comment', 'target_id': '1', 'reason': 'x'}); check(s in (401, 403), 'live: signed-out users cannot report comments')
-        s, _ = rq('/rest/v1/rpc/delete_my_account', {}); check(s in (401, 403, 404), f'live: delete_my_account refuses anonymous callers ({s})')
+            except U.HTTPError as e:
+                raw=e.read().decode()
+                try: return e.code, json.loads(raw)
+                except Exception: return e.code, raw
+        try:
+            s, j = rq('/auth/v1/token?grant_type=password', {'email': 'review-test@voxarc.io', 'password': pw}); check(s == 200 and isinstance(j, dict) and j.get('refresh_token'), 'live: reviewer account signs in')
+            if not (isinstance(j, dict) and j.get('refresh_token')): raise RuntimeError('live sign-in failed')
+            s, j2 = rq('/auth/v1/token?grant_type=refresh_token', {'refresh_token': j['refresh_token']}); check(s == 200 and isinstance(j2, dict) and j2.get('access_token'), 'live: token refresh works')
+            if not (isinstance(j2, dict) and j2.get('access_token')): raise RuntimeError('live refresh failed')
+            tok = j2['access_token']; me = j2['user']['id']
+            rq('/rest/v1/profiles?id=eq.' + me, {'guidelines_accepted_at': None}, tok, 'PATCH')
+            s, _ = rq('/rest/v1/comments', {'story_id': 'e2e-test', 'user_id': me, 'body': 'e2e'}, tok); check(s in (401, 403), f'live: comment refused before guidelines acceptance ({s})')
+            s, _ = rq('/rest/v1/rpc/accept_guidelines', {}, tok); check(s in (200, 204), 'live: guidelines acceptance stored')
+            s, cm = rq('/rest/v1/comments', {'story_id': 'e2e-test', 'user_id': me, 'body': 'e2e test comment'}, tok); check(s == 201, f'live: comment posts after acceptance ({s})')
+            cid = cm[0]['id'] if s == 201 and isinstance(cm, list) and cm else 0
+            s, _ = rq('/rest/v1/reports', {'reporter': me, 'target_type': 'comment', 'target_id': str(cid), 'reason': 'E2E test, ignore'}, tok); check(s == 201, 'live: report filed')
+            s, vis = rq('/rest/v1/comments?id=eq.%s&select=id' % cid); check(s == 200 and vis == [], 'live: one report hides the comment for everyone')
+            rq('/rest/v1/comments?id=eq.%s' % cid, None, tok, 'DELETE')
+            s, _ = rq('/rest/v1/reports', {'target_type': 'signal', 'target_id': 'e2e-test', 'reason': 'E2E test, ignore'}); check(s == 201, 'live: signed-out signal accuracy report accepted')
+            s, _ = rq('/rest/v1/reports', {'target_type': 'comment', 'target_id': '1', 'reason': 'x'}); check(s in (401, 403), 'live: signed-out users cannot report comments')
+            s, _ = rq('/rest/v1/rpc/delete_my_account', {}); check(s in (401, 403, 404), f'live: delete_my_account refuses anonymous callers ({s})')
+        except Exception as ex:
+            check(False, f'live: suite aborted ({type(ex).__name__}: {ex})')
     else: notes.append('SKIP live suite: no credentials file')
     b.close()
 print('\n'.join(notes + fails)); print(f'\n{len(notes)} passed, {len(fails)} failed'); sys.exit(1 if fails else 0)
