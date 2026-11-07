@@ -39,11 +39,11 @@ workflows:
         script: |
           # Runs before signing: agvtool rewrites project.pbxproj and would drop the profiles set by use-profiles.
           # -all also sets the widget target, so the app and the extension carry the same build number.
-          # ASC max uploaded CFBundleVersion as of 2026-11-07 is 12; never reuse <=12.
+          # ASC: 1.3.4 used floor 13; 1.3.5 must be strictly greater (avoid BUILD_NUMBER=13 collision).
           cd ios/App
-          FLOOR=13
+          FLOOR=14
           BN="${BUILD_NUMBER:-$FLOOR}"
-          if [ "$BN" -le 12 ]; then BN=$FLOOR; fi
+          if [ "$BN" -le 13 ]; then BN=$FLOOR; fi
           if [ "$BN" -lt "$FLOOR" ]; then BN=$FLOOR; fi
           echo "Using build number $BN (Codemagic BUILD_NUMBER=${BUILD_NUMBER:-unset}, ASC floor=$FLOOR)"
           agvtool new-version -all "$BN"
