@@ -642,9 +642,9 @@
     var imp = p.importance_tier || g.importance || '';
     var sc = p.impact_score_10; if (sc == null && g.impact_score != null) sc = (+g.impact_score) / 10;
     if (!imp && sc == null) return '';
-    var label = imp ? esc(imp) : '';
-    if (sc != null && isFinite(+sc)) label += (label ? ' ' : '') + (+sc).toFixed(1) + '/10';
-    return '<span class="pi-badge ' + esc((imp || '').toLowerCase()) + ' tabnum" title="Importance band and impact score /10 (separate from instrument tier 1-4)">' + label + '</span>';
+    var band = imp ? '<span class="pi-score-band">' + esc(imp) + '</span>' : '';
+    var num = (sc != null && isFinite(+sc)) ? '<span class="pi-score-n tabnum">' + (+sc).toFixed(1) + '</span>' : '';
+    return '<span class="pi-score ' + esc((imp || '').toLowerCase()) + '" title="Importance band and impact score /10 (separate from instrument tier 1-4)">' + band + num + '</span>';
   }
   function horizonOf(i) {
     var p = polOf(i), g = sigOf(i);
@@ -1013,20 +1013,31 @@
     var impact = sublineOf(i);
     var prov = provenanceLabel(i);
     var same = impact && action && String(impact).slice(0,120) === String(action).slice(0,120);
+    var stage = stageHTML(p);
+    var hz = horizonOf(i);
+    var srcN = p.primary_source_type || srcName(i) || '';
+    if (String(srcN).indexOf('Secondary') >= 0) srcN = srcName(i) || srcN;
+    var metaBits = [];
+    if (stage) metaBits.push(stage);
+    if (hz) metaBits.push('<span class="pi-st-h">' + esc(hz) + '</span>');
+    if (srcN) metaBits.push('<span class="pi-st-src">' + esc(srcN) + '</span>');
+    var ago = sourceAgo(i); if (ago) metaBits.push('<span class="pi-st-a">' + esc(ago.replace(/^Source published /, '')) + '</span>');
+    var meta = metaBits.length ? '<div class="pi-meta">' + metaBits.join('<span class="pi-meta-dot" aria-hidden="true">·</span>') + '</div>' : '';
     if (S.dense) {
-      return '<article class="bcard pi dense" data-open="' + esc(i.id) + '"><div class="pi-dense-row">' +
-        impactBadge(i) + tierBadge(i) +
-        '<button class="open" data-open="' + esc(i.id) + '"><h3 class="bwhat">' + esc(mechTitle(i)) + '</h3></button>' +
-        '</div>' + statusStripHTML(i) + '</article>';
+      return '<article class="bcard pi dense" data-open="' + esc(i.id) + '">' +
+        '<div class="pi-dense-row">' + impactBadge(i) +
+        '<button class="open" data-open="' + esc(i.id) + '"><h3 class="bwhat">' + esc(mechTitle(i)) + '</h3></button></div>' +
+        meta + '</article>';
     }
-    return '<article class="bcard pi" data-open="' + esc(i.id) + '">' +
-      '<div class="pi-card-top" role="group" aria-label="Signal badges"><div class="pi-badges">' + impactBadge(i) + tierBadge(i) + confBadge(i) + '<span class="bp ai pi-checked" title="Extraction is checked against linked sources; missing fields stay empty">Checked</span></div></div>' +
+    var actionLine = action ? '<p class="pi-action"><span class="pi-k">Action</span> ' + esc(String(action).slice(0, 140)) + '</p>' : (impact ? '<p class="pi-action"><span class="pi-k">Impact</span> ' + esc(String(impact).slice(0, 140)) + '</p>' : '');
+    var headMeta = '<div class="pi-card-head" role="group" aria-label="Signal classification">' +
+      impactBadge(i) + tierBadge(i) + (p.confidence_rating || confLabel(p.confidence) ? confBadge(i) : '') + '</div>';
+    return '<article class="bcard pi" data-open="' + esc(i.id) + '">' + headMeta +
       '<button class="open" data-open="' + esc(i.id) + '"><h3 class="bwhat">' + esc(mechTitle(i)) + '</h3></button>' +
-      (impact ? '<p class="pi-impact">' + esc(String(impact).slice(0, 160)) + '</p>' : '') +
-      ((!same && action) ? '<p class="bimp"><b>Directive:</b> ' + esc(String(action).slice(0, 160)) + '</p>' : '') +
-      anchorsHTML(i) +
-      '<div class="pi-cues">' + hsCue(i) + (prov ? '<span class="pi-prov">' + esc(prov) + '</span>' : '') + primaryCueHTML(i) + '</div>' +
-      statusStripHTML(i) +
+      actionLine +
+      (anchorsOf(i).length ? anchorsHTML(i) : '') +
+      meta +
+      (prov ? '<p class="pi-provline">' + esc(prov) + '</p>' : '') +
       (hasPaidDetail(i) ? '<div class="bfoot"><button class="bunlock" data-dossier="' + esc(i.id) + '" aria-label="Open Full Dossier"><span>Full Dossier</span><small>Regulatory Dossier</small></button></div>' : '') +
       '</article>';
   }
@@ -1106,7 +1117,7 @@
     var h = '<div class="ffilters ff-compact" role="toolbar" aria-label="Filters">' +
       '<div class="ff-compact-row">' + chips +
       '<button type="button" class="fchip ff-open' + (n ? ' on' : '') + '" data-opensfilters="1" aria-haspopup="dialog" aria-expanded="false">Filters' + (n ? ' (' + n + ')' : '') + '</button>' +
-      '<button type="button" class="fchip densetog' + (S.dense ? ' on' : '') + '" data-dense="1" aria-pressed="' + !!S.dense + '">' + (S.dense ? 'Comfortable' : 'Dense') + '</button>' +
+      '<button type="button" class="fchip densetog on" data-dense="1" aria-pressed="true" title="Density: ' + (S.dense ? 'Dense' : 'Comfortable') + '. Tap to switch.">' + (S.dense ? 'Dense' : 'Comfortable') + '</button>' +
       '<button type="button" class="fchip" data-saveview="1">Save view</button></div>';
     if ((S.namedViews || []).length) {
       h += '<div class="ff-compact-row ff-saved"><span class="ff-l">Saved</span>' + S.namedViews.map(function (v, idx) {
