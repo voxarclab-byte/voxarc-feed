@@ -39,10 +39,16 @@ workflows:
         script: |
           # Runs before signing: agvtool rewrites project.pbxproj and would drop the profiles set by use-profiles.
           # -all also sets the widget target, so the app and the extension carry the same build number.
-          # ASC already has build 1, so use Codemagic's build counter (always above 1 from here on).
+          # ASC max uploaded CFBundleVersion as of 2026-11-07 is 12; never reuse <=12.
           cd ios/App
-          echo "Using build number $BUILD_NUMBER"
-          agvtool new-version -all "$BUILD_NUMBER"
+          FLOOR=13
+          BN="${BUILD_NUMBER:-$FLOOR}"
+          if [ "$BN" -le 12 ]; then BN=$FLOOR; fi
+          if [ "$BN" -lt "$FLOOR" ]; then BN=$FLOOR; fi
+          echo "Using build number $BN (Codemagic BUILD_NUMBER=${BUILD_NUMBER:-unset}, ASC floor=$FLOOR)"
+          agvtool new-version -all "$BN"
+          agvtool what-version
+          /usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' App/Info.plist || true
       - name: Check signing covers the app and the widget
         script: |
           PROFILES="$HOME/Library/MobileDevice/Provisioning Profiles"
