@@ -858,3 +858,10 @@ input[type=search]::-webkit-search-cancel-button,input[type=search]::-webkit-sea
 
 /* Safe area: keep tabbar clear of home indicator */
 #tabbar{padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))}
+
+/* Card Comment / Repost — visible preview controls (next patch) */
+.pi-social-row{display:flex;gap:8px;align-items:center;margin-top:10px;padding-top:10px;border-top:1px solid #1C1C1C}
+.bcard.pi.dense .pi-social-row{margin-top:8px;padding-top:8px}
+.pi-soc{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:6px 12px;border:1px solid #2A2A2A;border-radius:999px;background:#141414;color:#E8E8E8;font-size:12px;font-weight:650}
+.pi-soc svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pi-soc:active{border-color:rgba(255,107,53,.45);color:#FFB08A}

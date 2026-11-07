@@ -1023,11 +1023,15 @@
     if (srcN) metaBits.push('<span class="pi-st-src">' + esc(srcN) + '</span>');
     var ago = sourceAgo(i); if (ago) metaBits.push('<span class="pi-st-a">' + esc(ago.replace(/^Source published /, '')) + '</span>');
     var meta = metaBits.length ? '<div class="pi-meta">' + metaBits.join('<span class="pi-meta-dot" aria-hidden="true">·</span>') + '</div>' : '';
+    // Preview controls: Comment + Repost visible on every card (next-patch UI). Persistence/RLS not claimed until tested.
+    var socialRow = '<div class="pi-social-row" role="group" aria-label="Comment and Repost">' +
+      '<button type="button" class="pi-soc" data-card-comment="' + esc(i.id) + '" aria-label="Comment">' + ICON.cmt + '<span>Comment</span></button>' +
+      '<button type="button" class="pi-soc" data-card-repost="' + esc(i.id) + '" aria-label="Repost">' + ICON.repost + '<span>Repost</span></button></div>';
     if (S.dense) {
       return '<article class="bcard pi dense" data-open="' + esc(i.id) + '">' +
         '<div class="pi-dense-row">' + impactBadge(i) +
         '<button class="open" data-open="' + esc(i.id) + '"><h3 class="bwhat">' + esc(mechTitle(i)) + '</h3></button></div>' +
-        meta + '</article>';
+        meta + socialRow + '</article>';
     }
     var actionLine = action ? '<p class="pi-action"><span class="pi-k">Action</span> ' + esc(String(action).slice(0, 140)) + '</p>' : (impact ? '<p class="pi-action"><span class="pi-k">Impact</span> ' + esc(String(impact).slice(0, 140)) + '</p>' : '');
     var headMeta = '<div class="pi-card-head" role="group" aria-label="Signal classification">' +
@@ -1038,6 +1042,7 @@
       (anchorsOf(i).length ? anchorsHTML(i) : '') +
       meta +
       (prov ? '<p class="pi-provline">' + esc(prov) + '</p>' : '') +
+      socialRow +
       (hasPaidDetail(i) ? '<div class="bfoot"><button class="bunlock" data-dossier="' + esc(i.id) + '" aria-label="Open Full Dossier"><span>Full Dossier</span><small>Regulatory Dossier</small></button></div>' : '') +
       '</article>';
   }
@@ -2075,7 +2080,7 @@
       if (x.dataset.follow) { toggleFollow(x.dataset.follow); return; }
       if (x.hasAttribute('data-followall')) { setFollow(CATEGORIES); haptic(); render(); toast('Following all topics'); return; }
     }
-    var t = e.target.closest('[data-react],[data-savedview],[data-bm],[data-open],[data-topic],[data-tab],[data-share],[data-back],[data-url],[data-notif],[data-fs],[data-clearsaved],[data-clearsavedok],[data-closesheet],[data-mail],[data-refresh],[data-clearread],[data-clear],[data-textsize],[data-sf],[data-repost],[data-sinfo],[data-tipdone],[data-repin],[data-repundo],[data-repurl],[data-repshare],[data-dossier],[data-forward],[data-privnote],[data-notesave],[data-cm],[data-pdf],[data-flag],[data-flaggo],[data-watch],[data-ff],[data-opensfilters],[data-ffreset],[data-moredesk],[data-trust],[data-backset],[data-dense],[data-saveview],[data-loadview],[data-heatj],[data-sigfb],[data-citepriv],[data-citepub],[data-wradd],[data-wrdel],#btnSearch,#sheet');
+    var t = e.target.closest('[data-react],[data-savedview],[data-bm],[data-open],[data-topic],[data-tab],[data-share],[data-back],[data-url],[data-notif],[data-fs],[data-clearsaved],[data-clearsavedok],[data-closesheet],[data-mail],[data-refresh],[data-clearread],[data-clear],[data-textsize],[data-sf],[data-repost],[data-sinfo],[data-tipdone],[data-repin],[data-repundo],[data-repurl],[data-repshare],[data-dossier],[data-forward],[data-privnote],[data-notesave],[data-cm],[data-pdf],[data-flag],[data-flaggo],[data-watch],[data-ff],[data-opensfilters],[data-ffreset],[data-moredesk],[data-trust],[data-backset],[data-card-comment],[data-card-repost],[data-dense],[data-saveview],[data-loadview],[data-heatj],[data-sigfb],[data-citepriv],[data-citepub],[data-wradd],[data-wrdel],#btnSearch,#sheet');
     if (!t) return;
     if (t.dataset.cm) { e.stopPropagation(); openArticle(t.dataset.cm); setTimeout(function () { var c = document.querySelector('#rscroll .sx-cm'); if (c) c.scrollIntoView({ block: 'start' }); }, 120); return; }
     if (t.dataset.dossier) { e.stopPropagation(); openArticle(t.dataset.dossier); setTimeout(function () { var fa = document.querySelector('#rscroll .fa') || document.querySelector('#rscroll .pi-exp') || document.querySelector('#rscroll .audit') || document.querySelector('#rscroll .pi-audit'); if (fa) fa.scrollIntoView({ block: 'start' }); }, 80); return; }
@@ -2102,6 +2107,8 @@
       if (document.querySelector('#sheet .ff-sheet')) { openFiltersSheet(); render(); return; }
       render(); return;
     }
+    if (t.dataset.cardComment != null || t.closest && t.closest('[data-card-comment]')) { e.stopPropagation(); toast('Comment — preview control; not live until next patch'); return; }
+    if (t.dataset.cardRepost != null || t.closest && t.closest('[data-card-repost]')) { e.stopPropagation(); toast('Repost — preview control; not live until next patch'); return; }
     if (t.dataset.dense) { e.stopPropagation(); S.dense = !S.dense; persistFilters(); if (document.querySelector('#sheet .ff-sheet')) openFiltersSheet(); render(); return; }
     if (t.dataset.saveview) {
       e.stopPropagation();
