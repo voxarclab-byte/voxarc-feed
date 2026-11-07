@@ -1,0 +1,3 @@
+-- Applied via Supabase MCP: v134_social_rate_limits_audit_comment_update
+-- Rate limits, social_action_log audit, update-own-comment; STEALTH defaults unchanged.
+-- See remote schema after 2026-11-07 apply.

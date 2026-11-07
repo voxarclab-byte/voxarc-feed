@@ -865,3 +865,13 @@ input[type=search]::-webkit-search-cancel-button,input[type=search]::-webkit-sea
 .pi-soc{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:6px 12px;border:1px solid #2A2A2A;border-radius:999px;background:#141414;color:#E8E8E8;font-size:12px;font-weight:650}
 .pi-soc svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .pi-soc:active{border-color:rgba(255,107,53,.45);color:#FFB08A}
+.pi-social-row{flex-wrap:wrap;gap:6px}
+.pi-soc.on{border-color:rgba(255,107,53,.55);color:#FFB08A;background:rgba(255,107,53,.12)}
+.pi-soc-x{font-size:12px;font-weight:800;line-height:1}
+.pi-soc span{white-space:nowrap}
+@media (max-width:360px){
+  .pi-soc{padding:6px 10px;font-size:11px;min-height:34px}
+  .pi-soc svg{width:13px;height:13px}
+}
+.pi-soc.pi-react.on.like{border-color:rgba(255,107,53,.55);color:#FFB08A;background:rgba(255,107,53,.12)}
+.pi-soc.pi-react.on.dislike{border-color:rgba(180,180,180,.45);color:#CFCFCF;background:rgba(255,255,255,.06)}

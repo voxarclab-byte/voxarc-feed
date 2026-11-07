@@ -194,7 +194,7 @@
   }
   function glSheet(sid) {
     // Part D: public comments off. Guidelines sheet retained for account flows that still reference acceptance.
-    sheet('<h3>Community Guidelines</h3><p>Public comments are off in this build. Private Note is the annotation path (device-local until sign-in; then account-private via RLS).</p>' + glBox('sxGl2') +
+    sheet('<h3>Before your first comment</h3><p>Comments are visible to other members when your profile visibility allows. Keep them factual. Stealth remains the default for new accounts.</p>' + glBox('sxGl2') +
       '<button class="btn primary" data-sx="glok" data-id="' + esc(sid) + '">Agree</button><button class="btn ghost" data-closesheet>Cancel</button>');
   }
   function sigReportSheet(id) {
@@ -244,18 +244,33 @@
 
   /* ---------- hooks used by app.js ---------- */
   function settingsHTML() {
-    // Part E ship order: public follow/people stay off until CFG.flags.publicSocial
-    var pub = !!(window.__vx && window.__vx.CFG && window.__vx.CFG.flags && window.__vx.CFG.flags.publicSocial);
-    var peers = pub ? '<button class="cell" data-sx="people"><div class="l">Find peers<small>Analysts and buyers who discuss signals</small></div><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>' : '';
-    var ffeed = pub ? '<button class="cell" data-sx="ffeed"><div class="l">Following feed<small>Reposts from people you follow</small></div><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>' : '';
+    // Next patch: Follow / Find peers / Following feed enabled (STEALTH default; public profiles only in discovery).
+    var peers = '<button class="cell" data-sx="people"><div class="l">Find peers<small>Public analyst profiles only — no following government sources as people</small></div><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>';
+    var ffeed = '<button class="cell" data-sx="ffeed"><div class="l">Following feed<small>Reposts from people you follow</small></div><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>';
     return '<div class="group-h">Account</div><div class="group">' + (me
       ? '<button class="cell" data-sx="profile" data-id="' + esc(me.id) + '">' + avatar(me) + '<div class="l">' + esc(me.name) + '<small>@' + esc(me.handle) + ' \u00B7 Profile and blocked accounts</small></div><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>' +
         ffeed + peers + '<button class="cell" data-sx="delete"><div class="l sx-danger">Delete account<small>Removes your account and all of its data</small></div></button>'
       : '<button class="cell" data-sx="signin"><div class="l">Sign in or create account<small>' + (GOOGLE ? 'Google or email' : 'Email') + '. Reading, local Watch and Private Notes stay free without an account.</small></div><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>') + '</div>';
   }
   function commentsHTML(i) {
-    // Part D override: public comments disabled. Private Note replaces annotation.
-    return '';
+    var sid = typeof i === 'string' ? i : (i && i.id);
+    if (!sid) return '';
+    var list = cache[sid];
+    if (!list) { cache[sid] = 'loading'; B.comments(sid).then(function (a) { cache[sid] = a || []; if (document.getElementById('sxCmSheet')) openCommentsSheet(sid); else { var x = X(); if (x && x.refreshReader) x.refreshReader(); } }).catch(function () { cache[sid] = []; }); }
+    var vis = Array.isArray(list) ? list.filter(function (c) { return blockedIds.indexOf(c.user_id) < 0 && !reported['comment:' + c.id] && !reported['user:' + c.user_id]; }) : [];
+    var body = '<div id="sxCmSheet" class="sx-cm" aria-label="Comments"><h3>Comments' + (Array.isArray(list) ? ' · ' + vis.length : '') + '</h3>' +
+      (list === 'loading' || !list ? '<p class="sx-fine">Loading comments</p>' : (vis.map(function (c) {
+        var a = c.author || {}, own = me && c.user_id === me.id;
+        return '<div class="sx-c"><button class="sx-cav" data-sx="profile" data-id="' + esc(c.user_id) + '" aria-label="Profile of ' + esc(a.name || 'member') + '">' + avatar(a) + '</button><div class="sx-cb"><div class="sx-ch"><button class="sx-nm" data-sx="profile" data-id="' + esc(c.user_id) + '"><b>' + esc(a.name || 'Member') + '</b> <span>@' + esc(a.handle || 'user') + ' · ' + ago(c.created_at) + '</span></button>' +
+          '<button class="sx-more" data-sx="' + (own ? 'delcomment' : 'cmenu') + '" data-id="' + esc(c.id) + '" data-u="' + esc(c.user_id) + '" data-h="' + esc(a.handle || '') + '" aria-label="' + (own ? 'Delete comment' : 'Report or block') + '">' + (own ? 'Delete' : '⋯') + '</button></div><p>' + esc(c.body) + '</p></div></div>';
+      }).join('') || '<p class="sx-fine">No comments yet. Start the conversation.</p>')) +
+      (me ? '<div class="sx-add"><textarea id="sxCm" class="sx-in" maxlength="500" placeholder="Add a comment" aria-label="Add a comment"></textarea><button class="btn primary sm" data-sx="post" data-id="' + esc(sid) + '">Post</button></div>'
+        : '<button class="btn ghost" data-sx="signin">Sign in to comment</button>') +
+      '<button class="btn ghost" data-closesheet>Close</button></div>';
+    return body;
+  }
+  function openCommentsSheet(sid) {
+    sheet(commentsHTML(sid));
   }
   function onReact(sid, kind) { if (me && LIVE) B.react(sid, kind).catch(function () {}); }
   function onSave(sid, on) { if (me && LIVE) B.save(sid, on).catch(function () {}); }
@@ -315,7 +330,7 @@
     if (a === 'signout') return B.signOut().then(function () { me = null; closeSheet(); rerender(); toast('Signed out'); });
     if (a === 'delete') return need(deleteSheet);
     if (a === 'deleteok') { if (v('sxDel').toUpperCase() !== 'DELETE') return toast('Type DELETE to confirm'); return B.deleteAccount().then(function () { me = null; var x = X(); Object.keys(x.S.reposts).forEach(function (k) { x.S.reposts[k].synced = false; }); x.saveReposts(); closeSheet(); rerender(); toast('Your account was deleted'); }).catch(function (er) { toast(er.message); }); }
-    if (a === 'post' || a === 'postx') { toast('Public comments are off. Use Private Note.'); return; }
+    if (a === 'post' || a === 'postx') { pendingCm = noDash(v('sxCm')).slice(0, 500); if (!pendingCm) return toast('Write a comment first'); if (!me) return signInSheet(); if (!me.guidelines_accepted_at) return glSheet(id); return postComment(id).then(function () { openCommentsSheet(id); }); }
     if (a === 'delcomment') return B.deleteComment(id).then(function () { cache = {}; X().refreshReader(); toast('Comment deleted'); });
   }, true);
 
@@ -324,6 +339,6 @@
     if (/access_token=/.test(location.hash)) B.takeRedirect(location.hash).then(function () { history.replaceState(null, '', location.pathname); afterAuth('Signed in with Google'); });
     if (isNative && P.App) P.App.addListener('appUrlOpen', function (ev) { if (ev && /auth-callback/.test(ev.url || '')) { if (P.Browser) P.Browser.close().catch(function () {}); B.takeRedirect(ev.url).then(function (okk) { if (okk) afterAuth('Signed in with Google'); }); } });
   }
-  window.VXSocial = { count: function (id) { return ccount[id] || 0; }, settingsHTML: settingsHTML, commentsHTML: commentsHTML, onReact: onReact, onSave: onSave, onRepost: onRepost, live: LIVE, user: function () { return me; } };
+  window.VXSocial = { count: function (id) { return ccount[id] || 0; }, settingsHTML: settingsHTML, commentsHTML: commentsHTML, openComments: openCommentsSheet, onReact: onReact, onSave: onSave, onRepost: onRepost, live: LIVE, user: function () { return me; } };
   setTimeout(function () { headerSync(); refreshMe().then(syncReposts); loadCounts(); }, 0);
 })();
