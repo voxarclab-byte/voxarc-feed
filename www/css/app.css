@@ -875,3 +875,12 @@ input[type=search]::-webkit-search-cancel-button,input[type=search]::-webkit-sea
 }
 .pi-soc.pi-react.on.like{border-color:rgba(255,107,53,.55);color:#FFB08A;background:rgba(255,107,53,.12)}
 .pi-soc.pi-react.on.dislike{border-color:rgba(180,180,180,.45);color:#CFCFCF;background:rgba(255,255,255,.06)}
+
+/* 1.3.5 native shell: hide web wordmark when Capacitor provides app name (avoid duplicate chrome). Keep mark + safe areas. */
+html.native-shell .brand-name{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+html.native-shell .brand{gap:0}
+html.native-shell #topbar{padding-top:max(10px, env(safe-area-inset-top));}
+.sx-vis{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:10px 0;background:#121212}
+.sx-vis legend{padding:0 4px;color:var(--orange);font-size:13px;font-weight:700}
+.sx-vis .sx-r{display:block;margin:8px 0}
+.sx-vis .sx-r small{display:block;color:var(--dim);font-weight:400;margin-top:2px}

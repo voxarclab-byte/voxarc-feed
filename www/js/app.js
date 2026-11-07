@@ -83,6 +83,7 @@
 
   var Cap = window.Capacitor;
   var isNative = !!(Cap && Cap.isNativePlatform && Cap.isNativePlatform());
+  if (isNative && document.documentElement) document.documentElement.classList.add('native-shell');
   var P = (Cap && Cap.Plugins) || {};
   function plugin(n) { return isNative && P[n] ? P[n] : null; }
 
@@ -637,13 +638,22 @@
     if (day < 14) return 'Source published ' + day + 'd ago';
     return 'Source published ' + fmtDate(iso);
   }
+  function normalizeScore10(v) {
+    // Always display /10. Legacy 0-100 impact_score values must never render as e.g. 84/10.
+    if (v == null || v === '' || !isFinite(+v)) return null;
+    var n = +v;
+    if (n > 10 && n <= 100) n = n / 10;
+    if (n < 0) n = 0;
+    if (n > 10) n = 10;
+    return n;
+  }
   function impactBadge(i) {
     var p = polOf(i), g = sigOf(i);
     var imp = p.importance_tier || g.importance || '';
-    var sc = p.impact_score_10; if (sc == null && g.impact_score != null) sc = (+g.impact_score) / 10;
+    var sc = normalizeScore10(p.impact_score_10 != null ? p.impact_score_10 : (g.impact_score != null ? (+g.impact_score) / 10 : null));
     if (!imp && sc == null) return '';
     var band = imp ? '<span class="pi-score-band">' + esc(imp) + '</span>' : '';
-    var num = (sc != null && isFinite(+sc)) ? '<span class="pi-score-n tabnum">' + (+sc).toFixed(1) + '</span>' : '';
+    var num = (sc != null) ? '<span class="pi-score-n tabnum">' + sc.toFixed(1) + '</span>' : '';
     return '<span class="pi-score ' + esc((imp || '').toLowerCase()) + '" title="Importance band and impact score /10 (separate from instrument tier 1-4)">' + band + num + '</span>';
   }
   function horizonOf(i) {
@@ -652,8 +662,8 @@
   }
   function scoreOf10(i) {
     var p = polOf(i), g = sigOf(i);
-    if (p.impact_score_10 != null) return +p.impact_score_10;
-    if (g.impact_score != null) return +g.impact_score / 10;
+    if (p.impact_score_10 != null) return normalizeScore10(p.impact_score_10);
+    if (g.impact_score != null) return normalizeScore10((+g.impact_score) / 10);
     return null;
   }
   function statusStripHTML(i) {
@@ -822,7 +832,7 @@
       ' \u00B7 Last verified ' + esc(fmtDate(verified)) +
       ' \u00B7 ' + nCorr + ' correction' + (nCorr === 1 ? '' : 's') + '</span>';
     if (sc != null) {
-      h += '<div class="pi-rubric"><div class="pi-rubric-h">Impact score <b class="tabnum">' + (+sc).toFixed(1) + '/10</b> <span class="pi-rubric-c">(' + esc(scConf) + ' confidence)</span></div><ul>';
+      var scN = normalizeScore10(sc); h += '<div class="pi-rubric"><div class="pi-rubric-h">Impact score <b class="tabnum">' + (scN == null ? 'n/a' : scN.toFixed(1)) + '/10</b> <span class="pi-rubric-c">(' + esc(scConf) + ' confidence)</span></div><ul>';
       var labels = { severity: 'Severity', geo_breadth: 'Countries affected', industry_breadth: 'Industries affected', proximity: 'Effective-date proximity', stage: 'Procedural stage' };
       Object.keys(labels).forEach(function (k) {
         var v = rubric[k];
@@ -1917,9 +1927,10 @@
         '<div class="ob-cta"><button class="btn primary" data-obnext>Continue</button></div>';
     } else if (step === 'stealth') {
       var vis = o.visibility || 'STEALTH';
-      h = '<div class="ob-body"><div class="ob-k">Visibility</div><h1 id="ob-h" tabindex="-1">Stealth Corporate Mode</h1><p class="ob-sub">Stealth is on by default. Public Comment, Cite and Tracked by stay off until you opt in later (not offered in this build). Watchlists, Private Notes, Forward and Helpful/Not Relevant are never public.</p><div class="ob-chips">' +
+      h = '<div class="ob-body"><div class="ob-k">Visibility</div><h1 id="ob-h" tabindex="-1">Stealth Corporate Mode</h1><p class="ob-sub">Stealth is on by default. You may opt into Public below so Find peers can list you and others can see your comments, reposts and follower lists. Watchlists, Private Notes, Forward, Ask history, Helpful/Not Relevant and whom you track are never public.</p><div class="ob-chips">' +
         '<button class="ob-opt' + (vis === 'STEALTH' ? ' on' : '') + '" data-ob="visibility" data-v="STEALTH" aria-pressed="' + (vis === 'STEALTH') + '">Stealth (recommended)<span class="ob-tick" aria-hidden="true">' + ICON.check + '</span></button>' +
-        '<button class="ob-opt' + (vis === 'PUBLIC' ? ' on' : '') + '" data-ob="visibility" data-v="PUBLIC" aria-pressed="' + (vis === 'PUBLIC') + '" disabled title="Public mode ships after server visibility checks">Public (not available yet)<span class="ob-tick" aria-hidden="true">' + ICON.check + '</span></button>' +
+        '<button class="ob-opt' + (vis === 'PUBLIC' ? ' on' : '') + '" data-ob="visibility" data-v="PUBLIC" aria-pressed="' + (vis === 'PUBLIC') + '">Public (opt-in)<span class="ob-tick" aria-hidden="true">' + ICON.check + '</span></button>' +
+        (vis === 'PUBLIC' ? '<p class="ob-note">Public lists you in Find peers and lets others see your comments, reposts and follower lists. Watchlists, Private Notes, Ask history and whom you track stay private.</p>' : '<p class="ob-note">Stealth is the default. You can opt into Public later in Profile → Edit profile.</p>') +
         '</div><p class="ob-sub">If you later use a company email, your employer policy may restrict public activity.</p></div>' +
         '<div class="ob-cta"><button class="btn primary" data-obdone>Save desk preferences</button></div>';
     } else {
@@ -1931,11 +1942,11 @@
   }
   function obToggle(kind, v) {
     if (kind === 'visibility') {
-      if (v !== 'STEALTH') { toast('Public mode is not available in this build'); return; }
-      S.ob.visibility = 'STEALTH';
-      var opts = document.querySelectorAll('#onboard [data-ob="visibility"]');
-      for (var n = 0; n < opts.length; n++) { var on = opts[n].dataset.v === 'STEALTH'; opts[n].classList.toggle('on', on); opts[n].setAttribute('aria-pressed', String(on)); }
-      haptic('LIGHT'); return;
+      if (v === 'PUBLIC' && S.ob.visibility !== 'PUBLIC') {
+        if (!window.confirm('Opt into Public profile? You will appear in Find peers and others can see your comments, reposts and follower lists. Watchlists, Private Notes, Ask history and whom you track stay private. You can switch back to Stealth anytime.')) return;
+      }
+      S.ob.visibility = (v === 'PUBLIC') ? 'PUBLIC' : 'STEALTH';
+      haptic('LIGHT'); renderOnboarding(0); return;
     }
     var a = S.ob[kind], k = a.indexOf(v);
     if (kind === 'roles') S.ob.roles = k >= 0 ? [] : [v]; else if (k >= 0) a.splice(k, 1); else a.push(v);
@@ -1959,7 +1970,7 @@
       store.set('vx.profile', S.profile);
     }
     if (!skipped) {
-      S.visibilityMode = (o.visibility === 'PUBLIC') ? 'STEALTH' : (o.visibility || 'STEALTH'); // PUBLIC not offered yet
+      S.visibilityMode = (o.visibility === 'PUBLIC') ? 'PUBLIC' : 'STEALTH';
       store.set('vx.visibilityMode', S.visibilityMode);
     }
     if (o.edit) {
@@ -2017,6 +2028,13 @@
     var m = $('#main'), y = m.scrollTop; render(); m.scrollTop = y; refreshReader();
   }
   function linkOf(i) { return safeUrl(i.signal && i.signal.source_url) || (trustOf(i) || {}).url || CFG.siteUrl; }
+  function shareUrlOf(i) {
+    // Prefer a stable Voxarc web deep link; fall back to primary source URL, then site.
+    var base = String(CFG.privacyUrl || 'https://voxarclab-byte.github.io/voxarc-feed-web/privacy.html').replace(/privacy\.html.*$/, '');
+    if (!base) base = 'https://voxarclab-byte.github.io/voxarc-feed-web/';
+    var app = base.replace(/\/?$/, '/') + 'index.html?s=' + encodeURIComponent(i.id);
+    return safeUrl(app) || linkOf(i) || CFG.siteUrl;
+  }
   function openCardComments(id) {
     if (window.VXSocial && window.VXSocial.openComments) return window.VXSocial.openComments(id);
     if (window.VXSocial && window.VXSocial.commentsHTML) { sheet(window.VXSocial.commentsHTML(id)); return; }
@@ -2046,9 +2064,10 @@
     var text = (comment ? comment + '\n\n' : '') + (i.signal && i.signal.crux ? String(i.signal.crux).replace(/\s*[\u2014\u2013]\s*/g, ', ') : i.title + '\n\n' + lead) + '\n\nVoxarc Lab policy signal, read more in Voxarc Feed.';
     haptic();
     var sh = plugin('Share');
-    if (sh) return sh.share({ title: i.title, text: text, url: linkOf(i), dialogTitle: 'Share signal' }).catch(function () {});
-    if (navigator.share) return navigator.share({ title: i.title, text: text, url: linkOf(i) }).catch(function () {});
-    if (navigator.clipboard) navigator.clipboard.writeText(text + '\n' + linkOf(i)).then(function () { toast('Copied to clipboard'); });
+    var url = shareUrlOf(i);
+    if (sh) return sh.share({ title: i.title, text: text, url: url, dialogTitle: 'Share signal' }).catch(function () {});
+    if (navigator.share) return navigator.share({ title: i.title, text: text, url: url }).catch(function () {});
+    if (navigator.clipboard) navigator.clipboard.writeText(text + '\n' + url).then(function () { toast('Copied to clipboard'); });
   }
   function setNotif(on) {
     var ln = plugin('LocalNotifications');
@@ -2340,6 +2359,11 @@
       S.booting = false;
       if (!booted) { booted = true; applyFs(); initNative(); }
       var wantContact = location.hash === '#contact';
+    try {
+      var qs = new URLSearchParams(location.search || '');
+      var deep = qs.get('s');
+      if (deep) S.pendingOpen = String(deep);
+    } catch (eDeep) {}
       if (!S.onboarded && S.items.length && !wantContact) startOnboarding(false);
       if (wantContact) { S.tab = 'settings'; S.setView = 'contact'; }
       render();
