@@ -4,7 +4,7 @@
   'use strict';
   var C = window.VX_SUPABASE || {};
   var LIVE = !!(C.url && C.anonKey && C.url.indexOf('YOUR-') < 0 && C.anonKey.indexOf('YOUR-') < 0);
-  var GOOGLE = !LIVE || C.googleEnabled === true; // demo shows it; live only once the OAuth client exists
+  var GOOGLE = C.googleEnabled === true; // never advertise Google until OAuth client is enabled in config
   var Cap = window.Capacitor, isNative = !!(Cap && Cap.isNativePlatform && Cap.isNativePlatform());
   var P = (Cap && Cap.Plugins) || {};
   var X = function () { return window.__vx; };

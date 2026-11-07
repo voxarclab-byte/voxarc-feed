@@ -124,12 +124,14 @@ with sync_playwright() as p:
     check('Discover people' not in st and acct.startswith('Sign in'), f'Settings does not lead with Discover people (first account row: "{acct}")')
     check('Find peers' not in st and 'Following feed' not in st, 'signed-out Settings hides Find peers / Following feed while publicSocial is off')
     check('Stealth Corporate Mode' in st and 'Helpful Signal / Not Relevant' in st, 'Settings Visibility shows Stealth default and private telemetry')
+    check('Google or email' not in st and 'Continue with Google' not in st, 'Settings does not promise Google while OAuth disabled')
     urls = pg.evaluate("[...document.querySelectorAll('[data-url]')].map(e=>e.dataset.url)")
     check(all(u.startswith('https://voxarclab.io') or u.startswith(G) for u in urls) and {G+'/privacy.html', 'https://voxarclab.io/terms', G+'/community-guidelines.html'} <= set(urls), f'settings links use the chosen URLs ({urls})')
     aj = open(os.path.join(WWW, 'js', 'app.js')).read(); check("contactUrl: 'https://voxarclab.io/contact'" in aj and 'contact.html' not in aj and 'hello@' not in aj, 'contact link is voxarclab.io/contact and no hello@ in app.js')
     sx(pg, '[data-sx=signin]'); s = pg.inner_text('#sheet')
     check('I agree to the Voxarc Community Guidelines and understand that harassment, defamatory remarks, and abusive content will lead to account termination.' in s, 'sign-up shows the required guidelines text')
     check('Follow analysts' not in s, 'sign-in pitch has no Follow analysts consumer copy')
+    check('Continue with Google' not in s and 'Google or email' not in s, 'sign-in sheet does not advertise Google while disabled')
     pg.fill('#sxName', 'Test Buyer'); pg.fill('#sxEmail', 'buyer@example.com'); pg.fill('#sxPw', 'longpassword1'); sx(pg, '[data-sx=emailup]')
     check(not demo(pg).get('me'), 'create account is blocked until the guidelines box is ticked')
     pg.check('#sxGl'); sx(pg, '[data-sx=emailup]', 600)
@@ -210,7 +212,7 @@ with sync_playwright() as p:
     # ---------- onboarding role ----------
     c, pg, errs = page(b); pg.evaluate("localStorage.removeItem('vx.onboarded')"); pg.reload(); pg.wait_for_timeout(1200)
 
-    check('Procurement or supply chain' in open(os.path.join(WWW, 'js', 'app.js')).read(), 'onboarding offers a Procurement or supply chain role'); c.close()
+    aj=open(os.path.join(WWW, 'js', 'app.js')).read(); check("id: 'procurement'" in aj and "id: 'supply_chain'" in aj and "id: 'legal'" in aj, 'onboarding offers procurement, supply_chain and legal roles'); c.close()
     # ---------- notifications: permission only when reminders are turned on ----------
     c, pg, errs = page(b, native=True)
     check(pg.evaluate('window.__perm') == 0, 'no notification prompt at launch')
@@ -252,6 +254,11 @@ with sync_playwright() as p:
             s, _ = rq('/rest/v1/reports', {'target_type': 'signal', 'target_id': 'e2e-test', 'reason': 'E2E test, ignore'}); check(s == 201, 'live: signed-out signal accuracy report accepted')
             s, _ = rq('/rest/v1/reports', {'target_type': 'comment', 'target_id': '1', 'reason': 'x'}); check(s in (401, 403), 'live: signed-out users cannot report comments')
             s, _ = rq('/rest/v1/rpc/delete_my_account', {}); check(s in (401, 403, 404), f'live: delete_my_account refuses anonymous callers ({s})')
+            s, profiles = rq('/rest/v1/profiles?select=id,handle,visibility_mode'); check(s == 200 and profiles == [], 'live: anon cannot list stealth profiles')
+            s, follows = rq('/rest/v1/follows?select=*'); check(s == 200 and follows == [], 'live: anon cannot enumerate follows')
+            s, pnotes = rq('/rest/v1/private_notes?select=*'); check(s == 200 and pnotes == [], 'live: anon cannot read private_notes')
+            s, wl = rq('/rest/v1/watchlists?select=*'); check(s == 200 and wl == [], 'live: anon cannot read watchlists')
+            s, reps = rq('/rest/v1/reposts?select=*'); check(s == 200 and reps == [], 'live: anon cannot read stealth-author reposts')
         except Exception as ex:
             check(False, f'live: suite aborted ({type(ex).__name__}: {ex})')
     else: notes.append('SKIP live suite: no credentials file')
