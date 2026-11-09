@@ -1,22 +1,25 @@
 #!/usr/bin/env python3
-"""1.3.6 taxonomy, coverage gate, orange banner and single Share Signal."""
+"""1.3.7 taxonomy, banner, Share Signal auth gate, followable Coming soon, Ask input."""
 import os, re, json, subprocess, unittest
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 def load_tax():
-    js = open(os.path.join(ROOT, 'www/js/taxonomy.js')).read()
     out = subprocess.check_output(['node', '-e',
         'global.window=global; eval(require("fs").readFileSync(process.argv[1],"utf8")); process.stdout.write(JSON.stringify({groups:window.VX_TAXONOMY, rec:window.VX_TOPIC_RECOMMENDED}))',
         os.path.join(ROOT, 'www/js/taxonomy.js')])
-    return json.loads(out), js
+    return json.loads(out)
 
 class TaxonomyTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.data, cls.src = load_tax()
+        cls.data = load_tax()
         cls.groups = cls.data['groups']
         cls.app = open(os.path.join(ROOT, 'www/js/app.js')).read()
+        cls.social = open(os.path.join(ROOT, 'www/js/social.js')).read()
         cls.html = open(os.path.join(ROOT, 'www/index.html')).read()
+        cls.css = open(os.path.join(ROOT, 'www/css/app.css')).read()
+        cls.styles = open(os.path.join(ROOT, 'android/app/src/main/res/values/styles.xml')).read()
+        cls.styles27 = open(os.path.join(ROOT, 'android/app/src/main/res/values-v27/styles.xml')).read()
 
     def test_twelve_groups_with_three_to_five_subtopics(self):
         self.assertEqual(len(self.groups), 12)
@@ -65,13 +68,57 @@ class TaxonomyTests(unittest.TestCase):
         self.assertNotIn('linkedin.com', self.app.lower())
         self.assertNotIn('twitter.com', self.app.lower())
         self.assertNotRegex(self.app, r'data-share="[^"]+"[^>]*>\s*(X|Facebook|LinkedIn|WhatsApp)')
-        # The crowded social row stays hidden if the class is still present.
-        css = open(os.path.join(ROOT, 'www/css/app.css')).read()
-        self.assertIn('.bcard .arow.social{display:none}', css)
+        self.assertIn('.bcard .arow.social{display:none}', self.css)
 
-    def test_coming_soon_is_not_followable_copy(self):
-        self.assertIn('Coming soon. Not live coverage.', self.app)
-        self.assertIn('Coming soon. This topic is not live coverage.', self.app)
+    def test_android_theme_has_no_action_bar(self):
+        self.assertIn('Theme.AppCompat.DayNight.NoActionBar', self.styles)
+        self.assertIn('parent="Theme.AppCompat.DayNight.NoActionBar"', self.styles)
+        self.assertIn('name="AppTheme" parent="Theme.AppCompat.DayNight.NoActionBar"', self.styles)
+        self.assertNotIn('DarkActionBar', self.styles)
+        # API 27+ overlay must keep NoActionBar parent (was the double-banner bug)
+        self.assertIn('parent="Theme.AppCompat.DayNight.NoActionBar"', self.styles27)
+        self.assertIn('windowActionBar">false', self.styles27)
+        self.assertIn('windowNoTitle">true', self.styles27)
+
+    def test_coming_soon_topics_are_followable(self):
+        # canonId returns any taxonomy group, not only active
+        self.assertIn('return g ? g.id : null', self.app)
+        self.assertNotIn("return g && g.status === 'active' ? g.id : null", self.app)
+        # Onboarding renders selectable cards for every group (no disabled soon div)
+        self.assertNotIn('ob-opt soon', self.app)
+        self.assertIn("You can also follow Coming soon topics", self.app)
+        # Manage topics always shows a switch
+        self.assertIn('Coming soon topics can be followed', self.app)
+        self.assertIn("data-follow=\"' + g.id + '\"", self.app)
+        # Empty desk copy
+        self.assertIn('Coverage for this topic is coming soon', self.app)
+        # No hard block toast for coming topics
+        self.assertNotIn('Coming soon. This topic is not live coverage.', self.app)
+
+    def test_share_signal_requires_account(self):
+        self.assertIn('function requireAuth', self.social)
+        self.assertIn('requireAuth: requireAuth', self.social)
+        self.assertIn("Sign in or create a free account to share a signal", self.app)
+        self.assertIn('window.VXSocial.requireAuth', self.app)
+        self.assertIn("!window.VXSocial.user()", self.app)
+        self.assertIn('pendingAfterAuth', self.social)
+        # Reading stays free: watch/follow desk does not require auth in share path only
+        self.assertIn('Reading stays free without an account', self.app)
+
+    def test_ask_input_is_editable_and_submittable(self):
+        self.assertIn('id="askQ"', self.app)
+        self.assertIn('data-asksend', self.app)
+        self.assertIn('function submitAsk', self.app)
+        self.assertIn("e.target.id === 'askQ'", self.app)
+        # Resize must not re-render while an input is focused (Android keyboard bug)
+        self.assertIn("ae.tagName === 'INPUT'", self.app)
+        self.assertIn('opens the keyboard via resize', self.app)
+        # Suggestion chips use gutter
+        self.assertIn('.sugg,.ask-sugg', self.css)
+        self.assertIn('var(--gutter)', self.css[self.css.find('.sugg,.ask-sugg'):self.css.find('.sugg,.ask-sugg')+120])
+        self.assertIn('pointer-events:none', self.css)
+
+    def test_coming_soon_is_not_blocking_copy(self):
         self.assertIn('Manage topics', self.app)
         self.assertIn('homeChipsHTML', self.app)
         self.assertNotIn("label: 'All' }", self.app)
@@ -79,14 +126,20 @@ class TaxonomyTests(unittest.TestCase):
     def test_versions(self):
         gradle = open(os.path.join(ROOT, 'android/app/build.gradle')).read()
         pbx = open(os.path.join(ROOT, 'ios/App/App.xcodeproj/project.pbxproj')).read()
-        self.assertIn('versionCode 18', gradle)
-        self.assertIn('versionName "1.3.6"', gradle)
+        cm = open(os.path.join(ROOT, 'codemagic.yaml')).read()
+        self.assertIn('versionCode 19', gradle)
+        self.assertIn('versionName "1.3.7"', gradle)
+        self.assertNotIn('versionCode 18', gradle)
+        self.assertNotIn('versionName "1.3.6"', gradle)
         self.assertNotIn('versionCode 17', gradle)
         self.assertNotIn('versionName "1.3.5"', gradle)
-        self.assertIn('MARKETING_VERSION = 1.3.6;', pbx)
-        self.assertIn('CURRENT_PROJECT_VERSION = 14;', pbx)
+        self.assertIn('MARKETING_VERSION = 1.3.7;', pbx)
+        self.assertIn('CURRENT_PROJECT_VERSION = 15;', pbx)
+        self.assertNotIn('MARKETING_VERSION = 1.3.6;', pbx)
+        self.assertNotIn('CURRENT_PROJECT_VERSION = 14;', pbx)
         self.assertNotIn('CURRENT_PROJECT_VERSION = 13;', pbx)
-        self.assertRegex(self.app, r"version:\s*'1\.3\.6'")
+        self.assertIn('FLOOR=15', cm)
+        self.assertRegex(self.app, r"version:\s*'1\.3\.7'")
 
     def test_no_new_fetch_and_for_you_string_kept(self):
         self.assertIn("{ id: 'all', label: 'For you'", self.app)
