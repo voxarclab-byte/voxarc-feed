@@ -142,7 +142,8 @@
   function loadCounts() { return B.commentCounts().then(function (m) { ccount = m || {}; rerender(); }).catch(function () {}); }
   function headerSync() {
     var h = document.getElementById('sxHead'); if (!h) return;
-    h.innerHTML = me ? '<button class="ct-btn sx-hb" data-sx="me" aria-label="Your profile">' + avatar(me) + '<span>Profile</span></button>' : '<button class="ct-btn sx-hb" data-sx="me">Sign in</button>';
+    var person = '<svg class="sx-person" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.2"/><path d="M5.5 19.2a6.5 6.5 0 0 1 13 0"/></svg>';
+    h.innerHTML = me ? '<button class="ct-btn sx-hb" data-sx="me" aria-label="Your profile">' + avatar(me) + '<span>Profile</span></button>' : '<button class="ct-btn sx-hb" data-sx="me" aria-label="Sign in">' + person + '<span>Sign in</span></button>';
   }
   function rerender() { headerSync(); var x = X(); if (!x) return; x.render(); x.refreshReader(); }
   function toast(m) { var x = X(); if (x) x.toast(m); }
