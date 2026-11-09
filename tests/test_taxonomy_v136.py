@@ -127,19 +127,27 @@ class TaxonomyTests(unittest.TestCase):
         gradle = open(os.path.join(ROOT, 'android/app/build.gradle')).read()
         pbx = open(os.path.join(ROOT, 'ios/App/App.xcodeproj/project.pbxproj')).read()
         cm = open(os.path.join(ROOT, 'codemagic.yaml')).read()
-        self.assertIn('versionCode 19', gradle)
-        self.assertIn('versionName "1.3.7"', gradle)
+        self.assertIn('versionCode 20', gradle)
+        self.assertIn('versionName "1.3.8"', gradle)
         self.assertNotIn('versionCode 18', gradle)
         self.assertNotIn('versionName "1.3.6"', gradle)
         self.assertNotIn('versionCode 17', gradle)
         self.assertNotIn('versionName "1.3.5"', gradle)
-        self.assertIn('MARKETING_VERSION = 1.3.7;', pbx)
-        self.assertIn('CURRENT_PROJECT_VERSION = 15;', pbx)
+        self.assertIn('MARKETING_VERSION = 1.3.8;', pbx)
+        self.assertIn('CURRENT_PROJECT_VERSION = 16;', pbx)
         self.assertNotIn('MARKETING_VERSION = 1.3.6;', pbx)
         self.assertNotIn('CURRENT_PROJECT_VERSION = 14;', pbx)
         self.assertNotIn('CURRENT_PROJECT_VERSION = 13;', pbx)
-        self.assertIn('FLOOR=15', cm)
-        self.assertRegex(self.app, r"version:\s*'1\.3\.7'")
+        self.assertIn('FLOOR=16', cm)
+        self.assertRegex(self.app, r"version:\s*'1\.3\.8'")
+
+    def test_full_cards_not_stripped_by_dense(self):
+        # Dense must not hide Checked / summary / anchors / cues / bookmark
+        self.assertNotIn("bcard pi dense\" data-open", self.app)  # old stripped template marker
+        self.assertIn('always render the full card', self.app)
+        self.assertIn('cardFull138', self.app)
+        self.assertIn('pi-checked', self.app)
+        self.assertIn('anchorsHTML(i)', self.app)
 
     def test_no_new_fetch_and_for_you_string_kept(self):
         self.assertIn("{ id: 'all', label: 'For you'", self.app)
