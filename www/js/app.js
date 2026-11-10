@@ -186,6 +186,7 @@
         var before = S.items.length, had = {}; S.items.forEach(function (x) { had[x.id] = 1; }); S.items = mergeFeeds(S.items, f.items).filter(isPublished);
         topicAlert(f.items.filter(function (x) { return x && !had[x.id] && inFollow(x); })); S.updated = new Date().toISOString(); if (f.generated && (!S.generated || f.generated > S.generated)) S.generated = f.generated; if (f.signalTrends) S.trends = f.signalTrends;
         if (Array.isArray(f.dataCards) && f.dataCards.length) S.cards = f.dataCards;
+        syncTopicStatus();
         store.set('vx.feedCache', { items: S.items, updated: S.updated, dataCards: S.cards, generated: S.generated, signalTrends: S.trends });
         render(); var n = S.items.length - before;
         if (n > 0) spotlightIndex();
@@ -315,6 +316,15 @@
     return { week: wk, text: parts.join(' \u00B7 ') };
   }
   function deskItems(t) { return S.items.filter(function (i) { return topicHit(i, t); }); }
+  // Coverage status is data-driven: a Coming soon group goes live as soon as the feed carries a signal tagged with its id
+  // (the signal pipeline tags items with taxonomy ids, Nov 10, 2026). No app release is needed when a topic goes live.
+  function syncTopicStatus() {
+    TAX.forEach(function (g) {
+      if (g.status === 'active' && !g.liveFromFeed) return;
+      var live = S.items.some(function (i) { return (i.topics || []).indexOf(g.id) >= 0; });
+      if (live) { g.status = 'active'; g.liveFromFeed = true; } else if (g.liveFromFeed) { g.status = 'coming'; g.liveFromFeed = false; }
+    });
+  }
   // A desk's data cards: from the feed's dataCards (each lists its desks), else the same cards attached to briefings.
   function deskCards(t) {
     var key = canonKey(t);
@@ -2536,6 +2546,7 @@
       S.generated = validFeed(bundled) ? bundled.generated : null; if (cache && cache.generated && (!S.generated || cache.generated > S.generated)) S.generated = cache.generated;
       S.trends = validFeed(bundled) && bundled.signalTrends ? bundled.signalTrends : null;
       S.items = mergeFeeds(validFeed(bundled) ? bundled.items : [], cache && Array.isArray(cache.items) ? cache.items : []).filter(isPublished);
+      syncTopicStatus();
       S.saved = Array.isArray(r[2]) ? r[2] : []; S.read = r[3] || {}; if (cache && cache.updated) S.updated = cache.updated;
       if (r[4]) for (var k in r[4]) S.prefs[k] = r[4][k];
       S.reactions = r[5] && typeof r[5] === 'object' ? r[5] : {}; Object.keys(S.reactions).forEach(function (k) { var v = S.reactions[k]; if (v === 'amused' || v === 'like') S.reactions[k] = typeof v === 'object' ? v : { r: 'useful', t: Date.now() }; if (v && v.r === 'amused') v.r = 'useful'; if (v && v.r === 'like') v.r = 'useful'; }); Object.keys(S.reactions).forEach(function (k) { if (S.reactions[k] === 'amused') S.reactions[k] = 'useful'; });
