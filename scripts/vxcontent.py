@@ -18,6 +18,40 @@ ORDER = ['arctic', 'ai', 'minerals', 'geo']
 KICK = {'arctic': 'Arctic', 'ai': 'AI Policy', 'minerals': 'Critical Minerals', 'geo': 'Geoeconomics'}
 
 
+# Approved taxonomy groups beyond the four legacy desks (www/js/taxonomy.js ids). An item joins a group when its
+# title names the group's subject, or its text does so at least `need` times. Official documents use need=2,
+# Voxarc's own analysis posts need=3 (longer texts).
+TAXO_RX = {
+    'ai-investment-infrastructure': r'data[- ]cent(?:er|re)s?|hyperscale|\bcompute (?:capacity|infrastructure|cluster)|\bGPUs?\b|AI (?:infrastructure|factor(?:y|ies)|gigafactor|compute|investment)|sovereign (?:AI|compute)|supercomput',
+    'energy-power': r'\bnuclear\b|reactor|spent fuel|uranium|electric (?:grid|power|utilit)|power (?:grid|plant|generation|sector|market)|\bgrid\b|transmission line|liquefied natural gas|\bLNG\b|natural gas pipeline|hydropower|wind turbine|offshore wind|photovoltaic|solar (?:cell|module|energy)|energy storage|generating station',
+    'trade-sanctions': r'sanction|\bOFAC\b|tariff|\bduties\b|section 232|section 301|adjusting imports|export control|export administration|entity list|listed entities|end-user control|de minimis|importers? of record|customs|forced labor|\bUFLPA\b|restrictive measures|dual-use|trade (?:agreement|remedy|measures|relief)|market access',
+    'strategic-supply-chains': r'supply[- ]chains?|maritime|shipbuilding|deepwater port|\bports?\b (?:infrastructure|of entry|terminal|authority)|terminal 2|shipping (?:route|lane)|freight|logistics|stockpil|critical (?:material|mineral)s? list|industrial (?:base|inputs|machinery)|trade corridor',
+    'defense-technology': r'defen[cs]e (?:production|procurement|acquisition|industr|investment|technolog|cooperation|readiness|projects?|research)|office of naval research|\bDFARS\b|munitions|unmanned|\bdrones?\b|counter-UAS|\bmilitary\b|armed forces|\bNATO\b|\bnavy\b|naval|warship|frigate|submarine|fighter jet',
+    'semiconductors': r'semiconductor|microelectronic|\bchips?\b|\bDRAM\b|integrated circuit|\bwafers?\b|lithography|foundr(?:y|ies)|chipmak|gallium|germanium',
+    'economic-security': r'outbound investment|\bCFIUS\b|foreign investment|investment (?:security|screening)|securities investments|economic security|defense production act|industrial (?:policy|strategy|incentive)|national interest project|project of national interest|sovereign wealth',
+    'cyber-digital-sovereignty': r'cyber|critical infrastructure security|information security|data security|sensitive personal data|data (?:locali[sz]ation|residency|access and use|act)|sovereign cloud|digital (?:sovereignty|infrastructure|identity)|\bcloud\b|ransomware',
+    'space-satellites': r'\bspace\b|satellite|launch (?:vehicle|site|licens)|reentry|atmospheric return|orbital|\borbit\b|remote sensing|earth observation|spaceport|canadarm|flight safety limits|flight abort',
+}
+TAXO_IDS = list(TAXO_RX)
+
+
+def taxo_topics(title, text='', need=2):
+    """Approved taxonomy group ids this item belongs to (beyond arctic / ai / minerals / geo)."""
+    out = []
+    for gid, rx in TAXO_RX.items():
+        if re.search(rx, title or '', re.I) or len(re.findall(rx, text or '', re.I)) >= need: out.append(gid)
+    return out
+
+
+def add_taxo(item, need=2):
+    """Append approved taxonomy group ids to item['topics'] (legacy topics stay first). Returns the ids added."""
+    tps = [t for t in (item.get('topics') or []) if t not in TAXO_RX]
+    text = ' '.join([item.get('summary') or '', (item.get('body') or '')[:2500]])
+    add = taxo_topics(item.get('title') or '', text, need)
+    item['topics'] = tps + add
+    return add
+
+
 def topic_scores(text):
     return {n: len(re.findall(rx, text or '', re.I)) for n, rx in TOPIC_RX.items()}
 
