@@ -42,7 +42,7 @@ workflows:
           # ASC had uploaded through build 13. 1.3.5 / vc17 was rejected internally and must not ship.
           # This build is 1.3.9. Never reuse a CFBundleVersion at or below 16 (1.3.8 build 16 is in App Review).
           cd ios/App
-          FLOOR=17
+          FLOOR=18
           BN="${BUILD_NUMBER:-$FLOOR}"
           if [ "$BN" -le 13 ]; then BN=$FLOOR; fi
           if [ "$BN" -lt "$FLOOR" ]; then BN=$FLOOR; fi
