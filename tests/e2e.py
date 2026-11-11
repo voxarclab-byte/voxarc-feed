@@ -98,8 +98,8 @@ with sync_playwright() as p:
     check(pg.locator('#reader .pi-actions.pinbar [data-flag]').count() == 0, 'Flag not duplicated on dock')
     check(pg.locator('#reader .pi-social').count() == 0, 'duplicate desk social row removed')
     check(pg.locator('#reader .pi-actions.pinbar [data-watch]').count() == 1, 'detail dock offers Watch')
-    sxforce(pg, '#reader [data-moredesk]'); check(pg.locator('#sheet [data-forward]').count() == 1 and pg.locator('#sheet [data-privnote]').count() == 1, 'More sheet offers Forward and Private Note'); check(pg.locator('#sheet [data-sigfb]').count() == 2, 'More sheet offers Helpful Signal and Not Relevant'); check(pg.locator('#sheet [data-citepriv]').count() == 1 and pg.locator('#sheet [data-citepub]').count() == 0, 'More sheet offers private Cite & Annotate only (public gated)'); check('Private Desk' in pg.inner_text('#sheet') and 'Save to Team' not in pg.inner_text('#sheet'), 'More Cite label is Private Desk not Save to Team'); sx(pg, '#sheet [data-closesheet]')
-    check(pg.locator('#reader .sx-cm').count() == 0, 'public Comments section removed from detail')
+    sxforce(pg, '#reader [data-moredesk]'); check(pg.locator('#sheet [data-forward]').count() == 1 and pg.locator('#sheet [data-privnote]').count() == 1, 'More sheet offers Forward and Private Note'); check(pg.locator('#sheet [data-sigfb]').count() == 2, 'More sheet offers Helpful Signal and Not Relevant'); check(pg.locator('#sheet [data-citepriv]').count() == 1 and pg.locator('#sheet [data-citepub]').count() == 1, 'More sheet offers private and public Cite since public social is on'); check('Private Desk' in pg.inner_text('#sheet') and 'Save to Team' not in pg.inner_text('#sheet'), 'More Cite label is Private Desk not Save to Team'); sx(pg, '#sheet [data-closesheet]')
+    check(pg.locator('#reader .sx-cm').count() == 1 and pg.locator('#reader #sxCm').count() == 0, 'public comments section is visible and Stealth has no composer')
     check(pg.locator('#reader .pi-rubric').count() > 0 or '/10' in pg.inner_text('#reader'), 'detail audit shows impact score breakdown')
     check(pg.locator('#reader .phero:visible').count() == 0 if False else pg.locator('#reader .phero').count() == 0, 'detail has no stock photo hero')
     check('min read' not in pg.inner_text('#reader').lower(), 'detail has no min-read byline')
@@ -123,7 +123,7 @@ with sync_playwright() as p:
     acct = pg.evaluate("(document.querySelector('#main .group-h + .group .cell .l')||{}).innerText||''").split('\n')[0]
     check('Discover people' not in st and acct.startswith('Sign in'), f'Settings does not lead with Discover people (first account row: "{acct}")')
     check('Find peers' not in st and 'Following feed' not in st, 'signed-out Settings hides Find peers / Following feed while publicSocial is off')
-    check('Stealth Corporate Mode' in st and 'Stealth is on by default' in st and 'Helpful Signal / Not Relevant' in st, 'Settings Visibility shows natural Stealth default copy')
+    check('Stealth Corporate Mode' in st and 'On by default' in st and 'Helpful Signal / Not Relevant' in st, 'Settings Visibility shows Stealth on by default')
     check('Google or email' not in st and 'Continue with Google' not in st, 'Settings does not promise Google while OAuth disabled')
     urls = pg.evaluate("[...document.querySelectorAll('[data-url]')].map(e=>e.dataset.url)")
     check(all(u.startswith('https://voxarclab.io') or u.startswith(G) for u in urls) and {G+'/privacy.html', 'https://voxarclab.io/terms', G+'/community-guidelines.html'} <= set(urls), f'settings links use the chosen URLs ({urls})')
@@ -144,7 +144,7 @@ with sync_playwright() as p:
     sid = pg.evaluate("((document.querySelector('#main .bcard.pi[data-open], #main .bcard[data-open]')||{}).dataset||{}).open||null")
     if not sid: raise SystemExit('no signal card on feed after reload')
     pg.evaluate(f"window.__vx.openArticle('{sid}')"); pg.wait_for_timeout(900)
-    check(pg.locator('#reader .sx-cm, #reader [data-cm], #reader #sxCm').count() == 0, 'no comment composer or comments list on detail')
+    check(pg.locator('#reader .sx-cm').count() == 1 and pg.locator('#reader #sxCm').count() == 0, 'signed-in Stealth shows the comments section without a composer')
     sxforce(pg, '#reader [data-moredesk]'); check('More actions' in pg.inner_text('#sheet'), 'More sheet opens')
     check(pg.locator('#sheet [data-privnote]').count() == 1, 'Private Note in More sheet')
     sx(pg, '#sheet [data-privnote]'); check('Private Note' in pg.inner_text('#sheet'), 'private note sheet opens')
@@ -154,12 +154,13 @@ with sync_playwright() as p:
     pg.evaluate("document.querySelector('[data-tab=settings]')&&document.querySelector('[data-tab=settings]').click()"); pg.wait_for_timeout(300)
     if pg.locator('[data-sx=signout]').count():
         sx(pg, '[data-sx=signout]'); pg.wait_for_timeout(400)
-    pg.evaluate("localStorage.removeItem('vx.demo'); localStorage.removeItem('vx.session');")
+    pg.evaluate("localStorage.removeItem('vx.demo'); localStorage.removeItem('vx.session'); localStorage.removeItem('vx.watchlist');")
+    pg.reload(); pg.wait_for_timeout(1600)
     pg.evaluate("document.querySelector('[data-tab=feed]')&&document.querySelector('[data-tab=feed]').click()"); pg.wait_for_timeout(500)
     sid2 = pg.evaluate("((document.querySelector('#main .bcard[data-open]')||{}).dataset||{}).open")
     check(bool(sid2), 'signed-out feed still shows public signal cards')
     pg.evaluate(f"window.__vx.openArticle('{sid2}')"); pg.wait_for_timeout(700)
-    check(pg.locator('#reader .sx-cm, #reader [data-cm]').count() == 0, 'signed-out: no public comment UI')
+    check(pg.locator('#reader .sx-cm').count() == 1 and pg.locator('#reader #sxCm').count() == 0 and 'Sign in to comment' in pg.inner_text('#reader'), 'signed-out comments ask for sign-in and do not open a composer')
     pg.wait_for_timeout(400)
     # pinbar is appended at end of #reader; wait until dock is present after openArticle
     try:
@@ -167,13 +168,15 @@ with sync_playwright() as p:
     except Exception:
         pass
     wcount = pg.locator('#reader .pi-actions.pinbar [data-watch]').count()
-    check(wcount >= 1, f'signed-out: local Watch available without sign-in wall (found {wcount})')
+    check(wcount >= 1, f'signed-out Watch button is on the detail dock (found {wcount})')
     # Click Watch but restore prior state afterward so later suite checks stay deterministic
     if wcount:
         snap = pg.evaluate("localStorage.getItem('vx.watchlist')")
         sxforce(pg, '#reader .pi-actions.pinbar [data-watch]'); pg.wait_for_timeout(350)
-        check(pg.locator('#sheet [data-sx=signin]').count() == 0, 'Watch did not open Sign in sheet')
-        check(pg.evaluate("!!(JSON.parse(localStorage.getItem('vx.watchlist')||'{}'))"), 'Watch wrote local watchlist store')
+        check(pg.locator('#sheet [data-sx="emailin"]').count() == 1, 'Watch opens sign-in before saving')
+        check(not pg.evaluate(f"!!(JSON.parse(localStorage.getItem('vx.watchlist')||'{{}}')['{sid2}'])"), 'Watch does not save before sign-in')
+        pg.fill('#sxEmail', 'reader@example.com'); pg.fill('#sxPw', 'longpassword1'); sx(pg, '[data-sx=emailin]', 700)
+        check(pg.evaluate(f"!!(JSON.parse(localStorage.getItem('vx.watchlist')||'{{}}')['{sid2}'])"), 'Watch saves after sign-in')
         pg.evaluate("""(s)=>{ if(s==null) localStorage.removeItem('vx.watchlist'); else localStorage.setItem('vx.watchlist', s); const x=window.__vx; if(x&&x.S){ try{x.S.watchlist=s?JSON.parse(s):{};}catch(e){x.S.watchlist={}} } }""" , snap)
         pg.wait_for_timeout(100)
     sxforce(pg, '#reader [data-moredesk]')
@@ -182,7 +185,7 @@ with sync_playwright() as p:
     check(pg.evaluate(f"!!(JSON.parse(localStorage.getItem('vx.signalFeedback')||'{{}}')['{sid2}'])"), 'Helpful Signal stored privately on device')
     fb = pg.evaluate(f"JSON.parse(localStorage.getItem('vx.signalFeedback')||'{{}}')['{sid2}']")
     check(isinstance(fb, dict) and fb.get('private') is True, 'Helpful Signal marked private:true')
-    check(pg.evaluate("!(window.__vx.CFG.flags.publicSocial)"), 'CFG.flags.publicSocial is false (public social gated)')
+    check(pg.evaluate("!!(window.__vx.CFG.flags.publicSocial)"), 'CFG.flags.publicSocial is on since 1.4.0')
     pg.evaluate("window.__vx.closeSheet&&window.__vx.closeSheet(); document.querySelector('[data-back]')&&document.querySelector('[data-back]').click()"); pg.wait_for_timeout(300)
 
     # Account deletion still clears local demo identity

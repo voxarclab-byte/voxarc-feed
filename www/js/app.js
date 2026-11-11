@@ -585,10 +585,17 @@
     ai: '<rect width="120" height="150" fill="#111"/><g fill="#222"><rect x="10" y="20" width="28" height="120"/><rect x="46" y="20" width="28" height="120"/><rect x="82" y="20" width="28" height="120"/></g><g fill="#FF6B35"><circle cx="16" cy="34" r="2"/><circle cx="52" cy="54" r="2"/><circle cx="88" cy="40" r="2"/><circle cx="16" cy="80" r="2"/><circle cx="52" cy="104" r="2"/><circle cx="88" cy="92" r="2"/></g><g stroke="#333"><path d="M12 46h24M48 70h24M84 60h24M12 96h24M48 118h24M84 110h24"/></g>',
     geo: '<rect width="120" height="150" fill="#2b2f3a"/><rect y="100" width="120" height="50" fill="#1a2230"/><g><rect x="8" y="80" width="22" height="10" fill="#FF6B35"/><rect x="30" y="80" width="22" height="10" fill="#3b6e8f"/><rect x="8" y="90" width="22" height="10" fill="#8a8f94"/><rect x="30" y="90" width="22" height="10" fill="#c0392b"/><rect x="60" y="86" width="22" height="14" fill="#3b6e8f"/></g><path d="M90 100V30h4v70M70 34h40" stroke="#d0a040" stroke-width="3" fill="none"/><path d="M100 34v24" stroke="#999"/>'
   };
+  function topicPhotoFor(i) {
+    var ids = (i.topics || []).map(function (t) { return canonId(t) || t; });
+    ids.push(category(i));
+    for (var k = 0; k < ids.length; k++) if (TOPIC_PHOTO[ids[k]]) return TOPIC_PHOTO[ids[k]];
+    return TOPIC_PHOTO.geo;
+  }
   function thumbHTML(i) {
     if (i.image && safeUrl(i.image)) return '<img class="hthumb" src="' + esc(i.image) + '" alt="">';
     if (localPhoto(i)) return '<img class="hthumb" src="' + esc(i.photo.src) + '" alt="" loading="lazy" decoding="async">';
-    return '<svg class="hthumb" viewBox="0 0 120 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' + (TOPIC_ART[category(i)] || TOPIC_ART.geo) + '</svg>';
+    var src = topicPhotoFor(i);
+    return src ? '<img class="hthumb" src="' + esc(src) + '" alt="">' : '<svg class="hthumb" viewBox="0 0 120 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' + (TOPIC_ART[category(i)] || TOPIC_ART.geo) + '</svg>';
   }
   function localPhoto(i) { return i.photo && /^img\/photos\/[a-z0-9-]+\.webp$/.test(i.photo.src || '') ? i.photo : null; }
   function photoHeroHTML(i) {
@@ -1033,28 +1040,59 @@
     saveNotes(); closeSheet(); toast('Saved to Private Desk on this device — not sent to a team'); haptic(); render(); if (S.current === id) refreshReader();
   }
 
-  function exportPdf(id) {
-    var i = byId(id); if (!i) return;
-    var p = polOf(i), g = sigOf(i);
-    var el = document.getElementById('printBrief');
-    if (!el) { el = document.createElement('div'); el.id = 'printBrief'; document.body.appendChild(el); }
-    var rows = [
+  function pdfStamp() { return 'Generated ' + new Date().toISOString().slice(0, 16).replace('T', ' ') + ' UTC'; }
+  function signalSections(i) {
+    var p = polOf(i), g = sigOf(i), w = soWhatOf(i);
+    var fields = [
       ['Instrument', p.instrument_type], ['Stage', p.procedural_stage], ['Jurisdiction', p.jurisdiction],
       ['HS code', p.hs_code], ['ECCN', p.eccn], ['Effective', p.effective_date],
-      ['Primary source', p.primary_source_type], ['Docket', p.docket_url], ['Confidence', p.confidence]
-    ].filter(function (x) { return x[1]; }).map(function (x) { return '<div class="print-sec"><h5>' + esc(x[0]) + '</h5><div>' + esc(String(x[1])) + '</div></div>'; }).join('');
-    el.innerHTML = '<div class="print-brand"><span>Voxarc Lab</span><b>Signal Brief</b></div>' +
-      '<h1 class="print-h">' + esc(mechTitle(i)) + '</h1>' +
-      '<p class="print-meta">' + esc(fmtDate(i.published)) + (p.jurisdiction ? ' · ' + esc(p.jurisdiction) : '') + '</p>' +
-      '<div class="print-sec"><h5>What changed</h5><div>' + esc(p.body || g.crux || i.summary) + '</div></div>' +
-      '<div class="print-sec"><h5>Impact</h5><div>' + esc(impactLine(i)) + '</div></div>' + rows +
-      '<p class="print-foot">Prepared by Voxarc Lab. For information only. Not legal advice. No warranty or obligation; non-binding.</p>';
-    try { window.print(); } catch (e) {}
-    // Also offer share of the text brief
-    var text = 'Voxarc Lab Signal Brief\n' + mechTitle(i) + '\n\n' + (p.body || g.crux || '') + '\n\nImpact: ' + impactLine(i) +
-      (p.docket_url ? '\nDocket: ' + p.docket_url : '') + '\n\nFor information only. Not legal advice. No warranty or obligation; non-binding.';
-    if (navigator.share) { try { navigator.share({ title: mechTitle(i), text: text }); } catch (e2) {} }
-    toast('PDF brief ready (print or share)');
+      ['Primary source', p.primary_source_type], ['Docket', p.docket_url]
+    ].filter(function (x) { return x[1]; }).map(function (x) { return x[0] + ': ' + x[1]; }).join('. ');
+    var sources = (i.sources || []).map(function (s) {
+      return [s.publisher, s.date, s.title, s.url].filter(Boolean).join(' | ');
+    }).join(' ');
+    return [
+      { h: 'What changed', body: (w && w.changed) || p.body || g.crux || i.summary || '' },
+      { h: 'Why it matters', body: (g.so_what || i.summary || '') },
+      { h: 'Who it affects', body: (w && w.who) || '' },
+      { h: 'What to watch', body: (w && w.watch) || g.watch_next || '' },
+      { h: 'Record', body: fields },
+      { h: 'Sources', body: sources }
+    ];
+  }
+  function exportPdf(id) {
+    var i = byId(id); if (!i || !window.VXPdf) return;
+    var p = polOf(i);
+    var title = mechTitle(i);
+    var pages = window.VXPdf.paginate('Signal brief', title, [{ h: 'Published', body: fmtDate(i.published) + (p.jurisdiction ? ' | ' + p.jurisdiction : '') }].concat(signalSections(i)), pdfStamp());
+    var name = 'voxarc-' + String(id).replace(/[^a-z0-9-]+/gi, '').slice(0, 40) + '.pdf';
+    window.VXPdf.deliver(window.VXPdf.build(pages), name, title);
+    toast('PDF ready to save or share');
+  }
+  function exportBrief() {
+    if (!window.VXPdf) return;
+    var savedQ = S.query, savedTopic = S.topic;
+    if (S.tab === 'signals') S.query = '';
+    var list = filtered(S.items);
+    S.query = savedQ; S.topic = savedTopic;
+    if (S.tab === 'signals' && S.sigQuery) {
+      var sq = S.sigQuery.trim().toLowerCase();
+      list = list.filter(function (i) {
+        var p = polOf(i);
+        var hay = [i.title, i.summary, p.jurisdiction || '', (i.topics || []).join(' ')].join(' ').toLowerCase();
+        return sq.split(/\s+/).every(function (w) { return w && hay.indexOf(w) >= 0; });
+      });
+    }
+    list = list.slice(0, 20);
+    var title = S.topic && S.topic !== 'all' ? topicLabel(S.topic) : (S.tab === 'signals' ? 'Signals' : 'Your desk');
+    var sections = [{ h: 'As of', body: asOfText() + '. ' + list.length + ' signal' + (list.length === 1 ? '' : 's') + ' from the current feed.' }];
+    list.forEach(function (i, n) {
+      var p = polOf(i), src = (i.sources || [])[0];
+      sections.push({ h: (n + 1) + '. ' + mechTitle(i), body: [fmtDate(i.published), p.jurisdiction, i.summary, src ? ('Source: ' + src.publisher + (src.date ? ', ' + src.date : '')) : ''].filter(Boolean).join(' | ') });
+    });
+    var pages = window.VXPdf.paginate('Desk brief', title, sections, pdfStamp());
+    window.VXPdf.deliver(window.VXPdf.build(pages), 'voxarc-desk.pdf', title);
+    toast('Desk PDF ready to save or share');
   }
   function flagLegal(id) {
     var i = byId(id); if (!i) return;
@@ -1082,10 +1120,17 @@
     }
     toast('Flag ready to send');
   }
+  function needAccount(why, fn) {
+    if (window.VXSocial && !window.VXSocial.user()) return window.VXSocial.requireAuth(why, fn);
+    fn();
+  }
   function toggleWatch(id) {
     S.watchlist = S.watchlist || {};
+    if (window.VXSocial && !window.VXSocial.user()) {
+      return needAccount('Sign in or create a free account to save this signal. Reading stays free without an account.', function () { toggleWatch(id); });
+    }
     var i = byId(id), p = polOf(i || {});
-    if (S.watchlist[id]) { delete S.watchlist[id]; saveWatch(); toast('Removed from Watchlist'); render(); if (S.current === id) refreshReader(); return; }
+    if (S.watchlist[id]) { delete S.watchlist[id]; saveWatch(); if (window.VXSocial && window.VXSocial.onWatch) window.VXSocial.onWatch(id, false); if (window.VXSocial && window.VXSocial.onSave) window.VXSocial.onSave(id, false); toast('Removed from Watchlist'); render(); if (S.current === id) refreshReader(); return; }
     S.watchlist[id] = {
       v: 1, storyId: id, hs_code: p.hs_code || null, eccn: p.eccn || null, jurisdiction: p.jurisdiction || null,
       title: mechTitle(i), createdAt: new Date().toISOString()
@@ -1098,6 +1143,8 @@
         Capacitor.Plugins.LocalNotifications.schedule({ notifications: [{ id: Math.abs(hashCode(id)) % 100000 + 20000, title: 'Voxarc Lab Watchlist', body: body, schedule: { at: new Date(Date.now() + 1500) } }] });
       }
     } catch (e) {}
+    if (window.VXSocial && window.VXSocial.onWatch) window.VXSocial.onWatch(id, true, S.watchlist[id]);
+    if (window.VXSocial && window.VXSocial.onSave) window.VXSocial.onSave(id, true);
     toast('Added to Watchlist'); haptic(); render(); if (S.current === id) refreshReader();
   }
   function hashCode(str) { var h = 0; for (var i = 0; i < str.length; i++) h = ((h << 5) - h) + str.charCodeAt(i) | 0; return h; }
@@ -1256,7 +1303,10 @@
     'strategic-supply-chains': 'img/photos/geo-port.webp',
     semiconductors: 'img/photos/ai-chip.webp',
     'economic-security': 'img/photos/geo-capitol.webp',
-    geo: 'img/photos/geo-eu.webp'
+    geo: 'img/photos/geo-eu.webp',
+    'defense-technology': 'img/photos/defense-technology.webp',
+    'cyber-digital-sovereignty': 'img/photos/cyber-sovereignty.webp',
+    'space-satellites': 'img/photos/space-satellites.webp'
   };
   function globeSVG() {
     return '<div class="hh-globe" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><radialGradient id="hg" cx="40%" cy="35%" r="65%"><stop offset="0" stop-color="#FFB088"/><stop offset=".45" stop-color="#E0541A"/><stop offset="1" stop-color="#7A240C"/></radialGradient></defs>' +
@@ -1301,7 +1351,7 @@
       '<header class="tb brief-h"><div class="bk">Your desk</div><h1 id="sig-h" tabindex="-1">Intelligence desk</h1><p>' + esc(asOfText()) + '</p></header>' +
       '<div class="searchwrap"><label class="search">' + ICON.search + '<input id="q" type="search" placeholder="Search topics, signals, sources" aria-label="Search" value="' + esc(S.query) + '" autocomplete="off" enterkeyhint="search"></label></div>' +
       filterBarHTML() +
-      '<section class="btier" aria-labelledby="bt-feed"><div class="bth"><h2 id="bt-feed">Signals</h2><span>' + flat.length + ' matching</span></div>' +
+      '<section class="btier" aria-labelledby="bt-feed"><div class="bth"><h2 id="bt-feed">Signals</h2><button type="button" class="sec-link" data-pdfbrief="1">Export PDF</button></div>' +
       (flat.length ? flat.map(function (i, n) { return piCardHTML(i, n === 0 ? 'lead' : (n === 1 ? 'next' : '')); }).join('') : '<p class="bempty">No signals match these filters.</p>') +
       '</section>' + topicsGridHTML() + coverageHTML() + '<button class="bmore" data-tab="signals">All signals</button>';
   }
@@ -1560,9 +1610,9 @@
         return S.saved.indexOf(b.id) - S.saved.indexOf(a.id);
       });
     }
-    var h = '<section class="home-hero"><div class="hh-copy"><h1>Stay ahead<br><em>of what matters.</em></h1><p>Watchlists stay on this device. Topics you follow are below, with any signal you are watching.</p></div>' + globeSVG() + '</section>' +
+    var h = '<section class="home-hero"><div class="hh-copy"><h1>Stay ahead<br><em>of what matters.</em></h1><p>Your watchlist is private to your account. It is not public. Topics you follow stay on this device.</p></div>' + globeSVG() + '</section>' +
       topicsGridHTML().replace('>Topics<', '>My watchlist<') +
-      '<div class="section-h"><h2>Watchlist' + (notes ? ' \u00B7 Private Notes' : '') + '</h2><span>' + list.length + ' on this device \u00B7 private by default</span></div>';
+      '<div class="section-h"><h2>Watchlist' + (notes ? ' \u00B7 Private Notes' : '') + '</h2><span>' + list.length + ' private to your account</span></div>';
         h += '<div class="segbar" role="tablist"><button role="tab" data-savedview="saved" aria-selected="' + (!notes) + '" class="' + (notes ? '' : 'on') + '">Watching \u00B7 ' + Object.keys(S.watchlist || {}).length + '</button>' +
       '<button role="tab" data-savedview="notes" aria-selected="' + notes + '" class="' + (notes ? 'on' : '') + '">Private Notes \u00B7 ' + Object.keys(S.privateNotes || {}).length + '</button></div>';
     if (!notes) h += watchRulesHTML();
@@ -1877,7 +1927,7 @@
     var h = '<header class="tb"><h1>Signals</h1><p>' + list.length + ' signals \u00B7 ' + esc(asOfText()) + '</p></header>' +
       '<div class="searchwrap"><label class="search">' + ICON.search + '<input id="sigQ" type="search" placeholder="Search signals, topics, regions" aria-label="Search signals, topics, regions" value="' + esc(S.sigQuery) + '" autocomplete="off" enterkeyhint="search"></label></div>' +
       quick + sigControlsHTML() + trendHTML() +
-      '<div class="section-h"><h2>' + (S.sigSort === 'top' ? 'Top Signals' : 'Latest signals') + '</h2><span>' + list.length + ' shown</span></div><span id="unread-l" hidden>Unread</span>';
+      '<div class="section-h"><h2>' + (S.sigSort === 'top' ? 'Top Signals' : 'Latest signals') + '</h2><button type="button" class="sec-link" data-pdfbrief="1">Export PDF</button></div><span id="unread-l" hidden>Unread</span>';
     return h + (list.length ? list.map(function (i, n) { return i.signal ? piCardHTML(i, n === 0 ? 'lead' : '') : cardHTML(i, false); }).join('') : '<div class="empty"><h3>No signals match</h3><p>Try another importance or horizon.</p></div>');
   }
   function todayTile(n, label) {
@@ -2281,9 +2331,12 @@
     haptic(); render(); toast((on ? 'Following ' : 'Stopped following ') + topicLabel(id));
   }
   function toggleSave(id) {
+    if (window.VXSocial && !window.VXSocial.user()) {
+      return needAccount('Sign in or create a free account to bookmark this signal. Reading stays free without an account.', function () { toggleSave(id); });
+    }
     var k = S.saved.indexOf(id);
     if (k >= 0) S.saved.splice(k, 1); else S.saved.push(id);
-    store.set('vx.saved', S.saved); haptic(); if (window.VXSocial) window.VXSocial.onSave(id, k < 0); toast(k >= 0 ? 'Removed from Saved' : 'Saved for offline reading');
+    store.set('vx.saved', S.saved); haptic(); if (window.VXSocial) window.VXSocial.onSave(id, k < 0); toast(k >= 0 ? 'Removed from Saved' : 'Saved to your account');
     render(); refreshReader();
   }
   function refreshReader() { if (S.current) { var sc = $('#rscroll'), y = sc ? sc.scrollTop : 0; openArticle(S.current, true); if ($('#rscroll')) $('#rscroll').scrollTop = y; } }
@@ -2446,11 +2499,12 @@
       if (x.hasAttribute('data-followall')) { setFollow(['arctic-security', 'ai-governance', 'critical-minerals', 'geo']); haptic(); render(); toast('Pinned the live desks'); return; }
       if (x.hasAttribute('data-followevery')) { setFollow(catalogIds()); haptic(); render(); toast('Pinned all ' + S.follow.length + ' topics'); return; }
     }
-    var t = e.target.closest('[data-react],[data-savedview],[data-bm],[data-open],[data-topic],[data-tab],[data-share],[data-back],[data-url],[data-notif],[data-fs],[data-clearsaved],[data-clearsavedok],[data-closesheet],[data-mail],[data-refresh],[data-clearread],[data-clear],[data-textsize],[data-sf],[data-repost],[data-sinfo],[data-tipdone],[data-repin],[data-repundo],[data-repurl],[data-repshare],[data-dossier],[data-forward],[data-privnote],[data-notesave],[data-cm],[data-pdf],[data-flag],[data-flaggo],[data-watch],[data-ff],[data-sigclear],[data-opensfilters],[data-ffreset],[data-moredesk],[data-trust],[data-backset],[data-dense],[data-saveview],[data-loadview],[data-heatj],[data-sigfb],[data-citepriv],[data-citepub],[data-wradd],[data-wrdel],[data-sharesignal],[data-sharego],[data-subtopic],#btnSearch,#sheet');
+    var t = e.target.closest('[data-react],[data-savedview],[data-bm],[data-open],[data-topic],[data-tab],[data-share],[data-back],[data-url],[data-notif],[data-fs],[data-clearsaved],[data-clearsavedok],[data-closesheet],[data-mail],[data-refresh],[data-clearread],[data-clear],[data-textsize],[data-sf],[data-repost],[data-sinfo],[data-tipdone],[data-repin],[data-repundo],[data-repurl],[data-repshare],[data-dossier],[data-forward],[data-privnote],[data-notesave],[data-cm],[data-pdf],[data-pdfbrief],[data-flag],[data-flaggo],[data-watch],[data-ff],[data-sigclear],[data-opensfilters],[data-ffreset],[data-moredesk],[data-trust],[data-backset],[data-dense],[data-saveview],[data-loadview],[data-heatj],[data-sigfb],[data-citepriv],[data-citepub],[data-wradd],[data-wrdel],[data-sharesignal],[data-sharego],[data-subtopic],#btnSearch,#sheet');
     if (!t) return;
     if (t.dataset.cm) { e.stopPropagation(); openArticle(t.dataset.cm); setTimeout(function () { var c = document.querySelector('#rscroll .sx-cm'); if (c) c.scrollIntoView({ block: 'start' }); }, 120); return; }
     if (t.dataset.dossier) { e.stopPropagation(); openArticle(t.dataset.dossier); setTimeout(function () { var fa = document.querySelector('#rscroll .fa') || document.querySelector('#rscroll .pi-exp') || document.querySelector('#rscroll .audit') || document.querySelector('#rscroll .pi-audit'); if (fa) fa.scrollIntoView({ block: 'start' }); }, 80); return; }
     if (t.dataset.pdf) { e.stopPropagation(); exportPdf(t.dataset.pdf); return; }
+    if (t.dataset.pdfbrief) { e.stopPropagation(); exportBrief(); return; }
     if (t.dataset.opensfilters) { e.stopPropagation(); openFiltersSheet(); return; }
     if (t.dataset.ffreset) { e.stopPropagation(); resetAllFilters(); openFiltersSheet(); render(); return; }
     if (t.dataset.moredesk) { e.stopPropagation(); moreDeskSheet(t.dataset.moredesk); return; }
@@ -2477,13 +2531,19 @@
     if (t.dataset.dense) { e.stopPropagation(); S.dense = !S.dense; persistFilters(); if (document.querySelector('#sheet .ff-sheet') && !$('#sheet').hidden) openFiltersSheet(); render(); return; }
     if (t.dataset.saveview) {
       e.stopPropagation();
-      var name = 'View ' + ((S.namedViews || []).length + 1);
-      try { name = window.prompt('Name this view', name) || ''; } catch (err) { name = ''; }
-      name = String(name).replace(/\s*[\u2014\u2013]\s*/g, ', ').trim().slice(0, 40);
-      if (!name) return;
-      S.namedViews = S.namedViews || [];
-      S.namedViews.push({ name: name, fJuris: S.fJuris, fMineral: S.fMineral, fStage: S.fStage, fImpact: S.fImpact, fScore: S.fScore, fHorizon: S.fHorizon, fGeo: S.fGeo, fIndustry: S.fIndustry, dense: S.dense });
-      store.set('vx.namedViews', S.namedViews); toast('Saved view: ' + name); render(); return;
+      needAccount('Sign in or create a free account to save this view. Reading stays free without an account.', function () {
+        var name = 'View ' + ((S.namedViews || []).length + 1);
+        try { name = window.prompt('Name this view', name) || ''; } catch (err) { name = ''; }
+        name = String(name).replace(/\s*[\u2014\u2013]\s*/g, ', ').trim().slice(0, 40);
+        if (!name) return;
+        var filters = { fJuris: S.fJuris, fMineral: S.fMineral, fStage: S.fStage, fImpact: S.fImpact, fScore: S.fScore, fHorizon: S.fHorizon, fGeo: S.fGeo, fIndustry: S.fIndustry, dense: S.dense };
+        S.namedViews = S.namedViews || [];
+        S.namedViews.push({ name: name, fJuris: filters.fJuris, fMineral: filters.fMineral, fStage: filters.fStage, fImpact: filters.fImpact, fScore: filters.fScore, fHorizon: filters.fHorizon, fGeo: filters.fGeo, fIndustry: filters.fIndustry, dense: filters.dense });
+        store.set('vx.namedViews', S.namedViews);
+        if (window.VXSocial && window.VXSocial.onView) window.VXSocial.onView(name, filters);
+        toast('Saved view: ' + name); render();
+      });
+      return;
     }
     if (t.dataset.loadview != null && t.dataset.loadview !== '') {
       e.stopPropagation();
@@ -2714,7 +2774,23 @@
       refreshRemote(false); scheduleNotif();
     });
   }
-  window.__vx = { openArticle: function (id) { closeSheet(); if (S.tab === 'settings') { S.tab = 'feed'; render(); } openArticle(id); }, byId: byId, S: S, CFG: CFG, render: render, refreshReader: refreshReader, toast: toast, sheet: sheet, closeSheet: closeSheet, saveReposts: saveReposts, openUrl: openUrl, mail: mail };
+  function applyAccount(payload) {
+    payload = payload || {};
+    (payload.saves || []).forEach(function (s) { if (s && s.story_id && S.saved.indexOf(s.story_id) < 0) S.saved.push(s.story_id); });
+    (payload.watches || []).forEach(function (w) {
+      if (!w || !w.story_id || S.watchlist[w.story_id]) return;
+      S.watchlist[w.story_id] = { v: 1, storyId: w.story_id, hs_code: w.hs_code || null, eccn: w.eccn || null, jurisdiction: w.jurisdiction || null, createdAt: w.created_at, synced: true };
+    });
+    if ((payload.views || []).length && !(S.namedViews || []).length) {
+      S.namedViews = payload.views.map(function (v) {
+        var f = v.filters || {};
+        return { name: v.name, fJuris: f.fJuris || 'all', fMineral: f.fMineral || 'all', fStage: f.fStage || 'all', fImpact: f.fImpact || 'all', fScore: f.fScore || 'all', fHorizon: f.fHorizon || 'all', fGeo: f.fGeo || 'all', fIndustry: f.fIndustry || 'all', dense: !!f.dense };
+      });
+    }
+    store.set('vx.saved', S.saved); store.set('vx.watchlist', S.watchlist); store.set('vx.namedViews', S.namedViews || []);
+    if (!S.booting) render();
+  }
+  window.__vx = { openArticle: function (id) { closeSheet(); if (S.tab === 'settings') { S.tab = 'feed'; render(); } openArticle(id); }, byId: byId, S: S, CFG: CFG, render: render, refreshReader: refreshReader, toast: toast, sheet: sheet, closeSheet: closeSheet, saveReposts: saveReposts, openUrl: openUrl, mail: mail, applyAccount: applyAccount, exportPdf: exportPdf, exportBrief: exportBrief };
   var welcomeArmed = false;
   function dismissWelcome() {
     var w = document.getElementById('welcome');
