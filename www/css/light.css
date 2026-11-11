@@ -1,28 +1,12 @@
 /* 1.5.0 light premium layout: welcome, home, signal cards, detail, dashboard. */
 
-/* Welcome. Full-screen, no form. Dismisses into the app. */
-#welcome{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;background:#120804;color:#fff;overflow:hidden}
+/* Welcome is the approved screen artwork, cropped from the phone frame and scaled to cover. */
+#welcome{position:fixed;inset:0;z-index:80;background:#120804;overflow:hidden}
 #welcome[hidden]{display:none!important}
 #welcome.out{opacity:0;transition:opacity .32s ease;pointer-events:none}
-.w-bg{position:absolute;inset:0;background:
-  radial-gradient(420px 420px at 70% 18%,rgba(224,84,26,.55),transparent 62%),
-  radial-gradient(280px 220px at 18% 78%,rgba(224,84,26,.28),transparent 70%),
-  radial-gradient(120% 80% at 50% 100%,rgba(80,24,6,.65),transparent 55%),
-  #140905}
-.w-bg svg{position:absolute;inset:0;width:100%;height:100%;opacity:.95}
-.w-card{position:relative;z-index:1;width:min(78%,320px);padding:28px 22px 26px;border-radius:22px;text-align:center;
-  background:linear-gradient(180deg,rgba(28,12,6,.72),rgba(12,6,4,.78));
-  border:1px solid rgba(255,150,80,.28);
-  box-shadow:0 24px 60px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,180,120,.18);
-  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
-.w-mark{width:54px;height:auto;display:block;margin:0 auto 8px;filter:drop-shadow(0 0 12px rgba(224,84,26,.65))}
-.w-word{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;font-size:22px;letter-spacing:-.3px}
-.w-card h1{margin:18px 0 8px;font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;font-size:26px;letter-spacing:-.4px;line-height:1.15}
-.w-card p{margin:0;color:#D7D2CE;font-size:15px;line-height:1.45}
-.w-bar{position:absolute;left:22%;right:22%;bottom:calc(env(safe-area-inset-bottom,0px) + 36px);height:3px;border-radius:3px;background:rgba(255,255,255,.14);overflow:hidden;z-index:2}
-.w-bar i{display:block;height:100%;width:0;border-radius:3px;background:#E0541A;box-shadow:0 0 12px rgba(224,84,26,.8);animation:wload .9s ease forwards}
-#welcome.hold .w-bar i{width:42%;animation:none}
-@keyframes wload{to{width:100%}}
+.w-art{position:absolute;inset:0;display:block;width:100%;height:100%;margin:0}
+.w-art img{width:100%;height:100%;object-fit:cover;object-position:center center;display:block}
+.w-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 
 /* Home */
 .home-hero{display:flex;align-items:center;gap:8px;margin:14px var(--gutter) 4px;padding:4px 2px 8px}
