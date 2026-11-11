@@ -2,12 +2,12 @@ import WidgetKit
 import SwiftUI
 
 enum VoxarcColors {
-    /// #0A0A0A, the app background.
-    static let background = Color(red: 10.0 / 255.0, green: 10.0 / 255.0, blue: 10.0 / 255.0)
-    /// #FF6B35, the app accent.
-    static let accent = Color(red: 255.0 / 255.0, green: 107.0 / 255.0, blue: 53.0 / 255.0)
-    static let text = Color.white
-    static let secondaryText = Color(white: 0.62)
+    /// #F4F5F7, the light app background.
+    static let background = Color(red: 244.0 / 255.0, green: 245.0 / 255.0, blue: 247.0 / 255.0)
+    /// #E0541A, the app accent.
+    static let accent = Color(red: 224.0 / 255.0, green: 84.0 / 255.0, blue: 26.0 / 255.0)
+    static let text = Color(red: 20.0 / 255.0, green: 18.0 / 255.0, blue: 16.0 / 255.0)
+    static let secondaryText = Color(white: 0.42)
 }
 
 struct VoxarcWidgetView: View {

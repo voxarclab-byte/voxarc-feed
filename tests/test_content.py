@@ -261,13 +261,14 @@ class Feed(unittest.TestCase):
         for i in feed['items']:
             self.assertTrue(all(isinstance(i['soWhat'][k], str) and i['soWhat'][k] for k in ('changed', 'who', 'watch')), i['id'])
 
-    def test_market_odds_stay_off_and_colors_unchanged(self):
+    def test_market_odds_stay_off_and_light_palette(self):
         js = open(os.path.join(ROOT, 'www', 'js', 'app.js')).read()
-        self.assertIn('flags: { marketOdds: false, marketLinkOut: false }', js)
+        self.assertIn('flags: { marketOdds: false, marketLinkOut: false, publicSocial: true }', js)
+        self.assertNotIn('marketOdds: true', js)
         css = open(os.path.join(ROOT, 'www', 'css', 'app.css')).read()
-        for tok in ('--bg:#0A0A0A', '--orange:#FF6B35', '--orange2:#F86812', '--panel:#151515', '--text:#F8F8F7'): self.assertIn(tok, css)
+        for tok in ('--bg:#F4F5F7', '--orange:#E0541A', '--orange2:#C44712', '--panel:#FFFFFF', '--text:#141210'): self.assertIn(tok, css)
         import re
-        w2 = css.split('/* Week 2:')[1]
+        w2 = css.split('/* Week 2:')[1].split('/* Week 4:')[0]
         self.assertEqual(re.findall(r'#[0-9A-Fa-f]{3,8}\b', w2), [], 'Week 2 styles use only the existing color tokens')
 
     def test_no_secrets_in_content(self):

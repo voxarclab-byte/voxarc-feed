@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="colorPrimary">#FF6B35</color>
-    <color name="colorPrimaryDark">#0A0A0A</color>
-    <color name="colorAccent">#FF6B35</color>
-    <color name="splash_background">#0A0A0A</color>
-    <color name="splash_icon_background">#0A0A0A</color>
-    <color name="brand_orange">#FF6B35</color>
+    <color name="colorPrimary">#E0541A</color>
+    <color name="colorPrimaryDark">#E0541A</color>
+    <color name="colorAccent">#E0541A</color>
+    <color name="splash_background">#120804</color>
+    <color name="splash_icon_background">#120804</color>
+    <color name="brand_orange">#E0541A</color>
+    <color name="app_background">#F4F5F7</color>
 </resources>

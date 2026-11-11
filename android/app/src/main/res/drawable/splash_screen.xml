@@ -3,8 +3,8 @@
     <item android:drawable="@color/splash_background" />
     <item>
         <bitmap
-            android:gravity="center"
-            android:src="@drawable/splash_icon"
+            android:gravity="fill"
+            android:src="@drawable/welcome_splash"
             android:antialias="true"
             android:filter="true" />
     </item>
