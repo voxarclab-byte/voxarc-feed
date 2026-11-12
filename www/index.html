@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#E0541A">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<style>html,body{margin:0;height:100%;background:#120804}#app{background:#F4F5F7;color:#141210;min-height:100%}#welcome{position:fixed;inset:0;z-index:80;background:#120804}</style>
+<style>html,body{margin:0;height:100%;background:#120804}#app{background:#F4F5F7;color:#141210;min-height:100%}#welcome{position:fixed;inset:0;z-index:80;background:linear-gradient(#422822 0 50%,#68281c 50% 100%)}</style>
 <title>Voxarc Feed</title>
 <link rel="stylesheet" href="css/app.css">
 <link rel="stylesheet" href="css/social.css">
@@ -14,75 +14,16 @@
 </head>
 <body>
 <div id="welcome" role="dialog" aria-label="Welcome to Voxarc">
-  <div class="w-hero" aria-hidden="true">
-    <svg class="w-globe" viewBox="0 0 400 340" preserveAspectRatio="xMidYMid meet">
-      <defs>
-        <radialGradient id="wCore" cx="42%" cy="36%" r="68%">
-          <stop offset="0" stop-color="#FFD0B4"/>
-          <stop offset=".28" stop-color="#FF8A4C"/>
-          <stop offset=".62" stop-color="#E0541A"/>
-          <stop offset="1" stop-color="#5C1A08"/>
-        </radialGradient>
-        <radialGradient id="wHalo" cx="50%" cy="48%" r="52%">
-          <stop offset="0" stop-color="#E0541A" stop-opacity=".75"/>
-          <stop offset=".6" stop-color="#E0541A" stop-opacity=".16"/>
-          <stop offset="1" stop-color="#E0541A" stop-opacity="0"/>
-        </radialGradient>
-        <filter id="wSoft" x="-40%" y="-40%" width="180%" height="180%">
-          <feGaussianBlur stdDeviation="1.6"/>
-        </filter>
-      </defs>
-      <circle cx="200" cy="168" r="150" fill="url(#wHalo)"/>
-      <g stroke="#FFB088" stroke-width="1.15" fill="none" opacity=".7">
-        <path d="M28 70C70 110 110 140 150 156"/>
-        <path d="M372 64C320 100 280 140 246 162"/>
-        <path d="M18 210C70 190 120 176 156 170"/>
-        <path d="M382 230C330 200 290 180 248 168"/>
-        <path d="M70 300C120 250 160 210 190 176"/>
-        <path d="M330 310C290 250 250 200 214 172"/>
-      </g>
-      <g fill="#FFC8A4" filter="url(#wSoft)">
-        <circle cx="28" cy="70" r="3.2"/><circle cx="150" cy="156" r="2.4"/>
-        <circle cx="372" cy="64" r="3.2"/><circle cx="246" cy="162" r="2.3"/>
-        <circle cx="18" cy="210" r="2.8"/><circle cx="382" cy="230" r="3"/>
-        <circle cx="70" cy="300" r="2.8"/><circle cx="330" cy="310" r="3"/>
-      </g>
-      <circle cx="200" cy="168" r="108" fill="url(#wCore)"/>
-      <g fill="none" stroke="#FFE6D6" stroke-width="1.2" opacity=".8">
-        <circle cx="200" cy="168" r="108"/>
-        <ellipse cx="200" cy="168" rx="108" ry="40"/>
-        <ellipse cx="200" cy="168" rx="70" ry="108"/>
-        <ellipse cx="200" cy="168" rx="36" ry="108"/>
-        <path d="M92 168h216M200 60v216"/>
-        <path d="M112 128c28 14 58 22 88 22s60-8 88-22"/>
-        <path d="M112 208c28-14 58-22 88-22s60 8 88 22"/>
-      </g>
-      <g fill="#FFF6F1">
-        <circle cx="246" cy="124" r="3.4"/><circle cx="168" cy="138" r="2.6"/>
-        <circle cx="228" cy="198" r="3"/><circle cx="150" cy="186" r="2.4"/>
-        <circle cx="270" cy="172" r="2.6"/><circle cx="188" cy="104" r="2.2"/>
-      </g>
-      <g stroke="#FFE6D6" stroke-width="1.1" opacity=".9">
-        <path d="M246 124L168 138L228 198"/><path d="M168 138L150 186"/>
-        <path d="M228 198L270 172"/><path d="M188 104L246 124"/>
-      </g>
-    </svg>
-  </div>
-  <div class="w-card">
-    <img src="img/mark.png" alt="" class="w-mark">
-    <div class="w-word">voxarc</div>
-    <form id="wForm" class="w-form">
-      <p class="w-hello">Welcome to Voxarc.</p>
-      <p class="w-sub">Enter your email to access structured intelligence.</p>
+  <div class="w-frame">
+    <img class="w-plate" src="img/welcome-screen.jpg" alt="">
+    <form id="wForm" class="w-ui">
       <label class="w-email-l" for="wEmail">Email</label>
-      <input id="wEmail" class="w-email" type="email" inputmode="email" autocomplete="email" placeholder="you@company.com" maxlength="120" enterkeyhint="go">
-      <div class="w-terms">
-        <input id="wTerms" type="checkbox">
-        <span><label for="wTerms">I agree to the</label> <button type="button" data-welcome="terms">Terms &amp; Conditions</button> <label for="wTerms">and</label> <button type="button" data-welcome="privacy">Privacy Policy</button></span>
-      </div>
-      <button type="submit" class="btn primary w-go">Continue</button>
-      <button type="button" class="w-skip" data-welcome="skip">Continue without an account</button>
+      <input id="wEmail" class="w-email" type="email" inputmode="email" autocomplete="email" placeholder="john@webmail.com" maxlength="120" enterkeyhint="go">
+      <input id="wTerms" class="w-check" type="checkbox" checked aria-label="I agree to the Terms and Conditions">
+      <button type="button" class="w-terms" data-welcome="terms">Terms &amp; Conditions</button>
+      <button type="submit" class="w-go">Continue</button>
     </form>
+    <button type="button" class="w-skip" data-welcome="skip">Continue without an account</button>
   </div>
 </div>
 <div id="app">

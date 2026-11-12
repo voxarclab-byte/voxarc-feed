@@ -1,27 +1,26 @@
 /* 1.5.1 light premium layout: welcome gate, home, signal cards, detail, dashboard. */
 
-/* Launch and first-run welcome: drawn globe above the card, no stock photo. The email form shows only in .gate. */
-#welcome{position:fixed;inset:0;z-index:80;background:#120804;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:8px 18px calc(16px + env(safe-area-inset-bottom,0px))}
+/* Welcome is Ram's screenshot, full-bleed. Controls sit on the baked card. Letterbox uses the photo's edge colors. */
+#welcome{position:fixed;inset:0;z-index:80;overflow:hidden;display:flex;align-items:center;justify-content:center;background:linear-gradient(#422822 0 50%,#68281c 50% 100%)}
 #welcome[hidden]{display:none!important}
 #welcome.out{opacity:0;transition:opacity .32s ease;pointer-events:none}
-.w-hero{flex:1 1 auto;width:100%;min-height:210px;display:flex;align-items:center;justify-content:center;margin:0 0 10px}
-.w-globe{width:min(100%,380px);height:auto;max-height:100%;display:block;filter:drop-shadow(0 0 22px rgba(224,84,26,.5))}
-.w-card{position:relative;z-index:1;flex:none;width:min(360px,100%);display:flex;flex-direction:column;align-items:center;text-align:center;color:#fff}
-.w-mark{width:46px;height:auto;display:block}
-.w-word{margin-top:6px;font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;font-size:28px;letter-spacing:-.6px;line-height:1;color:#fff;text-transform:lowercase}
-.w-form{display:none;width:100%;margin-top:12px}
-#welcome.gate .w-card{background:rgba(18,8,4,.72);border:1px solid rgba(255,176,136,.38);border-radius:24px;padding:16px 16px 8px;box-shadow:0 18px 40px rgba(0,0,0,.4)}
-#welcome.gate .w-form{display:block}
-.w-hello{margin:0;font-size:16px;line-height:1.35;color:#fff}
-.w-sub{margin:4px 0 10px;color:rgba(255,246,241,.78);font-size:14px;line-height:1.35}
+#welcome:not([hidden]) ~ #app #statusGap,
+#welcome:not([hidden]) ~ #app #feedBanner{visibility:hidden}
+.w-frame{position:relative;width:100%;max-height:100%;aspect-ratio:960/1788;container-type:size}
+.w-plate{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;display:block}
+.w-ui{display:none;position:absolute;inset:0}
+#welcome.gate .w-ui{display:block}
 .w-email-l{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.w-email{width:100%;height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#fff;padding:0 14px;font:inherit;font-size:16px;-webkit-user-select:text;user-select:text}
-.w-email::placeholder{color:rgba(255,246,241,.45)}
-.w-terms{display:flex;align-items:flex-start;gap:10px;text-align:left;margin:10px 0 12px;font-size:13px;line-height:1.35;color:rgba(255,246,241,.86)}
-.w-terms input{width:18px;height:18px;margin-top:1px;flex:none;accent-color:#E0541A}
-.w-terms button{display:inline;padding:0;color:#FFB088;font:inherit;font-weight:700;text-decoration:underline;background:none;border:0}
-.w-go{margin-top:0;height:48px}
-.w-skip{display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;margin-top:2px;color:#FFE6D6;font-size:15px;font-weight:700;background:none;border:0;text-decoration:underline;text-underline-offset:3px}
+.w-email{position:absolute;left:22.4%;top:63.5%;width:66%;height:4.2%;margin:0;padding:0;border:0;border-radius:0;background:transparent!important;color:#eceae8;font-family:Inter,sans-serif;font-size:3.2cqw;font-weight:400;line-height:1;-webkit-user-select:text;user-select:text;color-scheme:dark;box-shadow:none;-webkit-appearance:none;appearance:none}
+.w-email::placeholder{color:transparent;opacity:0}
+.w-email:not(:placeholder-shown),.w-email:focus{background:#2c2422!important}
+.w-email:focus::placeholder,.w-email:not(:placeholder-shown)::placeholder{color:#c8c4c2;opacity:1}
+.w-check{position:absolute;left:8.45%;top:70.45%;width:5.3%;height:2.95%;margin:0;appearance:none;-webkit-appearance:none;border:0;border-radius:22%;background:transparent;cursor:pointer;box-shadow:none}
+.w-check:not(:checked){background:#140e0c url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect x='2.2' y='2.2' width='19.6' height='19.6' rx='4' fill='none' stroke='%23ffffff' stroke-width='1.6'/></svg>") center / 100% no-repeat}
+.w-terms{position:absolute;left:39.2%;top:70.4%;width:29.6%;height:3.1%;margin:0;padding:0;border:0;background:transparent;color:transparent;font-size:1px}
+.w-go{position:absolute;left:8.4%;top:75.2%;width:82.1%;height:6.6%;margin:0;padding:0;border:0;border-radius:12px;background:transparent;color:transparent;font-size:1px}
+.w-skip{display:none;position:absolute;left:10%;top:86.2%;width:80%;min-height:0;padding:0;border:0;background:none;color:rgba(255,246,241,.72);font-family:Inter,sans-serif;font-size:3.1cqw;font-weight:500;text-align:center;text-shadow:0 1px 2px rgba(0,0,0,.45)}
+#welcome.gate .w-skip{display:block}
 
 /* Top Signals Today: compact rows from the live feed. */
 .top-h{padding-top:18px}
