@@ -191,11 +191,11 @@
   var chev = '<svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>';
 
   /* ---------- screens ---------- */
-  function signInSheet(why) {
+  function signInSheet(why, email) {
     sheet('<h3>Sign in to Voxarc</h3><p>' + esc(why || 'Reading stays free without an account. Sign in to save signals and views, or to use Public mode.') + '</p>' +
       (GOOGLE ? '<button class="btn primary sx-g" data-sx="google"><span class="sx-gl" aria-hidden="true">G</span>Continue with Google</button><div class="sx-or"><span>or use email</span></div>' : '') +
       '<input id="sxName" class="sx-in" placeholder="Name (new accounts)" autocomplete="name" maxlength="60">' +
-      '<input id="sxEmail" class="sx-in" type="email" placeholder="Email" autocomplete="email">' +
+      '<input id="sxEmail" class="sx-in" type="email" placeholder="Email" autocomplete="email" value="' + esc(email || '') + '">' +
       '<input id="sxPw" class="sx-in" type="password" placeholder="Password (8+ characters)" autocomplete="current-password">' +
       '<div class="sx-2"><button class="btn primary" data-sx="emailin">Sign in</button><button class="btn ghost" data-sx="emailup">Create account</button></div>' +
       glBox('sxGl') + '<p class="sx-fine">Required to create an account. New accounts start in Stealth: nothing is public until you turn on Public mode. Reported comments are hidden for everyone while Voxarc Lab reviews them. Forgot your password? Email support@voxarc.io.' + (LIVE ? '' : '<br><b>Offline test mode:</b> accounts stay on this device.') + '</p>' +
@@ -448,7 +448,7 @@
     if (a === 'citeok') return post(id, v('sxCa'), 'cite', v('sxCq'));
     if (a === 'profile') return profileSheet(id);
     if (a === 'people') return peopleSheet();
-    if (a === 'me') return me ? profileSheet(me.id) : signInSheet();
+    if (a === 'me') { if (me) return profileSheet(me.id); var xw = X(); if (xw && xw.openWelcome) return xw.openWelcome(); return signInSheet(); }
     if (a === 'openstory') return X().openArticle(id);
     if (a === 'edit') return editSheet();
     if (a === 'saveprofile') { var h = v('sxPh').replace(/[^\w]/g, '').slice(0, 20); if (h.length < 3) return toast('Handle needs 3 or more letters or numbers');
@@ -474,7 +474,7 @@
     if (/access_token=/.test(location.hash)) B.takeRedirect(location.hash).then(function () { history.replaceState(null, '', location.pathname); afterAuth('Signed in with Google'); });
     if (isNative && P.App) P.App.addListener('appUrlOpen', function (ev) { if (ev && /auth-callback/.test(ev.url || '')) { if (P.Browser) P.Browser.close().catch(function () {}); B.takeRedirect(ev.url).then(function (okk) { if (okk) afterAuth('Signed in with Google'); }); } });
   }
-  window.VXSocial = { count: function (id) { return ccount[id] || 0; }, settingsHTML: settingsHTML, commentsHTML: commentsHTML, onReact: onReact, onSave: onSave, onWatch: onWatch, onView: onView, pullAccount: pullAccount, onRepost: onRepost, live: LIVE, user: function () { return me; }, requireAuth: requireAuth,
+  window.VXSocial = { count: function (id) { return ccount[id] || 0; }, settingsHTML: settingsHTML, commentsHTML: commentsHTML, onReact: onReact, onSave: onSave, onWatch: onWatch, onView: onView, pullAccount: pullAccount, onRepost: onRepost, live: LIVE, user: function () { return me; }, requireAuth: requireAuth, signInWithEmail: function (email) { signInSheet('Sign in or create a free account. Reading stays free without an account.', email); },
     isPublic: isPublic, publicSheet: publicSheet, modeSheet: fresh(modeSheet), trackedSheet: fresh(trackedSheet), annotateSheet: fresh(annotateSheet),
     cite: function (id) { needPublic(function () { citeSheet(id); }); },
     postFromShare: function (id, note) { needPublic(function () { if (!note) { cmKind = 'comment'; var x = X(); x.closeSheet(); x.openArticle(id); return toast('Write your public comment under the signal'); } post(id, note, 'comment'); }); } };

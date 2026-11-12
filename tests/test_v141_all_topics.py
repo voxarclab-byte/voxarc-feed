@@ -90,6 +90,8 @@ def ui_main():
             c = b.new_context(viewport={'width': 390, 'height': 844}, is_mobile=True, has_touch=True, device_scale_factor=2)
             c.route('**/*', serve)
             pg = c.new_page()
+            # 1.5.1 shows an optional welcome before topic onboarding. This test covers topics, so the welcome is already dismissed.
+            pg.add_init_script("localStorage.setItem('vx.acctWelcome', JSON.stringify({choice:'skip', t:1, v:1}));")
             pg.goto(ORIGIN + 'index.html')
             pg.wait_for_timeout(1600)
 

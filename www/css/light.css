@@ -1,12 +1,46 @@
-/* 1.5.0 light premium layout: welcome, home, signal cards, detail, dashboard. */
+/* 1.5.1 light premium layout: welcome gate, home, signal cards, detail, dashboard. */
 
-/* Welcome is the approved screen artwork, cropped from the phone frame and scaled to cover. */
-#welcome{position:fixed;inset:0;z-index:80;background:#120804;overflow:hidden}
+/* Launch and first-run welcome: drawn globe, no stock photo. The email form shows only in .gate. */
+#welcome{position:fixed;inset:0;z-index:80;background:#120804;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:24px 20px}
 #welcome[hidden]{display:none!important}
 #welcome.out{opacity:0;transition:opacity .32s ease;pointer-events:none}
-.w-art{position:absolute;inset:0;display:block;width:100%;height:100%;margin:0}
-.w-art img{width:100%;height:100%;object-fit:cover;object-position:center center;display:block}
-.w-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.w-bg{position:absolute;inset:0}
+.w-globe{width:100%;height:100%;display:block}
+.w-card{position:relative;z-index:1;width:min(360px,100%);display:flex;flex-direction:column;align-items:center;text-align:center;color:#fff}
+.w-mark{width:54px;height:auto;display:block}
+.w-word{margin-top:8px;font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;font-size:32px;letter-spacing:-.6px;line-height:1;color:#fff;text-transform:lowercase}
+.w-form{display:none;width:100%;margin-top:18px}
+#welcome.gate .w-card{background:rgba(18,8,4,.62);border:1px solid rgba(255,176,136,.38);border-radius:24px;padding:26px 20px 16px;box-shadow:0 24px 60px rgba(0,0,0,.45);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+#welcome.gate .w-form{display:block}
+.w-hello{margin:0;font-size:16px;line-height:1.4;color:#fff}
+.w-sub{margin:6px 0 14px;color:rgba(255,246,241,.78);font-size:14px;line-height:1.4}
+.w-email-l{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.w-email{width:100%;height:48px;border-radius:12px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#fff;padding:0 14px;font:inherit;font-size:16px;-webkit-user-select:text;user-select:text}
+.w-email::placeholder{color:rgba(255,246,241,.45)}
+.w-terms{display:flex;align-items:flex-start;gap:10px;text-align:left;margin:12px 0 14px;font-size:13px;line-height:1.4;color:rgba(255,246,241,.86)}
+.w-terms input{width:18px;height:18px;margin-top:1px;flex:none;accent-color:#E0541A}
+.w-terms button{display:inline;padding:0;color:#FFB088;font:inherit;font-weight:700;text-decoration:underline;background:none;border:0}
+.w-go{margin-top:2px}
+.w-skip{display:block;width:100%;min-height:44px;margin-top:4px;color:rgba(255,246,241,.88);font-size:15px;font-weight:600;background:none;border:0}
+@media (prefers-reduced-motion:no-preference){
+  .w-globe{transform-origin:50% 36%}
+}
+
+/* Top Signals Today: compact rows from the live feed. */
+.top-h{padding-top:18px}
+.top-list{display:flex;flex-direction:column;gap:10px;padding:0 var(--gutter) 8px}
+.top-row{display:flex;gap:10px;align-items:flex-start;text-align:left;background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px;box-shadow:var(--shadow)}
+.top-thumb{flex:none}
+.top-row .hthumb{width:56px;height:56px;border-radius:12px;object-fit:cover}
+.top-b{flex:1;min-width:0}
+.top-b h3{margin:0;font-size:14px;line-height:1.3;font-weight:700;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.top-b p{margin:4px 0 0;color:var(--gray);font-size:13px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.top-meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}
+.top-imp{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:11px;font-size:11px;font-weight:800}
+.top-imp.high{background:var(--high-bg);color:var(--high-fg)}
+.top-imp.medium{background:var(--med-bg);color:var(--med-fg)}
+.top-imp.low{background:var(--low-bg);color:var(--low-fg)}
+.top-when{margin-left:auto;color:var(--dim);font-size:11px;font-weight:600}
 
 /* Home */
 .home-hero{display:flex;align-items:center;gap:8px;margin:14px var(--gutter) 4px;padding:4px 2px 8px}

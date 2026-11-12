@@ -13,19 +13,87 @@
 <link rel="stylesheet" href="css/light.css">
 </head>
 <body>
-<div id="welcome" role="status" aria-label="Welcome to Voxarc">
-  <picture class="w-art">
-    <source srcset="img/welcome.avif" type="image/avif">
-    <source srcset="img/welcome.webp" type="image/webp">
-    <img src="img/welcome.jpg" alt="">
-  </picture>
-  <p class="w-sr">Welcome to Voxarc. Structured intelligence for a clearer tomorrow.</p>
+<div id="welcome" role="dialog" aria-label="Welcome to Voxarc">
+  <div class="w-bg" aria-hidden="true">
+    <svg class="w-globe" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <radialGradient id="wCore" cx="42%" cy="38%" r="68%">
+          <stop offset="0" stop-color="#FFD0B4"/>
+          <stop offset=".28" stop-color="#FF8A4C"/>
+          <stop offset=".62" stop-color="#E0541A"/>
+          <stop offset="1" stop-color="#5C1A08"/>
+        </radialGradient>
+        <radialGradient id="wHalo" cx="50%" cy="38%" r="48%">
+          <stop offset="0" stop-color="#E0541A" stop-opacity=".7"/>
+          <stop offset=".55" stop-color="#E0541A" stop-opacity=".18"/>
+          <stop offset="1" stop-color="#E0541A" stop-opacity="0"/>
+        </radialGradient>
+        <filter id="wSoft" x="-30%" y="-30%" width="160%" height="160%">
+          <feGaussianBlur stdDeviation="2.2"/>
+        </filter>
+      </defs>
+      <rect width="400" height="800" fill="#120804"/>
+      <circle cx="200" cy="290" r="230" fill="url(#wHalo)"/>
+      <g stroke="#FFB088" stroke-width="1.1" fill="none" opacity=".55">
+        <path d="M40 520C120 470 150 390 188 340"/>
+        <path d="M360 140C300 200 270 250 230 290"/>
+        <path d="M70 180C130 210 160 250 190 290"/>
+        <path d="M340 620C280 540 250 430 214 360"/>
+        <path d="M120 640C160 560 180 460 200 380"/>
+        <path d="M300 80C250 140 230 210 210 270"/>
+      </g>
+      <g fill="#FFB088" filter="url(#wSoft)">
+        <circle cx="40" cy="520" r="3"/><circle cx="188" cy="340" r="2.4"/>
+        <circle cx="360" cy="140" r="3"/><circle cx="230" cy="290" r="2.2"/>
+        <circle cx="70" cy="180" r="2.6"/><circle cx="340" cy="620" r="3"/>
+        <circle cx="214" cy="360" r="2.2"/><circle cx="120" cy="640" r="2.6"/>
+        <circle cx="300" cy="80" r="2.4"/><circle cx="210" cy="270" r="2"/>
+      </g>
+      <circle cx="200" cy="290" r="132" fill="url(#wCore)"/>
+      <g fill="none" stroke="#FFE6D6" stroke-width="1.15" opacity=".72">
+        <circle cx="200" cy="290" r="132"/>
+        <ellipse cx="200" cy="290" rx="132" ry="48"/>
+        <ellipse cx="200" cy="290" rx="86" ry="132"/>
+        <ellipse cx="200" cy="290" rx="44" ry="132"/>
+        <path d="M68 290h264M200 158v264"/>
+        <path d="M92 230c36 18 72 28 108 28s72-10 108-28"/>
+        <path d="M92 350c36-18 72-28 108-28s72 10 108 28"/>
+      </g>
+      <g fill="#FFF6F1">
+        <circle cx="250" cy="230" r="3.2"/><circle cx="168" cy="250" r="2.4"/>
+        <circle cx="230" cy="330" r="2.8"/><circle cx="140" cy="310" r="2.2"/>
+        <circle cx="280" cy="300" r="2.5"/><circle cx="190" cy="200" r="2"/>
+        <circle cx="210" cy="360" r="2.2"/>
+      </g>
+      <g stroke="#FFE6D6" stroke-width="1" opacity=".8">
+        <path d="M250 230L168 250L230 330"/><path d="M168 250L140 310"/>
+        <path d="M230 330L280 300"/><path d="M190 200L250 230"/><path d="M230 330L210 360"/>
+      </g>
+    </svg>
+  </div>
+  <div class="w-card">
+    <img src="img/mark.png" alt="" class="w-mark">
+    <div class="w-word">voxarc</div>
+    <form id="wForm" class="w-form">
+      <p class="w-hello">Welcome to Voxarc.</p>
+      <p class="w-sub">Enter your email to access structured intelligence.</p>
+      <label class="w-email-l" for="wEmail">Email</label>
+      <input id="wEmail" class="w-email" type="email" inputmode="email" autocomplete="email" placeholder="you@company.com" maxlength="120" enterkeyhint="go">
+      <div class="w-terms">
+        <input id="wTerms" type="checkbox">
+        <span><label for="wTerms">I agree to the</label> <button type="button" data-welcome="terms">Terms &amp; Conditions</button> <label for="wTerms">and</label> <button type="button" data-welcome="privacy">Privacy Policy</button></span>
+      </div>
+      <button type="submit" class="btn primary w-go">Continue</button>
+      <button type="button" class="w-skip" data-welcome="skip">Skip for now</button>
+      <button type="button" class="w-skip" data-welcome="skip">Continue without an account</button>
+    </form>
+  </div>
 </div>
 <div id="app">
   <div id="statusGap" aria-hidden="true"></div>
   <div id="feedBanner">Voxarc Feed</div>
   <header id="topbar">
-    <div class="brand"><img src="img/mark.png" alt="" class="mark"><div class="brand-name">Voxarc</div></div>
+    <div class="brand"><img src="img/mark.png" alt="" class="mark"><div class="brand-name">voxarc</div></div>
     <div class="top-acts"><span id="sxHead"></span><button class="ct-btn" data-contact aria-label="Contact us">Contact us</button><button class="icon-btn bell" data-tab="settings" aria-label="Alerts and settings"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></button><button class="icon-btn" id="btnSearch" aria-label="Search" aria-expanded="false" hidden></button></div>
   </header>
   <div id="offlineBar" hidden>Offline. Showing briefings saved on this device.</div>

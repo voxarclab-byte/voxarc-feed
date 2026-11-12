@@ -1,0 +1,9 @@
+1.5.1 (25)
+
+The orange banner title follows the screen you are on: Home, Dashboard, Signals, Watchlist, Ask Voxarc, Settings, and Signal.
+
+A first-launch welcome lets you continue with your email or skip. Reading stays available without an account. Share Signal still asks you to sign in. You can open the welcome again from Sign in.
+
+Home shows Top Signals Today from the live feed, ranked by impact and then recency.
+
+The voxarc wordmark in the app is lowercase, matching the website.
