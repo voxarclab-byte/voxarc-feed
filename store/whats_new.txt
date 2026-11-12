@@ -4,6 +4,6 @@ The orange banner title follows the screen you are on: Home, Dashboard, Signals,
 
 A first-launch welcome lets you continue with your email or skip. Reading stays available without an account. Share Signal still asks you to sign in. You can open the welcome again from Sign in.
 
-Home shows Top Signals Today from the live feed, ranked by impact and then recency.
+Home shows the top signals from the live feed, ranked by impact and then recency. The heading is Top Signals Today for the last 48 hours, Top Signals This Week when fewer than three are that fresh, or Latest Signals when the week is empty.
 
 The voxarc wordmark in the app is lowercase, matching the website.

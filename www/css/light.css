@@ -1,30 +1,27 @@
 /* 1.5.1 light premium layout: welcome gate, home, signal cards, detail, dashboard. */
 
-/* Launch and first-run welcome: drawn globe, no stock photo. The email form shows only in .gate. */
-#welcome{position:fixed;inset:0;z-index:80;background:#120804;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:24px 20px}
+/* Launch and first-run welcome: drawn globe above the card, no stock photo. The email form shows only in .gate. */
+#welcome{position:fixed;inset:0;z-index:80;background:#120804;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:8px 18px calc(16px + env(safe-area-inset-bottom,0px))}
 #welcome[hidden]{display:none!important}
 #welcome.out{opacity:0;transition:opacity .32s ease;pointer-events:none}
-.w-bg{position:absolute;inset:0}
-.w-globe{width:100%;height:100%;display:block}
-.w-card{position:relative;z-index:1;width:min(360px,100%);display:flex;flex-direction:column;align-items:center;text-align:center;color:#fff}
-.w-mark{width:54px;height:auto;display:block}
-.w-word{margin-top:8px;font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;font-size:32px;letter-spacing:-.6px;line-height:1;color:#fff;text-transform:lowercase}
-.w-form{display:none;width:100%;margin-top:18px}
-#welcome.gate .w-card{background:rgba(18,8,4,.62);border:1px solid rgba(255,176,136,.38);border-radius:24px;padding:26px 20px 16px;box-shadow:0 24px 60px rgba(0,0,0,.45);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.w-hero{flex:1 1 auto;width:100%;min-height:210px;display:flex;align-items:center;justify-content:center;margin:0 0 10px}
+.w-globe{width:min(100%,380px);height:auto;max-height:100%;display:block;filter:drop-shadow(0 0 22px rgba(224,84,26,.5))}
+.w-card{position:relative;z-index:1;flex:none;width:min(360px,100%);display:flex;flex-direction:column;align-items:center;text-align:center;color:#fff}
+.w-mark{width:46px;height:auto;display:block}
+.w-word{margin-top:6px;font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;font-size:28px;letter-spacing:-.6px;line-height:1;color:#fff;text-transform:lowercase}
+.w-form{display:none;width:100%;margin-top:12px}
+#welcome.gate .w-card{background:rgba(18,8,4,.72);border:1px solid rgba(255,176,136,.38);border-radius:24px;padding:16px 16px 8px;box-shadow:0 18px 40px rgba(0,0,0,.4)}
 #welcome.gate .w-form{display:block}
-.w-hello{margin:0;font-size:16px;line-height:1.4;color:#fff}
-.w-sub{margin:6px 0 14px;color:rgba(255,246,241,.78);font-size:14px;line-height:1.4}
+.w-hello{margin:0;font-size:16px;line-height:1.35;color:#fff}
+.w-sub{margin:4px 0 10px;color:rgba(255,246,241,.78);font-size:14px;line-height:1.35}
 .w-email-l{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.w-email{width:100%;height:48px;border-radius:12px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#fff;padding:0 14px;font:inherit;font-size:16px;-webkit-user-select:text;user-select:text}
+.w-email{width:100%;height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#fff;padding:0 14px;font:inherit;font-size:16px;-webkit-user-select:text;user-select:text}
 .w-email::placeholder{color:rgba(255,246,241,.45)}
-.w-terms{display:flex;align-items:flex-start;gap:10px;text-align:left;margin:12px 0 14px;font-size:13px;line-height:1.4;color:rgba(255,246,241,.86)}
+.w-terms{display:flex;align-items:flex-start;gap:10px;text-align:left;margin:10px 0 12px;font-size:13px;line-height:1.35;color:rgba(255,246,241,.86)}
 .w-terms input{width:18px;height:18px;margin-top:1px;flex:none;accent-color:#E0541A}
 .w-terms button{display:inline;padding:0;color:#FFB088;font:inherit;font-weight:700;text-decoration:underline;background:none;border:0}
-.w-go{margin-top:2px}
-.w-skip{display:block;width:100%;min-height:44px;margin-top:4px;color:rgba(255,246,241,.88);font-size:15px;font-weight:600;background:none;border:0}
-@media (prefers-reduced-motion:no-preference){
-  .w-globe{transform-origin:50% 36%}
-}
+.w-go{margin-top:0;height:48px}
+.w-skip{display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;margin-top:2px;color:#FFE6D6;font-size:15px;font-weight:700;background:none;border:0;text-decoration:underline;text-underline-offset:3px}
 
 /* Top Signals Today: compact rows from the live feed. */
 .top-h{padding-top:18px}

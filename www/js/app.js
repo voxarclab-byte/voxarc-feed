@@ -133,7 +133,7 @@
     var mins = Math.floor(ms / 60000), hrs = Math.floor(ms / 3600000), days = Math.floor(ms / 86400000);
     if (mins < 1) return 'just now';
     if (mins < 60) return mins + 'm ago';
-    if (hrs < 24) return hrs + 'h ago';
+    if (hrs < 48) return hrs + 'h ago';
     if (days < 400) return days + 'd ago';
     return fmtDate(iso);
   }
@@ -1341,13 +1341,30 @@
     var imp = polOf(i).importance_tier || sigOf(i).importance || '';
     return imp === 'High' || imp === 'Medium' || imp === 'Low' ? imp : '';
   }
-  function topTodayHTML() {
+  function signalAge(i) {
+    var t = d(i && i.published).getTime();
+    if (!isFinite(t)) return Infinity;
+    var ms = Date.now() - t;
+    return ms < 0 ? 0 : ms;
+  }
+  function rankByImpact(list) {
     var rank = { High: 3, Medium: 2, Low: 1 };
-    var list = S.items.slice().sort(function (a, b) {
+    return list.slice().sort(function (a, b) {
       var diff = (rank[impactBand(b)] || 0) - (rank[impactBand(a)] || 0);
       if (diff) return diff;
       return d(b.published) - d(a.published);
-    }).slice(0, 5);
+    });
+  }
+  function topTodayHTML() {
+    // The heading names the window the rows actually come from.
+    var today = S.items.filter(function (i) { return signalAge(i) <= 48 * 3600000; });
+    var week = S.items.filter(function (i) { return signalAge(i) <= 7 * 86400000; });
+    var title, pool;
+    if (today.length >= 3) { title = 'Top Signals Today'; pool = today; }
+    else if (week.length) { title = 'Top Signals This Week'; pool = week; }
+    else if (S.items.length) { title = 'Latest Signals'; pool = S.items.slice().sort(function (a, b) { return d(b.published) - d(a.published); }); }
+    else return '';
+    var list = (title === 'Latest Signals' ? pool : rankByImpact(pool)).slice(0, 5);
     if (!list.length) return '';
     var rows = list.map(function (i) {
       var band = impactBand(i), p = polOf(i), g = sigOf(i);
@@ -1363,7 +1380,7 @@
         (topicId ? '<span class="topic-chip">' + esc(topicLabel(topicId)) + '</span>' : '') +
         '<span class="top-when">' + esc(relWhen(i.published)) + '</span></div></div></article>';
     }).join('');
-    return '<div class="section-h top-h"><h2>Top Signals Today</h2><button type="button" class="sec-link" data-tab="signals">View All &gt;</button></div><div class="top-list">' + rows + '</div>';
+    return '<div class="section-h top-h"><h2>' + title + '</h2><button type="button" class="sec-link" data-tab="signals">View All &gt;</button></div><div class="top-list">' + rows + '</div>';
   }
   function topicsGridHTML() {
     var ids = catalogIds();
