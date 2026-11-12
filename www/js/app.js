@@ -12,7 +12,7 @@
     maxAgeDays: 90, // Google Play News policy: show only content less than 3 months old
     siteUrl: 'https://voxarclab.io',
     feedbackEmail: 'support@voxarc.io',
-    version: '1.5.0', // replaced on device by the native version (build) from App.getInfo()
+    version: '1.5.1', // replaced on device by the native version (build) from App.getInfo()
     // Feature flags. marketOdds stays OFF until the Kalshi/Polymarket data-licence check, the Canadian legal review
     // and the App Store / Play age-rating re-check are done (first_run_spec.md, P1-9). Only a test or preview harness
     // can turn it on, through window.__VX_FLAGS set before this script runs; there is no user-facing switch.
@@ -103,9 +103,10 @@
       try { var v = localStorage.getItem(k); return Promise.resolve(v ? JSON.parse(v) : null); } catch (e) { return Promise.resolve(null); }
     },
     set: function (k, v) {
-      var s = JSON.stringify(v); var pr = plugin('Preferences');
-      if (pr) return pr.set({ key: k, value: s }).catch(function () {});
+      var s = JSON.stringify(v);
       try { localStorage.setItem(k, s); } catch (e) {}
+      var pr = plugin('Preferences');
+      if (pr) return pr.set({ key: k, value: s }).catch(function () {});
       return Promise.resolve();
     }
   };
@@ -125,6 +126,17 @@
     return MON[x.getMonth()] + ' ' + x.getDate() + (x.getFullYear() !== now.getFullYear() ? ', ' + x.getFullYear() : '');
   }
   function longDate(dt) { return ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][dt.getDay()] + ', ' + MON[dt.getMonth()] + ' ' + dt.getDate(); }
+  function relWhen(iso) {
+    var t = d(iso).getTime();
+    if (!isFinite(t)) return '';
+    var ms = Date.now() - t; if (ms < 0) ms = 0;
+    var mins = Math.floor(ms / 60000), hrs = Math.floor(ms / 3600000), days = Math.floor(ms / 86400000);
+    if (mins < 1) return 'just now';
+    if (mins < 60) return mins + 'm ago';
+    if (hrs < 48) return hrs + 'h ago';
+    if (days < 400) return days + 'd ago';
+    return fmtDate(iso);
+  }
   function byId(id) { for (var i = 0; i < S.items.length; i++) if (S.items[i].id === id) return S.items[i]; return null; }
   function readMins(i) { return Math.max(1, parseInt(i.readMinutes, 10) || 1); }
   function category(i) {
@@ -1325,6 +1337,51 @@
     function tile(n, l) { return '<div class="hstat"><b class="tabnum">' + n + '</b><span>' + esc(l) + '</span></div>'; }
     return '<div class="hstats" aria-label="Counts from the feed">' + tile(list.length, 'In your feed') + tile(hi, 'High impact') + tile(S.follow.length, 'Topics pinned') + tile(wk, 'New this week') + '</div>';
   }
+  function impactBand(i) {
+    var imp = polOf(i).importance_tier || sigOf(i).importance || '';
+    return imp === 'High' || imp === 'Medium' || imp === 'Low' ? imp : '';
+  }
+  function signalAge(i) {
+    var t = d(i && i.published).getTime();
+    if (!isFinite(t)) return Infinity;
+    var ms = Date.now() - t;
+    return ms < 0 ? 0 : ms;
+  }
+  function rankByImpact(list) {
+    var rank = { High: 3, Medium: 2, Low: 1 };
+    return list.slice().sort(function (a, b) {
+      var diff = (rank[impactBand(b)] || 0) - (rank[impactBand(a)] || 0);
+      if (diff) return diff;
+      return d(b.published) - d(a.published);
+    });
+  }
+  function topTodayHTML() {
+    // The heading names the window the rows actually come from.
+    var today = S.items.filter(function (i) { return signalAge(i) <= 48 * 3600000; });
+    var week = S.items.filter(function (i) { return signalAge(i) <= 7 * 86400000; });
+    var title, pool;
+    if (today.length >= 3) { title = 'Top Signals Today'; pool = today; }
+    else if (week.length) { title = 'Top Signals This Week'; pool = week; }
+    else if (S.items.length) { title = 'Latest Signals'; pool = S.items.slice().sort(function (a, b) { return d(b.published) - d(a.published); }); }
+    else return '';
+    var list = (title === 'Latest Signals' ? pool : rankByImpact(pool)).slice(0, 5);
+    if (!list.length) return '';
+    var rows = list.map(function (i) {
+      var band = impactBand(i), p = polOf(i), g = sigOf(i);
+      var region = (p.geo_impact && p.geo_impact[0]) || p.jurisdiction || (g.affected_regions && g.affected_regions[0]) || '';
+      var topicId = (i.topics || []).map(canonId).filter(Boolean)[0] || category(i);
+      var sum = i.summary || g.crux || '';
+      return '<article class="top-row" data-open="' + esc(i.id) + '">' +
+        '<div class="top-thumb">' + thumbHTML(i) + '</div><div class="top-b"><h3>' + esc(mechTitle(i)) + '</h3>' +
+        (sum ? '<p>' + esc(String(sum)) + '</p>' : '') +
+        '<div class="top-meta">' +
+        (band ? '<span class="top-imp ' + band.toLowerCase() + '">' + esc(band) + '</span>' : '') +
+        (region ? '<span class="region-chip">' + jurisFlag(region) + ' ' + esc(region) + '</span>' : '') +
+        (topicId ? '<span class="topic-chip">' + esc(topicLabel(topicId)) + '</span>' : '') +
+        '<span class="top-when">' + esc(relWhen(i.published)) + '</span></div></div></article>';
+    }).join('');
+    return '<div class="section-h top-h"><h2>' + title + '</h2><button type="button" class="sec-link" data-tab="signals">View All &gt;</button></div><div class="top-list">' + rows + '</div>';
+  }
   function topicsGridHTML() {
     var ids = catalogIds();
     var cards = ids.map(function (id) {
@@ -1346,7 +1403,7 @@
     var seen = {}, flat = [];
     cards.forEach(function (i) { if (i && !seen[i.id]) { seen[i.id] = 1; flat.push(i); } });
     flat.sort(function (a, b) { var sb = scoreOf10(b), sa = scoreOf10(a); if (sb == null) sb = -1; if (sa == null) sa = -1; if (sb !== sa) return sb - sa; return d(b.published) - d(a.published); });
-    return homeHeroHTML() + homeStatHTML() + homeChipsHTML() +
+    return homeHeroHTML() + homeStatHTML() + topTodayHTML() + homeChipsHTML() +
       '<div class="desk-tools"><button type="button" class="link-btn" data-managetopics>Manage topics</button></div>' +
       '<header class="tb brief-h"><div class="bk">Your desk</div><h1 id="sig-h" tabindex="-1">Intelligence desk</h1><p>' + esc(asOfText()) + '</p></header>' +
       '<div class="searchwrap"><label class="search">' + ICON.search + '<input id="q" type="search" placeholder="Search topics, signals, sources" aria-label="Search" value="' + esc(S.query) + '" autocomplete="off" enterkeyhint="search"></label></div>' +
@@ -2066,6 +2123,19 @@
     S.query = v; S.searchOpen = !!v; haptic('LIGHT'); render();
     var el = $('#askQ'); if (el && v) { try { el.blur(); } catch (err) {} }
   }
+  function screenTitle() {
+    if (S.current) return 'Signal';
+    if (S.tab === 'brief') return 'Dashboard';
+    if (S.tab === 'signals') return 'Signals';
+    if (S.tab === 'saved') return 'Watchlist';
+    if (S.tab === 'ask') return 'Ask Voxarc';
+    if (S.tab === 'settings') return 'Settings';
+    return 'Voxarc Feed';
+  }
+  function syncBanner() {
+    var b = document.getElementById('feedBanner');
+    if (b) b.textContent = screenTitle();
+  }
   function render() {
     document.body.classList.toggle('full', S.tab === 'settings');
     var m = $('#main'), y = m.scrollTop;
@@ -2081,6 +2151,7 @@
     $('#offlineBar').hidden = S.online;
     if (!S.booting) S.rendered = true;
     if (wide() && S.tab !== 'settings' && !S.current && S.items[0] && !S.booting && (!S.ob)) openArticle(S.items[0].id, true);
+    syncBanner();
   }
 
   // The topic row scrolls sideways: keep its position across renders, bring the active chip into view and fade the
@@ -2173,6 +2244,7 @@
     if (!silent) { S.read[id] = Date.now(); store.set('vx.read', S.read); }
     if (wide()) { var cards = document.querySelectorAll('.card'); for (var k = 0; k < cards.length; k++) cards[k].classList.toggle('sel', cards[k].dataset.open === id); }
     document.body.classList.add('reading');
+    syncBanner();
     if (!silent && !wide()) {
       history.pushState({ a: id }, '');
       S.returnFocus = document.activeElement && document.activeElement.closest ? document.activeElement.closest('[data-open]') : null;
@@ -2460,6 +2532,13 @@
 
   /* ---------- events ---------- */
   document.addEventListener('click', function (e) {
+    var wact = e.target.closest('[data-welcome]');
+    if (wact) {
+      e.preventDefault();
+      if (wact.dataset.welcome === 'terms') { openUrl(CFG.termsUrl); return; }
+      if (wact.dataset.welcome === 'privacy') { openUrl(CFG.privacyUrl); return; }
+      if (wact.dataset.welcome === 'skip') { welcomeSkip(); return; }
+    }
     var ct = e.target.closest('[data-contact]'); if (ct) { e.preventDefault(); openContact(); return; }
     if (e.target.closest('a.ct-a[href^="mailto:"]')) return;
     var ob = e.target.closest('[data-ob],[data-obnext],[data-obback],[data-obskip],[data-obdone]');
@@ -2721,7 +2800,7 @@
   }
   var booted = false;
   function loadAll() {
-    return Promise.all([loadBundled(), store.get('vx.feedCache'), store.get('vx.saved'), store.get('vx.read'), store.get('vx.prefs'), store.get('vx.reactions'), store.get('vx.onboarded'), store.get('vx.profile'), store.get('vx.follow'), store.get('vx.watchlist'), store.get('vx.namedViews'), store.get('vx.watchSeen'), store.get('vx.filters'), store.get('vx.signalFeedback')]).then(function (r) {
+    return Promise.all([loadBundled(), store.get('vx.feedCache'), store.get('vx.saved'), store.get('vx.read'), store.get('vx.prefs'), store.get('vx.reactions'), store.get('vx.onboarded'), store.get('vx.profile'), store.get('vx.follow'), store.get('vx.watchlist'), store.get('vx.namedViews'), store.get('vx.watchSeen'), store.get('vx.filters'), store.get('vx.signalFeedback'), store.get('vx.acctWelcome')]).then(function (r) {
       var bundled = r[0], cache = r[1];
       var bc = validFeed(bundled) && Array.isArray(bundled.dataCards) ? bundled.dataCards : [], cc = cache && Array.isArray(cache.dataCards) ? cache.dataCards : [];
       S.cards = cc.length ? cc : bc;
@@ -2758,8 +2837,10 @@
       fetch('data/tables_sample.json').then(function (x) { return x.json(); }).then(function (j) { S.tablesById = j && j.items || {}; render(); if (S.current) refreshReader(); }).catch(function () {});
       S.booting = false;
       if (!booted) { booted = true; applyFs(); initNative(); }
+      S.welcomeSeen = !!r[14];
       var wantContact = location.hash === '#contact';
-      if (!S.onboarded && S.items.length && !wantContact) startOnboarding(false);
+      settleWelcome();
+      if (!S.onboarded && S.items.length && !wantContact && !accountGateOpen()) startOnboarding(false);
       if (wantContact) { S.tab = 'settings'; S.setView = 'contact'; }
       render();
       var ss = plugin('SplashScreen'); if (ss) requestAnimationFrame(function () { setTimeout(function () {
@@ -2770,7 +2851,7 @@
       spotlightIndex();
       var nx = plugin('VoxarcNative'); // a quick action or Spotlight result that launched the app
       if (nx && typeof nx.takePendingRoute === 'function') { try { nx.takePendingRoute().then(handleRoute).catch(function () {}); } catch (e) {} }
-      if (!S.items.length) { S.booting = true; render(); return refreshRemote(false).then(function () { S.booting = false; if (!S.onboarded && S.items.length) startOnboarding(false); render(); }); }
+      if (!S.items.length) { S.booting = true; render(); return refreshRemote(false).then(function () { S.booting = false; if (!S.onboarded && S.items.length && !accountGateOpen()) startOnboarding(false); render(); }); }
       refreshRemote(false); scheduleNotif();
     });
   }
@@ -2790,22 +2871,79 @@
     store.set('vx.saved', S.saved); store.set('vx.watchlist', S.watchlist); store.set('vx.namedViews', S.namedViews || []);
     if (!S.booting) render();
   }
-  window.__vx = { openArticle: function (id) { closeSheet(); if (S.tab === 'settings') { S.tab = 'feed'; render(); } openArticle(id); }, byId: byId, S: S, CFG: CFG, render: render, refreshReader: refreshReader, toast: toast, sheet: sheet, closeSheet: closeSheet, saveReposts: saveReposts, openUrl: openUrl, mail: mail, applyAccount: applyAccount, exportPdf: exportPdf, exportBrief: exportBrief };
-  var welcomeArmed = false;
-  function dismissWelcome() {
+  window.__vx = { openArticle: function (id) { closeSheet(); if (S.tab === 'settings') { S.tab = 'feed'; render(); } openArticle(id); }, byId: byId, S: S, CFG: CFG, render: render, refreshReader: refreshReader, toast: toast, sheet: sheet, closeSheet: closeSheet, saveReposts: saveReposts, openUrl: openUrl, mail: mail, applyAccount: applyAccount, exportPdf: exportPdf, exportBrief: exportBrief, openWelcome: openWelcome };
+  var welcomeArmed = false, welcomeForce = false;
+  function welcomeSeenSync() {
+    try { return !!(localStorage.getItem('vx.onboarded') || localStorage.getItem('vx.acctWelcome')); } catch (e) { return false; }
+  }
+  function accountGateOpen() {
+    var w = document.getElementById('welcome');
+    return !!(w && !w.hidden && w.classList.contains('gate') && !w.dataset.bye);
+  }
+  function showWelcomeGate() {
+    var w = document.getElementById('welcome');
+    if (!w) return;
+    w.hidden = false; w.classList.add('gate'); w.classList.remove('out'); delete w.dataset.bye;
+  }
+  function dismissWelcome(fromUser) {
+    if (!fromUser && (welcomeForce || window.__VX_HOLD_WELCOME)) return;
     var w = document.getElementById('welcome');
     if (!w || w.dataset.bye) return;
-    w.dataset.bye = '1'; w.classList.add('out');
+    welcomeForce = false;
+    w.dataset.bye = '1'; w.classList.add('out'); w.classList.remove('gate');
     setTimeout(function () { w.hidden = true; }, reducedMotion() ? 0 : 320);
+  }
+  function markWelcome(choice) {
+    S.welcomeSeen = true; welcomeForce = false;
+    store.set('vx.acctWelcome', { t: Date.now(), choice: choice, v: 1 });
+  }
+  function goFeedFromWelcome() {
+    if (S.onboarded) return;
+    S.ob = { steps: OB_FIRST, step: 0, topics: RECOMMENDED.slice(), regions: [], roles: [], visibility: S.visibilityMode || 'STEALTH', edit: false };
+    finishOnboarding(true);
+  }
+  function welcomeSkip() {
+    markWelcome('skip');
+    dismissWelcome(true);
+    goFeedFromWelcome();
+  }
+  function welcomeContinue() {
+    var emEl = document.getElementById('wEmail'), box = document.getElementById('wTerms');
+    var em = emEl ? emEl.value.trim() : '';
+    if (!/^\S+@\S+\.\S+$/.test(em)) { toast('Enter your email to continue'); if (emEl) try { emEl.focus(); } catch (e) {} return; }
+    if (!box || !box.checked) { toast('Tick the box to agree to the Terms and Privacy Policy'); return; }
+    markWelcome('continue');
+    dismissWelcome(true);
+    goFeedFromWelcome();
+    if (window.VXSocial && window.VXSocial.signInWithEmail) window.VXSocial.signInWithEmail(em);
+    else if (window.VXSocial) window.VXSocial.requireAuth('Sign in or create a free account. Reading stays free without an account.');
+  }
+  function openWelcome() {
+    welcomeForce = true;
+    showWelcomeGate();
+    var em = document.getElementById('wEmail');
+    if (em) setTimeout(function () { try { em.focus(); } catch (e) {} }, 40);
+  }
+  function settleWelcome() {
+    var hold = !!window.__VX_HOLD_WELCOME;
+    var gate = !S.welcomeSeen && !S.onboarded;
+    if (hold || gate || welcomeForce) showWelcomeGate();
+    else dismissWelcome(true);
   }
   function armWelcome(delay) {
     if (welcomeArmed || window.__VX_HOLD_WELCOME) return;
+    if (!welcomeSeenSync() && !S.onboarded && !S.welcomeSeen) return;
     welcomeArmed = true;
-    setTimeout(dismissWelcome, delay);
+    setTimeout(function () { dismissWelcome(false); }, delay);
   }
+  var wForm = document.getElementById('wForm');
+  if (wForm) wForm.addEventListener('submit', function (e) { e.preventDefault(); welcomeContinue(); });
   (function scheduleWelcome() {
     var w = document.getElementById('welcome');
-    if (w && window.__VX_HOLD_WELCOME) { w.classList.add('hold'); return; }
+    if (!w) return;
+    if (window.__VX_HOLD_WELCOME) { w.classList.add('gate'); w.classList.add('hold'); return; }
+    // First launch waits for stored prefs before showing the email form. Returning launches fade the splash.
+    if (!welcomeSeenSync()) return;
     if (plugin('SplashScreen')) setTimeout(function () { armWelcome(400); }, 2600);
     else armWelcome(reducedMotion() ? 160 : 720);
   })();

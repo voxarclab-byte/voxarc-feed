@@ -37,7 +37,7 @@ svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 #topbar{flex:none;display:flex;align-items:center;justify-content:space-between;padding:8px var(--gutter) 10px;background:#fff;-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line);z-index:5}
 .brand{display:flex;align-items:center;gap:10px}
 .mark{width:32px;height:auto}
-.brand-name{font-family:"Space Grotesk";font-weight:700;font-size:var(--t-20);letter-spacing:-.3px;line-height:1.1}
+.brand-name{font-family:"Space Grotesk";font-weight:700;font-size:var(--t-20);letter-spacing:-.3px;line-height:1.1;text-transform:lowercase}
 .brand-sub{font-size:var(--t-12);color:var(--dim);margin-top:2px}
 .icon-btn{width:44px;height:44px;border-radius:22px;display:grid;place-items:center;color:var(--text);transition:background .15s,transform .15s var(--ease)}
 .icon-btn:active{background:var(--panel2);transform:scale(.94)}

@@ -13,19 +13,25 @@
 <link rel="stylesheet" href="css/light.css">
 </head>
 <body>
-<div id="welcome" role="status" aria-label="Welcome to Voxarc">
-  <picture class="w-art">
-    <source srcset="img/welcome.avif" type="image/avif">
-    <source srcset="img/welcome.webp" type="image/webp">
-    <img src="img/welcome.jpg" alt="">
-  </picture>
-  <p class="w-sr">Welcome to Voxarc. Structured intelligence for a clearer tomorrow.</p>
+<div id="welcome" role="dialog" aria-label="Welcome to Voxarc">
+  <img class="w-blur" src="img/welcome-screen.jpg" alt="" aria-hidden="true">
+  <div class="w-frame">
+    <img class="w-plate" src="img/welcome-screen.jpg" alt="" aria-hidden="true">
+    <form id="wForm" class="w-ui">
+      <label class="w-email-l" for="wEmail">Email</label>
+      <input id="wEmail" class="w-email" type="email" inputmode="email" autocomplete="email" placeholder="john@webmail.com" maxlength="120" enterkeyhint="go">
+      <input id="wTerms" class="w-check" type="checkbox" checked aria-label="I agree to the Terms and Conditions">
+      <button type="button" class="w-terms" data-welcome="terms">Terms &amp; Conditions</button>
+      <button type="submit" class="w-go">Continue</button>
+    </form>
+    <button type="button" class="w-skip" data-welcome="skip">Continue without an account</button>
+  </div>
 </div>
 <div id="app">
   <div id="statusGap" aria-hidden="true"></div>
   <div id="feedBanner">Voxarc Feed</div>
   <header id="topbar">
-    <div class="brand"><img src="img/mark.png" alt="" class="mark"><div class="brand-name">Voxarc</div></div>
+    <div class="brand"><img src="img/mark.png" alt="" class="mark"><div class="brand-name">voxarc</div></div>
     <div class="top-acts"><span id="sxHead"></span><button class="ct-btn" data-contact aria-label="Contact us">Contact us</button><button class="icon-btn bell" data-tab="settings" aria-label="Alerts and settings"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></button><button class="icon-btn" id="btnSearch" aria-label="Search" aria-expanded="false" hidden></button></div>
   </header>
   <div id="offlineBar" hidden>Offline. Showing briefings saved on this device.</div>
