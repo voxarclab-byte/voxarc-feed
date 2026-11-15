@@ -3,8 +3,8 @@
     <color name="colorPrimary">#E0541A</color>
     <color name="colorPrimaryDark">#E0541A</color>
     <color name="colorAccent">#E0541A</color>
-    <color name="splash_background">#120804</color>
-    <color name="splash_icon_background">#120804</color>
+    <color name="splash_background">#000000</color>
+    <color name="splash_icon_background">#000000</color>
     <color name="brand_orange">#E0541A</color>
     <color name="app_background">#F4F5F7</color>
 </resources>

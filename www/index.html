@@ -6,13 +6,20 @@
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#E0541A">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<style>html,body{margin:0;height:100%;background:#120804}#app{background:#F4F5F7;color:#141210;min-height:100%}#welcome{position:fixed;inset:0;z-index:80;background:#120804}</style>
+<script>try{if(sessionStorage.getItem('vx.introPlayed'))document.documentElement.classList.add('vx-no-intro')}catch(e){}</script>
+<style>html,body{margin:0;height:100%;background:#120804}#app{background:#F4F5F7;color:#141210;min-height:100%}#welcome{position:fixed;inset:0;z-index:80;background:#120804}#vxIntro{position:fixed;inset:0;z-index:100;background:#000}html.vx-no-intro #vxIntro{display:none!important}</style>
 <title>Voxarc Feed</title>
 <link rel="stylesheet" href="css/app.css">
 <link rel="stylesheet" href="css/social.css">
 <link rel="stylesheet" href="css/light.css">
+<link rel="stylesheet" href="css/intro.css">
 </head>
 <body>
+<div id="vxIntro" role="button" aria-label="Skip introduction">
+  <canvas id="vxIntroC" width="1080" height="1920" aria-hidden="true"></canvas>
+  <span class="vx-font-preload" aria-hidden="true">voxarc</span>
+  <span class="vx-font-preload light" aria-hidden="true">lab</span>
+</div>
 <div id="welcome" role="dialog" aria-label="Welcome to Voxarc">
   <img class="w-blur" src="img/welcome-screen.jpg" alt="" aria-hidden="true">
   <div class="w-frame">
@@ -59,6 +66,7 @@
 <script src="js/vendor/preferences.js"></script>
 <script src="js/vendor/share.js"></script>
 <script src="js/vendor/splash-screen.js"></script>
+<script src="js/intro.js"></script>
 <script src="js/vendor/status-bar.js"></script>
 <script src="js/taxonomy.js"></script>
 <script src="js/pdf.js"></script>
