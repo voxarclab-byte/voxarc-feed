@@ -30,6 +30,7 @@ struct OpenSavedSignalsIntent: AppIntent {
 
 @available(iOS 16.0, *)
 struct VoxarcShortcuts: AppShortcutsProvider {
+    @AppShortcutsBuilder
     static var appShortcuts: [AppShortcut] {
         AppShortcut(
             intent: ArcticSignalsIntent(),

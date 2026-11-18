@@ -55,8 +55,6 @@ struct VoxarcFeedWidget: Widget {
 struct VoxarcWidgetBundle: WidgetBundle {
     var body: some Widget {
         VoxarcFeedWidget()
-        if #available(iOS 16.2, *) {
-            VoxarcDeadlineActivity()
-        }
+        VoxarcDeadlineActivity()
     }
 }

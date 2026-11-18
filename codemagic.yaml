@@ -127,6 +127,10 @@ workflows:
         - voxarc_upload   # upload voxarc-upload.jks in Codemagic > Code signing identities with this reference name
       node: 22
       java: 21
+    triggering:
+      events: [tag]
+      tag_patterns:
+        - pattern: 'ios-v*'
     scripts:
       - name: Install npm dependencies
         script: npm ci
