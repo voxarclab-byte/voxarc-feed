@@ -25,9 +25,15 @@ workflows:
       node: 22
       xcode: latest
     triggering:
-      events: [tag]
+      events:
+        - push
+        - tag
+      branch_patterns:
+        - pattern: 'cursor/globe-ignite-launch-a8c4'
+          include: true
       tag_patterns:
         - pattern: 'ios-v*'
+          include: true
     scripts:
       - name: Install npm dependencies
         script: npm ci
@@ -128,9 +134,15 @@ workflows:
       node: 22
       java: 21
     triggering:
-      events: [tag]
+      events:
+        - push
+        - tag
+      branch_patterns:
+        - pattern: 'cursor/globe-ignite-launch-a8c4'
+          include: true
       tag_patterns:
         - pattern: 'ios-v*'
+          include: true
     scripts:
       - name: Install npm dependencies
         script: npm ci
