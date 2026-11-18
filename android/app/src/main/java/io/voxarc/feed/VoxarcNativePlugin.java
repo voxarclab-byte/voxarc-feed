@@ -1,5 +1,6 @@
 package io.voxarc.feed;
 
+import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.provider.CalendarContract;
 import com.getcapacitor.JSObject;
@@ -72,16 +73,22 @@ public class VoxarcNativePlugin extends Plugin {
     public void addCalendar(PluginCall call) {
         String title = call.getString("title", "voxarc deadline");
         String notes = call.getString("notes", "");
-        long start = (long) call.getDouble("startsAt", System.currentTimeMillis());
+        Double startsAt = call.getDouble("startsAt", (double) System.currentTimeMillis());
+        long start = startsAt != null ? startsAt.longValue() : System.currentTimeMillis();
         Intent intent = new Intent(Intent.ACTION_INSERT)
             .setData(CalendarContract.Events.CONTENT_URI)
             .putExtra(CalendarContract.Events.TITLE, title)
             .putExtra(CalendarContract.Events.DESCRIPTION, notes)
             .putExtra(CalendarContract.EXTRA_EVENT_BEGIN_TIME, start)
             .putExtra(CalendarContract.EXTRA_EVENT_END_TIME, start + 30 * 60 * 1000);
-        getActivity().startActivity(intent);
         JSObject ret = new JSObject();
-        ret.put("ok", true);
+        try {
+            getActivity().startActivity(intent);
+            ret.put("ok", true);
+        } catch (ActivityNotFoundException e) {
+            // No calendar app on this device; the web layer falls back to an .ics file.
+            ret.put("ok", false);
+        }
         call.resolve(ret);
     }
 
