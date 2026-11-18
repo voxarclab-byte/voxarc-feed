@@ -12,7 +12,7 @@
     maxAgeDays: 90, // Google Play News policy: show only content less than 3 months old
     siteUrl: 'https://voxarclab.io',
     feedbackEmail: 'support@voxarc.io',
-    version: '1.5.1', // replaced on device by the native version (build) from App.getInfo()
+    version: '1.6.0', // replaced on device by the native version (build) from App.getInfo()
     // Feature flags. marketOdds stays OFF until the Kalshi/Polymarket data-licence check, the Canadian legal review
     // and the App Store / Play age-rating re-check are done (first_run_spec.md, P1-9). Only a test or preview harness
     // can turn it on, through window.__VX_FLAGS set before this script runs; there is no user-facing switch.
@@ -146,7 +146,7 @@
   }
   function isSaved(id) { return S.saved.indexOf(id) >= 0; }
   function reactionOf(id) { var r = S.reactions[id]; return r && r.r ? r.r : null; }
-  function wide() { return window.matchMedia('(min-width: 900px)').matches; }
+  function wide() { return window.matchMedia('(min-width: 800px)').matches; }
   function haptic(style) { var h = plugin('Haptics'); if (h) h.impact({ style: style || 'LIGHT' }).catch(function () {}); }
   function reducedMotion() { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }
   var toastT;
@@ -976,6 +976,7 @@
       h += '<button type="button" class="btn ghost block" data-citepriv="' + esc(id) + '">Cite &amp; Annotate (Private Desk)</button>' +
         '<p class="sd-note">Public Comment &amp; Annotate, public citations and Track Analyst stay off until server visibility checks ship (Part E order).</p>';
     }
+    if (window.VXNative16) h += window.VXNative16.detailButtons(id);
     h += '<button type="button" class="btn ghost" data-closesheet>Cancel</button>';
     sheet(h);
   }
@@ -1033,6 +1034,7 @@
     toast('Share sheet opened — choose a recipient. Nothing was auto-sent.');
   }
   function privateNoteSheet(id) {
+    if (window.VXNative16 && window.VXNative16.blockNotes(function () { privateNoteSheet(id); })) return;
     var cur = noteOf(id);
     var cite = !!S._citePrefill; S._citePrefill = false;
     var seed = S._noteSeed || ''; S._noteSeed = '';
@@ -1138,9 +1140,7 @@
   }
   function toggleWatch(id) {
     S.watchlist = S.watchlist || {};
-    if (window.VXSocial && !window.VXSocial.user()) {
-      return needAccount('Sign in or create a free account to save this signal. Reading stays free without an account.', function () { toggleWatch(id); });
-    }
+    // Guests save on this device. An account only syncs the watchlist later.
     var i = byId(id), p = polOf(i || {});
     if (S.watchlist[id]) { delete S.watchlist[id]; saveWatch(); if (window.VXSocial && window.VXSocial.onWatch) window.VXSocial.onWatch(id, false); if (window.VXSocial && window.VXSocial.onSave) window.VXSocial.onSave(id, false); toast('Removed from Watchlist'); render(); if (S.current === id) refreshReader(); return; }
     S.watchlist[id] = {
@@ -1157,7 +1157,8 @@
     } catch (e) {}
     if (window.VXSocial && window.VXSocial.onWatch) window.VXSocial.onWatch(id, true, S.watchlist[id]);
     if (window.VXSocial && window.VXSocial.onSave) window.VXSocial.onSave(id, true);
-    toast('Added to Watchlist'); haptic(); render(); if (S.current === id) refreshReader();
+    toast('Saved on this device'); haptic(); render(); if (S.current === id) refreshReader();
+    if (window.VXNative16 && window.VXNative16.sync) window.VXNative16.sync();
   }
   function hashCode(str) { var h = 0; for (var i = 0; i < str.length; i++) h = ((h << 5) - h) + str.charCodeAt(i) | 0; return h; }
   function briefRowHTML(i) {
@@ -1673,6 +1674,7 @@
         h += '<div class="segbar" role="tablist"><button role="tab" data-savedview="saved" aria-selected="' + (!notes) + '" class="' + (notes ? '' : 'on') + '">Watching \u00B7 ' + Object.keys(S.watchlist || {}).length + '</button>' +
       '<button role="tab" data-savedview="notes" aria-selected="' + notes + '" class="' + (notes ? 'on' : '') + '">Private Notes \u00B7 ' + Object.keys(S.privateNotes || {}).length + '</button></div>';
     if (!notes) h += watchRulesHTML();
+    if (notes && window.VXNative16 && window.VXNative16.notesLocked()) return h + window.VXNative16.lockedNotesHTML();
     if (notes) return h + (list.length ? list.map(function (i) { var n = noteOf(i.id); return '<div class="rp-h"><span>Private Note \u00B7 ' + esc(fmtDate(n.updatedAt)) + '</span></div><p class="rp-c">' + esc(n.body) + '</p>' + (i.signal ? piCardHTML(i) : cardHTML(i, false)); }).join('')
       : '<div class="empty"><h3>No private notes yet</h3><p>Add a Private Note from a Regulatory Dossier. Stored on this device, never a public comment.</p><button class="btn ghost sm" data-tab="feed">Browse Signal Desk</button></div>');
     if (!list.length) return h + '<div class="empty">' + ICON.saved + '<h3>Nothing watched yet</h3><p>Tap Watch on a dossier to keep it here. Watchlists are private by default.</p><button class="btn ghost sm" data-tab="feed">Browse Signal Desk</button></div>';
@@ -1792,7 +1794,8 @@
     if (S.setView === 'topics') return renderSettingsTopics();
     if (S.setView === 'methodology' || S.setView === 'corrections' || S.setView === 'track') return trustPageHTML(S.setView) + '</div>';
     if (S.setView === 'contact') return renderContact();
-    var h = '<div class="settings-inner"><div class="section-h"><h2>Settings</h2></div>' + (window.VXSocial ? window.VXSocial.settingsHTML() : '');
+    if (S.setView === 'n16' && window.VXNative16) return window.VXNative16.pageHTML();
+    var h = '<div class="settings-inner"><div class="section-h"><h2>Settings</h2></div>' + (window.VXSocial ? window.VXSocial.settingsHTML() : '') + (window.VXNative16 ? window.VXNative16.settingsHTML() : '');
     h += '<div class="group-h">Help</div><div class="group"><button class="cell" data-contact><div class="l">Contact us<small>Voxarc Lab support: ' + esc(CFG.supportEmail) + '</small></div>' + ICON.chev + '</button></div>';
     h += '<div class="group-h">Your desk</div><div class="group">' +
       '<button class="cell" data-settopics><div class="l">Manage topics<small>' + esc(followLabel()) + '</small></div><div class="r">' + S.follow.length + ' pinned</div>' + ICON.chev + '</button>' +
@@ -1900,7 +1903,7 @@
       sources.push('<li>[' + tag + '] ' + esc(provenanceLabel(i) || p.primary_source_type || srcName(i) || 'Source') +
         (p.document_identifier ? ' \u00B7 ' + esc(p.document_identifier) : '') +
         (dt ? ' \u00B7 ' + esc(dlDate(dt)) : ' \u00B7 date not in source') +
-        (t && t.url ? ' <button class="tr-link" data-url="' + esc(t.url) + '">Open \u2197</button>' : '') + '</li>');
+        ' <button class="tr-link" data-open="' + esc(i.id) + '">Open signal</button></li>');
     });
     // Conflict detection: same claim family (effective date / HS / stage) with disagreeing values across sources
     function vals(re) {
@@ -2129,7 +2132,7 @@
     if (S.tab === 'signals') return 'Signals';
     if (S.tab === 'saved') return 'Watchlist';
     if (S.tab === 'ask') return 'Ask Voxarc';
-    if (S.tab === 'settings') return 'Settings';
+    if (S.tab === 'settings') return S.setView === 'n16' ? 'On this device' : 'Settings';
     return 'Voxarc Feed';
   }
   function syncBanner() {
@@ -2152,6 +2155,7 @@
     if (!S.booting) S.rendered = true;
     if (wide() && S.tab !== 'settings' && !S.current && S.items[0] && !S.booting && (!S.ob)) openArticle(S.items[0].id, true);
     syncBanner();
+    if (window.VXNative16 && window.VXNative16.afterRender) window.VXNative16.afterRender();
   }
 
   // The topic row scrolls sideways: keep its position across renders, bring the active chip into view and fade the
@@ -2403,12 +2407,10 @@
     haptic(); render(); toast((on ? 'Following ' : 'Stopped following ') + topicLabel(id));
   }
   function toggleSave(id) {
-    if (window.VXSocial && !window.VXSocial.user()) {
-      return needAccount('Sign in or create a free account to bookmark this signal. Reading stays free without an account.', function () { toggleSave(id); });
-    }
     var k = S.saved.indexOf(id);
     if (k >= 0) S.saved.splice(k, 1); else S.saved.push(id);
-    store.set('vx.saved', S.saved); haptic(); if (window.VXSocial) window.VXSocial.onSave(id, k < 0); toast(k >= 0 ? 'Removed from Saved' : 'Saved to your account');
+    store.set('vx.saved', S.saved); haptic(); if (window.VXSocial && window.VXSocial.user()) window.VXSocial.onSave(id, k < 0); toast(k >= 0 ? 'Removed from this device' : 'Saved on this device');
+    if (window.VXNative16 && window.VXNative16.sync) window.VXNative16.sync();
     render(); refreshReader();
   }
   function refreshReader() { if (S.current) { var sc = $('#rscroll'), y = sc ? sc.scrollTop : 0; openArticle(S.current, true); if ($('#rscroll')) $('#rscroll').scrollTop = y; } }
@@ -2422,10 +2424,8 @@
   function linkOf(i) { return safeUrl(i.signal && i.signal.source_url) || (trustOf(i) || {}).url || CFG.siteUrl; }
   function shareSignalSheet(id) {
     var i = byId(id); if (!i) return;
-    // Sharing requires an account (Apple: reading stays free). Resume this sheet after sign-in/sign-up.
-    if (window.VXSocial && !window.VXSocial.user()) {
-      return window.VXSocial.requireAuth('Sign in or create a free account to share a signal. Reading stays free without an account.', function () { shareSignalSheet(id); });
-    }
+    // Guests can share outside the app and keep a private note. Public and team posts still need an account:
+    // "Sign in or create a free account to share a signal" is the gate for those two actions.
     sheet('<h3>Share Signal</h3><p>Choose one destination. Nothing is posted until you confirm.</p>' +
       '<label class="share-note-l" for="shareNote">Comment, optional</label><textarea id="shareNote" class="repc" maxlength="280" placeholder="Optional note"></textarea>' +
       '<button type="button" class="btn primary" data-sharego="team" data-id="' + esc(id) + '">Team Desk</button>' +
@@ -2440,6 +2440,10 @@
     S.shareBusy = true;
     var note = (($('#shareNote') || {}).value || '').replace(/\s+/g, ' ').trim().slice(0, 280);
     closeSheet();
+    if ((kind === 'team' || kind === 'public') && window.VXSocial && !window.VXSocial.user()) {
+      S.shareBusy = false;
+      return window.VXSocial.requireAuth('Sign in or create a free account to share a signal. Reading stays free without an account.', function () { shareGo(kind, id); });
+    }
     if (kind === 'team') forwardTeam(id, note);
     else if (kind === 'private') { S._noteSeed = note; privateNoteSheet(id); }
     else if (kind === 'public') { if (window.VXSocial) window.VXSocial.postFromShare(id, note); }
@@ -2742,8 +2746,16 @@
   // VoxarcNative is a small plugin compiled into the iOS app. On the web and Android it is absent and these are no-ops.
   function spotlightIndex() {
     var nx = plugin('VoxarcNative'); if (!nx || typeof nx.indexBriefings !== 'function') return;
-    var items = S.items.slice(0, 200).map(function (i) {
-      return { id: String(i.id), title: String(i.title || ''), summary: String(i.summary || ''), topic: TOPIC_LABEL[category(i)] || '' };
+    var items = S.items.slice(0, 160).map(function (i) {
+      return { id: String(i.id), title: String(i.title || ''), summary: String(i.summary || ''), topic: TOPIC_LABEL[category(i)] || '', kind: 'briefing' };
+    });
+    (S.saved || []).forEach(function (id) {
+      var i = byId(id); if (!i) return;
+      items.push({ id: String(id), title: String(i.title || ''), summary: String(i.summary || ''), topic: TOPIC_LABEL[category(i)] || '', kind: 'saved' });
+    });
+    Object.keys(S.privateNotes || {}).forEach(function (id) {
+      var note = S.privateNotes[id], i = byId(id);
+      items.push({ id: String(id), title: (i && i.title) || 'Private note', summary: String((note && note.body) || ''), topic: 'note', kind: 'note' });
     });
     try { var pr = nx.indexBriefings({ items: items }); if (pr && pr.catch) pr.catch(function () {}); } catch (e) {}
   }

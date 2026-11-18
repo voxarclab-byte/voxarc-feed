@@ -112,6 +112,26 @@
 	</array>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
+	<key>NSFaceIDUsageDescription</key>
+	<string>voxarc uses Face ID to unlock private notes stored on this iPhone. You can use your passcode instead.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>voxarc uses the camera to scan a printed brief and match it to signals on this device.</string>
+	<key>NSCalendarsUsageDescription</key>
+	<string>voxarc adds a signal deadline to your calendar, with a reminder the day before.</string>
+	<key>NSCalendarsFullAccessUsageDescription</key>
+	<string>voxarc adds a signal deadline to your calendar, with a reminder the day before.</string>
+	<key>NSSupportsLiveActivities</key>
+	<true/>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>audio</string>
+		<string>fetch</string>
+		<string>remote-notification</string>
+	</array>
+	<key>BGTaskSchedulerPermittedIdentifiers</key>
+	<array>
+		<string>io.voxarc.app.refresh</string>
+	</array>
 	<key>UIViewControllerBasedStatusBarAppearance</key>
 	<true/>
 </dict>

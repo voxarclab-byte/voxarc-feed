@@ -18,6 +18,11 @@
 		9582B6832FE993A70072D4E8 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9582B6822FE993A50072D4E8 /* SceneDelegate.swift */; };
 		A1C0F0022F5A100000A1B2C3 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = A1C0F0012F5A100000A1B2C3 /* PrivacyInfo.xcprivacy */; };
 		A1C0F0042F5A100000A1B2C3 /* VoxarcNativePlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1C0F0032F5A100000A1B2C3 /* VoxarcNativePlugin.swift */; };
+		C16A01112F6B100000D1E2F3 /* VoxarcDevice.swift in Sources */ = {isa = PBXBuildFile; fileRef = C16A01012F6B100000D1E2F3 /* VoxarcDevice.swift */; };
+		C16A01312F6B100000D1E2F3 /* VoxarcIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = C16A01212F6B100000D1E2F3 /* VoxarcIntents.swift */; };
+		C16A01512F6B100000D1E2F3 /* VoxarcDeadlineAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = C16A01412F6B100000D1E2F3 /* VoxarcDeadlineAttributes.swift */; };
+		C16A01612F6B100000D1E2F3 /* VoxarcDeadlineAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = C16A01412F6B100000D1E2F3 /* VoxarcDeadlineAttributes.swift */; };
+		C16A01812F6B100000D1E2F3 /* VoxarcLiveActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = C16A01712F6B100000D1E2F3 /* VoxarcLiveActivity.swift */; };
 		B7D10E0A2F6A200000C4D5E6 /* VoxarcFeedWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7D10E022F6A200000C4D5E6 /* VoxarcFeedWidget.swift */; };
 		B7D10E0B2F6A200000C4D5E6 /* WidgetViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7D10E032F6A200000C4D5E6 /* WidgetViews.swift */; };
 		B7D10E0C2F6A200000C4D5E6 /* WidgetData.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7D10E042F6A200000C4D5E6 /* WidgetData.swift */; };
@@ -66,6 +71,10 @@
 		958DCC722DB07C7200EA8C5F /* debug.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; name = debug.xcconfig; path = ../debug.xcconfig; sourceTree = SOURCE_ROOT; };
 		A1C0F0012F5A100000A1B2C3 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		A1C0F0032F5A100000A1B2C3 /* VoxarcNativePlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoxarcNativePlugin.swift; sourceTree = "<group>"; };
+		C16A01012F6B100000D1E2F3 /* VoxarcDevice.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoxarcDevice.swift; sourceTree = "<group>"; };
+		C16A01212F6B100000D1E2F3 /* VoxarcIntents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoxarcIntents.swift; sourceTree = "<group>"; };
+		C16A01412F6B100000D1E2F3 /* VoxarcDeadlineAttributes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoxarcDeadlineAttributes.swift; sourceTree = "<group>"; };
+		C16A01712F6B100000D1E2F3 /* VoxarcLiveActivity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoxarcLiveActivity.swift; sourceTree = "<group>"; };
 		B7D10E012F6A200000C4D5E6 /* VoxarcFeedWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = VoxarcFeedWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		B7D10E022F6A200000C4D5E6 /* VoxarcFeedWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoxarcFeedWidget.swift; sourceTree = "<group>"; };
 		B7D10E032F6A200000C4D5E6 /* WidgetViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetViews.swift; sourceTree = "<group>"; };
@@ -103,6 +112,7 @@
 			children = (
 				958DCC722DB07C7200EA8C5F /* debug.xcconfig */,
 				504EC3061FED79650016851F /* App */,
+				C16A01912F6B100000D1E2F3 /* Shared */,
 				B7D10E122F6A200000C4D5E6 /* VoxarcFeedWidget */,
 				B7D10E132F6A200000C4D5E6 /* Frameworks */,
 				504EC3051FED79650016851F /* Products */,
@@ -125,6 +135,8 @@
 				50379B222058CBB4000EE86E /* capacitor.config.json */,
 				504EC3071FED79650016851F /* AppDelegate.swift */,
 				A1C0F0032F5A100000A1B2C3 /* VoxarcNativePlugin.swift */,
+				C16A01012F6B100000D1E2F3 /* VoxarcDevice.swift */,
+				C16A01212F6B100000D1E2F3 /* VoxarcIntents.swift */,
 				A1C0F0012F5A100000A1B2C3 /* PrivacyInfo.xcprivacy */,
 				504EC30B1FED79650016851F /* Main.storyboard */,
 				504EC30E1FED79650016851F /* Assets.xcassets */,
@@ -136,12 +148,21 @@
 			path = App;
 			sourceTree = "<group>";
 		};
+		C16A01912F6B100000D1E2F3 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				C16A01412F6B100000D1E2F3 /* VoxarcDeadlineAttributes.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
 		B7D10E122F6A200000C4D5E6 /* VoxarcFeedWidget */ = {
 			isa = PBXGroup;
 			children = (
 				B7D10E022F6A200000C4D5E6 /* VoxarcFeedWidget.swift */,
 				B7D10E032F6A200000C4D5E6 /* WidgetViews.swift */,
 				B7D10E042F6A200000C4D5E6 /* WidgetData.swift */,
+				C16A01712F6B100000D1E2F3 /* VoxarcLiveActivity.swift */,
 				B7D10E072F6A200000C4D5E6 /* fallback_feed.json */,
 				B7D10E062F6A200000C4D5E6 /* PrivacyInfo.xcprivacy */,
 				B7D10E052F6A200000C4D5E6 /* Info.plist */,
@@ -275,6 +296,9 @@
 				504EC3081FED79650016851F /* AppDelegate.swift in Sources */,
 				9582B6832FE993A70072D4E8 /* SceneDelegate.swift in Sources */,
 				A1C0F0042F5A100000A1B2C3 /* VoxarcNativePlugin.swift in Sources */,
+				C16A01112F6B100000D1E2F3 /* VoxarcDevice.swift in Sources */,
+				C16A01312F6B100000D1E2F3 /* VoxarcIntents.swift in Sources */,
+				C16A01512F6B100000D1E2F3 /* VoxarcDeadlineAttributes.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -285,6 +309,8 @@
 				B7D10E0A2F6A200000C4D5E6 /* VoxarcFeedWidget.swift in Sources */,
 				B7D10E0B2F6A200000C4D5E6 /* WidgetViews.swift in Sources */,
 				B7D10E0C2F6A200000C4D5E6 /* WidgetData.swift in Sources */,
+				C16A01812F6B100000D1E2F3 /* VoxarcLiveActivity.swift in Sources */,
+				C16A01612F6B100000D1E2F3 /* VoxarcDeadlineAttributes.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -433,14 +459,14 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 21;
+				CURRENT_PROJECT_VERSION = 22;
 				INFOPLIST_FILE = App/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.5.1;
+				MARKETING_VERSION = 1.6.0;
 				OTHER_SWIFT_FLAGS = "$(inherited) \"-D\" \"COCOAPODS\" \"-DDEBUG\"";
 				PRODUCT_BUNDLE_IDENTIFIER = io.voxarc.app;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -455,14 +481,14 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 21;
+				CURRENT_PROJECT_VERSION = 22;
 				INFOPLIST_FILE = App/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.5.1;
+				MARKETING_VERSION = 1.6.0;
 				PRODUCT_BUNDLE_IDENTIFIER = io.voxarc.app;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "";
@@ -476,7 +502,7 @@
 			buildSettings = {
 				APPLICATION_EXTENSION_API_ONLY = YES;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 21;
+				CURRENT_PROJECT_VERSION = 22;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = VoxarcFeedWidget/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
@@ -485,7 +511,7 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				MARKETING_VERSION = 1.5.1;
+				MARKETING_VERSION = 1.6.0;
 				PRODUCT_BUNDLE_IDENTIFIER = io.voxarc.app.widget;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
@@ -501,7 +527,7 @@
 			buildSettings = {
 				APPLICATION_EXTENSION_API_ONLY = YES;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 21;
+				CURRENT_PROJECT_VERSION = 22;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = VoxarcFeedWidget/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
@@ -510,7 +536,7 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				MARKETING_VERSION = 1.5.1;
+				MARKETING_VERSION = 1.6.0;
 				PRODUCT_BUNDLE_IDENTIFIER = io.voxarc.app.widget;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;

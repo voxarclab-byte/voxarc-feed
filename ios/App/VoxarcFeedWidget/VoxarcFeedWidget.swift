@@ -31,7 +31,6 @@ struct BriefingProvider: TimelineProvider {
     }
 }
 
-@main
 struct VoxarcFeedWidget: Widget {
     let kind: String = "VoxarcFeedWidget"
 
@@ -49,5 +48,15 @@ struct VoxarcFeedWidget: Widget {
             return [.systemSmall, .systemMedium, .accessoryRectangular]
         }
         return [.systemSmall, .systemMedium]
+    }
+}
+
+@main
+struct VoxarcWidgetBundle: WidgetBundle {
+    var body: some Widget {
+        VoxarcFeedWidget()
+        if #available(iOS 16.2, *) {
+            VoxarcDeadlineActivity()
+        }
     }
 }

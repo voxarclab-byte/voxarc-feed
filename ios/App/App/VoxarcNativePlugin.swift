@@ -92,10 +92,20 @@ public class VoxarcNativePlugin: CAPPlugin, CAPBridgedPlugin {
     public let jsName = "VoxarcNative"
     public let pluginMethods: [CAPPluginMethod] = [
         CAPPluginMethod(name: "indexBriefings", returnType: CAPPluginReturnPromise),
-        CAPPluginMethod(name: "takePendingRoute", returnType: CAPPluginReturnPromise)
+        CAPPluginMethod(name: "takePendingRoute", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "saveDesk", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "registerPush", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "startDeadline", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "endDeadline", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "speakBriefing", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "stopBriefing", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "addCalendar", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "scanDocument", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "unlockNotes", returnType: CAPPluginReturnPromise)
     ]
 
     private static let spotlightDomain = "io.voxarc.app.briefings"
+    private static let savedDomain = "io.voxarc.app.saved"
     private static let maxItems = 200
     private var routeObserver: NSObjectProtocol?
 
@@ -136,19 +146,21 @@ public class VoxarcNativePlugin: CAPPlugin, CAPBridgedPlugin {
             if let summary = entry["summary"] as? String, !summary.isEmpty {
                 attributes.contentDescription = String(summary.prefix(300))
             }
-            var keywords = ["Voxarc", "Voxarc Lab", "briefing"]
+            let kind = entry["kind"] as? String ?? "briefing"
+            var keywords = ["Voxarc", "Voxarc Lab", kind == "note" ? "note" : "briefing"]
             if let topic = entry["topic"] as? String, !topic.isEmpty {
                 keywords.append(topic)
             }
             attributes.keywords = keywords
-            let item = CSSearchableItem(uniqueIdentifier: id, domainIdentifier: VoxarcNativePlugin.spotlightDomain, attributeSet: attributes)
+            let domain = (kind == "saved" || kind == "note") ? VoxarcNativePlugin.savedDomain : VoxarcNativePlugin.spotlightDomain
+            let item = CSSearchableItem(uniqueIdentifier: id, domainIdentifier: domain, attributeSet: attributes)
             item.expirationDate = expiry
             built.append(item)
         }
         let items = built
         let index = CSSearchableIndex.default()
         // Replace the previous set so removed briefings disappear from Spotlight.
-        index.deleteSearchableItems(withDomainIdentifiers: [VoxarcNativePlugin.spotlightDomain]) { _ in
+        index.deleteSearchableItems(withDomainIdentifiers: [VoxarcNativePlugin.spotlightDomain, VoxarcNativePlugin.savedDomain]) { _ in
             if items.isEmpty {
                 call.resolve(["indexed": 0])
                 return

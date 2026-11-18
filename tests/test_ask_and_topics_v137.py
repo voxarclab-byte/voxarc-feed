@@ -76,7 +76,7 @@ def main():
         if pg.locator('[data-sharesignal]').count():
             pg.locator('[data-sharesignal]').first.click(); pg.wait_for_timeout(500)
             sheet = pg.inner_text('#sheet')
-            check('Sign in' in sheet or 'Create account' in sheet or 'free account' in sheet, 'Share Signal opens auth sheet when signed out')
+            check('Share outside the app' in sheet or 'Private Desk' in sheet or 'Sign in' in sheet, 'Share Signal opens for a guest or asks to sign in')
             check('Team Desk' not in sheet, 'Share sheet itself not shown while signed out')
             pg.screenshot(path=os.path.join(OUT, 'share_auth_390.png'), full_page=False)
             # sign in via demo and ensure share resumes

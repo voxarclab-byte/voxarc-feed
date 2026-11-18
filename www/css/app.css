@@ -340,7 +340,7 @@ body.ob-open #topbar,body.ob-open #tabbar,body.ob-open #content{visibility:hidde
 .sheet-card p,.sheet-card li{color:var(--gray);font-size:var(--t-15);line-height:1.5}
 .sheet-card .btn{margin-top:10px}
 /* tablet split view */
-@media (min-width:900px){
+@media (min-width:800px){
   :root{--listw:420px;--gutter:24px}
   #main{flex:none;width:var(--listw);border-right:1px solid var(--line)}
   #reader{position:relative;inset:auto;transform:none;flex:1;transition:none;z-index:1;box-shadow:none}
