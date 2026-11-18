@@ -174,8 +174,10 @@ with sync_playwright() as p:
     if wcount:
         snap = pg.evaluate("localStorage.getItem('vx.watchlist')")
         sxforce(pg, '#reader .pi-actions.pinbar [data-watch]'); pg.wait_for_timeout(350)
-        check(pg.locator('#sheet [data-sx="emailin"]').count() == 0, 'Watch does not ask a guest to sign in')
-        check(pg.evaluate(f"!!(JSON.parse(localStorage.getItem('vx.watchlist')||'{{}}')['{sid2}'])"), 'Watch saves on this device without an account')
+        check(pg.locator('#sheet [data-sx="emailin"]').count() == 1, 'Watch opens sign-in before saving')
+        check(not pg.evaluate(f"!!(JSON.parse(localStorage.getItem('vx.watchlist')||'{{}}')['{sid2}'])"), 'Watch does not save before sign-in')
+        pg.fill('#sxEmail', 'reader@example.com'); pg.fill('#sxPw', 'longpassword1'); sx(pg, '[data-sx=emailin]', 700)
+        check(pg.evaluate(f"!!(JSON.parse(localStorage.getItem('vx.watchlist')||'{{}}')['{sid2}'])"), 'Watch saves after sign-in')
         pg.evaluate("""(s)=>{ if(s==null) localStorage.removeItem('vx.watchlist'); else localStorage.setItem('vx.watchlist', s); const x=window.__vx; if(x&&x.S){ try{x.S.watchlist=s?JSON.parse(s):{};}catch(e){x.S.watchlist={}} } }""" , snap)
         pg.wait_for_timeout(100)
     sxforce(pg, '#reader [data-moredesk]')

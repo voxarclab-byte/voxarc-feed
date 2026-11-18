@@ -12,7 +12,7 @@
     maxAgeDays: 90, // Google Play News policy: show only content less than 3 months old
     siteUrl: 'https://voxarclab.io',
     feedbackEmail: 'support@voxarc.io',
-    version: '1.6.0', // replaced on device by the native version (build) from App.getInfo()
+    version: '1.6.1', // replaced on device by the native version (build) from App.getInfo()
     // Feature flags. marketOdds stays OFF until the Kalshi/Polymarket data-licence check, the Canadian legal review
     // and the App Store / Play age-rating re-check are done (first_run_spec.md, P1-9). Only a test or preview harness
     // can turn it on, through window.__VX_FLAGS set before this script runs; there is no user-facing switch.
@@ -133,7 +133,7 @@
     var mins = Math.floor(ms / 60000), hrs = Math.floor(ms / 3600000), days = Math.floor(ms / 86400000);
     if (mins < 1) return 'just now';
     if (mins < 60) return mins + 'm ago';
-    if (hrs < 48) return hrs + 'h ago';
+    if (hrs < 24) return hrs + 'h ago';
     if (days < 400) return days + 'd ago';
     return fmtDate(iso);
   }
@@ -1140,7 +1140,9 @@
   }
   function toggleWatch(id) {
     S.watchlist = S.watchlist || {};
-    // Guests save on this device. An account only syncs the watchlist later.
+    if (window.VXSocial && !window.VXSocial.user()) {
+      return needAccount('Sign in or create a free account to save this signal. Reading stays free without an account.', function () { toggleWatch(id); });
+    }
     var i = byId(id), p = polOf(i || {});
     if (S.watchlist[id]) { delete S.watchlist[id]; saveWatch(); if (window.VXSocial && window.VXSocial.onWatch) window.VXSocial.onWatch(id, false); if (window.VXSocial && window.VXSocial.onSave) window.VXSocial.onSave(id, false); toast('Removed from Watchlist'); render(); if (S.current === id) refreshReader(); return; }
     S.watchlist[id] = {
@@ -1157,7 +1159,7 @@
     } catch (e) {}
     if (window.VXSocial && window.VXSocial.onWatch) window.VXSocial.onWatch(id, true, S.watchlist[id]);
     if (window.VXSocial && window.VXSocial.onSave) window.VXSocial.onSave(id, true);
-    toast('Saved on this device'); haptic(); render(); if (S.current === id) refreshReader();
+    toast('Added to Watchlist'); haptic(); render(); if (S.current === id) refreshReader();
     if (window.VXNative16 && window.VXNative16.sync) window.VXNative16.sync();
   }
   function hashCode(str) { var h = 0; for (var i = 0; i < str.length; i++) h = ((h << 5) - h) + str.charCodeAt(i) | 0; return h; }
@@ -1342,30 +1344,13 @@
     var imp = polOf(i).importance_tier || sigOf(i).importance || '';
     return imp === 'High' || imp === 'Medium' || imp === 'Low' ? imp : '';
   }
-  function signalAge(i) {
-    var t = d(i && i.published).getTime();
-    if (!isFinite(t)) return Infinity;
-    var ms = Date.now() - t;
-    return ms < 0 ? 0 : ms;
-  }
-  function rankByImpact(list) {
+  function topTodayHTML() {
     var rank = { High: 3, Medium: 2, Low: 1 };
-    return list.slice().sort(function (a, b) {
+    var list = S.items.slice().sort(function (a, b) {
       var diff = (rank[impactBand(b)] || 0) - (rank[impactBand(a)] || 0);
       if (diff) return diff;
       return d(b.published) - d(a.published);
-    });
-  }
-  function topTodayHTML() {
-    // The heading names the window the rows actually come from.
-    var today = S.items.filter(function (i) { return signalAge(i) <= 48 * 3600000; });
-    var week = S.items.filter(function (i) { return signalAge(i) <= 7 * 86400000; });
-    var title, pool;
-    if (today.length >= 3) { title = 'Top Signals Today'; pool = today; }
-    else if (week.length) { title = 'Top Signals This Week'; pool = week; }
-    else if (S.items.length) { title = 'Latest Signals'; pool = S.items.slice().sort(function (a, b) { return d(b.published) - d(a.published); }); }
-    else return '';
-    var list = (title === 'Latest Signals' ? pool : rankByImpact(pool)).slice(0, 5);
+    }).slice(0, 5);
     if (!list.length) return '';
     var rows = list.map(function (i) {
       var band = impactBand(i), p = polOf(i), g = sigOf(i);
@@ -1381,7 +1366,7 @@
         (topicId ? '<span class="topic-chip">' + esc(topicLabel(topicId)) + '</span>' : '') +
         '<span class="top-when">' + esc(relWhen(i.published)) + '</span></div></div></article>';
     }).join('');
-    return '<div class="section-h top-h"><h2>' + title + '</h2><button type="button" class="sec-link" data-tab="signals">View All &gt;</button></div><div class="top-list">' + rows + '</div>';
+    return '<div class="section-h top-h"><h2>Top Signals Today</h2><button type="button" class="sec-link" data-tab="signals">View All &gt;</button></div><div class="top-list">' + rows + '</div>';
   }
   function topicsGridHTML() {
     var ids = catalogIds();
@@ -2407,9 +2392,12 @@
     haptic(); render(); toast((on ? 'Following ' : 'Stopped following ') + topicLabel(id));
   }
   function toggleSave(id) {
+    if (window.VXSocial && !window.VXSocial.user()) {
+      return needAccount('Sign in or create a free account to bookmark this signal. Reading stays free without an account.', function () { toggleSave(id); });
+    }
     var k = S.saved.indexOf(id);
     if (k >= 0) S.saved.splice(k, 1); else S.saved.push(id);
-    store.set('vx.saved', S.saved); haptic(); if (window.VXSocial && window.VXSocial.user()) window.VXSocial.onSave(id, k < 0); toast(k >= 0 ? 'Removed from this device' : 'Saved on this device');
+    store.set('vx.saved', S.saved); haptic(); if (window.VXSocial) window.VXSocial.onSave(id, k < 0); toast(k >= 0 ? 'Removed from Saved' : 'Saved to your account');
     if (window.VXNative16 && window.VXNative16.sync) window.VXNative16.sync();
     render(); refreshReader();
   }
@@ -2424,8 +2412,10 @@
   function linkOf(i) { return safeUrl(i.signal && i.signal.source_url) || (trustOf(i) || {}).url || CFG.siteUrl; }
   function shareSignalSheet(id) {
     var i = byId(id); if (!i) return;
-    // Guests can share outside the app and keep a private note. Public and team posts still need an account:
-    // "Sign in or create a free account to share a signal" is the gate for those two actions.
+    // Sharing requires an account (Apple: reading stays free). Resume this sheet after sign-in/sign-up.
+    if (window.VXSocial && !window.VXSocial.user()) {
+      return window.VXSocial.requireAuth('Sign in or create a free account to share a signal. Reading stays free without an account.', function () { shareSignalSheet(id); });
+    }
     sheet('<h3>Share Signal</h3><p>Choose one destination. Nothing is posted until you confirm.</p>' +
       '<label class="share-note-l" for="shareNote">Comment, optional</label><textarea id="shareNote" class="repc" maxlength="280" placeholder="Optional note"></textarea>' +
       '<button type="button" class="btn primary" data-sharego="team" data-id="' + esc(id) + '">Team Desk</button>' +
@@ -2440,10 +2430,6 @@
     S.shareBusy = true;
     var note = (($('#shareNote') || {}).value || '').replace(/\s+/g, ' ').trim().slice(0, 280);
     closeSheet();
-    if ((kind === 'team' || kind === 'public') && window.VXSocial && !window.VXSocial.user()) {
-      S.shareBusy = false;
-      return window.VXSocial.requireAuth('Sign in or create a free account to share a signal. Reading stays free without an account.', function () { shareGo(kind, id); });
-    }
     if (kind === 'team') forwardTeam(id, note);
     else if (kind === 'private') { S._noteSeed = note; privateNoteSheet(id); }
     else if (kind === 'public') { if (window.VXSocial) window.VXSocial.postFromShare(id, note); }

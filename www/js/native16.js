@@ -410,13 +410,7 @@
     try { localStorage.setItem('vx.pushSeen', JSON.stringify(seen)); } catch (e) {}
   }
   function afterRender() {
-    var st = S(); if (!st || st.tab !== 'feed' || st.current || prefs.tour) return;
-    var main = document.getElementById('main'); if (!main || document.getElementById('n16banner')) return;
-    var bar = document.createElement('button');
-    bar.id = 'n16banner'; bar.type = 'button'; bar.className = 'n16-banner';
-    bar.setAttribute('data-n16', 'open'); bar.setAttribute('data-view', 'tour');
-    bar.innerHTML = '<b>What you can do</b><span>' + (isAndroid() ? 'Alerts, offline notes, calendar and a notes passcode run on this device.' : 'Alerts, offline notes, Siri, audio and Face ID run on this device.') + '</span>';
-    main.insertBefore(bar, main.firstChild);
+    // The 1.5.1 home desk stays as it was. These features are opened from Settings.
   }
   document.addEventListener('click', function (e) {
     var t = e.target.closest && e.target.closest('[data-n16]');
