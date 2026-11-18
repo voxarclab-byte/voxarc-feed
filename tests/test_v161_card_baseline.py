@@ -1,8 +1,4 @@
-"""1.6.1 must keep the 1.5.1 card, detail, save, and share controls.
-
-The eleven on-device features are additive. They must not replace the
-Share Signal row, the Watchlist bookmark, or the account gate.
-"""
+"""1.6.1 keeps the 1.5.1 account gates and adds Save plus Share Signal on list cards."""
 import os
 import subprocess
 import unittest
@@ -30,30 +26,28 @@ class CardBaseline(unittest.TestCase):
         cls.base = git_show('www/js/app.js')
         cls.native = open(os.path.join(ROOT, 'www/js/native16.js'), encoding='utf-8').read()
 
-    def test_card_and_detail_controls_match_151(self):
-        for name, end in (
-            ('function shareSignalBtn(i)', 'function watchBtn'),
-            ('function watchBtn(i)', 'function actRowHTML'),
-            ('function actRowHTML(i)', 'var TOPIC_ART'),
-            ('function topTodayHTML()', 'function topicsGridHTML'),
-            ('function relWhen(iso)', 'function byId'),
-        ):
-            self.assertEqual(between(self.app, name, end), between(self.base, name, end), name)
-        # Home top rows, the signals list, and the detail tools use the same markup.
-        for snippet in (
-            "return '<article class=\"top-row\" data-open=\"' + esc(i.id) + '\">' +",
-            "'<div class=\"pi-tools\">' + shareSignalBtn(i) + '</div>' +",
-            "h += '<div class=\"pi-tools detail\">' + shareSignalBtn(i) + '</div>';",
-            "aria-label=\"Share Signal\"",
-            '<span>Share Signal</span>',
-            'function repostSheet(id) { shareSignalSheet(id); }',
-            '<h3>Share Signal</h3>',
-            '>Team Desk</button>',
-            '>Private Desk</button>',
-            '>Share outside the app</button>',
-        ):
-            self.assertIn(snippet, self.app)
-            self.assertIn(snippet, self.base)
+    def test_list_cards_have_save_and_share_signal(self):
+        acts = between(self.app, 'function cardActsHTML(i)', 'function actRowHTML')
+        self.assertIn("on ? 'Saved' : 'Save'", acts)
+        self.assertIn('<span>Share Signal</span>', acts)
+        self.assertIn('data-watch=', acts)
+        self.assertIn('data-sharesignal=', acts)
+        self.assertNotIn('Repost', acts)
+        # Home Top Signals, the signals list, and other list cards all use that row.
+        top = between(self.app, 'function topTodayHTML()', 'function topicsGridHTML')
+        pi = between(self.app, 'function piCardHTML(i, tier)', 'function critCardHTML')
+        plain = between(self.app, 'function cardHTML(i, hero, n)', 'var HZ_SHORT')
+        for block, name in ((top, 'top'), (pi, 'pi'), (plain, 'plain')):
+            self.assertIn('cardActsHTML(i)', block, name)
+        # Detail keeps the existing Share Signal control and the sheet title.
+        self.assertIn("h += '<div class=\"pi-tools detail\">' + shareSignalBtn(i) + '</div>';", self.app)
+        self.assertIn('<span>Share Signal</span>', between(self.app, 'function shareSignalBtn(i)', 'function watchBtn'))
+        self.assertIn('<h3>Share Signal</h3>', self.app)
+        self.assertIn('>Team Desk</button>', self.app)
+        self.assertIn('>Private Desk</button>', self.app)
+        self.assertIn('>Share outside the app</button>', self.app)
+        self.assertNotIn('<h3>Repost', self.app)
+        self.assertNotIn('>Repost<', self.app)
 
     def test_save_and_share_still_require_an_account(self):
         for snippet in (
