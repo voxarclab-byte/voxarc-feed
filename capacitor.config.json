@@ -16,9 +16,9 @@
       "enabled": true
     },
     "SplashScreen": {
-      "launchAutoHide": true,
-      "launchShowDuration": 500,
-      "backgroundColor": "#120804",
+      "launchAutoHide": false,
+      "launchShowDuration": 0,
+      "backgroundColor": "#000000",
       "androidScaleType": "CENTER",
       "showSpinner": false,
       "splashFullScreen": true,

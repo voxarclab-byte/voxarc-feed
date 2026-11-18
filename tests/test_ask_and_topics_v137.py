@@ -85,9 +85,10 @@ def main():
                 pg.fill('#sxPw', 'password1')
                 pg.click('[data-sx="emailin"]'); pg.wait_for_timeout(800)
                 sheet2 = pg.inner_text('#sheet') if pg.locator('#sheet:not([hidden])').count() else ''
-                check('Share Signal' in sheet2 or 'Team Desk' in sheet2, 'After sign-in, pending Share Signal resumes')
+                check('Share Signal' in sheet2 and 'Team Desk' in sheet2, 'After sign-in, pending Share Signal resumes')
         else:
             check(False, 'No Share Signal button found to test auth gate')
+        pg.evaluate("window.__vx && window.__vx.closeSheet && window.__vx.closeSheet()")
 
         # ---- Coming soon followable on Manage topics ----
         pg.click('#topbar [data-tab="settings"]'); pg.wait_for_timeout(400)

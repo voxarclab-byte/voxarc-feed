@@ -12,7 +12,7 @@
     maxAgeDays: 90, // Google Play News policy: show only content less than 3 months old
     siteUrl: 'https://voxarclab.io',
     feedbackEmail: 'support@voxarc.io',
-    version: '1.5.1', // replaced on device by the native version (build) from App.getInfo()
+    version: '1.6.1', // replaced on device by the native version (build) from App.getInfo()
     // Feature flags. marketOdds stays OFF until the Kalshi/Polymarket data-licence check, the Canadian legal review
     // and the App Store / Play age-rating re-check are done (first_run_spec.md, P1-9). Only a test or preview harness
     // can turn it on, through window.__VX_FLAGS set before this script runs; there is no user-facing switch.
@@ -133,7 +133,7 @@
     var mins = Math.floor(ms / 60000), hrs = Math.floor(ms / 3600000), days = Math.floor(ms / 86400000);
     if (mins < 1) return 'just now';
     if (mins < 60) return mins + 'm ago';
-    if (hrs < 48) return hrs + 'h ago';
+    if (hrs < 24) return hrs + 'h ago';
     if (days < 400) return days + 'd ago';
     return fmtDate(iso);
   }
@@ -146,7 +146,7 @@
   }
   function isSaved(id) { return S.saved.indexOf(id) >= 0; }
   function reactionOf(id) { var r = S.reactions[id]; return r && r.r ? r.r : null; }
-  function wide() { return window.matchMedia('(min-width: 900px)').matches; }
+  function wide() { return window.matchMedia('(min-width: 800px)').matches; }
   function haptic(style) { var h = plugin('Haptics'); if (h) h.impact({ style: style || 'LIGHT' }).catch(function () {}); }
   function reducedMotion() { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }
   var toastT;
@@ -545,17 +545,15 @@
   function cardHTML(i, hero, n) {
     var sel = S.current === i.id && wide() ? ' sel' : '';
     var unread = !S.read[i.id];
-    var meta = '<div class="meta">' + (unread ? '<span class="dot" aria-hidden="true"></span>' : '') + '<span>' + esc(fmtDate(i.published)) + ' \u00B7 ' + readMins(i) + ' </span><span class="sp"></span>' +
-      '<span class="acts">' +
-      '<button class="bm' + (isSaved(i.id) || watchOf(i.id) ? ' on' : '') + '" data-watch="' + esc(i.id) + '" aria-pressed="' + !!(isSaved(i.id) || watchOf(i.id)) + '" aria-label="' + (watchOf(i.id) ? 'Remove from Watchlist' : 'Add to Watchlist') + '">' + ICON.bm + '</button></span></div>';
+    var meta = '<div class="meta">' + (unread ? '<span class="dot" aria-hidden="true"></span>' : '') + '<span>' + esc(fmtDate(i.published)) + ' \u00B7 ' + readMins(i) + ' </span></div>';
     var style = n != null && n < 12 && !S.rendered ? ' style="--i:' + n + '"' : '';
     var head = '<button class="open" data-open="' + esc(i.id) + '"' + (unread ? ' aria-describedby="unread-l"' : '') + '><span class="kicker">' + esc(kickerOf(i)) + '</span><h3>' + esc(i.title) + '</h3></button>';
     var chips = (dlChipHTML(i) ? '<div class="cchips">' + dlChipHTML(i) + '</div>' : '') + (trustHTML(i) || srcLineHTML(i));
     var extra = soWhatHTML(i, false) + dataCardHTML(i, false) + expertHTML(i);
-    if (hero) return '<div class="card hero' + sel + (S.rendered ? '' : ' in') + '" data-open="' + esc(i.id) + '"' + style + '>' + coverHTML(i, S.sigIds && S.sigIds.indexOf(i.id) >= 0) +
-      head + chips + '<p>' + esc(i.summary) + '</p>' + extra + marketHTML(i, false) + meta + '</div>';
-    return '<div class="card' + sel + (S.rendered ? '' : ' in') + '" data-open="' + esc(i.id) + '"' + style + '><div class="row"><div class="txt">' + head + chips + '<p>' + esc(i.summary) + '</p></div>' +
-      (i.stat && i.stat.value ? '<div class="thumb stat-thumb" aria-hidden="true"><b>' + esc(i.stat.value) + '</b></div>' : '') + '</div>' + extra + marketHTML(i, false) + meta + '</div>';
+    if (hero) return '<div class="card hero' + sel + (S.rendered ? '' : ' in') + '" data-open="' + esc(i.id) + '"' + style + '>' + saveMarkHTML(i) + coverHTML(i, S.sigIds && S.sigIds.indexOf(i.id) >= 0) +
+      head + chips + '<p>' + esc(i.summary) + '</p>' + extra + marketHTML(i, false) + meta + shareRowHTML(i) + '</div>';
+    return '<div class="card' + sel + (S.rendered ? '' : ' in') + '" data-open="' + esc(i.id) + '"' + style + '>' + saveMarkHTML(i) + '<div class="row"><div class="txt">' + head + chips + '<p>' + esc(i.summary) + '</p></div>' +
+      (i.stat && i.stat.value ? '<div class="thumb stat-thumb" aria-hidden="true"><b>' + esc(i.stat.value) + '</b></div>' : '') + '</div>' + extra + marketHTML(i, false) + meta + shareRowHTML(i) + '</div>';
   }
   var HZ_SHORT = { 'Near term': 'Near term \u00B7 <3 mo', 'Medium term': 'Medium \u00B7 3 to 12 mo', 'Long term': 'Long term \u00B7 >1 yr' };
   function lvl(x) { return String(x || '').toLowerCase(); }
@@ -583,13 +581,15 @@
   function shareSignalBtn(i) {
     return '<button type="button" class="share-signal" data-sharesignal="' + esc(i.id) + '" aria-label="Share Signal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span>Share Signal</span></button>';
   }
-  function watchBtn(i) {
+  function saveMarkHTML(i) {
     var on = !!watchOf(i.id) || isSaved(i.id);
-    return '<button type="button" class="bm' + (on ? ' on' : '') + '" data-watch="' + esc(i.id) + '" aria-pressed="' + on + '" aria-label="' + (on ? 'Remove from Watchlist' : 'Add to Watchlist') + '">' + ICON.bm + '</button>';
+    return '<button type="button" class="bm save-ico' + (on ? ' on' : '') + '" data-watch="' + esc(i.id) + '" aria-pressed="' + on + '" aria-label="Save signal">' + ICON.bm + '</button>';
+  }
+  function shareRowHTML(i) {
+    return '<div class="card-share">' + shareSignalBtn(i) + '</div>';
   }
   function actRowHTML(i) {
-    // One Share Signal action. No reaction, comment, repost or social-network row.
-    return '<div class="pi-tools" role="group" aria-label="Signal actions">' + watchBtn(i) + shareSignalBtn(i) + '</div>';
+    return shareRowHTML(i);
   }
   var TOPIC_ART = {
     minerals: '<rect width="120" height="150" fill="#3a2e24"/><path d="M0 70 30 50 55 64 85 40 120 58V150H0z" fill="#5a4636"/><path d="M0 100 40 84 80 98 120 82V150H0z" fill="#2a211a"/><rect x="40" y="88" width="34" height="26" fill="#6b6f73"/><rect x="48" y="70" width="6" height="20" fill="#8a8f94"/><rect x="62" y="76" width="5" height="14" fill="#8a8f94"/><circle cx="96" cy="28" r="10" fill="#FF6B35" opacity=".55"/>',
@@ -976,6 +976,7 @@
       h += '<button type="button" class="btn ghost block" data-citepriv="' + esc(id) + '">Cite &amp; Annotate (Private Desk)</button>' +
         '<p class="sd-note">Public Comment &amp; Annotate, public citations and Track Analyst stay off until server visibility checks ship (Part E order).</p>';
     }
+    if (window.VXNative16) h += window.VXNative16.detailButtons(id);
     h += '<button type="button" class="btn ghost" data-closesheet>Cancel</button>';
     sheet(h);
   }
@@ -1033,6 +1034,7 @@
     toast('Share sheet opened — choose a recipient. Nothing was auto-sent.');
   }
   function privateNoteSheet(id) {
+    if (window.VXNative16 && window.VXNative16.blockNotes(function () { privateNoteSheet(id); })) return;
     var cur = noteOf(id);
     var cite = !!S._citePrefill; S._citePrefill = false;
     var seed = S._noteSeed || ''; S._noteSeed = '';
@@ -1158,6 +1160,7 @@
     if (window.VXSocial && window.VXSocial.onWatch) window.VXSocial.onWatch(id, true, S.watchlist[id]);
     if (window.VXSocial && window.VXSocial.onSave) window.VXSocial.onSave(id, true);
     toast('Added to Watchlist'); haptic(); render(); if (S.current === id) refreshReader();
+    if (window.VXNative16 && window.VXNative16.sync) window.VXNative16.sync();
   }
   function hashCode(str) { var h = 0; for (var i = 0; i < str.length; i++) h = ((h << 5) - h) + str.charCodeAt(i) | 0; return h; }
   function briefRowHTML(i) {
@@ -1183,7 +1186,7 @@
     // 1.3.8: always render the full card. Dense only tightens spacing (CSS), it never hides detail.
     // 1.5.0: thumbnail and why-it-matters sit above the same summary, price, source check and bookmark.
     return '<article class="bcard pi' + (S.dense ? ' dense' : '') + (variant ? ' pi-' + variant : '') + '" data-open="' + esc(i.id) + '">' +
-      '<div class="pi-card-top" role="group" aria-label="Signal badges"><div class="pi-badges">' + impactBadge(i) + tierBadge(i) + confBadge(i) + '<span class="bp ai pi-checked" title="Extraction is checked against linked sources; missing fields stay empty">Checked</span></div>' + watchBtn(i) + '</div>' +
+      '<div class="pi-card-top" role="group" aria-label="Signal badges"><div class="pi-badges">' + impactBadge(i) + tierBadge(i) + confBadge(i) + '<span class="bp ai pi-checked" title="Extraction is checked against linked sources; missing fields stay empty">Checked</span></div>' + saveMarkHTML(i) + '</div>' +
       idx +
       '<div class="sig-face"><div class="sig-thumb">' + thumbHTML(i) + '</div><div class="sig-face-b">' +
       '<button class="open" data-open="' + esc(i.id) + '"><h3 class="bwhat">' + esc(mechTitle(i)) + '</h3></button>' +
@@ -1195,7 +1198,7 @@
       '<div class="pi-cues">' + hsCue(i) + (prov ? '<span class="pi-prov">' + esc(prov) + '</span>' : '') + primaryCueHTML(i) + '</div>' +
       statusStripHTML(i) +
       (hasPaidDetail(i) ? '<div class="bfoot"><button class="bunlock" data-dossier="' + esc(i.id) + '" aria-label="Open Full Dossier"><span>Full Dossier</span><small>Regulatory Dossier</small></button></div>' : '') +
-      '<div class="pi-tools">' + shareSignalBtn(i) + '</div>' +
+      shareRowHTML(i) +
       '</article>';
   }
   function critCardHTML(i) { return piCardHTML(i, 'crit'); }
@@ -1341,46 +1344,29 @@
     var imp = polOf(i).importance_tier || sigOf(i).importance || '';
     return imp === 'High' || imp === 'Medium' || imp === 'Low' ? imp : '';
   }
-  function signalAge(i) {
-    var t = d(i && i.published).getTime();
-    if (!isFinite(t)) return Infinity;
-    var ms = Date.now() - t;
-    return ms < 0 ? 0 : ms;
-  }
-  function rankByImpact(list) {
+  function topTodayHTML() {
     var rank = { High: 3, Medium: 2, Low: 1 };
-    return list.slice().sort(function (a, b) {
+    var list = S.items.slice().sort(function (a, b) {
       var diff = (rank[impactBand(b)] || 0) - (rank[impactBand(a)] || 0);
       if (diff) return diff;
       return d(b.published) - d(a.published);
-    });
-  }
-  function topTodayHTML() {
-    // The heading names the window the rows actually come from.
-    var today = S.items.filter(function (i) { return signalAge(i) <= 48 * 3600000; });
-    var week = S.items.filter(function (i) { return signalAge(i) <= 7 * 86400000; });
-    var title, pool;
-    if (today.length >= 3) { title = 'Top Signals Today'; pool = today; }
-    else if (week.length) { title = 'Top Signals This Week'; pool = week; }
-    else if (S.items.length) { title = 'Latest Signals'; pool = S.items.slice().sort(function (a, b) { return d(b.published) - d(a.published); }); }
-    else return '';
-    var list = (title === 'Latest Signals' ? pool : rankByImpact(pool)).slice(0, 5);
+    }).slice(0, 5);
     if (!list.length) return '';
     var rows = list.map(function (i) {
       var band = impactBand(i), p = polOf(i), g = sigOf(i);
       var region = (p.geo_impact && p.geo_impact[0]) || p.jurisdiction || (g.affected_regions && g.affected_regions[0]) || '';
       var topicId = (i.topics || []).map(canonId).filter(Boolean)[0] || category(i);
       var sum = i.summary || g.crux || '';
-      return '<article class="top-row" data-open="' + esc(i.id) + '">' +
-        '<div class="top-thumb">' + thumbHTML(i) + '</div><div class="top-b"><h3>' + esc(mechTitle(i)) + '</h3>' +
+      return '<article class="top-row" data-open="' + esc(i.id) + '">' + saveMarkHTML(i) +
+        '<div class="top-main"><div class="top-thumb">' + thumbHTML(i) + '</div><div class="top-b"><h3>' + esc(mechTitle(i)) + '</h3>' +
         (sum ? '<p>' + esc(String(sum)) + '</p>' : '') +
         '<div class="top-meta">' +
         (band ? '<span class="top-imp ' + band.toLowerCase() + '">' + esc(band) + '</span>' : '') +
         (region ? '<span class="region-chip">' + jurisFlag(region) + ' ' + esc(region) + '</span>' : '') +
         (topicId ? '<span class="topic-chip">' + esc(topicLabel(topicId)) + '</span>' : '') +
-        '<span class="top-when">' + esc(relWhen(i.published)) + '</span></div></div></article>';
+        '<span class="top-when">' + esc(relWhen(i.published)) + '</span></div></div></div>' + shareRowHTML(i) + '</article>';
     }).join('');
-    return '<div class="section-h top-h"><h2>' + title + '</h2><button type="button" class="sec-link" data-tab="signals">View All &gt;</button></div><div class="top-list">' + rows + '</div>';
+    return '<div class="section-h top-h"><h2>Top Signals Today</h2><button type="button" class="sec-link" data-tab="signals">View All &gt;</button></div><div class="top-list">' + rows + '</div>';
   }
   function topicsGridHTML() {
     var ids = catalogIds();
@@ -1418,7 +1404,7 @@
   function homeCardHTML(i, n) {
     var g = i.signal || {}, t = trustOf(i), x = expertNoteOf(i);
     var style = n != null && n < 12 && !S.rendered ? ' style="--i:' + n + '"' : '';
-    return '<div class="card hc' + (S.rendered ? '' : ' in') + '" data-open="' + esc(i.id) + '"' + style + '><div class="hc-row">' + thumbHTML(i) + '<div class="hc-b">' +
+    return '<div class="card hc' + (S.rendered ? '' : ' in') + '" data-open="' + esc(i.id) + '"' + style + '>' + saveMarkHTML(i) + '<div class="hc-row">' + thumbHTML(i) + '<div class="hc-b">' +
       '<button class="open" data-open="' + esc(i.id) + '"><h3>' + esc(mechTitle(i)) + '</h3></button>' +
       (g.importance ? '<div class="smeta"><span class="hb ' + lvl(g.importance) + '">Impact: ' + esc(g.importance) + '</span><span class="sm-t">\u00B7 ' + esc(g.time_horizon) + ' \u00B7 Risk: ' + esc(g.risk_level) + '</span>' + INFO_BTN + '</div>' : '') +
       '<p class="hc-why"><b>Action:</b> ' + esc(g.so_what || g.crux || i.summary) + '</p>' +
@@ -1478,7 +1464,7 @@
     var g = i.signal, unread = !S.read[i.id];
     var style = n != null && n < 12 && !S.rendered ? ' style="--i:' + n + '"' : '';
     return '<div class="card sgc' + (S.rendered ? '' : ' in') + '" data-open="' + esc(i.id) + '"' + style + '>' +
-      '<div class="sg-top">' + sigBadge(g) + '<span class="sg-hz">Horizon: ' + esc(g.time_horizon) + '</span>' + INFO_BTN + '<span class="sp"></span><span class="sg-date">' + (unread ? '<span class="dot" aria-hidden="true"></span>' : '') + esc(fmtDate(i.published)) + '</span></div>' +
+      '<div class="sg-top">' + sigBadge(g) + '<span class="sg-hz">Horizon: ' + esc(g.time_horizon) + '</span>' + INFO_BTN + '<span class="sp"></span><span class="sg-date">' + (unread ? '<span class="dot" aria-hidden="true"></span>' : '') + esc(fmtDate(i.published)) + '</span>' + saveMarkHTML(i) + '</div>' +
       '<button class="open" data-open="' + esc(i.id) + '"><span class="kicker">' + esc(kickerOf(i)) + '</span><h3>' + esc(mechTitle(i)) + '</h3></button>' +
       '<p class="sg-crux">' + esc(g.crux) + '</p>' + (g.so_what ? '<p class="hc-why"><b>Action:</b> ' + esc(g.so_what) + '</p>' : '') + srcLineHTML(i) +
       indHTML(g) +
@@ -1673,6 +1659,7 @@
         h += '<div class="segbar" role="tablist"><button role="tab" data-savedview="saved" aria-selected="' + (!notes) + '" class="' + (notes ? '' : 'on') + '">Watching \u00B7 ' + Object.keys(S.watchlist || {}).length + '</button>' +
       '<button role="tab" data-savedview="notes" aria-selected="' + notes + '" class="' + (notes ? 'on' : '') + '">Private Notes \u00B7 ' + Object.keys(S.privateNotes || {}).length + '</button></div>';
     if (!notes) h += watchRulesHTML();
+    if (notes && window.VXNative16 && window.VXNative16.notesLocked()) return h + window.VXNative16.lockedNotesHTML();
     if (notes) return h + (list.length ? list.map(function (i) { var n = noteOf(i.id); return '<div class="rp-h"><span>Private Note \u00B7 ' + esc(fmtDate(n.updatedAt)) + '</span></div><p class="rp-c">' + esc(n.body) + '</p>' + (i.signal ? piCardHTML(i) : cardHTML(i, false)); }).join('')
       : '<div class="empty"><h3>No private notes yet</h3><p>Add a Private Note from a Regulatory Dossier. Stored on this device, never a public comment.</p><button class="btn ghost sm" data-tab="feed">Browse Signal Desk</button></div>');
     if (!list.length) return h + '<div class="empty">' + ICON.saved + '<h3>Nothing watched yet</h3><p>Tap Watch on a dossier to keep it here. Watchlists are private by default.</p><button class="btn ghost sm" data-tab="feed">Browse Signal Desk</button></div>';
@@ -1792,7 +1779,8 @@
     if (S.setView === 'topics') return renderSettingsTopics();
     if (S.setView === 'methodology' || S.setView === 'corrections' || S.setView === 'track') return trustPageHTML(S.setView) + '</div>';
     if (S.setView === 'contact') return renderContact();
-    var h = '<div class="settings-inner"><div class="section-h"><h2>Settings</h2></div>' + (window.VXSocial ? window.VXSocial.settingsHTML() : '');
+    if (S.setView === 'n16' && window.VXNative16) return window.VXNative16.pageHTML();
+    var h = '<div class="settings-inner"><div class="section-h"><h2>Settings</h2></div>' + (window.VXSocial ? window.VXSocial.settingsHTML() : '') + (window.VXNative16 ? window.VXNative16.settingsHTML() : '');
     h += '<div class="group-h">Help</div><div class="group"><button class="cell" data-contact><div class="l">Contact us<small>Voxarc Lab support: ' + esc(CFG.supportEmail) + '</small></div>' + ICON.chev + '</button></div>';
     h += '<div class="group-h">Your desk</div><div class="group">' +
       '<button class="cell" data-settopics><div class="l">Manage topics<small>' + esc(followLabel()) + '</small></div><div class="r">' + S.follow.length + ' pinned</div>' + ICON.chev + '</button>' +
@@ -1900,7 +1888,7 @@
       sources.push('<li>[' + tag + '] ' + esc(provenanceLabel(i) || p.primary_source_type || srcName(i) || 'Source') +
         (p.document_identifier ? ' \u00B7 ' + esc(p.document_identifier) : '') +
         (dt ? ' \u00B7 ' + esc(dlDate(dt)) : ' \u00B7 date not in source') +
-        (t && t.url ? ' <button class="tr-link" data-url="' + esc(t.url) + '">Open \u2197</button>' : '') + '</li>');
+        ' <button class="tr-link" data-open="' + esc(i.id) + '">Open signal</button></li>');
     });
     // Conflict detection: same claim family (effective date / HS / stage) with disagreeing values across sources
     function vals(re) {
@@ -2129,7 +2117,7 @@
     if (S.tab === 'signals') return 'Signals';
     if (S.tab === 'saved') return 'Watchlist';
     if (S.tab === 'ask') return 'Ask Voxarc';
-    if (S.tab === 'settings') return 'Settings';
+    if (S.tab === 'settings') return S.setView === 'n16' ? 'On this device' : 'Settings';
     return 'Voxarc Feed';
   }
   function syncBanner() {
@@ -2152,6 +2140,7 @@
     if (!S.booting) S.rendered = true;
     if (wide() && S.tab !== 'settings' && !S.current && S.items[0] && !S.booting && (!S.ob)) openArticle(S.items[0].id, true);
     syncBanner();
+    if (window.VXNative16 && window.VXNative16.afterRender) window.VXNative16.afterRender();
   }
 
   // The topic row scrolls sideways: keep its position across renders, bring the active chip into view and fade the
@@ -2409,6 +2398,7 @@
     var k = S.saved.indexOf(id);
     if (k >= 0) S.saved.splice(k, 1); else S.saved.push(id);
     store.set('vx.saved', S.saved); haptic(); if (window.VXSocial) window.VXSocial.onSave(id, k < 0); toast(k >= 0 ? 'Removed from Saved' : 'Saved to your account');
+    if (window.VXNative16 && window.VXNative16.sync) window.VXNative16.sync();
     render(); refreshReader();
   }
   function refreshReader() { if (S.current) { var sc = $('#rscroll'), y = sc ? sc.scrollTop : 0; openArticle(S.current, true); if ($('#rscroll')) $('#rscroll').scrollTop = y; } }
@@ -2650,8 +2640,8 @@
     if (t.dataset.repin) { var cm = ($('#repc') || {}).value || ''; cm = cm.replace(/\s*[\u2014\u2013]\s*/g, ', ').trim().slice(0, 280);
       // Local-only for now. Shape mirrors a future shared reposts table: one row per user and story.
       S.reposts[t.dataset.repin] = { v: 1, storyId: t.dataset.repin, comment: cm, createdAt: new Date().toISOString(), userId: 'local', synced: false };
-      saveReposts(); if (window.VXSocial) window.VXSocial.onRepost(t.dataset.repin, S.reposts[t.dataset.repin]); closeSheet(); haptic(); render(); refreshReader(); toast('Reposted in Voxarc'); return; }
-    if (t.dataset.repundo) { delete S.reposts[t.dataset.repundo]; saveReposts(); if (window.VXSocial) window.VXSocial.onRepost(t.dataset.repundo, null); closeSheet(); render(); refreshReader(); toast('Repost removed'); return; }
+      saveReposts(); if (window.VXSocial) window.VXSocial.onRepost(t.dataset.repin, S.reposts[t.dataset.repin]); closeSheet(); haptic(); render(); refreshReader(); toast('Signal shared'); return; }
+    if (t.dataset.repundo) { delete S.reposts[t.dataset.repundo]; saveReposts(); if (window.VXSocial) window.VXSocial.onRepost(t.dataset.repundo, null); closeSheet(); render(); refreshReader(); toast('Share removed'); return; }
     if (t.dataset.repost) { e.stopPropagation(); repostSheet(t.dataset.repost); return; }
     if (t.dataset.repurl) { closeSheet(); openUrl(t.dataset.repurl); return; }
     if (t.dataset.repshare) { var rc = (($('#repc') || {}).value || '').replace(/\s*[\u2014\u2013]\s*/g, ', ').trim().slice(0, 280), rid = t.dataset.repshare; closeSheet(); if (!S.reposts[rid]) { S.reposts[rid] = { v: 1, storyId: rid, comment: rc, createdAt: new Date().toISOString(), userId: 'local', synced: false, via: 'share' }; saveReposts(); if (window.VXSocial) window.VXSocial.onRepost(rid, S.reposts[rid]); render(); } shareItem(rid, rc); return; }
@@ -2742,8 +2732,16 @@
   // VoxarcNative is a small plugin compiled into the iOS app. On the web and Android it is absent and these are no-ops.
   function spotlightIndex() {
     var nx = plugin('VoxarcNative'); if (!nx || typeof nx.indexBriefings !== 'function') return;
-    var items = S.items.slice(0, 200).map(function (i) {
-      return { id: String(i.id), title: String(i.title || ''), summary: String(i.summary || ''), topic: TOPIC_LABEL[category(i)] || '' };
+    var items = S.items.slice(0, 160).map(function (i) {
+      return { id: String(i.id), title: String(i.title || ''), summary: String(i.summary || ''), topic: TOPIC_LABEL[category(i)] || '', kind: 'briefing' };
+    });
+    (S.saved || []).forEach(function (id) {
+      var i = byId(id); if (!i) return;
+      items.push({ id: String(id), title: String(i.title || ''), summary: String(i.summary || ''), topic: TOPIC_LABEL[category(i)] || '', kind: 'saved' });
+    });
+    Object.keys(S.privateNotes || {}).forEach(function (id) {
+      var note = S.privateNotes[id], i = byId(id);
+      items.push({ id: String(id), title: (i && i.title) || 'Private note', summary: String((note && note.body) || ''), topic: 'note', kind: 'note' });
     });
     try { var pr = nx.indexBriefings({ items: items }); if (pr && pr.catch) pr.catch(function () {}); } catch (e) {}
   }
@@ -2911,7 +2909,7 @@
     var emEl = document.getElementById('wEmail'), box = document.getElementById('wTerms');
     var em = emEl ? emEl.value.trim() : '';
     if (!/^\S+@\S+\.\S+$/.test(em)) { toast('Enter your email to continue'); if (emEl) try { emEl.focus(); } catch (e) {} return; }
-    if (!box || !box.checked) { toast('Tick the box to agree to the Terms and Privacy Policy'); return; }
+    if (!box || !box.checked) { toast('Tick the box to agree to the Terms of Service and Privacy Policy'); return; }
     markWelcome('continue');
     dismissWelcome(true);
     goFeedFromWelcome();
@@ -2937,6 +2935,13 @@
     setTimeout(function () { dismissWelcome(false); }, delay);
   }
   var wForm = document.getElementById('wForm');
+  function syncWelcomeGo() {
+    var box = document.getElementById('wTerms'), go = document.querySelector('#welcome .w-go');
+    if (go) go.disabled = !(box && box.checked);
+  }
+  var wTerms = document.getElementById('wTerms');
+  if (wTerms) wTerms.addEventListener('change', syncWelcomeGo);
+  syncWelcomeGo();
   if (wForm) wForm.addEventListener('submit', function (e) { e.preventDefault(); welcomeContinue(); });
   (function scheduleWelcome() {
     var w = document.getElementById('welcome');
