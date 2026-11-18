@@ -17,6 +17,11 @@
     if (!Cap || !Cap.isNativePlatform || !Cap.isNativePlatform()) return null;
     return (Cap.Plugins && Cap.Plugins.VoxarcNative) || null;
   }
+  function isAndroid() {
+    var Cap = window.Capacitor;
+    try { return !!(Cap && Cap.getPlatform && Cap.getPlatform() === 'android'); } catch (e) { return false; }
+  }
+  var IOS_ONLY = { live: 1, siri: 1, audio: 1, spot: 1, ipad: 1 };
   function call(method, opts) {
     var nx = native();
     if (!nx || typeof nx[method] !== 'function') return Promise.resolve(null);
@@ -109,11 +114,21 @@
       ['spot', 'iPhone search', 'Saved signals and notes show up when you search the iPhone, for example tungsten.'],
       ['ipad', 'iPad split view', 'On iPad Air 11-inch, the list stays on the left and the signal on the right, in portrait and landscape.']
     ];
+    if (isAndroid()) {
+      rows = rows.filter(function (r) { return !IOS_ONLY[r[0]]; }).map(function (r) {
+        if (r[0] === 'push') return ['push', 'Topic alerts', 'When you open the app, a new high-impact signal in a topic you follow posts a notification.'];
+        if (r[0] === 'cal') return ['cal', 'Calendar', 'Open a signal deadline in your calendar app, ready to save.'];
+        if (r[0] === 'scan') return ['scan', 'Match a brief', 'Paste text from a printed page and see related signals stored on this device.'];
+        if (r[0] === 'lock') return ['lock', 'Passcode for notes', 'Lock private notes behind a 4-digit passcode on this device.'];
+        return r;
+      });
+    }
     return '<div class="n16"><h2 id="n16-h">What you can do</h2><p class="n16-lead">These run on the device. They are not a website.</p><ul class="n16-list">' +
       rows.map(function (r) { return '<li><button type="button" data-n16="open" data-view="' + r[0] + '"><b>' + r[1] + '</b><span>' + r[2] + '</span></button></li>'; }).join('') +
       '</ul></div>';
   }
   function bodyFor(view) {
+    if (isAndroid() && IOS_ONLY[view]) return tourHTML();
     if (view === 'push') return pushHTML();
     if (view === 'offline') return offlineHTML();
     if (view === 'ask') return askHTML();
@@ -128,10 +143,10 @@
     return tourHTML();
   }
   function pushHTML() {
-    return '<div class="n16"><h2>Topic alerts</h2><p>Follow a topic such as Critical Minerals. A new high-rated signal can alert you while the app is closed.</p>' +
+    return '<div class="n16"><h2>Topic alerts</h2><p>' + (isAndroid() ? 'Follow a topic such as Critical Minerals. When you open the app, a new high-rated signal in that topic posts a notification.' : 'Follow a topic such as Critical Minerals. A new high-rated signal can alert you while the app is closed.') + '</p>' +
       '<button type="button" class="switch' + (prefs.alerts ? ' on' : '') + '" data-n16="alerts" role="switch" aria-checked="' + prefs.alerts + '" aria-label="Topic alerts"></button>' +
       '<p class="n16-note">' + (prefs.alerts ? 'Alerts are on for the topics you follow.' : 'Alerts are off.') + '</p>' +
-      '<p class="n16-note">Apple Push needs an APNs key only Ram can add. Until then, iOS checks the feed in the background and posts a local notification. Android uses the same local notification until an FCM key is added.</p>' +
+      (isAndroid() ? '<p class="n16-note">Alerts are posted by this device. Nothing is sent to a server.</p>' : '<p class="n16-note">Apple Push needs an APNs key only Ram can add. Until then, iOS checks the feed in the background and posts a local notification. Android uses the same local notification until an FCM key is added.</p>') +
       '<button type="button" class="btn primary" data-n16="preview-alert">Preview an alert</button>' +
       (prefs.previewAlert ? '<div class="n16-note-card" role="status"><b>voxarc</b><span>New high-impact signal in a topic you follow.</span></div>' : '') +
       '</div>';
@@ -178,12 +193,18 @@
   function calHTML() {
     var i = followedItems()[0] || (S() && S().items && S().items[0]);
     var dl = i ? deadlineOf(i) : null;
-    return '<div class="n16"><h2>Add to calendar</h2><p>The deadline is written to the calendar on this device, with a reminder the day before.</p>' +
+    return '<div class="n16"><h2>Add to calendar</h2><p>' + (isAndroid() ? 'Your calendar app opens with the deadline filled in. Save it there.' : 'The deadline is written to the calendar on this device, with a reminder the day before.') + '</p>' +
       (i ? '<p><b>' + esc(i.title) + '</b><br>' + esc(dl.label) + ' · ' + esc(dl.date) + (dl.assumed ? ' (90-day window)' : '') + '</p>' +
         '<button type="button" class="btn primary" data-n16="calendar" data-id="' + esc(i.id) + '">Add to calendar</button>' : '') +
       (prefs.calNote ? '<p class="n16-note">' + esc(prefs.calNote) + '</p>' : '') + '</div>';
   }
   function scanHTML() {
+    if (isAndroid()) {
+      return '<div class="n16"><h2>Match a brief</h2><p>Paste text from a printed page or an email. Related signals are matched against the feed stored on this device.</p>' +
+        '<textarea id="n16scan" class="repc" placeholder="Paste text here">' + esc(prefs.scanText || '') + '</textarea>' +
+        '<button type="button" class="btn primary" data-n16="match">Match signals</button>' +
+        '<div id="n16matches"></div></div>';
+    }
     return '<div class="n16"><h2>Scan a printed brief</h2><p>On iPhone, VisionKit scans the page and the text is read on device. Related signals are matched against the feed stored here.</p>' +
       '<button type="button" class="btn primary" data-n16="scan">Scan with the camera</button>' +
       '<label class="n16-file">Or choose a photo<input id="n16file" type="file" accept="image/*" capture="environment" data-n16="file"></label>' +
@@ -192,6 +213,13 @@
       '<div id="n16matches"></div></div>';
   }
   function lockHTML() {
+    if (isAndroid()) {
+      return '<div class="n16"><h2>Passcode for private notes</h2><p>Notes stay on this device. Set a 4-digit passcode, then turn the lock on.</p>' +
+        '<label>Passcode<input id="n16pass" inputmode="numeric" maxlength="4" placeholder="4 digits" value="' + esc(prefs.pass || '') + '"></label>' +
+        '<button type="button" class="btn primary" data-n16="save-pass">Save passcode</button>' +
+        '<button type="button" class="switch' + (prefs.face ? ' on' : '') + '" data-n16="face" role="switch" aria-checked="' + prefs.face + '" aria-label="Lock private notes"></button>' +
+        '<p class="n16-note">' + (prefs.face ? 'Private notes are locked.' : 'Private notes are unlocked.') + '</p></div>';
+    }
     return '<div class="n16"><h2>Face ID for private notes</h2><p>Notes stay on this device. Face ID opens them. If Face ID is off, the device passcode is the fallback. In a browser, use the 4-digit passcode.</p>' +
       '<button type="button" class="switch' + (prefs.face ? ' on' : '') + '" data-n16="face" role="switch" aria-checked="' + prefs.face + '" aria-label="Face ID lock"></button>' +
       '<p class="n16-note">' + (prefs.face ? 'Private notes are locked.' : 'Private notes are unlocked.') + '</p>' +
@@ -208,7 +236,7 @@
       '<button type="button" class="btn primary" data-tab="feed">Open the desk</button></div>';
   }
   function settingsHTML() {
-    return '<div class="group-h">On this device</div><div class="group"><button class="cell" data-n16="open" data-view="tour"><div class="l">What you can do<small>Alerts, offline notes, Siri, audio, calendar, scan, Face ID</small></div></button></div>';
+    return '<div class="group-h">On this device</div><div class="group"><button class="cell" data-n16="open" data-view="tour"><div class="l">What you can do<small>' + (isAndroid() ? 'Alerts, offline notes, calendar, brief matching, notes passcode' : 'Alerts, offline notes, Siri, audio, calendar, scan, Face ID') + '</small></div></button></div>';
   }
   function pageHTML() {
     var view = prefs.view || 'tour';
@@ -216,12 +244,12 @@
   }
   function detailButtons(id) {
     return '<button type="button" class="btn ghost block" data-n16="calendar" data-id="' + esc(id) + '">Add deadline to calendar</button>' +
-      '<button type="button" class="btn ghost block" data-n16="live-start" data-id="' + esc(id) + '">Track deadline on the Lock Screen</button>';
+      (isAndroid() ? '' : '<button type="button" class="btn ghost block" data-n16="live-start" data-id="' + esc(id) + '">Track deadline on the Lock Screen</button>');
   }
   function notesLocked() { return !!prefs.face && !prefs.unlocked; }
   function lockedNotesHTML() {
-    return '<div class="n16-lock" role="dialog" aria-label="Private notes are locked"><h3>Private notes are locked</h3><p>Use Face ID, or the passcode for this device.</p>' +
-      '<button type="button" class="btn primary" data-n16="face-unlock">Unlock with Face ID</button>' +
+    return '<div class="n16-lock" role="dialog" aria-label="Private notes are locked"><h3>Private notes are locked</h3><p>' + (isAndroid() ? 'Enter the passcode for this device.' : 'Use Face ID, or the passcode for this device.') + '</p>' +
+      (isAndroid() ? '' : '<button type="button" class="btn primary" data-n16="face-unlock">Unlock with Face ID</button>') +
       '<label>Passcode<input id="n16unlock" inputmode="numeric" maxlength="4" placeholder="4 digits"></label>' +
       '<button type="button" class="btn ghost" data-n16="pass-unlock">Unlock with passcode</button></div>';
   }
@@ -316,7 +344,7 @@
       var item2 = byId(id) || followedItems()[0]; if (!item2) return;
       var dl2 = deadlineOf(item2);
       call('addCalendar', { title: item2.title || 'voxarc deadline', notes: dl2.label, startsAt: ms(dl2.date) }).then(function (r) {
-        if (r && r.ok) { prefs.calNote = 'Added to the calendar on this device, with a reminder the day before.'; save(); page('cal'); return; }
+        if (r && r.ok) { prefs.calNote = isAndroid() ? 'Opened in your calendar app.' : 'Added to the calendar on this device, with a reminder the day before.'; save(); page('cal'); return; }
         var blob = new Blob([ics(item2)], { type: 'text/calendar' });
         var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'voxarc-deadline.ics'; a.click();
         prefs.calNote = 'Calendar file ready. On iPhone this is written straight into Calendar.'; save(); page('cal');
@@ -387,7 +415,7 @@
     var bar = document.createElement('button');
     bar.id = 'n16banner'; bar.type = 'button'; bar.className = 'n16-banner';
     bar.setAttribute('data-n16', 'open'); bar.setAttribute('data-view', 'tour');
-    bar.innerHTML = '<b>What you can do</b><span>Alerts, offline notes, Siri, audio and Face ID run on this device.</span>';
+    bar.innerHTML = '<b>What you can do</b><span>' + (isAndroid() ? 'Alerts, offline notes, calendar and a notes passcode run on this device.' : 'Alerts, offline notes, Siri, audio and Face ID run on this device.') + '</span>';
     main.insertBefore(bar, main.firstChild);
   }
   document.addEventListener('click', function (e) {
