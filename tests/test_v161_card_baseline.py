@@ -27,21 +27,22 @@ class CardBaseline(unittest.TestCase):
         cls.native = open(os.path.join(ROOT, 'www/js/native16.js'), encoding='utf-8').read()
 
     def test_list_cards_have_save_and_share_signal(self):
-        acts = between(self.app, 'function cardActsHTML(i)', 'function actRowHTML')
-        self.assertIn("on ? 'Saved' : 'Save'", acts)
-        self.assertIn('<span>Share Signal</span>', acts)
-        self.assertIn('data-watch=', acts)
-        self.assertIn('data-sharesignal=', acts)
-        self.assertNotIn('Repost', acts)
-        # Home Top Signals, the signals list, and other list cards all use that row.
+        mark = between(self.app, 'function saveMarkHTML(i)', 'function shareRowHTML')
+        self.assertIn('aria-label="Save signal"', mark)
+        self.assertIn('class="bm save-ico', mark)
+        self.assertNotIn('<span>Save', mark)
+        self.assertNotIn('Repost', mark)
+        share = between(self.app, 'function shareSignalBtn(i)', 'function saveMarkHTML')
+        self.assertIn('<span>Share Signal</span>', share)
         top = between(self.app, 'function topTodayHTML()', 'function topicsGridHTML')
         pi = between(self.app, 'function piCardHTML(i, tier)', 'function critCardHTML')
         plain = between(self.app, 'function cardHTML(i, hero, n)', 'var HZ_SHORT')
         for block, name in ((top, 'top'), (pi, 'pi'), (plain, 'plain')):
-            self.assertIn('cardActsHTML(i)', block, name)
-        # Detail keeps the existing Share Signal control and the sheet title.
+            self.assertIn('saveMarkHTML(i)', block, name)
+            self.assertIn('shareRowHTML(i)', block, name)
+        self.assertNotIn('card-acts', self.app)
+        self.assertNotIn('cardActsHTML', self.app)
         self.assertIn("h += '<div class=\"pi-tools detail\">' + shareSignalBtn(i) + '</div>';", self.app)
-        self.assertIn('<span>Share Signal</span>', between(self.app, 'function shareSignalBtn(i)', 'function watchBtn'))
         self.assertIn('<h3>Share Signal</h3>', self.app)
         self.assertIn('>Team Desk</button>', self.app)
         self.assertIn('>Private Desk</button>', self.app)
