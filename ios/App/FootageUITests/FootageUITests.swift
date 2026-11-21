@@ -293,18 +293,12 @@ final class FootageUITests: XCTestCase {
     }
 
     private func enrollFace() {
-        runSimctl(["biometric", "booted", "enroll"])
+        // The host script enrolls a face with simctl before this clip.
+        sleep(1)
     }
 
     private func matchFace() {
-        runSimctl(["biometric", "booted", "match"])
-    }
-
-    private func runSimctl(_ args: [String]) {
-        let task = Process()
-        task.executableURL = URL(fileURLWithPath: "/usr/bin/xcrun")
-        task.arguments = ["simctl"] + args
-        try? task.run()
-        task.waitUntilExit()
+        // The host script matches the enrolled face while this clip is recording.
+        sleep(2)
     }
 }

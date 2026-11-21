@@ -66,25 +66,17 @@ extension VoxarcNativePlugin {
         call.resolve(["ok": true])
     }
 
+    /// Local notification permission only. This build has no aps-environment entitlement,
+    /// so it does not call registerForRemoteNotifications.
     @objc func registerPush(_ call: CAPPluginCall) {
         DispatchQueue.main.async {
             UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound, .badge]) { granted, _ in
                 DispatchQueue.main.async {
-                    guard granted else {
-                        call.resolve([
-                            "ok": false,
-                            "remote": false,
-                            "reason": "Notifications are off for this device. Background fetch still posts a local notification."
-                        ])
-                        return
-                    }
-                    UIApplication.shared.registerForRemoteNotifications()
-                    let token = UserDefaults.standard.string(forKey: "vx.apnsToken") ?? ""
                     call.resolve([
-                        "ok": true,
-                        "remote": !token.isEmpty,
-                        "token": token,
-                        "reason": token.isEmpty ? "Waiting for the device token. Background fetch still posts a local notification." : ""
+                        "ok": granted,
+                        "remote": false,
+                        "token": "",
+                        "reason": granted ? "" : "Notifications are off for this device."
                     ])
                 }
             }

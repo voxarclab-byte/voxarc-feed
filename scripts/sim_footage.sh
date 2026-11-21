@@ -80,9 +80,22 @@ run_clip() {
   MP4="$OUT/${NAME}.mp4"
   PNG="$OUT/${NAME}.png"
   note "START $NAME"
-  xcrun simctl uninstall "$UDID" io.voxarc.app >/dev/null 2>&1 || true
-  xcrun simctl io "$UDID" recordVideo --codec=h264 --force "$MP4" >/dev/null 2>&1 &
+  xcrun simctl shutdown all >/dev/null 2>&1 || true
+  xcrun simctl boot "$UDID" >/dev/null 2>&1 || true
+  xcrun simctl bootstatus "$UDID" -b
+  xcrun simctl status_bar booted override --time "9:41" --batteryState charged --batteryLevel 100 --cellularMode active --cellularBars 4 --wifiBars 3 || true
+  xcrun simctl uninstall booted io.voxarc.app >/dev/null 2>&1 || true
+  MATCHER=""
+  if [ "$TEST" = "testFaceIDNotes" ]; then
+    xcrun simctl biometric booted enroll >/dev/null 2>&1 || true
+  fi
+  # Recording stays on the Mac. The UI test only drives the app.
+  xcrun simctl io booted recordVideo --codec=h264 --force "$MP4" >/dev/null 2>&1 &
   REC=$!
+  if [ "$TEST" = "testFaceIDNotes" ]; then
+    ( while kill -0 "$REC" 2>/dev/null; do xcrun simctl biometric booted match >/dev/null 2>&1 || true; sleep 2; done ) &
+    MATCHER=$!
+  fi
   sleep 1
   set +e
   xcodebuild test-without-building \
@@ -94,9 +107,13 @@ run_clip() {
     > "$OUT/${NAME}.log" 2>&1
   CODE=$?
   set -e
-  xcrun simctl io "$UDID" screenshot "$PNG" >/dev/null 2>&1 || true
+  xcrun simctl io booted screenshot "$PNG" >/dev/null 2>&1 || true
   kill -INT "$REC" >/dev/null 2>&1 || true
   wait "$REC" 2>/dev/null || true
+  if [ -n "$MATCHER" ]; then
+    kill "$MATCHER" >/dev/null 2>&1 || true
+    wait "$MATCHER" 2>/dev/null || true
+  fi
   if [ ! -s "$MP4" ]; then
     note "FAIL $NAME: no video (xcodebuild $CODE)"
     return

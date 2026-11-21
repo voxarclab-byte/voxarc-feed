@@ -82,7 +82,7 @@
       return { id: String(i.id), title: String(i.title || ''), summary: String(i.summary || '').slice(0, 240), topic: topicName(i), topics: i.topics || [] };
     });
     call('saveDesk', { items: items, topics: st.follow || [], alerts: !!prefs.alerts });
-    if (prefs.alerts && prefs.token) storeToken(prefs.token, prefs.platform || (isAndroid() ? 'android' : 'ios'));
+    if (prefs.alerts && prefs.token && prefs.remote) storeToken(prefs.token, prefs.platform || (isAndroid() ? 'android' : 'ios'));
     var indexed = items.map(function (i) { return { id: i.id, title: i.title, summary: i.summary, topic: i.topic, kind: 'briefing' }; });
     (st.saved || []).forEach(function (id) {
       var i = byId(id); if (!i) return;
@@ -104,7 +104,7 @@
   }
   function tourHTML() {
     var rows = [
-      ['push', 'Topic alerts', 'A high-impact signal in a topic you follow can notify you while voxarc is closed.'],
+      ['push', 'Topic alerts', 'This device posts a notification when a new high-impact signal arrives in a topic you follow.'],
       ['offline', 'Offline save and notes', 'Save a signal and write a note with no account and no network. An account only adds sync.'],
       ['ask', 'Ask voxarc', 'Answers are built from signals on this device, with a citation that opens the signal. No web page.'],
       ['live', 'Lock screen countdown', 'Track a deadline on the Lock Screen and in the Dynamic Island.'],
@@ -173,22 +173,16 @@
       body: JSON.stringify({ p_device_id: deviceId(), p_token: token, p_platform: platform, p_topics: topics })
     }).then(function (r) { return { stored: r.ok ? 'server' : 'device', ok: r.ok }; }).catch(function () { return { stored: 'device' }; });
   }
-  function enableRemote() {
-    var platform = isAndroid() ? 'android' : 'ios';
-    var push = pushPlugin();
-    if (push && !push.__vxBound && push.addListener) {
-      push.__vxBound = true;
-      push.addListener('registration', function (tok) { storeToken(tok && tok.value, platform); });
-      push.addListener('registrationError', function () { prefs.remote = false; save(); });
+  function enableLocalAlerts() {
+    // 1.6.2 build 32 has no aps-environment entitlement. Do not register for remote push.
+    prefs.remote = false;
+    prefs.token = '';
+    save();
+    var ln = window.Capacitor && Capacitor.Plugins && Capacitor.Plugins.LocalNotifications;
+    if (ln && ln.requestPermissions) {
+      return ln.requestPermissions().catch(function () { return call('registerPush', {}); });
     }
-    if (push && push.requestPermissions) {
-      return push.requestPermissions().then(function (perm) {
-        var granted = perm && (perm.receive === 'granted' || perm.display === 'granted');
-        if (!granted) { prefs.remote = false; prefs.pushReason = 'permission'; save(); return { remote: false }; }
-        if (push.register) return push.register();
-      }).catch(function () { return call('registerPush', {}).then(takeNativeToken); });
-    }
-    return call('registerPush', {}).then(takeNativeToken);
+    return call('registerPush', {});
   }
   function takeNativeToken(r) {
     if (r && r.token) return storeToken(r.token, isAndroid() ? 'android' : 'ios');
@@ -199,9 +193,8 @@
   }
   function pushHTML() {
     var on = !!prefs.alerts;
-    var remote = on && prefs.remote;
-    var note = !on ? 'Alerts are off.' : (remote ? 'Topic alerts are on for the desks you follow. A new high-impact signal can arrive while the app is closed.' : 'Topic alerts are on. Until a remote token is available, this device checks the feed in the background and posts a local notification.');
-    return '<div class="n16"><h2>Topic alerts</h2><p>Follow a desk such as Critical Minerals. A new high-impact signal in that desk can notify you.</p>' +
+    var note = on ? 'Topic alerts are on. This device checks the feed and posts the notification.' : 'Alerts are off.';
+    return '<div class="n16"><h2>Topic alerts</h2><p>Follow a desk such as Critical Minerals. This device posts a notification for a new high-impact signal in that desk.</p>' +
       '<button type="button" class="switch' + (on ? ' on' : '') + '" data-n16="alerts" role="switch" aria-checked="' + on + '" aria-label="Topic alerts"></button>' +
       '<p class="n16-note">' + note + '</p>' +
       '<button type="button" class="btn primary" data-n16="preview-alert">Preview an alert</button>' +
@@ -360,7 +353,7 @@
     if (name === 'back') { var st = S(); if (st) { st.setView = null; } if (vx() && vx().render) vx().render(); return; }
     if (name === 'alerts') {
       prefs.alerts = !prefs.alerts; save();
-      if (prefs.alerts) enableRemote();
+      if (prefs.alerts) enableLocalAlerts();
       else { prefs.remote = false; save(); }
       syncDesk(); page('push'); return;
     }
