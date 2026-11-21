@@ -12,7 +12,7 @@
     maxAgeDays: 90, // Google Play News policy: show only content less than 3 months old
     siteUrl: 'https://voxarclab.io',
     feedbackEmail: 'support@voxarc.io',
-    version: '1.6.1', // replaced on device by the native version (build) from App.getInfo()
+    version: '1.6.2', // replaced on device by the native version (build) from App.getInfo()
     // Feature flags. marketOdds stays OFF until the Kalshi/Polymarket data-licence check, the Canadian legal review
     // and the App Store / Play age-rating re-check are done (first_run_spec.md, P1-9). Only a test or preview harness
     // can turn it on, through window.__VX_FLAGS set before this script runs; there is no user-facing switch.
@@ -157,6 +157,24 @@
     var b = plugin('Browser');
     if (b) return b.open({ url: url, presentationStyle: 'popover', toolbarColor: '#E0541A' }).catch(function () {});
     window.open(url, '_blank', 'noopener');
+  }
+  function openInApp(url, title) {
+    url = safeUrl(url); if (!url) return;
+    var box = document.getElementById('vxLegal');
+    var frame = document.getElementById('vxLegalFrame');
+    var h = document.getElementById('vxLegalTitle');
+    if (!box || !frame) return openUrl(url);
+    title = title || 'Voxarc';
+    if (h) h.textContent = title;
+    frame.title = title;
+    frame.src = url;
+    box.hidden = false;
+  }
+  function closeInApp() {
+    var box = document.getElementById('vxLegal');
+    var frame = document.getElementById('vxLegalFrame');
+    if (box) box.hidden = true;
+    if (frame) frame.src = 'about:blank';
   }
   var ICON = {
     cmt: '<svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>',
@@ -2091,7 +2109,7 @@
 
   function renderAsk() {
     var q = S.query || '';
-    var h = '<div class="brief-top"><h2>Your AI intelligence assistant.</h2><p>Answers are built only from signals already on this desk, with source tags. Nothing is guessed and no outside model is called.</p></div>' +
+    var h = '<div class="brief-top"><h2>Your AI Assistant.</h2><p>Answers are built only from signals already on this desk, with source tags. Nothing is guessed and no outside model is called.</p></div>' +
       '<div class="searchwrap ask-wrap"><label class="search" for="askQ">' + ICON.search +
       '<input id="askQ" type="search" placeholder="Ask about a docket, mineral, HS code or filing" aria-label="Ask Signal Desk" value="' + esc(q) + '" autocomplete="off" enterkeyhint="search">' +
       (q ? '<button type="button" class="clear" data-clear aria-label="Clear">Clear</button>' : '') +
@@ -2522,11 +2540,12 @@
 
   /* ---------- events ---------- */
   document.addEventListener('click', function (e) {
+    if (e.target.closest('[data-legal-close]')) { e.preventDefault(); closeInApp(); return; }
     var wact = e.target.closest('[data-welcome]');
     if (wact) {
       e.preventDefault();
-      if (wact.dataset.welcome === 'terms') { openUrl(CFG.termsUrl); return; }
-      if (wact.dataset.welcome === 'privacy') { openUrl(CFG.privacyUrl); return; }
+      if (wact.dataset.welcome === 'terms') { openInApp(CFG.termsUrl, 'Terms of Service'); return; }
+      if (wact.dataset.welcome === 'privacy') { openInApp(CFG.privacyUrl, 'Privacy Policy'); return; }
       if (wact.dataset.welcome === 'skip') { welcomeSkip(); return; }
     }
     var ct = e.target.closest('[data-contact]'); if (ct) { e.preventDefault(); openContact(); return; }
@@ -2869,7 +2888,7 @@
     store.set('vx.saved', S.saved); store.set('vx.watchlist', S.watchlist); store.set('vx.namedViews', S.namedViews || []);
     if (!S.booting) render();
   }
-  window.__vx = { openArticle: function (id) { closeSheet(); if (S.tab === 'settings') { S.tab = 'feed'; render(); } openArticle(id); }, byId: byId, S: S, CFG: CFG, render: render, refreshReader: refreshReader, toast: toast, sheet: sheet, closeSheet: closeSheet, saveReposts: saveReposts, openUrl: openUrl, mail: mail, applyAccount: applyAccount, exportPdf: exportPdf, exportBrief: exportBrief, openWelcome: openWelcome };
+  window.__vx = { openArticle: function (id) { closeSheet(); if (S.tab === 'settings') { S.tab = 'feed'; render(); } openArticle(id); }, byId: byId, S: S, CFG: CFG, render: render, refreshReader: refreshReader, toast: toast, sheet: sheet, closeSheet: closeSheet, saveReposts: saveReposts, openUrl: openUrl, openInApp: openInApp, mail: mail, applyAccount: applyAccount, exportPdf: exportPdf, exportBrief: exportBrief, openWelcome: openWelcome };
   var welcomeArmed = false, welcomeForce = false;
   function welcomeSeenSync() {
     try { return !!(localStorage.getItem('vx.onboarded') || localStorage.getItem('vx.acctWelcome')); } catch (e) { return false; }

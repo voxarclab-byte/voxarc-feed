@@ -423,7 +423,7 @@
     if (a === 'noop') return;
     if (a === 'signin') return signInSheet();
     if (a === 'glread') { var gx = X(); if (gx && gx.openUrl) gx.openUrl(C.guidelinesUrl); else window.open(C.guidelinesUrl, '_blank'); return; }
-    if (a === 'legal') { var lx = X(), lu = t.getAttribute('data-url'); if (lx && lx.openUrl) lx.openUrl(lu); else window.open(lu, '_blank', 'noopener'); return; }
+    if (a === 'legal') { var lx = X(), lu = t.getAttribute('data-url'); var lt = (t.textContent || '').indexOf('Privacy') >= 0 ? 'Privacy Policy' : 'Terms of Service'; if (lx && lx.openInApp) lx.openInApp(lu, lt); else if (lx && lx.openUrl) lx.openUrl(lu); else window.open(lu, '_blank', 'noopener'); return; }
     if (a === 'sigmenu') return sheet('<h3>Signal options</h3><button class="btn ghost" data-sx="sigreport" data-id="' + esc(id) + '">Report inaccurate or misleading signal</button><button class="btn ghost" data-closesheet>Cancel</button>');
     if (a === 'sigreport') return sigReportSheet(id);
     if (a === 'sigreportok') { var sr = document.querySelector('input[name="sxSR"]:checked'), note = noDash(v('sxSRn')).slice(0, 400);
