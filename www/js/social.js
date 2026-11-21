@@ -78,6 +78,8 @@
     react: function (sid, kind) { return kind ? req('/rest/v1/reactions', { method: 'POST', headers: { Prefer: 'resolution=merge-duplicates' }, body: { user_id: uid(), story_id: sid, kind: kind } }) : req('/rest/v1/reactions?user_id=eq.' + uid() + '&story_id=eq.' + encodeURIComponent(sid), { method: 'DELETE' }); },
     save: function (sid, on) { return on ? req('/rest/v1/saves', { method: 'POST', headers: { Prefer: 'resolution=ignore-duplicates' }, body: { user_id: uid(), story_id: sid } }) : req('/rest/v1/saves?user_id=eq.' + uid() + '&story_id=eq.' + encodeURIComponent(sid), { method: 'DELETE' }); },
     mySaves: function () { return uid() ? req('/rest/v1/saves?user_id=eq.' + uid() + '&select=story_id,created_at') : Promise.resolve([]); },
+    saveNote: function (sid, body) { return req('/rest/v1/private_notes?on_conflict=user_id,story_id', { method: 'POST', headers: { Prefer: 'resolution=merge-duplicates' }, body: { user_id: uid(), story_id: sid, body: String(body || '').slice(0, 2000), updated_at: new Date().toISOString() } }); },
+    myNotes: function () { return uid() ? req('/rest/v1/private_notes?user_id=eq.' + uid() + '&select=story_id,body,updated_at') : Promise.resolve([]); },
     myWatch: function () { return uid() ? req('/rest/v1/watchlists?user_id=eq.' + uid() + '&select=story_id,hs_code,eccn,jurisdiction,created_at') : Promise.resolve([]); },
     upsertWatch: function (row) { return req('/rest/v1/watchlists?on_conflict=user_id,story_id', { method: 'POST', headers: { Prefer: 'resolution=merge-duplicates' }, body: { user_id: uid(), story_id: row.storyId, hs_code: row.hs_code || null, eccn: row.eccn || null, jurisdiction: row.jurisdiction || null } }); },
     deleteWatch: function (sid) { return req('/rest/v1/watchlists?user_id=eq.' + uid() + '&story_id=eq.' + encodeURIComponent(sid), { method: 'DELETE' }); },
@@ -151,6 +153,8 @@
     react: function () { return ok(); },
     save: function (sid, on) { var d = db(); d.saves = d.saves || []; if (on) { if (!d.saves.some(function (s) { return s.story_id === sid; })) d.saves.push({ story_id: sid, created_at: new Date().toISOString() }); } else d.saves = d.saves.filter(function (s) { return s.story_id !== sid; }); sv(d); return ok(); },
     mySaves: function () { return ok((db().saves || []).slice()); },
+    saveNote: function (sid, body) { var d = db(); d.notes = d.notes || []; d.notes = d.notes.filter(function (n) { return n.story_id !== sid; }); if (body) d.notes.push({ story_id: sid, body: String(body).slice(0, 2000), updated_at: new Date().toISOString() }); sv(d); return ok(); },
+    myNotes: function () { return ok((db().notes || []).slice()); },
     myWatch: function () { return ok((db().watches || []).slice()); },
     upsertWatch: function (row) { var d = db(); d.watches = d.watches || []; d.watches = d.watches.filter(function (w) { return w.story_id !== row.storyId; }); d.watches.push({ story_id: row.storyId, hs_code: row.hs_code || null, eccn: row.eccn || null, jurisdiction: row.jurisdiction || null, created_at: row.createdAt || new Date().toISOString() }); sv(d); return ok(); },
     deleteWatch: function (sid) { var d = db(); d.watches = (d.watches || []).filter(function (w) { return w.story_id !== sid; }); sv(d); return ok(); },
@@ -166,7 +170,7 @@
   function demoSeed() { if (!LIVE) { var d = db(); seedReposts(d); } }
 
   /* ---------- state ---------- */
-  var me = null, pendingAfterAuth = null, blockedIds = [], cache = {}, reported = ls('vx.reported') || {}, cmKind = 'comment', cacheT = {};
+  var me = null, pendingAfterAuth = null, pendingMerge = null, blockedIds = [], cache = {}, reported = ls('vx.reported') || {}, cmKind = 'comment', cacheT = {};
   function isPublic() { return !!(me && me.visibility_mode === 'PUBLIC'); }
   function syncMode() { var x = X(); if (!x || !x.S) return; var m = isPublic() ? 'PUBLIC' : 'STEALTH'; if (x.S.visibilityMode !== m) { x.S.visibilityMode = m; try { localStorage.setItem('vx.visibilityMode', JSON.stringify(m)); } catch (e) {} } }
   function refreshMe() { return B.me().then(function (m) { me = m; return B.blocked(); }).then(function (b) { blockedIds = (b || []).map(function (u) { return u && u.id; }); syncMode(); cache = {}; rerender(); }).catch(function () { syncMode(); }); }
@@ -198,7 +202,7 @@
 
   /* ---------- screens ---------- */
   function signInSheet(why, email) {
-    sheet('<h3>Sign in to Voxarc</h3><p>' + esc(why || 'Reading stays free without an account. Sign in to save signals and views, or to use Public mode.') + '</p>' +
+    sheet('<h3>Sign in to Voxarc</h3><p>' + esc(why || 'Reading stays free without an account. Saves and notes stay on this device. Sign in to share a signal or use Public mode.') + '</p>' +
       (GOOGLE ? '<button class="btn primary sx-g" data-sx="google" disabled><span class="sx-gl" aria-hidden="true">G</span>Continue with Google</button><div class="sx-or"><span>or use email</span></div>' : '') +
       '<input id="sxName" class="sx-in" placeholder="Name (new accounts)" autocomplete="name" maxlength="60">' +
       '<input id="sxEmail" class="sx-in" type="email" placeholder="Email" autocomplete="email" value="' + esc(email || '') + '">' +
@@ -359,7 +363,7 @@
         '<button class="cell" data-sx="tfeed"><div class="l">From analysts you track<small>Their latest public comments and citations</small></div>' + chev + '</button>' +
         '<button class="cell" data-sx="people"><div class="l">Find public analysts<small>Readers who turned on Public mode</small></div>' + chev + '</button>' +
         '<button class="cell" data-sx="delete"><div class="l sx-danger">Delete account<small>Removes your account and all of its data</small></div></button>'
-      : '<button class="cell" data-sx="signin"><div class="l">Sign in or create account<small>' + (GOOGLE ? 'Google or email' : 'Email') + '. Needed to save a signal, a watchlist item or a view, and for Public mode. Reading stays free without an account.</small></div>' + chev + '</button>') + '</div>';
+      : '<button class="cell" data-sx="signin"><div class="l">Sign in or create account<small>' + (GOOGLE ? 'Google or email' : 'Email') + '. Saves and private notes stay on this device without an account. Sign in to share a signal, use Public mode, and add those saves to your account.</small></div>' + chev + '</button>') + '</div>';
   }
   function commentsHTML(i) {
     var id = i.id, list = cache[id];
@@ -383,9 +387,34 @@
   function pullAccount() {
     if (!me) return Promise.resolve();
     var x = X(); if (!x || !x.applyAccount) return Promise.resolve();
-    return Promise.all([B.mySaves(), B.myWatch(), B.myViews()]).then(function (r) {
-      x.applyAccount({ saves: r[0] || [], watches: r[1] || [], views: r[2] || [] });
+    return Promise.all([B.mySaves(), B.myWatch(), B.myViews(), B.myNotes ? B.myNotes() : Promise.resolve([])]).then(function (r) {
+      x.applyAccount({ saves: r[0] || [], watches: r[1] || [], views: r[2] || [], notes: r[3] || [] });
     }).catch(function () {});
+  }
+  function offerMerge() {
+    if (!me) return Promise.resolve();
+    var flag = 'vx.mergeOffered.' + me.id;
+    if (ls(flag)) return Promise.resolve();
+    var x = X(); if (!x || !x.S) return Promise.resolve();
+    var watches = Object.keys(x.S.watchlist || {});
+    var notes = Object.keys(x.S.privateNotes || {}).filter(function (id) { return x.S.privateNotes[id] && x.S.privateNotes[id].body; });
+    if (!watches.length && !notes.length) { ls(flag, { empty: 1, t: Date.now() }); return Promise.resolve(); }
+    return new Promise(function (resolve) {
+      pendingMerge = function (yes) {
+        pendingMerge = null;
+        ls(flag, { t: Date.now(), merged: !!yes });
+        if (yes) {
+          watches.forEach(function (id) {
+            var row = x.S.watchlist[id] || { storyId: id };
+            onWatch(id, true, row); onSave(id, true);
+          });
+          notes.forEach(function (id) { if (B.saveNote) B.saveNote(id, x.S.privateNotes[id].body); });
+        }
+        closeSheet();
+        resolve();
+      };
+      sheet('<h3>Keep saves from this device?</h3><p>' + watches.length + ' saved signals and ' + notes.length + ' private notes are on this device. Add them to your account. Nothing already in the account is removed, and this device keeps its copy when you sign out.</p><button class="btn primary" data-sx="mergelocal">Add them to my account</button><button class="btn ghost" data-sx="mergeskip">Keep them only on this device</button>');
+    });
   }
   function onRepost(sid, r) { if (me && LIVE) B.repost(sid, r).then(function () { var x = X(); if (r && x.S.reposts[sid]) { x.S.reposts[sid].synced = true; x.S.reposts[sid].userId = me.id; x.saveReposts(); } }).catch(function () {}); }
   function syncReposts() {
@@ -399,7 +428,7 @@
   function afterAuth(msg) {
     var resume = pendingAfterAuth; pendingAfterAuth = null;
     X().closeSheet();
-    return refreshMe().then(function () { return pullAccount(); }).then(function () {
+    return refreshMe().then(function () { return pullAccount(); }).then(function () { return offerMerge(); }).then(function () {
       syncReposts();
       toast(msg || 'Signed in');
       if (resume) resume();
@@ -473,7 +502,9 @@
     if (a === 'blockok') return B.block(id).then(refreshMe).then(function () { closeSheet(); toast('Blocked'); }).catch(function (er) { toast(er.message); });
     if (a === 'unblock') return B.unblock(id).then(refreshMe).then(function () { toast('Unblocked'); profileSheet(id); });
     if (a === 'blocked') return B.blocked().then(function (l) { sheet('<h3>Blocked accounts</h3><div class="sx-list">' + ((l || []).filter(Boolean).map(function (u) { return '<button class="sx-row" data-sx="unblock" data-id="' + esc(u.id) + '">' + avatar(u) + '<span><b>' + esc(u.name) + '</b><small>@' + esc(u.handle) + ' \u00B7 tap to unblock</small></span></button>'; }).join('') || '<p class="sx-fine">You have not blocked anyone.</p>') + '</div><button class="btn ghost" data-sx="profile" data-id="' + esc(me.id) + '">Back</button>'); });
-    if (a === 'signout') return B.signOut().then(function () { me = null; cache = {}; syncMode(); closeSheet(); rerender(); toast('Signed out'); });
+    if (a === 'mergelocal') { if (pendingMerge) pendingMerge(true); return; }
+    if (a === 'mergeskip') { if (pendingMerge) pendingMerge(false); return; }
+    if (a === 'signout') return B.signOut().then(function () { me = null; cache = {}; syncMode(); closeSheet(); rerender(); toast('Signed out. Saves and notes stay on this device'); });
     if (a === 'delete') return need(deleteSheet);
     if (a === 'deleteok') { if (v('sxDel').toUpperCase() !== 'DELETE') return toast('Type DELETE to confirm'); return B.deleteAccount().then(function () { me = null; cache = {}; syncMode(); var x = X(); Object.keys(x.S.reposts).forEach(function (k) { x.S.reposts[k].synced = false; }); x.saveReposts(); closeSheet(); rerender(); toast('Your account was deleted'); }).catch(function (er) { toast(er.message); }); }
     if (a === 'post') { var kd = cmKind; return needPublic(function () { post(id, v('sxCm'), kd, v('sxQuote')); }); }

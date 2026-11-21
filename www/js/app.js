@@ -1161,18 +1161,26 @@
     if (window.VXSocial && !window.VXSocial.user()) return window.VXSocial.requireAuth(why, fn);
     fn();
   }
+  function signedIn() { return !!(window.VXSocial && window.VXSocial.user && window.VXSocial.user()); }
   function toggleWatch(id) {
     S.watchlist = S.watchlist || {};
-    if (window.VXSocial && !window.VXSocial.user()) {
-      return needAccount('Sign in or create a free account to save this signal. Reading stays free without an account.', function () { toggleWatch(id); });
-    }
     var i = byId(id), p = polOf(i || {});
-    if (S.watchlist[id]) { delete S.watchlist[id]; saveWatch(); if (window.VXSocial && window.VXSocial.onWatch) window.VXSocial.onWatch(id, false); if (window.VXSocial && window.VXSocial.onSave) window.VXSocial.onSave(id, false); toast('Removed from Watchlist'); render(); if (S.current === id) refreshReader(); return; }
+    if (S.watchlist[id]) {
+      delete S.watchlist[id];
+      var dropped = S.saved.indexOf(id); if (dropped >= 0) S.saved.splice(dropped, 1);
+      saveWatch(); store.set('vx.saved', S.saved);
+      if (signedIn() && window.VXSocial.onWatch) window.VXSocial.onWatch(id, false);
+      if (signedIn() && window.VXSocial.onSave) window.VXSocial.onSave(id, false);
+      toast('Removed from Watchlist'); render(); if (S.current === id) refreshReader();
+      if (window.VXNative16 && window.VXNative16.sync) window.VXNative16.sync();
+      return;
+    }
     S.watchlist[id] = {
       v: 1, storyId: id, hs_code: p.hs_code || null, eccn: p.eccn || null, jurisdiction: p.jurisdiction || null,
       title: mechTitle(i), createdAt: new Date().toISOString()
     };
-    saveWatch();
+    if (S.saved.indexOf(id) < 0) S.saved.push(id);
+    saveWatch(); store.set('vx.saved', S.saved);
     // Reuse local notification path when permission already granted / via Daily Brief settings
     try {
       if (window.Capacitor && Capacitor.Plugins && Capacitor.Plugins.LocalNotifications && (p.hs_code || p.eccn || p.jurisdiction)) {
@@ -1180,8 +1188,8 @@
         Capacitor.Plugins.LocalNotifications.schedule({ notifications: [{ id: Math.abs(hashCode(id)) % 100000 + 20000, title: 'Voxarc Lab Watchlist', body: body, schedule: { at: new Date(Date.now() + 1500) } }] });
       }
     } catch (e) {}
-    if (window.VXSocial && window.VXSocial.onWatch) window.VXSocial.onWatch(id, true, S.watchlist[id]);
-    if (window.VXSocial && window.VXSocial.onSave) window.VXSocial.onSave(id, true);
+    if (signedIn() && window.VXSocial.onWatch) window.VXSocial.onWatch(id, true, S.watchlist[id]);
+    if (signedIn() && window.VXSocial.onSave) window.VXSocial.onSave(id, true);
     toast('Added to Watchlist'); haptic(); render(); if (S.current === id) refreshReader();
     if (window.VXNative16 && window.VXNative16.sync) window.VXNative16.sync();
   }
@@ -2415,12 +2423,12 @@
     haptic(); render(); toast((on ? 'Following ' : 'Stopped following ') + topicLabel(id));
   }
   function toggleSave(id) {
-    if (window.VXSocial && !window.VXSocial.user()) {
-      return needAccount('Sign in or create a free account to bookmark this signal. Reading stays free without an account.', function () { toggleSave(id); });
-    }
     var k = S.saved.indexOf(id);
-    if (k >= 0) S.saved.splice(k, 1); else S.saved.push(id);
-    store.set('vx.saved', S.saved); haptic(); if (window.VXSocial) window.VXSocial.onSave(id, k < 0); toast(k >= 0 ? 'Removed from Saved' : 'Saved to your account');
+    if (k >= 0) { S.saved.splice(k, 1); delete S.watchlist[id]; }
+    else { S.saved.push(id); if (!S.watchlist[id]) S.watchlist[id] = { v: 1, storyId: id, createdAt: new Date().toISOString() }; }
+    store.set('vx.saved', S.saved); saveWatch(); haptic();
+    if (signedIn() && window.VXSocial) window.VXSocial.onSave(id, k < 0);
+    toast(k >= 0 ? 'Removed from Saved' : (signedIn() ? 'Saved to your account' : 'Saved on this device'));
     if (window.VXNative16 && window.VXNative16.sync) window.VXNative16.sync();
     render(); refreshReader();
   }
@@ -2880,6 +2888,10 @@
   function applyAccount(payload) {
     payload = payload || {};
     (payload.saves || []).forEach(function (s) { if (s && s.story_id && S.saved.indexOf(s.story_id) < 0) S.saved.push(s.story_id); });
+    (payload.notes || []).forEach(function (n) {
+      if (!n || !n.story_id || !n.body || (S.privateNotes && S.privateNotes[n.story_id])) return;
+      S.privateNotes[n.story_id] = { body: n.body, updatedAt: n.updated_at || new Date().toISOString() };
+    });
     (payload.watches || []).forEach(function (w) {
       if (!w || !w.story_id || S.watchlist[w.story_id]) return;
       S.watchlist[w.story_id] = { v: 1, storyId: w.story_id, hs_code: w.hs_code || null, eccn: w.eccn || null, jurisdiction: w.jurisdiction || null, createdAt: w.created_at, synced: true };
@@ -2890,7 +2902,7 @@
         return { name: v.name, fJuris: f.fJuris || 'all', fMineral: f.fMineral || 'all', fStage: f.fStage || 'all', fImpact: f.fImpact || 'all', fScore: f.fScore || 'all', fHorizon: f.fHorizon || 'all', fGeo: f.fGeo || 'all', fIndustry: f.fIndustry || 'all', dense: !!f.dense };
       });
     }
-    store.set('vx.saved', S.saved); store.set('vx.watchlist', S.watchlist); store.set('vx.namedViews', S.namedViews || []);
+    store.set('vx.saved', S.saved); store.set('vx.watchlist', S.watchlist); store.set('vx.namedViews', S.namedViews || []); store.set('vx.privateNotes', S.privateNotes || {});
     if (!S.booting) render();
   }
   window.__vx = { openArticle: function (id) { closeSheet(); if (S.tab === 'settings') { S.tab = 'feed'; render(); } openArticle(id); }, byId: byId, S: S, CFG: CFG, render: render, refreshReader: refreshReader, toast: toast, sheet: sheet, closeSheet: closeSheet, saveReposts: saveReposts, openUrl: openUrl, openInApp: openInApp, mail: mail, applyAccount: applyAccount, exportPdf: exportPdf, exportBrief: exportBrief, openWelcome: openWelcome };

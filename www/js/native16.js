@@ -82,6 +82,7 @@
       return { id: String(i.id), title: String(i.title || ''), summary: String(i.summary || '').slice(0, 240), topic: topicName(i), topics: i.topics || [] };
     });
     call('saveDesk', { items: items, topics: st.follow || [], alerts: !!prefs.alerts });
+    if (prefs.alerts && prefs.token) storeToken(prefs.token, prefs.platform || (isAndroid() ? 'android' : 'ios'));
     var indexed = items.map(function (i) { return { id: i.id, title: i.title, summary: i.summary, topic: i.topic, kind: 'briefing' }; });
     (st.saved || []).forEach(function (id) {
       var i = byId(id); if (!i) return;
@@ -142,13 +143,68 @@
     if (view === 'ipad') return ipadHTML();
     return tourHTML();
   }
+  function deviceId() {
+    var id = '';
+    try { id = localStorage.getItem('vx.deviceId') || ''; } catch (e) {}
+    if (id.length < 16) {
+      id = 'vx' + Math.random().toString(36).slice(2) + Date.now().toString(36) + Math.random().toString(36).slice(2);
+      try { localStorage.setItem('vx.deviceId', id); } catch (e2) {}
+    }
+    return id;
+  }
+  function pushPlugin() {
+    var Cap = window.Capacitor;
+    return Cap && Cap.Plugins && Cap.Plugins.PushNotifications;
+  }
+  function storeToken(token, platform) {
+    if (!token) return Promise.resolve({ stored: 'none' });
+    prefs.token = String(token);
+    prefs.platform = platform;
+    prefs.remote = true;
+    save();
+    var C = window.VX_SUPABASE || {};
+    var live = C.url && C.anonKey && C.url.indexOf('YOUR-') < 0 && C.anonKey.indexOf('YOUR-') < 0;
+    var topics = (S() && S().follow) || [];
+    if (!live) return Promise.resolve({ stored: 'device' });
+    return fetch(C.url + '/rest/v1/rpc/register_device', {
+      method: 'POST',
+      headers: { apikey: C.anonKey, Authorization: 'Bearer ' + C.anonKey, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ p_device_id: deviceId(), p_token: token, p_platform: platform, p_topics: topics })
+    }).then(function (r) { return { stored: r.ok ? 'server' : 'device', ok: r.ok }; }).catch(function () { return { stored: 'device' }; });
+  }
+  function enableRemote() {
+    var platform = isAndroid() ? 'android' : 'ios';
+    var push = pushPlugin();
+    if (push && !push.__vxBound && push.addListener) {
+      push.__vxBound = true;
+      push.addListener('registration', function (tok) { storeToken(tok && tok.value, platform); });
+      push.addListener('registrationError', function () { prefs.remote = false; save(); });
+    }
+    if (push && push.requestPermissions) {
+      return push.requestPermissions().then(function (perm) {
+        var granted = perm && (perm.receive === 'granted' || perm.display === 'granted');
+        if (!granted) { prefs.remote = false; prefs.pushReason = 'permission'; save(); return { remote: false }; }
+        if (push.register) return push.register();
+      }).catch(function () { return call('registerPush', {}).then(takeNativeToken); });
+    }
+    return call('registerPush', {}).then(takeNativeToken);
+  }
+  function takeNativeToken(r) {
+    if (r && r.token) return storeToken(r.token, isAndroid() ? 'android' : 'ios');
+    prefs.remote = !!(r && r.remote);
+    prefs.pushReason = (r && r.reason) || '';
+    save();
+    return r;
+  }
   function pushHTML() {
-    return '<div class="n16"><h2>Topic alerts</h2><p>' + (isAndroid() ? 'Follow a topic such as Critical Minerals. When you open the app, a new high-rated signal in that topic posts a notification.' : 'Follow a topic such as Critical Minerals. A new high-rated signal can alert you while the app is closed.') + '</p>' +
-      '<button type="button" class="switch' + (prefs.alerts ? ' on' : '') + '" data-n16="alerts" role="switch" aria-checked="' + prefs.alerts + '" aria-label="Topic alerts"></button>' +
-      '<p class="n16-note">' + (prefs.alerts ? 'Alerts are on for the topics you follow.' : 'Alerts are off.') + '</p>' +
-      (isAndroid() ? '<p class="n16-note">Alerts are posted by this device. Nothing is sent to a server.</p>' : '<p class="n16-note">Apple Push needs an APNs key only Ram can add. Until then, iOS checks the feed in the background and posts a local notification. Android uses the same local notification until an FCM key is added.</p>') +
+    var on = !!prefs.alerts;
+    var remote = on && prefs.remote;
+    var note = !on ? 'Alerts are off.' : (remote ? 'Topic alerts are on for the desks you follow. A new high-impact signal can arrive while the app is closed.' : 'Topic alerts are on. Until a remote token is available, this device checks the feed in the background and posts a local notification.');
+    return '<div class="n16"><h2>Topic alerts</h2><p>Follow a desk such as Critical Minerals. A new high-impact signal in that desk can notify you.</p>' +
+      '<button type="button" class="switch' + (on ? ' on' : '') + '" data-n16="alerts" role="switch" aria-checked="' + on + '" aria-label="Topic alerts"></button>' +
+      '<p class="n16-note">' + note + '</p>' +
       '<button type="button" class="btn primary" data-n16="preview-alert">Preview an alert</button>' +
-      (prefs.previewAlert ? '<div class="n16-note-card" role="status"><b>voxarc</b><span>New high-impact signal in a topic you follow.</span></div>' : '') +
+      (prefs.previewAlert ? '<div class="n16-note-card" role="status"><b>Topic alerts</b><span>New high-impact signal in a desk you follow.</span></div>' : '') +
       '</div>';
   }
   function offlineHTML() {
@@ -303,7 +359,8 @@
     if (name === 'back') { var st = S(); if (st) { st.setView = null; } if (vx() && vx().render) vx().render(); return; }
     if (name === 'alerts') {
       prefs.alerts = !prefs.alerts; save();
-      if (prefs.alerts) call('registerPush', {});
+      if (prefs.alerts) enableRemote();
+      else { prefs.remote = false; save(); }
       syncDesk(); page('push'); return;
     }
     if (name === 'preview-alert') { prefs.previewAlert = true; save(); page('push'); return; }

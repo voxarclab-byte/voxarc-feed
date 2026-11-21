@@ -70,13 +70,21 @@ extension VoxarcNativePlugin {
         DispatchQueue.main.async {
             UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound, .badge]) { granted, _ in
                 DispatchQueue.main.async {
+                    guard granted else {
+                        call.resolve([
+                            "ok": false,
+                            "remote": false,
+                            "reason": "Notifications are off for this device. Background fetch still posts a local notification."
+                        ])
+                        return
+                    }
                     UIApplication.shared.registerForRemoteNotifications()
-                    // Remote push needs the Push Notifications capability and an APNs key Ram has not added.
-                    // Background refresh plus a local notification still fires for followed high-impact signals.
+                    let token = UserDefaults.standard.string(forKey: "vx.apnsToken") ?? ""
                     call.resolve([
-                        "ok": granted,
-                        "remote": false,
-                        "reason": "APNs key, Key ID and Team ID are not in this build. Background fetch will post a local notification instead."
+                        "ok": true,
+                        "remote": !token.isEmpty,
+                        "token": token,
+                        "reason": token.isEmpty ? "Waiting for the device token. Background fetch still posts a local notification." : ""
                     ])
                 }
             }

@@ -50,18 +50,20 @@ class CardBaseline(unittest.TestCase):
         self.assertNotIn('<h3>Repost', self.app)
         self.assertNotIn('>Repost<', self.app)
 
-    def test_save_and_share_still_require_an_account(self):
-        for snippet in (
-            "needAccount('Sign in or create a free account to save this signal. Reading stays free without an account.'",
-            "needAccount('Sign in or create a free account to bookmark this signal. Reading stays free without an account.'",
-            "requireAuth('Sign in or create a free account to share a signal. Reading stays free without an account.', function () { shareSignalSheet(id); })",
-            "toast('Added to Watchlist')",
-            "toast(k >= 0 ? 'Removed from Saved' : 'Saved to your account')",
-        ):
-            self.assertIn(snippet, self.app)
-            self.assertIn(snippet, self.base)
-        self.assertNotIn('Guests save on this device', self.app)
-        self.assertNotIn('Saved on this device', self.app)
+    def test_share_requires_an_account_and_save_is_local(self):
+        share = "requireAuth('Sign in or create a free account to share a signal. Reading stays free without an account.', function () { shareSignalSheet(id); })"
+        self.assertIn(share, self.app)
+        self.assertIn(share, self.base)
+        watch = between(self.app, 'function toggleWatch(id)', 'function hashCode')
+        save = between(self.app, 'function toggleSave(id)', 'function refreshReader')
+        self.assertNotIn('needAccount', watch)
+        self.assertNotIn('needAccount', save)
+        self.assertIn('saveWatch()', watch)
+        self.assertIn("store.set('vx.saved', S.saved)", watch)
+        self.assertIn("toast('Added to Watchlist')", watch)
+        self.assertIn("'Saved on this device'", save)
+        # 1.5.1 gated the same buttons. 1.6.2 keeps the copy on the device without an account.
+        self.assertIn("needAccount('Sign in or create a free account to save this signal. Reading stays free without an account.'", self.base)
 
     def test_home_banner_does_not_replace_the_desk(self):
         self.assertNotIn('n16banner', self.native)
