@@ -123,7 +123,7 @@ workflows:
   ios-sim-footage:
     name: iOS Simulator footage
     instance_type: mac_mini_m2
-    max_build_duration: 90
+    max_build_duration: 40
     environment:
       vars:
         XCODE_PROJECT: ios/App/App.xcodeproj

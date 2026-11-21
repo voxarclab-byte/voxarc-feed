@@ -54,6 +54,14 @@ fi
 
 note "Booting iPhone $IPHONE"
 boot_one "$IPHONE"
+grant_privacy() {
+  # Prompts that would hide the feature are granted up front. The clip still
+  # shows the in-app result (calendar confirmation, topic alert, Face ID lock).
+  xcrun simctl privacy booted grant calendar io.voxarc.app || true
+  xcrun simctl privacy booted grant faceid io.voxarc.app || true
+  xcrun simctl privacy booted grant notifications io.voxarc.app || true
+}
+grant_privacy
 
 note "Building FootageUITests for the simulator"
 set +e
@@ -80,21 +88,59 @@ run_clip() {
   MP4="$OUT/${NAME}.mp4"
   PNG="$OUT/${NAME}.png"
   note "START $NAME"
-  xcrun simctl shutdown all >/dev/null 2>&1 || true
   xcrun simctl boot "$UDID" >/dev/null 2>&1 || true
-  xcrun simctl bootstatus "$UDID" -b
+  xcrun simctl bootstatus "$UDID" -b >/dev/null 2>&1 || true
+  python3 - "$UDID" << 'PY'
+import json, subprocess, sys
+keep = sys.argv[1]
+raw = subprocess.check_output(["xcrun", "simctl", "list", "devices", "booted", "-j"], text=True)
+for devs in json.loads(raw).get("devices", {}).values():
+    for d in devs:
+        udid = d.get("udid")
+        if udid and udid != keep:
+            subprocess.call(["xcrun", "simctl", "shutdown", udid])
+PY
+  # One booted simulator so "booted" is this device.
   xcrun simctl status_bar booted override --time "9:41" --batteryState charged --batteryLevel 100 --cellularMode active --cellularBars 4 --wifiBars 3 || true
-  xcrun simctl uninstall booted io.voxarc.app >/dev/null 2>&1 || true
+  if [ "$TEST" = "testColdLaunch" ]; then
+    xcrun simctl uninstall booted io.voxarc.app >/dev/null 2>&1 || true
+  fi
+  grant_privacy
   MATCHER=""
+  LOCKER=""
+  PUSHER=""
   if [ "$TEST" = "testFaceIDNotes" ]; then
     xcrun simctl biometric booted enroll >/dev/null 2>&1 || true
+    xcrun simctl spawn booted notifyutil -p com.apple.BiometricKit.enrollmentChanged >/dev/null 2>&1 || true
+  fi
+  if [ "$TEST" = "testIPadSplit" ]; then
+    xcrun simctl ui booted orientation landscape >/dev/null 2>&1 || xcrun simctl ui "$UDID" orientation landscapeLeft >/dev/null 2>&1 || true
   fi
   # Recording stays on the Mac. The UI test only drives the app.
   xcrun simctl io booted recordVideo --codec=h264 --force "$MP4" >/dev/null 2>&1 &
   REC=$!
   if [ "$TEST" = "testFaceIDNotes" ]; then
-    ( while kill -0 "$REC" 2>/dev/null; do xcrun simctl biometric booted match >/dev/null 2>&1 || true; sleep 2; done ) &
+    ( while kill -0 "$REC" 2>/dev/null; do
+        xcrun simctl biometric booted match >/dev/null 2>&1 || true
+        xcrun simctl spawn booted notifyutil -p com.apple.BiometricKit_Sim.fingerTouch.match >/dev/null 2>&1 || true
+        xcrun simctl spawn booted notifyutil -p com.apple.BiometricKit_Sim.pearl.match >/dev/null 2>&1 || true
+        sleep 2
+      done ) &
     MATCHER=$!
+  fi
+  if [ "$TEST" = "testLiveActivityLockScreen" ]; then
+    ( sleep 22
+      xcrun simctl spawn booted notifyutil -p com.apple.springboard.lockcomplete >/dev/null 2>&1 || true
+      xcrun simctl spawn booted notifyutil -p com.apple.springboard.lockstate >/dev/null 2>&1 || true
+      xcrun simctl ui booted lock >/dev/null 2>&1 || true
+    ) &
+    LOCKER=$!
+  fi
+  if [ "$TEST" = "testTopicAlertsPrompt" ]; then
+    ( sleep 16
+      xcrun simctl push booted io.voxarc.app "$ROOT/scripts/footage_alert.apns" >/dev/null 2>&1 || true
+    ) &
+    PUSHER=$!
   fi
   sleep 1
   set +e
@@ -113,6 +159,13 @@ run_clip() {
   if [ -n "$MATCHER" ]; then
     kill "$MATCHER" >/dev/null 2>&1 || true
     wait "$MATCHER" 2>/dev/null || true
+  fi
+  if [ -n "$LOCKER" ]; then
+    kill "$LOCKER" >/dev/null 2>&1 || true
+    wait "$LOCKER" 2>/dev/null || true
+  fi
+  if [ -n "$PUSHER" ]; then
+    wait "$PUSHER" 2>/dev/null || true
   fi
   if [ ! -s "$MP4" ]; then
     note "FAIL $NAME: no video (xcodebuild $CODE)"
