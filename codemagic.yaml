@@ -118,6 +118,36 @@ workflows:
         submit_to_testflight: true
         # submit_to_app_store: true   # enable once TestFlight build is verified
 
+  # Simulator footage only. Tag pattern does not match ios-v*, so it cannot start
+  # the App Store workflow or upload a build.
+  ios-sim-footage:
+    name: iOS Simulator footage
+    instance_type: mac_mini_m2
+    max_build_duration: 90
+    environment:
+      vars:
+        XCODE_PROJECT: ios/App/App.xcodeproj
+      node: 22
+      xcode: latest
+    triggering:
+      events: [tag]
+      tag_patterns:
+        - pattern: 'ios-sim-footage-*'
+    scripts:
+      - name: Install npm dependencies
+        script: npm ci
+      - name: Vendor Capacitor runtime and plugins
+        script: sh scripts/vendor_capacitor.sh
+      - name: Capacitor sync iOS
+        script: npx cap sync ios
+      - name: Record simulator clips
+        script: sh scripts/sim_footage.sh
+    artifacts:
+      - sim_footage/**/*.mp4
+      - sim_footage/**/*.png
+      - sim_footage/**/*.txt
+      - sim_footage/**/*.log
+
   android-release:
     name: Android AAB (optional)
     instance_type: linux_x2

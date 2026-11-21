@@ -86,7 +86,8 @@
     var indexed = items.map(function (i) { return { id: i.id, title: i.title, summary: i.summary, topic: i.topic, kind: 'briefing' }; });
     (st.saved || []).forEach(function (id) {
       var i = byId(id); if (!i) return;
-      indexed.push({ id: String(id), title: String(i.title || ''), summary: String(i.summary || '').slice(0, 240), topic: topicName(i), kind: 'saved' });
+      var blob = String((i.title || '') + ' ' + (i.summary || '') + ' ' + (i.body || '')).replace(/\s+/g, ' ');
+      indexed.push({ id: String(id), title: String(i.title || ''), summary: blob.slice(0, 4000), topic: topicName(i), kind: 'saved' });
     });
     Object.keys(st.privateNotes || {}).forEach(function (id) {
       var note = st.privateNotes[id]; var i = byId(id);

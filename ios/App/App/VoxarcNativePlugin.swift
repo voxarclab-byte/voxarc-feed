@@ -143,11 +143,21 @@ public class VoxarcNativePlugin: CAPPlugin, CAPBridgedPlugin {
                   let title = entry["title"] as? String, !title.isEmpty else { continue }
             let attributes = CSSearchableItemAttributeSet(contentType: UTType.text)
             attributes.title = title
-            if let summary = entry["summary"] as? String, !summary.isEmpty {
-                attributes.contentDescription = String(summary.prefix(300))
-            }
             let kind = entry["kind"] as? String ?? "briefing"
             var keywords = ["Voxarc", "Voxarc Lab", kind == "note" ? "note" : "briefing"]
+            if let summary = entry["summary"] as? String, !summary.isEmpty {
+                attributes.contentDescription = String(summary.prefix(300))
+                if kind == "saved" || kind == "note" {
+                    var seen = Set(keywords.map { $0.lowercased() })
+                    for word in summary.lowercased().split(whereSeparator: { !$0.isLetter && !$0.isNumber }) {
+                        let token = String(word)
+                        if token.count < 5 || seen.contains(token) { continue }
+                        keywords.append(token)
+                        seen.insert(token)
+                        if keywords.count > 40 { break }
+                    }
+                }
+            }
             if let topic = entry["topic"] as? String, !topic.isEmpty {
                 keywords.append(topic)
             }

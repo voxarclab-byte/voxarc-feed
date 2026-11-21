@@ -31,6 +31,7 @@
 		B7D10E0F2F6A200000C4D5E6 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B7D10E082F6A200000C4D5E6 /* WidgetKit.framework */; };
 		B7D10E102F6A200000C4D5E6 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B7D10E092F6A200000C4D5E6 /* SwiftUI.framework */; };
 		B7D10E112F6A200000C4D5E6 /* VoxarcFeedWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = B7D10E012F6A200000C4D5E6 /* VoxarcFeedWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		F00F0022F7C100000000A001 /* FootageUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00F0012F7C100000000A001 /* FootageUITests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -40,6 +41,13 @@
 			proxyType = 1;
 			remoteGlobalIDString = B7D10E142F6A200000C4D5E6;
 			remoteInfo = VoxarcFeedWidget;
+		};
+		F00F0082F7C100000000A001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 504EC2FC1FED79650016851F /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 504EC3031FED79650016851F;
+			remoteInfo = App;
 		};
 /* End PBXContainerItemProxy section */
 
@@ -84,6 +92,8 @@
 		B7D10E072F6A200000C4D5E6 /* fallback_feed.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = fallback_feed.json; sourceTree = "<group>"; };
 		B7D10E082F6A200000C4D5E6 /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
 		B7D10E092F6A200000C4D5E6 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
+		F00F0012F7C100000000A001 /* FootageUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FootageUITests.swift; sourceTree = "<group>"; };
+		F00F0032F7C100000000A001 /* FootageUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = FootageUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -104,6 +114,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		F00F0052F7C100000000A001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -112,6 +129,7 @@
 			children = (
 				958DCC722DB07C7200EA8C5F /* debug.xcconfig */,
 				504EC3061FED79650016851F /* App */,
+				F00F00A2F7C100000000A001 /* FootageUITests */,
 				C16A01912F6B100000D1E2F3 /* Shared */,
 				B7D10E122F6A200000C4D5E6 /* VoxarcFeedWidget */,
 				B7D10E132F6A200000C4D5E6 /* Frameworks */,
@@ -124,6 +142,7 @@
 			children = (
 				504EC3041FED79650016851F /* App.app */,
 				B7D10E012F6A200000C4D5E6 /* VoxarcFeedWidget.appex */,
+				F00F0032F7C100000000A001 /* FootageUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -146,6 +165,14 @@
 				50B271D01FEDC1A000F3C39B /* public */,
 			);
 			path = App;
+			sourceTree = "<group>";
+		};
+		F00F00A2F7C100000000A001 /* FootageUITests */ = {
+			isa = PBXGroup;
+			children = (
+				F00F0012F7C100000000A001 /* FootageUITests.swift */,
+			);
+			path = FootageUITests;
 			sourceTree = "<group>";
 		};
 		C16A01912F6B100000D1E2F3 /* Shared */ = {
@@ -221,6 +248,23 @@
 			productReference = B7D10E012F6A200000C4D5E6 /* VoxarcFeedWidget.appex */;
 			productType = "com.apple.product-type.app-extension";
 		};
+		F00F0072F7C100000000A001 /* FootageUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F00F00D2F7C100000000A001 /* Build configuration list for PBXNativeTarget "FootageUITests" */;
+			buildPhases = (
+				F00F0042F7C100000000A001 /* Sources */,
+				F00F0052F7C100000000A001 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				F00F0092F7C100000000A001 /* PBXTargetDependency */,
+			);
+			name = FootageUITests;
+			productName = FootageUITests;
+			productReference = F00F0032F7C100000000A001 /* FootageUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -237,6 +281,10 @@
 					};
 					B7D10E142F6A200000C4D5E6 = {
 						CreatedOnToolsVersion = 16.0;
+					};
+					F00F0072F7C100000000A001 = {
+						CreatedOnToolsVersion = 16.0;
+						TestTargetID = 504EC3031FED79650016851F;
 					};
 				};
 			};
@@ -258,6 +306,7 @@
 			targets = (
 				504EC3031FED79650016851F /* App */,
 				B7D10E142F6A200000C4D5E6 /* VoxarcFeedWidget */,
+				F00F0072F7C100000000A001 /* FootageUITests */,
 			);
 		};
 /* End PBXProject section */
@@ -314,6 +363,14 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		F00F0042F7C100000000A001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F00F0022F7C100000000A001 /* FootageUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -321,6 +378,11 @@
 			isa = PBXTargetDependency;
 			target = B7D10E142F6A200000C4D5E6 /* VoxarcFeedWidget */;
 			targetProxy = B7D10E192F6A200000C4D5E6 /* PBXContainerItemProxy */;
+		};
+		F00F0092F7C100000000A001 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 504EC3031FED79650016851F /* App */;
+			targetProxy = F00F0082F7C100000000A001 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -550,6 +612,38 @@
 			};
 			name = Release;
 		};
+		F00F00B2F7C100000000A001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 31;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				MARKETING_VERSION = 1.6.2;
+				PRODUCT_BUNDLE_IDENTIFIER = io.voxarc.app.footage;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = App;
+			};
+			name = Debug;
+		};
+		F00F00C2F7C100000000A001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 31;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				MARKETING_VERSION = 1.6.2;
+				PRODUCT_BUNDLE_IDENTIFIER = io.voxarc.app.footage;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = App;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -576,6 +670,15 @@
 			buildConfigurations = (
 				B7D10E1C2F6A200000C4D5E6 /* Debug */,
 				B7D10E1D2F6A200000C4D5E6 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		F00F00D2F7C100000000A001 /* Build configuration list for PBXNativeTarget "FootageUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F00F00B2F7C100000000A001 /* Debug */,
+				F00F00C2F7C100000000A001 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
