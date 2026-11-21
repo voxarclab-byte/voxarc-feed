@@ -1,0 +1,10 @@
+{
+  "aps": {
+    "alert": {
+      "title": "Topic alerts",
+      "body": "New high-impact signal in a desk you follow."
+    },
+    "sound": "default"
+  },
+  "Simulator Target Bundle": "io.voxarc.app"
+}

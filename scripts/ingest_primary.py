@@ -99,6 +99,17 @@ def agency_names(doc):
     return out
 
 
+def docket_glance(raw):
+    """One leading 'Docket'. Federal Register ids already say 'Docket No.', so do not add another."""
+    text = re.sub(r'\s+', ' ', str(raw or '')).strip().rstrip('.')
+    if not text:
+        return None
+    text = re.sub(r'(?i)^(?:docket\s+)+', 'Docket ', text)
+    if not re.match(r'(?i)^docket\b', text):
+        text = 'Docket ' + text
+    return text
+
+
 def normalize_fr(doc):
     """Federal Register document -> Voxarc briefing (or None when it is not a useful briefing)."""
     title = re.sub(r'\s+', ' ', doc.get('title') or '').strip()
@@ -141,7 +152,7 @@ def normalize_fr(doc):
         'id': 'fr-' + doc['document_number'], 'published': pub + 'T12:00:00Z', 'kicker': V.KICK[prim] + ' \u00B7 Federal Register',
         'title': V.clip(short, 110), 'topics': tps, 'primary': prim, 'summary': V.clip(abstract or title, 260), 'body': body,
         'stat': None, 'keyPoints': [x for x in [tlabel + ' from ' + (ag[-1] if ag else 'a US agency'), (nxt[0]['label'] + ' ' + V.fmt_day(nxt[0]['date'])) if nxt else None,
-                                                ('Docket ' + doc['docket_ids'][0]) if doc.get('docket_ids') else None] if x],
+                                                docket_glance(doc['docket_ids'][0]) if doc.get('docket_ids') else None] if x],
         'sources': [{'publisher': 'Federal Register', 'date': pub, 'title': title, 'url': doc.get('html_url', '')}],
         'image': None, 'readMinutes': max(1, -(-len(body.split()) // 200)), 'origin': 'Federal Register',
         'primarySource': {'name': 'Federal Register', 'kind': 'Official US government publication', 'terms': 'Public domain (US government work)'},

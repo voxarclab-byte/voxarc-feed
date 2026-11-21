@@ -66,17 +66,17 @@ extension VoxarcNativePlugin {
         call.resolve(["ok": true])
     }
 
+    /// Local notification permission only. This build has no aps-environment entitlement,
+    /// so it does not call registerForRemoteNotifications.
     @objc func registerPush(_ call: CAPPluginCall) {
         DispatchQueue.main.async {
             UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound, .badge]) { granted, _ in
                 DispatchQueue.main.async {
-                    UIApplication.shared.registerForRemoteNotifications()
-                    // Remote push needs the Push Notifications capability and an APNs key Ram has not added.
-                    // Background refresh plus a local notification still fires for followed high-impact signals.
                     call.resolve([
                         "ok": granted,
                         "remote": false,
-                        "reason": "APNs key, Key ID and Team ID are not in this build. Background fetch will post a local notification instead."
+                        "token": "",
+                        "reason": granted ? "" : "Notifications are off for this device."
                     ])
                 }
             }

@@ -40,9 +40,9 @@ workflows:
           # Runs before signing: agvtool rewrites project.pbxproj and would drop the profiles set by use-profiles.
           # -all also sets the widget target, so the app and the extension carry the same build number.
           # ASC had uploaded through build 19 (1.4.1 queued). 1.3.5 / vc17 was rejected and must not ship.
-          # 1.5.1 used build 21. 1.6.0 used build 22. 1.6.1 is build 23. Never reuse a CFBundleVersion at or below 22.
+          # 1.6.2 build 32 ships without aps-environment. Never reuse a CFBundleVersion below 32.
           cd ios/App
-          FLOOR=23
+          FLOOR=32
           BN="${BUILD_NUMBER:-$FLOOR}"
           if [ "$BN" -le 13 ]; then BN=$FLOOR; fi
           if [ "$BN" -lt "$FLOOR" ]; then BN=$FLOOR; fi
@@ -117,6 +117,40 @@ workflows:
         auth: integration
         submit_to_testflight: true
         # submit_to_app_store: true   # enable once TestFlight build is verified
+
+  # Simulator footage only. Tag pattern does not match ios-v*, so it cannot start
+  # the App Store workflow or upload a build.
+  ios-sim-footage:
+    name: iOS Simulator footage
+    instance_type: mac_mini_m2
+    max_build_duration: 40
+    environment:
+      vars:
+        XCODE_PROJECT: ios/App/App.xcodeproj
+      node: 22
+      xcode: latest
+    triggering:
+      events: [tag]
+      tag_patterns:
+        - pattern: 'ios-sim-footage-*'
+    scripts:
+      - name: Install npm dependencies
+        script: npm ci
+      - name: Vendor Capacitor runtime and plugins
+        script: sh scripts/vendor_capacitor.sh
+      - name: Capacitor sync iOS
+        script: npx cap sync ios
+      - name: Record simulator clips
+        script: |
+          # Host-side only. Each clip is wrapped by:
+          #   xcrun simctl io booted recordVideo --codec=h264
+          # The UI test does not start a process or call simctl.
+          sh scripts/sim_footage.sh
+    artifacts:
+      - sim_footage/**/*.mp4
+      - sim_footage/**/*.png
+      - sim_footage/**/*.txt
+      - sim_footage/**/*.log
 
   android-release:
     name: Android AAB (optional)

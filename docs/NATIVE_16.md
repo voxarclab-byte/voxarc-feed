@@ -1,14 +1,29 @@
-# voxarc 1.6.0 on-device features
+# voxarc 1.6.2 on-device features
 
-Apple rejected 1.4.0 (build 18) under Guideline 4.2.2. This build adds features that run on the phone, not in a browser.
+Apple rejected 1.4.0 (build 18) under Guideline 4.2.2 because the app looked like a website. 1.6.2 keeps the on-device set: topic alerts, offline saved signals and notes, in-app Ask with citations, Lock Screen Live Activity, Siri shortcuts, daily audio briefing, calendar, document scan, Face ID for notes, Spotlight, and iPad split view.
 
-## What Ram still has to add
+iOS marketing version is 1.6.2. The build number is 32. Android versionCode stays 27.
 
-Remote push does not send until these exist. The app already registers, stores nothing off-device until registration succeeds, and falls back to a background refresh plus a local notification.
+## Topic alerts in this build
 
-1. Apple Push Notifications key (`.p8`), its Key ID, and the Team ID. Add the Push Notifications capability to the App ID `io.voxarc.app` and regenerate the provisioning profile. Then set `aps-environment` on the app. The code calls `registerForRemoteNotifications` and explains the missing key in the Topic alerts screen.
-2. Deploy `supabase/functions/notify-topics` and set secrets `APNS_KEY_P8`, `APNS_KEY_ID`, `APNS_TEAM_ID`, `APNS_BUNDLE` (`io.voxarc.app`), `APNS_ENV` (`sandbox` or `production`).
-3. A `device_tokens` table: `token text`, `platform text`, `topics text[]`, `user_id uuid null`.
-4. Android Firebase: `google-services.json` and an FCM server key. Until then Android uses the local notification for the same high-impact alert.
+Build 31 failed to archive because the App Store profile "Voxarc Feed AppStore CM" does not include Push Notifications or `aps-environment`. The App ID does not have Push turned on, and there is no APNs key. Build 32 therefore ships without that entitlement.
 
-Nothing else is blocked. Calendar, Face ID, document scan, Live Activities, Siri shortcuts, spoken brief, and Spotlight use system frameworks already compiled into the project.
+Topic alerts ask for notification permission only from the Topic alerts switch. The app then uses background fetch and a local notification. It does not call `registerForRemoteNotifications` and it does not tell the user that a remote push will arrive.
+
+The Supabase pieces stay in the repo for a later build, and this app does not depend on them:
+
+- `supabase/migrations/20261121_device_tokens.sql`
+- `supabase/functions/notify-topics`
+
+## Saves and private notes
+
+Save, unsave, and private notes are stored on the device with no account. The first sign-in offers one merge into the account, deduped by signal id. Sign-out leaves the on-device copy.
+
+## Later, if Ram enables Push
+
+1. Turn on Push Notifications for the App ID `io.voxarc.app` and regenerate the App Store profile.
+2. Create an APNs key and set `APNS_KEY_P8`, `APNS_KEY_ID`, `APNS_TEAM_ID`, `APNS_BUNDLE`, and `APNS_ENV` on the free Supabase project. Do not put the key in the app.
+3. Add `aps-environment` back only after that profile includes it.
+4. Apply the device token migration and deploy `notify-topics`.
+
+Android FCM is unchanged and still waits on `google-services.json`.

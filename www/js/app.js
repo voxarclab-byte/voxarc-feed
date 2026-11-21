@@ -12,7 +12,7 @@
     maxAgeDays: 90, // Google Play News policy: show only content less than 3 months old
     siteUrl: 'https://voxarclab.io',
     feedbackEmail: 'support@voxarc.io',
-    version: '1.6.1', // replaced on device by the native version (build) from App.getInfo()
+    version: '1.6.2', // replaced on device by the native version (build) from App.getInfo()
     // Feature flags. marketOdds stays OFF until the Kalshi/Polymarket data-licence check, the Canadian legal review
     // and the App Store / Play age-rating re-check are done (first_run_spec.md, P1-9). Only a test or preview harness
     // can turn it on, through window.__VX_FLAGS set before this script runs; there is no user-facing switch.
@@ -157,6 +157,24 @@
     var b = plugin('Browser');
     if (b) return b.open({ url: url, presentationStyle: 'popover', toolbarColor: '#E0541A' }).catch(function () {});
     window.open(url, '_blank', 'noopener');
+  }
+  function openInApp(url, title) {
+    url = safeUrl(url); if (!url) return;
+    var box = document.getElementById('vxLegal');
+    var frame = document.getElementById('vxLegalFrame');
+    var h = document.getElementById('vxLegalTitle');
+    if (!box || !frame) return openUrl(url);
+    title = title || 'Voxarc';
+    if (h) h.textContent = title;
+    frame.title = title;
+    frame.src = url;
+    box.hidden = false;
+  }
+  function closeInApp() {
+    var box = document.getElementById('vxLegal');
+    var frame = document.getElementById('vxLegalFrame');
+    if (box) box.hidden = true;
+    if (frame) frame.src = 'about:blank';
   }
   var ICON = {
     cmt: '<svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>',
@@ -411,6 +429,11 @@
   /* ---------- Week 2: So what, deadlines, primary sources, data cards ---------- */
   // All of these come from the feed file (built by scripts/build_content.py); every value is escaped and checked here
   // because a remote feed is untrusted input.
+  function glanceLine(s) {
+    s = String(s == null ? '' : s).replace(/\s+/g, ' ').trim();
+    // A docket id that already says "Docket No." must not gain another "Docket".
+    return s.replace(/^(?:Docket\s+)+/i, 'Docket ');
+  }
   function soWhatOf(i) {
     var w = i && i.soWhat; if (!w || typeof w !== 'object') return null;
     var o = { changed: String(w.changed || '').trim(), who: String(w.who || '').trim(), watch: String(w.watch || '').trim() };
@@ -1138,18 +1161,26 @@
     if (window.VXSocial && !window.VXSocial.user()) return window.VXSocial.requireAuth(why, fn);
     fn();
   }
+  function signedIn() { return !!(window.VXSocial && window.VXSocial.user && window.VXSocial.user()); }
   function toggleWatch(id) {
     S.watchlist = S.watchlist || {};
-    if (window.VXSocial && !window.VXSocial.user()) {
-      return needAccount('Sign in or create a free account to save this signal. Reading stays free without an account.', function () { toggleWatch(id); });
-    }
     var i = byId(id), p = polOf(i || {});
-    if (S.watchlist[id]) { delete S.watchlist[id]; saveWatch(); if (window.VXSocial && window.VXSocial.onWatch) window.VXSocial.onWatch(id, false); if (window.VXSocial && window.VXSocial.onSave) window.VXSocial.onSave(id, false); toast('Removed from Watchlist'); render(); if (S.current === id) refreshReader(); return; }
+    if (S.watchlist[id]) {
+      delete S.watchlist[id];
+      var dropped = S.saved.indexOf(id); if (dropped >= 0) S.saved.splice(dropped, 1);
+      saveWatch(); store.set('vx.saved', S.saved);
+      if (signedIn() && window.VXSocial.onWatch) window.VXSocial.onWatch(id, false);
+      if (signedIn() && window.VXSocial.onSave) window.VXSocial.onSave(id, false);
+      toast('Removed from Watchlist'); render(); if (S.current === id) refreshReader();
+      if (window.VXNative16 && window.VXNative16.sync) window.VXNative16.sync();
+      return;
+    }
     S.watchlist[id] = {
       v: 1, storyId: id, hs_code: p.hs_code || null, eccn: p.eccn || null, jurisdiction: p.jurisdiction || null,
       title: mechTitle(i), createdAt: new Date().toISOString()
     };
-    saveWatch();
+    if (S.saved.indexOf(id) < 0) S.saved.push(id);
+    saveWatch(); store.set('vx.saved', S.saved);
     // Reuse local notification path when permission already granted / via Daily Brief settings
     try {
       if (window.Capacitor && Capacitor.Plugins && Capacitor.Plugins.LocalNotifications && (p.hs_code || p.eccn || p.jurisdiction)) {
@@ -1157,8 +1188,8 @@
         Capacitor.Plugins.LocalNotifications.schedule({ notifications: [{ id: Math.abs(hashCode(id)) % 100000 + 20000, title: 'Voxarc Lab Watchlist', body: body, schedule: { at: new Date(Date.now() + 1500) } }] });
       }
     } catch (e) {}
-    if (window.VXSocial && window.VXSocial.onWatch) window.VXSocial.onWatch(id, true, S.watchlist[id]);
-    if (window.VXSocial && window.VXSocial.onSave) window.VXSocial.onSave(id, true);
+    if (signedIn() && window.VXSocial.onWatch) window.VXSocial.onWatch(id, true, S.watchlist[id]);
+    if (signedIn() && window.VXSocial.onSave) window.VXSocial.onSave(id, true);
     toast('Added to Watchlist'); haptic(); render(); if (S.current === id) refreshReader();
     if (window.VXNative16 && window.VXNative16.sync) window.VXNative16.sync();
   }
@@ -2091,7 +2122,7 @@
 
   function renderAsk() {
     var q = S.query || '';
-    var h = '<div class="brief-top"><h2>Your AI intelligence assistant.</h2><p>Answers are built only from signals already on this desk, with source tags. Nothing is guessed and no outside model is called.</p></div>' +
+    var h = '<div class="brief-top"><h2>Your AI Assistant.</h2><p>Answers are built only from signals already on this desk, with source tags. Nothing is guessed and no outside model is called.</p></div>' +
       '<div class="searchwrap ask-wrap"><label class="search" for="askQ">' + ICON.search +
       '<input id="askQ" type="search" placeholder="Ask about a docket, mineral, HS code or filing" aria-label="Ask Signal Desk" value="' + esc(q) + '" autocomplete="off" enterkeyhint="search">' +
       (q ? '<button type="button" class="clear" data-clear aria-label="Clear">Clear</button>' : '') +
@@ -2210,7 +2241,7 @@
     }).join('') + '</div>';
     h += dataCardHTML(i, true);
     h += marketHTML(i, true);
-    if (i.keyPoints && i.keyPoints.length) h += '<div class="kp"><h5>At a glance</h5><ul>' + i.keyPoints.map(function (k) { return '<li>' + esc(k) + '</li>'; }).join('') + '</ul></div>';
+    if (i.keyPoints && i.keyPoints.length) h += '<div class="kp"><h5>At a glance</h5><ul>' + i.keyPoints.map(function (k) { return '<li>' + esc(glanceLine(k)) + '</li>'; }).join('') + '</ul></div>';
     h += '<div class="body">' + bodyHTML(i.body) + '</div>';
     if (i.sources && i.sources.length) h += '<div class="sources"><h5>Sources</h5>' + i.sources.map(function (s) {
       var u = safeUrl(s.url);
@@ -2392,12 +2423,12 @@
     haptic(); render(); toast((on ? 'Following ' : 'Stopped following ') + topicLabel(id));
   }
   function toggleSave(id) {
-    if (window.VXSocial && !window.VXSocial.user()) {
-      return needAccount('Sign in or create a free account to bookmark this signal. Reading stays free without an account.', function () { toggleSave(id); });
-    }
     var k = S.saved.indexOf(id);
-    if (k >= 0) S.saved.splice(k, 1); else S.saved.push(id);
-    store.set('vx.saved', S.saved); haptic(); if (window.VXSocial) window.VXSocial.onSave(id, k < 0); toast(k >= 0 ? 'Removed from Saved' : 'Saved to your account');
+    if (k >= 0) { S.saved.splice(k, 1); delete S.watchlist[id]; }
+    else { S.saved.push(id); if (!S.watchlist[id]) S.watchlist[id] = { v: 1, storyId: id, createdAt: new Date().toISOString() }; }
+    store.set('vx.saved', S.saved); saveWatch(); haptic();
+    if (signedIn() && window.VXSocial) window.VXSocial.onSave(id, k < 0);
+    toast(k >= 0 ? 'Removed from Saved' : (signedIn() ? 'Saved to your account' : 'Saved on this device'));
     if (window.VXNative16 && window.VXNative16.sync) window.VXNative16.sync();
     render(); refreshReader();
   }
@@ -2522,11 +2553,12 @@
 
   /* ---------- events ---------- */
   document.addEventListener('click', function (e) {
+    if (e.target.closest('[data-legal-close]')) { e.preventDefault(); closeInApp(); return; }
     var wact = e.target.closest('[data-welcome]');
     if (wact) {
       e.preventDefault();
-      if (wact.dataset.welcome === 'terms') { openUrl(CFG.termsUrl); return; }
-      if (wact.dataset.welcome === 'privacy') { openUrl(CFG.privacyUrl); return; }
+      if (wact.dataset.welcome === 'terms') { openInApp(CFG.termsUrl, 'Terms of Service'); return; }
+      if (wact.dataset.welcome === 'privacy') { openInApp(CFG.privacyUrl, 'Privacy Policy'); return; }
       if (wact.dataset.welcome === 'skip') { welcomeSkip(); return; }
     }
     var ct = e.target.closest('[data-contact]'); if (ct) { e.preventDefault(); openContact(); return; }
@@ -2856,6 +2888,10 @@
   function applyAccount(payload) {
     payload = payload || {};
     (payload.saves || []).forEach(function (s) { if (s && s.story_id && S.saved.indexOf(s.story_id) < 0) S.saved.push(s.story_id); });
+    (payload.notes || []).forEach(function (n) {
+      if (!n || !n.story_id || !n.body || (S.privateNotes && S.privateNotes[n.story_id])) return;
+      S.privateNotes[n.story_id] = { body: n.body, updatedAt: n.updated_at || new Date().toISOString() };
+    });
     (payload.watches || []).forEach(function (w) {
       if (!w || !w.story_id || S.watchlist[w.story_id]) return;
       S.watchlist[w.story_id] = { v: 1, storyId: w.story_id, hs_code: w.hs_code || null, eccn: w.eccn || null, jurisdiction: w.jurisdiction || null, createdAt: w.created_at, synced: true };
@@ -2866,10 +2902,10 @@
         return { name: v.name, fJuris: f.fJuris || 'all', fMineral: f.fMineral || 'all', fStage: f.fStage || 'all', fImpact: f.fImpact || 'all', fScore: f.fScore || 'all', fHorizon: f.fHorizon || 'all', fGeo: f.fGeo || 'all', fIndustry: f.fIndustry || 'all', dense: !!f.dense };
       });
     }
-    store.set('vx.saved', S.saved); store.set('vx.watchlist', S.watchlist); store.set('vx.namedViews', S.namedViews || []);
+    store.set('vx.saved', S.saved); store.set('vx.watchlist', S.watchlist); store.set('vx.namedViews', S.namedViews || []); store.set('vx.privateNotes', S.privateNotes || {});
     if (!S.booting) render();
   }
-  window.__vx = { openArticle: function (id) { closeSheet(); if (S.tab === 'settings') { S.tab = 'feed'; render(); } openArticle(id); }, byId: byId, S: S, CFG: CFG, render: render, refreshReader: refreshReader, toast: toast, sheet: sheet, closeSheet: closeSheet, saveReposts: saveReposts, openUrl: openUrl, mail: mail, applyAccount: applyAccount, exportPdf: exportPdf, exportBrief: exportBrief, openWelcome: openWelcome };
+  window.__vx = { openArticle: function (id) { closeSheet(); if (S.tab === 'settings') { S.tab = 'feed'; render(); } openArticle(id); }, byId: byId, S: S, CFG: CFG, render: render, refreshReader: refreshReader, toast: toast, sheet: sheet, closeSheet: closeSheet, saveReposts: saveReposts, openUrl: openUrl, openInApp: openInApp, mail: mail, applyAccount: applyAccount, exportPdf: exportPdf, exportBrief: exportBrief, openWelcome: openWelcome };
   var welcomeArmed = false, welcomeForce = false;
   function welcomeSeenSync() {
     try { return !!(localStorage.getItem('vx.onboarded') || localStorage.getItem('vx.acctWelcome')); } catch (e) { return false; }

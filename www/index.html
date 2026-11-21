@@ -26,6 +26,7 @@
   <img class="w-blur" src="img/welcome-screen.jpg" alt="" aria-hidden="true">
   <div class="w-frame">
     <img class="w-plate" src="img/welcome-screen.jpg" alt="" aria-hidden="true">
+    <div class="w-mark" aria-hidden="true"><img src="img/mark.png" alt=""></div>
     <form id="wForm" class="w-ui">
       <label class="w-email-l" for="wEmail">Email</label>
       <input id="wEmail" class="w-email" type="email" inputmode="email" autocomplete="email" placeholder="john@webmail.com" maxlength="120" enterkeyhint="go">
@@ -61,6 +62,13 @@
   <div id="onboard" hidden role="dialog" aria-modal="true" aria-label="Welcome to Voxarc Signal Desk"></div>
   <div id="sheet" hidden><div class="sheet-card" role="dialog" aria-modal="true"></div></div>
 </div>
+<div id="vxLegal" hidden>
+  <div class="vx-legal-bar">
+    <button type="button" data-legal-close>Back</button>
+    <span id="vxLegalTitle">Terms of Service</span>
+  </div>
+  <iframe id="vxLegalFrame" title="Terms of Service"></iframe>
+</div>
 <script src="js/vendor/capacitor.js"></script>
 <script src="js/vendor/app.js"></script>
 <script src="js/vendor/browser.js"></script>
@@ -68,6 +76,7 @@
 <script src="js/vendor/local-notifications.js"></script>
 <script src="js/vendor/network.js"></script>
 <script src="js/vendor/preferences.js"></script>
+<script src="js/vendor/push-notifications.js"></script>
 <script src="js/vendor/share.js"></script>
 <script src="js/vendor/splash-screen.js"></script>
 <script src="js/intro.js"></script>
