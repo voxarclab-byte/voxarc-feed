@@ -429,6 +429,11 @@
   /* ---------- Week 2: So what, deadlines, primary sources, data cards ---------- */
   // All of these come from the feed file (built by scripts/build_content.py); every value is escaped and checked here
   // because a remote feed is untrusted input.
+  function glanceLine(s) {
+    s = String(s == null ? '' : s).replace(/\s+/g, ' ').trim();
+    // A docket id that already says "Docket No." must not gain another "Docket".
+    return s.replace(/^(?:Docket\s+)+/i, 'Docket ');
+  }
   function soWhatOf(i) {
     var w = i && i.soWhat; if (!w || typeof w !== 'object') return null;
     var o = { changed: String(w.changed || '').trim(), who: String(w.who || '').trim(), watch: String(w.watch || '').trim() };
@@ -2228,7 +2233,7 @@
     }).join('') + '</div>';
     h += dataCardHTML(i, true);
     h += marketHTML(i, true);
-    if (i.keyPoints && i.keyPoints.length) h += '<div class="kp"><h5>At a glance</h5><ul>' + i.keyPoints.map(function (k) { return '<li>' + esc(k) + '</li>'; }).join('') + '</ul></div>';
+    if (i.keyPoints && i.keyPoints.length) h += '<div class="kp"><h5>At a glance</h5><ul>' + i.keyPoints.map(function (k) { return '<li>' + esc(glanceLine(k)) + '</li>'; }).join('') + '</ul></div>';
     h += '<div class="body">' + bodyHTML(i.body) + '</div>';
     if (i.sources && i.sources.length) h += '<div class="sources"><h5>Sources</h5>' + i.sources.map(function (s) {
       var u = safeUrl(s.url);
